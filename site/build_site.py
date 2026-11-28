@@ -1535,7 +1535,8 @@ def mcp_tool_docs(site, name="TOOL_DOCS"):
 
 
 def first_sentence(text):
-    m = re.match(r"(.+?\.)(?:\s|$)", text.strip())
+    """The first sentence. "e.g." and "i.e." do not end one (two tool descriptions use them in their first sentence)."""
+    m = re.match(r"(.+?(?<!\be\.g)(?<!\bi\.e)\.)(?:\s|$)", text.strip())
     return m.group(1) if m else text.strip()
 
 

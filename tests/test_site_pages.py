@@ -221,6 +221,10 @@ def test_agent_json_describes_only_what_exists(dist):
     assert (dist / "agent.json").read_text(encoding="utf-8") == (dist / ".well-known/agent.json").read_text(encoding="utf-8")
     assert not (dist / ".well-known/agent-card.json").exists()  # not an A2A agent, so no A2A Agent Card
     assert [t["name"] for t in a["mcp"]["tools"]] == list(mcp_server.TOOL_DOCS)
+    for t in a["mcp"]["tools"]:  # a whole first sentence: not cut at "e.g.", parentheses closed
+        d = t["description"]
+        assert d.endswith(".") and not d.endswith(("e.g.", "i.e.")) and d.count("(") == d.count(")"), t
+        assert mcp_server.TOOL_DOCS[t["name"]].startswith(d) and len(d) > 40, t
     assert a["mcp"]["url"] == build_site.L.MCP_URL and a["mcp"]["readOnly"] is True and a["mcp"]["auth"] == "none"
     server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert a["mcp"]["registryName"] == server["name"] and a["mcp"]["version"] == server["version"]
