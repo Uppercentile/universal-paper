@@ -1,0 +1,90 @@
+{
+  "format": "up-research/query-trace/0",
+  "spec": "UP/0.1-draft",
+  "simulated": true,
+  "asks": "Do the unit prices in the supplier's January 2027 report equal the member's contract prices?",
+  "call": "simulate_price_conformity",
+  "inputs": {
+    "at": "2027-01-31T00:00:00Z",
+    "chain": "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059",
+    "prices": [
+      {
+        "item": {
+          "scheme": "GTIN",
+          "id": "00000000000017"
+        },
+        "price": {
+          "value": "9.40",
+          "currency": "USD"
+        }
+      },
+      {
+        "item": {
+          "scheme": "GTIN",
+          "id": "00000000000024"
+        },
+        "price": {
+          "value": "21.75",
+          "currency": "USD"
+        }
+      }
+    ]
+  },
+  "state": [
+    {
+      "chain": "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059",
+      "fingerprint": "sha256:a2089a7aab47d8fb55cbb29702f75a4a12a11636d5d7f11ee835f1525c268965"
+    },
+    {
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "fingerprint": "sha256:202f0e077963c0ff7a2fcd57da5d67e957fea793f70d4614e10e56852ef33610"
+    }
+  ],
+  "verdict": {
+    "conforms": true,
+    "status": "active",
+    "tier": {
+      "in_effect": "B"
+    },
+    "prices": [
+      {
+        "item": {
+          "scheme": "GTIN",
+          "id": "00000000000017"
+        },
+        "given": {
+          "value": "9.40",
+          "currency": "USD"
+        },
+        "contract": {
+          "value": "9.40",
+          "currency": "USD"
+        },
+        "conforms": true,
+        "difference": {
+          "value": "0.00",
+          "currency": "USD"
+        }
+      },
+      {
+        "item": {
+          "scheme": "GTIN",
+          "id": "00000000000024"
+        },
+        "given": {
+          "value": "21.75",
+          "currency": "USD"
+        },
+        "contract": {
+          "value": "21.75",
+          "currency": "USD"
+        },
+        "conforms": true,
+        "difference": {
+          "value": "0.00",
+          "currency": "USD"
+        }
+      }
+    ]
+  }
+}

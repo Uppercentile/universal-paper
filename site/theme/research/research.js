@@ -1,16 +1,11 @@
-/* Research note: recompute each example trace's fingerprint in the browser. No network requests.
+/* Research experiments: recompute the fingerprint of each example file in the browser. No network requests.
+   The page carries the files, and one value to change in each, as JSON in #rs-data.
    The rule is the language's own: RFC 8785 canonical JSON (restricted to strings, integers, booleans,
    arrays and objects), then SHA-256, with a top-level `sigs` member left out. */
 (function () {
   var holder = document.getElementById('rs-data');
   if (!holder) return;
   var items = JSON.parse(holder.textContent);
-  // One value to change per trace, to show the fingerprint moving.
-  var CHANGES = [
-    { path: ['verdict', 'participations', 0, 'tier'], to: 'C', label: 'C', say: 'Tier changed from B to C.' },
-    { path: ['verdict', 'obligations', 0, 'amount', 'value'], to: '21.98', label: '$21.98', say: 'Fee changed from $21.89 to $21.98.' },
-    { path: ['verdict', 'accepted'], to: true, label: 'Accepted', say: 'Verdict changed from rejected to accepted.' }
-  ];
 
   function jcs(v) {
     if (v === true) return 'true';
@@ -43,7 +38,7 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.rs-panel'), function (panel) {
-    var i = +panel.dataset.trace, item = items[i], change = CHANGES[i];
+    var i = +panel.dataset.trace, item = items[i], change = item.change;
     var box = panel.querySelector('.rs-check'), got = box.querySelector('[data-got]'), chip = box.querySelector('[data-chip]');
     var btn = box.querySelector('[data-tamper]'), msg = box.querySelector('[data-msg]'), json = box.querySelector('[data-json]');
     var field = panel.querySelector('[data-rs-field]'), fieldHTML = field ? field.innerHTML : '', fieldClass = field ? field.className : '';
@@ -54,7 +49,7 @@
       if (changed) setAt(trace, change.path, change.to);
       json.innerHTML = highlight(JSON.stringify(trace, null, 2), changed ? JSON.stringify(change.to) : null);
       if (field) {
-        if (changed) { field.textContent = change.label; field.className = (i === 2 ? 'vd ok ' : '') + 'rs-changed'; }
+        if (changed) { field.textContent = change.label; field.className = (change.cls ? change.cls + ' ' : '') + 'rs-changed'; }
         else { field.innerHTML = fieldHTML; field.className = fieldClass; }
       }
       if (!(window.crypto && crypto.subtle)) {
@@ -74,7 +69,7 @@
     btn.addEventListener('click', function () {
       changed = !changed;
       btn.setAttribute('aria-pressed', changed);
-      btn.textContent = changed ? 'Put it back' : 'Change one value';
+      btn.textContent = changed ? 'Put it back' : (btn.dataset.label || 'Change one value');
       run();
     });
     run();

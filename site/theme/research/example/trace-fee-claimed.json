@@ -1,0 +1,48 @@
+{
+  "format": "up-research/query-trace/0",
+  "spec": "UP/0.1-draft",
+  "simulated": true,
+  "asks": "What administrative fee is owed for January 2027, as of the supplier's payment claim?",
+  "call": "derive_state",
+  "inputs": {
+    "at": "2027-02-20T12:00:00Z"
+  },
+  "reads": {
+    "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+    "obligations": {
+      "clause": "fee"
+    }
+  },
+  "state": [
+    {
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "fingerprint": "sha256:68917189932a7cb89b5d7de1f9b727f9a061658f5d63ae49a8fc2dbc79ebe45c"
+    }
+  ],
+  "verdict": {
+    "obligations": [
+      {
+        "clause": "fee",
+        "duty": "pay",
+        "obligor": {
+          "role": "supplier",
+          "key": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678"
+        },
+        "obligee": {
+          "role": "aggregator",
+          "key": "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5"
+        },
+        "period": {
+          "start": "2027-01-01T00:00:00Z",
+          "end": "2027-02-01T00:00:00Z"
+        },
+        "due": "2027-03-03T00:00:00Z",
+        "amount": {
+          "value": "21.89",
+          "currency": "USD"
+        },
+        "status": "open"
+      }
+    ]
+  }
+}

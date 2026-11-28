@@ -6,9 +6,9 @@ adds a Term, an Event kind, a required field, or anything under spec/ or schema/
 
 Inputs (read only):
   research_library.py                  the kinds, topics, statuses and entries, as data
-  research_schemas.py                  the four JSON Schemas, generated from the same lists
-  theme/research/content/              hand-written text for the index, the note and the experiment
-  theme/research/example/              the example manifest, three traces and the note's summary.json (served byte for byte)
+  research_schemas.py                  the five JSON Schemas, generated from the same lists
+  theme/research/content/              hand-written text for the index, the notes and the experiments
+  theme/research/example/              the example manifest and traces, the explanations, explain.json and summary.json (served byte for byte)
   theme/research/*.css, *.js           styles for every Research page; the index, experiment and reading scripts
 
 One function, build_entry, builds the page, entry.json and Markdown for an entry of any kind. build() then writes the
@@ -18,6 +18,7 @@ that build is marked "Preview only" and noindex, and must never be published.
 """
 from __future__ import annotations
 
+import datetime
 import json
 import math
 import re
@@ -26,12 +27,13 @@ from pathlib import Path
 import research_library as L
 import research_schemas
 
+from universal_paper.canon import content_hash
+
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "theme" / "research"
 EX = SRC / "example"
 NOTICE = "Research is not part of the Universal Paper language. It may grow, change, or be withdrawn. Agreements do not depend on it."
-UPDATED = "November 27, 2026"
-ISO = "2026-11-27"
+ISO = max(e["date"] for e in L.ENTRIES)
 FULL_AT = 6  # the search and filters appear once there are this many entries
 BUNDLE_URL = "/examples/generative/bundle.json"
 LICENSES = {"CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/", "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/"}
@@ -43,6 +45,23 @@ INDEX = {
 }
 RUN = [("Local server", "uvx universal-paper-mcp"),
        ("Reference interpreter", "python -m universal_paper derive examples/generative/bundle.json --at 2027-03-01T00:00:00Z")]
+# The research formats: (what it describes, its schema file)
+FORMATS = {
+    "up-research/query-manifest/0": ("The questions an agreement will answer, and the existing engine call behind each one", "query-manifest.schema.json"),
+    "up-research/query-trace/0": ("One answer: the inputs, the state fingerprint of each agreement read, and the verdict", "query-trace.schema.json"),
+    "up-research/explanation/0": ("One answer from an agent: the words, what it cites, and what the agreement leaves open", "explanation.schema.json"),
+}
+# One value to change per item on an experiment page, to show the fingerprint moving. research.js reads these from the page.
+TRACE_CHANGES = [
+    {"path": ["verdict", "participations", 0, "tier"], "to": "C", "label": "C", "say": "Tier changed from B to C."},
+    {"path": ["verdict", "obligations", 0, "amount", "value"], "to": "21.98", "label": "$21.98", "say": "Fee changed from $21.89 to $21.98."},
+    {"path": ["verdict", "accepted"], "to": True, "label": "Accepted", "say": "Verdict changed from rejected to accepted.", "cls": "vd ok"},
+]
+ANSWER_CHANGES = {"fee": ("rounds to $21.89", "rounds to $21.98", "One amount in the answer changed from $21.89 to $21.98."),
+                  "rate": ("no higher than 3%", "no higher than 4%", "The limit in the answer changed from 3% to 4%."),
+                  "prices": ("on tier B since", "on tier A since", "The tier in the answer changed from B to A.")}
+# The three explanations as tabs on Experiment 011
+TAB = {"fee": "A payment it accepted", "rate": "A change that did not happen", "prices": "The prices a supplier charged"}
 CTA = {"note": "Read the note", "experiment": "Open the experiment", "reusable": "Get the files", "question": "Read the question"}
 LD_TYPE = {"note": "TechArticle", "experiment": "TechArticle", "reusable": "Dataset", "question": "WebPage"}
 NOTICE_HTML = ('<div class="announce rs-notice" role="note" aria-label="Research notice"><div class="wrap"><span class="pill">Research</span>'
@@ -78,6 +97,19 @@ def read(name):
 
 def js(*names):
     return "\n".join(f"<script>\n{read(n)}</script>" for n in names)
+
+
+def on(e):
+    return L.long_day(e["date"])
+
+
+def when_utc(t):
+    y, mo, d, h, mi, *_ = (int(x) for x in re.findall(r"\d+", t))
+    return f"{datetime.date(y, mo, d):%B} {d}, {y}, {h:02d}:{mi:02d} UTC"
+
+
+def fp_code(h):
+    return f'<code title="{h}">{short(h)}</code>'
 
 
 def path_of(e):
@@ -198,6 +230,23 @@ class Research:
             self.vec_files.append({"name": name, "url": f"{self.base}{path_of(self.vec)}{name}", "media_type": "application/json", "describes": what,
                                    "format": fmt, "schema": self.schema + schema, "fingerprint": fp, "bytes": (EX / name).stat().st_size,
                                    "license": "CC0-1.0", "simulated": True})
+        for f in self.vec_files:
+            if content_hash(json.loads((EX / f["name"]).read_text(encoding="utf-8"))) != f["fingerprint"]:
+                raise SystemExit(f"theme/research/example/{f['name']} does not match its fingerprint")
+        # ---- the second example: three explanations and the two traces they cite, published by the Reusable entry of Note 010
+        self.explain = json.loads((EX / "explain.json").read_text(encoding="utf-8"))
+        self.exp = next(e for e in self.real if e["slug"] == "explanation-test-vectors")
+        self.exp_files = []
+        for f in self.explain["files"]:
+            value = json.loads((EX / f["name"]).read_text(encoding="utf-8"))
+            if content_hash(value) != f["fingerprint"]:
+                raise SystemExit(f"theme/research/example/{f['name']} does not match its fingerprint in explain.json")
+            self.exp_files.append({"name": f["name"], "url": f"{self.base}{path_of(self.exp)}{f['name']}", "media_type": "application/json",
+                                   "describes": f["describes"], "format": f["format"], "schema": self.schema + FORMATS[f["format"]][1],
+                                   "fingerprint": f["fingerprint"], "bytes": (EX / f["name"]).stat().st_size, "license": "CC0-1.0", "simulated": True})
+        self.explanations = [{"fingerprint": f["fingerprint"], "url": f["url"], "trace": json.loads((EX / f["name"]).read_text(encoding="utf-8"))}
+                             for f in self.exp_files if f["format"] == "up-research/explanation/0"]
+        self.files = {self.vec["n"]: self.vec_files, self.exp["n"]: self.exp_files}
         x = self.manifest["agreement"]["chain"]
         state = {}
         for t in self.traces:
@@ -210,14 +259,125 @@ class Research:
             "T0": self.traces[0]["fingerprint"], "T1": self.traces[1]["fingerprint"], "T2": self.traces[2]["fingerprint"],
             "BUNDLE_URL": BUNDLE_URL, "REPO": self.repo_url,
         }
+        for k, v in self.explain["values"].items():
+            self.values[f"X_{k.upper()}"] = v
+        for f in self.exp_files:
+            self.values["FP_" + f["name"].replace(".json", "").upper().replace("-", "_")] = f["fingerprint"]
 
-    def check_block(self, t):
+    def files_of(self, e):
+        return self.files[e["n"]]
+
+    def vectors_for(self, e):
+        """The files that go with an entry: its own, or those of the reusable published with the same note."""
+        if e["kind"] == "reusable":
+            return e
+        note = e["n"] if e["kind"] == "note" else e.get("parent")
+        return next(r for r in self.real if r["kind"] == "reusable" and r.get("parent") == note)
+
+    def claim_of(self, e):
+        if e.get("claim"):
+            return e["claim"]
+        if e.get("summary_json"):
+            return self.summary["claim"]
+        raise SystemExit(f"research entry {e['n']}: a note needs a claim")
+
+    def check_block(self, t, noun="trace", verb="Change one value"):
         return f"""<div class="rs-check">
-  <p class="fp"><span>Trace fingerprint</span><code>{t['fingerprint']}</code></p>
+  <p class="fp"><span>{noun.capitalize()} fingerprint</span><code>{t['fingerprint']}</code></p>
   <p class="fp"><span>Recomputed here</span><code data-got>Needs JavaScript</code><span class="vd sm" data-chip hidden></span></p>
-  <div class="rs-ctl"><button class="cbtn light" type="button" data-tamper aria-pressed="false">Change one value</button><span class="fine" data-msg aria-live="polite"></span></div>
-  <details><summary>Show the trace</summary><pre data-lang="json"><code data-json>{highlight_json(json.dumps(t['trace'], ensure_ascii=False, indent=2))}</code></pre></details>
+  <div class="rs-ctl"><button class="cbtn light" type="button" data-tamper data-label="{verb}" aria-pressed="false">{verb}</button><span class="fine" data-msg aria-live="polite"></span></div>
+  <details><summary>Show the {noun}</summary><pre data-lang="json"><code data-json>{highlight_json(json.dumps(t['trace'], ensure_ascii=False, indent=2))}</code></pre></details>
 </div>"""
+
+    def answer_change(self, x):
+        frm, to, say = ANSWER_CHANGES[x["id"]]
+        if frm not in x["answer"]:
+            raise SystemExit(f"research explanation {x['id']}: the answer no longer contains {frm}")
+        changed = x["answer"].replace(frm, to, 1)
+        return {"path": ["answer"], "to": changed, "label": changed, "say": say}
+
+    def page_data(self, e):
+        if e.get("explorer") == "explanations":
+            return [{**x, "change": self.answer_change(x["trace"])} for x in self.explanations]
+        return [{**t, "change": TRACE_CHANGES[i]} for i, t in enumerate(self.traces)]
+
+    # ---- citations, for Note 010 and Experiment 011
+    def cite_item(self, c):
+        t = c["type"]
+        if t == "clause":
+            return (f'<li><span class="fn">Clause <code>{esc(c["clause"])}</code> · {esc(c["term"])}</span><q>{esc(c["quote"])}</q>'
+                    f'<span class="rs-how-c">Check: find these words in the text <code>render_text</code> returns for agreement {fp_code(c["agreement"])}.</span></li>')
+        if t == "event":
+            return (f'<li><span class="fn">Event · {esc(c["kind"])} · {when_utc(c["at"])}</span><b>{esc(c["says"])}</b>'
+                    f'<span class="rs-how-c">Check: <code>validate_bundle</code> lists event {fp_code(c["event"])} as accepted.</span></li>')
+        if t == "mandate":
+            bound = ", ".join(f"{esc(k)} {esc(v)}" for k, v in c["bound"].items())
+            return (f'<li><span class="fn">Mandate · {esc(c["term"])}</span><b>Parameter <code>{esc(c["param"])}</code>: {bound}</b>'
+                    f'<span class="rs-how-c">Check: read the bound in Mandate {fp_code(c["fingerprint"])}.</span></li>')
+        if t == "trace":
+            return (f'<li><span class="fn">Trace · <code>{esc(c["call"])}</code></span><b><a href="{esc(c["url"].replace(self.base, "", 1))}">{esc(c["url"].split("/")[-1])}</a></b>'
+                    f'<span class="rs-how-c">Check: run the call with the inputs in the trace and compare fingerprints. {fp_code(c["fingerprint"])}</span></li>')
+        raise SystemExit(f"research: unknown citation type {t}")
+
+    def cites(self, t):
+        return f'<ul class="rs-cites">{"".join(self.cite_item(c) for c in t["cites"])}</ul>'
+
+    @staticmethod
+    def left_open(t):
+        return f'<ul class="rs-leftopen">{"".join(f"<li>{esc(x)}</li>" for x in t["left_open"])}</ul>'
+
+    def worked_card(self, x):
+        """One explanation laid out for reading. Used by Note 010."""
+        t = x["trace"]
+        name = x["url"].split("/")[-1]
+        return f"""<figure class="rs-file rs-worked">
+  <figcaption><span class="who">{name}</span><span class="vd sm rs-sim">Simulated</span><a class="cbtn light" href="{x['url'].replace(self.base, '', 1)}">Open the file</a></figcaption>
+  <div class="rs-worked-b">
+    <p class="rs-asks">{esc(t['asked'])}</p>
+    <div class="rs-said"><span class="fn">The answer</span><p>{esc(t['answer'])}</p></div>
+    <p class="rs-lab">It cites</p>
+    {self.cites(t)}
+    <p class="rs-lab">It leaves open</p>
+    {self.left_open(t)}
+  </div>
+</figure>"""
+
+    def left_open_table(self):
+        return ('<div class="tablewrap"><table><thead><tr><th>The question</th><th>What the agreement leaves open</th></tr></thead><tbody>'
+                + "".join(f"<tr><td>{esc(x['trace']['asked'])}</td><td>{self.left_open(x['trace'])}</td></tr>" for x in self.explanations)
+                + "</tbody></table></div>")
+
+    def note_extra(self, e):
+        return {"QUESTIONS": self.entry_list([p for p in L.parts_of(self.real, e["n"]) if p["kind"] == "question"]),
+                "WORKED": self.worked_card(self.explanations[0]), "LEFTOPEN": self.left_open_table(),
+                "FEE_CLAUSE_JSON": highlight_json(json.dumps(self.explain["fee_clause"], ensure_ascii=False, indent=2))}
+
+    def explain_explorer(self):
+        rest = ' tabindex="-1"'
+        tabs = "\n    ".join(
+            f'<button role="tab" type="button" id="rt-{i}" aria-controls="rp-{i}" aria-selected="{str(i == 0).lower()}"{"" if i == 0 else rest}>{TAB[x["trace"]["id"]]}</button>'
+            for i, x in enumerate(self.explanations))
+        panels, nl = [], "\n"
+        for i, x in enumerate(self.explanations):
+            t = x["trace"]
+            act = t.get("action")
+            if act:
+                verdict = '<span class="vd sm ok">Accepted</span>' if act["accepted"] else '<span class="vd sm bad">Rejected</span>'
+                about = f'{esc(t["about"]["label"])}<br>The {esc(act["kind"])} event of {when_utc(act["at"])}, {fp_code(act["event"])}. {verdict}'
+            else:
+                about = f'{esc(t["about"]["label"])}<br>No event. The question is about a check, not an action.'
+            panels.append(f"""<div role="tabpanel" id="rp-{i}" aria-labelledby="rt-{i}" class="rs-panel" data-trace="{i}"{'' if i == 0 else ' hidden'}>
+  <p class="rs-asks">{esc(t['asked'])}</p>
+  <div class="rs-said"><span class="fn">The answer, as the person was given it</span><p data-field="{i}">{esc(t['answer'])}</p></div>
+  <dl class="kv">
+    <div><dt>About</dt><dd>{about}</dd></div>
+    <div><dt>Cites</dt><dd>{self.cites(t)}</dd></div>
+    <div><dt>Left open</dt><dd>{self.left_open(t)}</dd></div>
+  </dl>
+  {self.check_block(x, 'explanation', 'Change one detail')}
+</div>
+""")
+        return f'<div class="tabs rs-x" id="explorer">\n  <div role="tablist" aria-label="The three questions">\n    {tabs}\n  </div>\n{nl.join(panels)}</div>'
 
     # ---- pieces that link one entry to another
     def part_card(self, e):
@@ -298,16 +458,21 @@ class Research:
 
     def detail(self, e, toc):
         k = e["kind"]
+        if e.get("summary_json") and self.summary["adds_to_language"] != {"terms": 0, "event_kinds": 0, "required_fields": 0}:
+            raise SystemExit(f"research entry {e['n']}: adds_to_language differs from summary.json")
         if k == "note":
-            return {"claim": self.summary["claim"], "adds_to_language": self.summary["adds_to_language"],
-                    "sections": [{"id": i, "title": plain(t).strip(), "url": f"{self.base}{path_of(e)}#{i}"} for i, t, _ in toc],
-                    "summary_json": f"{self.base}{path_of(e)}summary.json"}
+            d = {"claim": self.claim_of(e), "adds_to_language": {"terms": 0, "event_kinds": 0, "required_fields": 0},
+                 "sections": [{"id": i, "title": plain(t).strip(), "url": f"{self.base}{path_of(e)}#{i}"} for i, t, _ in toc]}
+            if e.get("summary_json"):
+                d["summary_json"] = f"{self.base}{path_of(e)}summary.json"
+            return d
         if k == "experiment":
             return {"claim": e["claim"], "method": e["method"], "result": {"outcome": e["outcome"], "summary": e["result"]},
                     "checks": [{"what": w, "by": by, "result": res} for w, by, res in e["checks"]], "limits": e["limits"],
-                    "run": [{"label": lab, "command": c} for lab, c in RUN], "files": self.vec_files}
+                    "run": [{"label": lab, "command": c} for lab, c in RUN], "files": self.files_of(self.vectors_for(e))}
         if k == "reusable":
-            return {"files": self.vec_files, "schemas": list(dict.fromkeys(f["schema"] for f in self.vec_files)),
+            files = self.files_of(e)
+            return {"files": files, "schemas": list(dict.fromkeys(f["schema"] for f in files)),
                     "use": [{"title": t, "text": x} for t, x in e["use"]], "source": self.manifest["source"]}
         d = {"question": e["title"], "why": e["why"], "known": e["known"]}
         if e.get("options"):
@@ -338,15 +503,16 @@ class Research:
             o["isBasedOn"] = [self.ld_ref(self.by[n]) for n in e["related"]]
         k = e["kind"]
         if k == "note":
-            o.update({"headline": e["title"], "abstract": self.summary["claim"], "proficiencyLevel": "Expert", "wordCount": words})
-            o["encoding"].append(self.media(f"{path_of(e)}summary.json", "application/json", "Machine-readable summary: the three questions, the trace shape and the example traces"))
+            o.update({"headline": e["title"], "abstract": self.claim_of(e), "proficiencyLevel": "Expert", "wordCount": words})
+            if e.get("summary_json"):
+                o["encoding"].append(self.media(f"{path_of(e)}summary.json", "application/json", "Machine-readable summary: the three questions, the trace shape and the example traces"))
         elif k == "experiment":
             o.update({"headline": e["title"], "abstract": f"Claim: {e['claim']} Result: {L.OUTCOME[e['outcome']]}. {bare(e['result'])}",
                       "proficiencyLevel": "Expert", "wordCount": words})
         elif k == "reusable":
             o.update({"creator": ORG, "distribution": [
                 {"@type": "DataDownload", "name": f["name"], "description": f["describes"], "contentUrl": f["url"], "encodingFormat": f["media_type"],
-                 "contentSize": f"{f['bytes']} B"} for f in self.vec_files]})
+                 "contentSize": f"{f['bytes']} B"} for f in self.files_of(e)]})
         else:
             o["mainEntity"] = {"@type": "Question", "name": e["title"], "text": bare(f"{e['summary']} {e['why']}"), "answerCount": 0,
                                "dateCreated": e["date"], "author": ORG}
@@ -371,22 +537,26 @@ class Research:
 <h2>What would settle it</h2>
 <p class="rs-settle">{rich(e['settle'])}</p>
 <p>If you have a view, or evidence either way, <a href="{self.repo_url}/issues">open an issue</a> and mention Question {L.no(e['n'])}.</p>
-<div class="doc-foot"><p>Research question by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Asked {UPDATED}.</p></div>
+<div class="doc-foot"><p>Research question by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Asked {on(e)}.</p></div>
 """
 
     def reusable_body(self, e):
         p = path_of(e)
+        show = e["show"]
+        shown = (EX / show).read_text(encoding="utf-8").strip()
+        formats = list(dict.fromkeys(f["format"] for f in self.files_of(e)))
+        before = "\n        ".join(f"<li><b>{esc(b)}.</b> {rich(t)}</li>" for b, t in e["before"])
+        fmt_rows = "\n    ".join(f'<tr><td><code>{f}</code></td><td>{esc(FORMATS[f][0])}</td><td><a href="/research/schema/0/{FORMATS[f][1]}">{FORMATS[f][1]}</a></td></tr>'
+                                for f in formats)
         files = "\n".join(
             f'<li><div><b><a href="{p}{f["name"]}">{f["name"]}</a></b><p>{esc(f["describes"])}</p><p class="rs-fpline"><span>Fingerprint</span><code>{f["fingerprint"]}</code></p></div>'
-            f'<div class="rs-file-side"><span>{f["bytes"]:,} bytes</span><a class="cbtn light" href="{p}{f["name"]}">Open</a></div></li>' for f in self.vec_files)
+            f'<div class="rs-file-side"><span>{f["bytes"]:,} bytes</span><a class="cbtn light" href="{p}{f["name"]}">Open</a></div></li>' for f in self.files_of(e))
         use = "".join(f'<li><span class="fn">Use {i + 1}</span><b>{esc(t)}</b><p>{rich(x)}</p></li>' for i, (t, x) in enumerate(e["use"]))
         return f"""<p class="intro">{rich(e['summary'])}</p>
 <aside class="rs-brief" aria-label="Before you use these">
   <p class="rs-brief-h">Before you use these</p>
   <ul>
-    <li><b>Simulated.</b> The parties are hypothetical, and no party signed the manifest.</li>
-    <li><b>Research formats.</b> The two formats are not part of the Universal Paper language and may change.</li>
-    <li><b>Free to reuse.</b> The files are CC0 1.0. No credit is required.</li>
+    {before}
   </ul>
 </aside>
 <h2>The files</h2>
@@ -395,10 +565,10 @@ class Research:
 </ul>
 <p class="fine">Each fingerprint is a content hash: canonical JSON (RFC 8785), then SHA-256, the rule in <a href="/spec/domain/#1-encoding-canonical-form-and-hashes">section 1 of the domain</a>. It is computed from the JSON value, so it does not change with spacing or line endings.</p>
 <details class="rs-more-d">
-  <summary>Show manifest.json</summary>
+  <summary>Show {show}</summary>
 <figure class="rs-file">
-  <figcaption><span class="who">manifest.json</span><span class="vd sm rs-sim">Simulated</span><a class="cbtn light" href="{p}manifest.json">Open the file</a></figcaption>
-{{{{MANIFEST_PRE}}}}
+  <figcaption><span class="who">{show}</span><span class="vd sm rs-sim">Simulated</span><a class="cbtn light" href="{p}{show}">Open the file</a></figcaption>
+<pre data-lang="json"><code>{highlight_json(shown)}</code></pre>
 </figure>
 </details>
 <h2>How to use them</h2>
@@ -407,13 +577,12 @@ class Research:
 <div class="tablewrap"><table>
 <thead><tr><th>Format</th><th>What it describes</th><th>JSON Schema</th></tr></thead>
 <tbody>
-<tr><td><code>up-research/query-manifest/0</code></td><td>The questions an agreement will answer, and the existing engine call behind each one</td><td><a href="/research/schema/0/query-manifest.schema.json">query-manifest.schema.json</a></td></tr>
-<tr><td><code>up-research/query-trace/0</code></td><td>One answer: the inputs, the state fingerprint of each agreement read, and the verdict</td><td><a href="/research/schema/0/query-trace.schema.json">query-trace.schema.json</a></td></tr>
+{fmt_rows}
 </tbody></table></div>
 <p>Both formats belong to Research. The language&rsquo;s own schemas, at <a href="/schema/">/schema/</a>, do not include them.</p>
 <h2>Source and license</h2>
-<p>The manifest was derived from <a href="{BUNDLE_URL}">the generative example bundle</a> in the repository. The verdicts and state fingerprints in the traces are the values the hosted reference engine returned on {UPDATED}, asked about <code>2027-03-01T00:00:00Z</code>. <a href="/research/three-traces-recomputed/">Experiment 002</a> says how they were checked and what was not checked.</p>
-<div class="doc-foot"><p>Research files by <a href="https://uppercentile.com">Uppercentile</a>, released under CC0 1.0. Published {UPDATED}.</p></div>
+<p>{e['source_html'].replace('BUNDLE_URL', BUNDLE_URL)}</p>
+<div class="doc-foot"><p>Research files by <a href="https://uppercentile.com">Uppercentile</a>, released under CC0 1.0. Published {on(e)}.</p></div>
 """
 
     def experiment_extra(self, e):
@@ -427,7 +596,7 @@ class Research:
             "CHECKS": ('<div class="tablewrap"><table><thead><tr><th>What was compared</th><th>Computed by</th><th>Result</th></tr></thead><tbody>'
                        + "".join(f"<tr><td>{esc(w)}</td><td>{rich(by)}</td><td>{word[r]}</td></tr>" for w, by, r in e["checks"]) + "</tbody></table></div>"),
             "LIMITS": "<ul>" + "".join(f"<li>{rich(x)}</li>" for x in e["limits"]) + "</ul>",
-            "EXPLORER": read("content/_explorer.html"), "WAYS": read("content/_ways.html"),
+            "EXPLORER": self.explain_explorer() if e.get("explorer") == "explanations" else read("content/_explorer.html"), "WAYS": read("content/_ways.html"),
         }
 
     # ---- Markdown copies
@@ -435,7 +604,7 @@ class Research:
         parent = self.by.get(e.get("parent"))
         verb = {"note": "Published", "experiment": "Run", "reusable": "Published", "question": "Asked"}[e["kind"]]
         lines = [f"# {e['title']}", "", f"> {NOTICE}", "",
-                 f"Research {e['kind']} {L.no(e['n'])} · Status: {L.STATUS[e['status']][0].lower()} · {verb} {UPDATED} · {L.IMPACT[e['impact']]}"]
+                 f"Research {e['kind']} {L.no(e['n'])} · Status: {L.STATUS[e['status']][0].lower()} · {verb} {on(e)} · {L.IMPACT[e['impact']]}"]
         if parent:
             lines.append(f"{'Raised by' if e['kind'] == 'question' else 'Part of'}: {L.label(parent)}, {parent['title']} ({self.base}{path_of(parent)})")
         lines += ["", f"HTML: {self.base}{path_of(e)}", f"Record (JSON): {self.base}{path_of(e)}entry.json", "", e["summary"], ""]
@@ -445,6 +614,25 @@ class Research:
         built = f" Built on: {', '.join(f'`{b}`' for b in e['built_on'])}." if e["built_on"] else ""
         return f"Kind: {L.kind_name(e['kind'])}. Topics: {', '.join(L.topic_name(k) for k in e['topics'])}.{built}\n"
 
+    def cite_md(self, c):
+        t = c["type"]
+        if t == "clause":
+            return f'- Clause `{c["clause"]}` ({c["term"]}), agreement `{c["agreement"]}`: "{c["quote"]}"'
+        if t == "event":
+            return f"- Event ({c['kind']}, {when_utc(c['at'])}), `{c['event']}`: {c['says']}"
+        if t == "mandate":
+            return f"- Mandate `{c['fingerprint']}`: {c['term']}, parameter `{c['param']}`, " + ", ".join(f"{k} {v}" for k, v in c["bound"].items())
+        return f"- Trace (`{c['call']}`), `{c['fingerprint']}`: {c['url']}"
+
+    def note_md_extra(self, parts):
+        t = self.explanations[0]["trace"]
+        nl = "\n"
+        return {"QUESTIONS_MD": nl.join(f"- Question {L.no(q['n'])}: {q['title']} {self.base}{md_of(q)}" for q in parts if q["kind"] == "question"),
+                "WORKED_MD": (f"**Asked:** {t['asked']}\n\n**Answer:** {t['answer']}\n\nIt cites:\n\n{nl.join(self.cite_md(c) for c in t['cites'])}"
+                              f"\n\nIt leaves open:\n\n{nl.join(f'- {x}' for x in t['left_open'])}"),
+                "LEFTOPEN_MD": "| The question | What the agreement leaves open |\n|---|---|\n"
+                               + nl.join(f"| {x['trace']['asked']} | {' '.join(x['trace']['left_open'])} |" for x in self.explanations)}
+
     def md_for(self, e):
         k = e["kind"]
         if k == "question":
@@ -453,21 +641,24 @@ class Research:
             body = (f"## Why it matters\n\n{e['why']}\n\n## What we know\n\n" + "\n".join(f"- {x}" for x in e["known"]) + f"\n\n{opts}## What would settle it\n\n{e['settle']}\n\n"
                     f"If you have a view, or evidence either way, open an issue and mention Question {L.no(e['n'])}: {self.repo_url}/issues\n\n")
         elif k == "reusable":
-            body = ("Simulated. The parties are hypothetical, and no party signed the manifest. The two formats are research formats, not part of the Universal Paper language. The files are CC0 1.0.\n\n"
-                    "## The files\n\n| File | What it is | Fingerprint |\n|---|---|---|\n" + "\n".join(f"| [{f['name']}]({f['url']}) | {f['describes']} | `{f['fingerprint']}` |" for f in self.vec_files)
+            files = self.files_of(e)
+            body = ("\n".join(f"- **{b}.** {t}" for b, t in e["before"])
+                    + "\n\n## The files\n\n| File | What it is | Fingerprint |\n|---|---|---|\n" + "\n".join(f"| [{f['name']}]({f['url']}) | {f['describes']} | `{f['fingerprint']}` |" for f in files)
                     + "\n\nEach fingerprint is a content hash: canonical JSON (RFC 8785), then SHA-256. It is computed from the JSON value, so it does not change with spacing or line endings.\n\n"
                     "## How to use them\n\n" + "\n".join(f"{i + 1}. **{t}.** {x}" for i, (t, x) in enumerate(e["use"]))
-                    + f"\n\n## The formats\n\n- `up-research/query-manifest/0`: {self.schema}query-manifest.schema.json\n- `up-research/query-trace/0`: {self.schema}query-trace.schema.json\n\n"
-                    f"## Source and license\n\nDerived from the generative example bundle in the repository ({self.manifest['source']['url']}). The verdicts and state fingerprints are the values the hosted reference engine returned on {UPDATED}, asked about 2027-03-01T00:00:00Z.\n\n")
+                    + "\n\n## The formats\n\n" + "\n".join(f"- `{f}`: {self.schema}{FORMATS[f][1]}" for f in dict.fromkeys(f["format"] for f in files))
+                    + f"\n\n## Source and license\n\n{e['source_md'].replace('BUNDLE_URL', self.manifest['source']['url'])}\n\n")
         else:  # experiment
             word = {"equal": "Equal", "different": "Different", "not_compared": "Not compared"}
             body = (f"## The claim\n\n{e['claim']}\n\n## Result: {L.OUTCOME[e['outcome']].lower()}\n\n{e['result']}\n\n## What was run\n\n" + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(e["method"]))
                     + "\n\n## What matched\n\n| What was compared | Computed by | Result |\n|---|---|---|\n" + "\n".join(f"| {w} | {by} | {word[r]} |" for w, by, r in e["checks"])
-                    + f"\n\nState fingerprint of Master X: `{self.values['STATE_X']}`\nManifest fingerprint: `{self.values['MANIFEST_FP']}`\n\n| Question | Trace fingerprint |\n|---|---|\n"
-                    + "\n".join(f"| {t['trace']['question']} | `{t['fingerprint']}` |" for t in self.traces)
+                    + "\n\n" + ("| Question | Explanation fingerprint |\n|---|---|\n" + "\n".join(f"| {x['trace']['asked']} | `{x['fingerprint']}` |" for x in self.explanations)
+                                  if e.get("explorer") == "explanations" else
+                                  f"State fingerprint of Master X: `{self.values['STATE_X']}`\nManifest fingerprint: `{self.values['MANIFEST_FP']}`\n\n| Question | Trace fingerprint |\n|---|---|\n"
+                                  + "\n".join(f"| {t['trace']['question']} | `{t['fingerprint']}` |" for t in self.traces))
                     + "\n\n## What this does not show\n\n" + "\n".join(f"- {x}" for x in e["limits"])
                     + "\n\n## Run it yourself\n\nThe MCP server is a convenience, not the source. The answer comes from the bytes, and a local engine must be able to recompute every trace.\n\n"
-                    + "\n".join(f"- {lab}: `{c}`" for lab, c in RUN) + f"\n- Files: {self.base}{path_of(self.vec)}\n\n")
+                    + "\n".join(f"- {lab}: `{c}`" for lab, c in RUN) + f"\n- Files: {self.base}{path_of(self.vectors_for(e))}\n\n")
         return self.md_head(e) + body + self.md_filed(e)
 
     # ---- one entry: page, record and Markdown
@@ -475,7 +666,7 @@ class Research:
         b, path, k = self.base, path_of(e), e["kind"]
         parts = L.parts_of(self.real, e["n"])
         if k == "note":
-            src = self.fill(read(f"content/{e['slug']}.html"), {"QUESTIONS": self.entry_list([p for p in parts if p["kind"] == "question"])})
+            src = self.fill(read(f"content/{e['slug']}.html"), self.note_extra(e))
         elif k == "experiment":
             src = self.fill(read(f"content/{e['slug']}.html"), self.experiment_extra(e))
         elif k == "reusable":
@@ -530,14 +721,16 @@ class Research:
                      + (f'<a class="rs-w" href="#what-we-are-not-sure-about">{qs} open questions</a>' if qs else ""))
         toc_html = ('<aside class="toc" aria-label="On this page"><b>On this page</b>' + "".join(f'<a href="#{i}"><span class="tn">{n:02d}</span>{t}</a>' for i, t, n in toc)
                     + withs + "</aside>") if with_toc else ""
-        meta = {"note": f"Published {UPDATED} · {minutes} min read · {L.IMPACT[e['impact']]}",
-                "experiment": f"Run {UPDATED} · Result: {L.OUTCOME.get(e.get('outcome'), '').lower()} · {L.IMPACT[e['impact']]}",
-                "reusable": f"Published {UPDATED} · {len(self.vec_files)} files · CC0 1.0 · Simulated",
-                "question": f"Asked {UPDATED} · {L.IMPACT[e['impact']]}"}[k]
+        meta = {"note": f"Published {on(e)} · {minutes} min read · {L.IMPACT[e['impact']]}",
+                "experiment": f"Run {on(e)} · Result: {L.OUTCOME.get(e.get('outcome'), '').lower()} · {L.IMPACT[e['impact']]}",
+                "reusable": f"Published {on(e)} · {len(self.files_of(e)) if k == 'reusable' else 0} files · CC0 1.0 · Simulated",
+                "question": f"Asked {on(e)} · {L.IMPACT[e['impact']]}"}[k]
+        vec = self.vectors_for(e) if k != "question" else None
         acts = [(md_of(e), "doc", "View as Markdown"), (f"{path}entry.json", "hash", "Record (JSON)")] + {
-            "note": [(f"{path}summary.json", "hash", "Summary (JSON)"), (f"{path_of(self.vec)}manifest.json", "link", "Example manifest"), (BUNDLE_URL, "ext", "Source bundle")],
-            "experiment": [(path_of(self.vec), "link", "The files"), (BUNDLE_URL, "ext", "Source bundle")],
-            "reusable": [(f"{path}manifest.json", "link", "manifest.json"), (BUNDLE_URL, "ext", "Source bundle")],
+            "note": ([(f"{path}summary.json", "hash", "Summary (JSON)")] if e.get("summary_json") else [])
+                    + [(f"{path_of(vec)}{vec['show']}" if vec else "", "link", e.get("example")), (BUNDLE_URL, "ext", "Source bundle")],
+            "experiment": [(path_of(vec) if vec else "", "link", "The files"), (BUNDLE_URL, "ext", "Source bundle")],
+            "reusable": [(f"{path}{e.get('show')}", "link", e.get("show")), (BUNDLE_URL, "ext", "Source bundle")],
             "question": [(f"{self.repo_url}/issues", "ext", "Open an issue")]}[k]
         up = f'<a class="rs-up" href="{path_of(parent)}">{ico("left")}From {L.label(parent)}</a>' if parent else ""
         long_ = " rs-long" if len(e["title"]) > 30 else ""
@@ -569,10 +762,11 @@ class Research:
         if parent:
             links.append(("up", None, path_of(parent), f"{L.label(parent)}: {parent['title']}"))
         if k == "note":
-            links.append(("alternate", "application/json", f"{path_of(self.vec)}manifest.json", "Example manifest (JSON, simulated)"))
-            links.append(("describedby", "application/json", f"{path}summary.json", "Machine-readable summary (JSON)"))
+            links.append(("alternate", "application/json", f"{path_of(vec)}{vec['show']}", f"{e['example']} (JSON, simulated)"))
+            if e.get("summary_json"):
+                links.append(("describedby", "application/json", f"{path}summary.json", "Machine-readable summary (JSON)"))
         if k == "experiment":
-            data = compact(self.traces).replace("</", "<\\/")
+            data = compact(self.page_data(e)).replace("</", "<\\/")
             scripts = f'<script type="application/json" id="rs-data">{data}</script>\n' + js("research.js", "research-read.js")
         else:
             scripts = js("research-read.js")
@@ -581,8 +775,7 @@ class Research:
         record = {"$schema": f"{self.schema}entry.schema.json", **self.record(e), "notice": NOTICE, "detail": self.detail(e, toc), "refs": self.refs(e)}
         self.out[f"{e['slug']}/entry.json"] = pretty(record)
         if k == "note":
-            qmd = "\n".join(f"- Question {L.no(q['n'])}: {q['title']} {b}{md_of(q)}" for q in parts if q["kind"] == "question")
-            self.out[f"{e['slug']}.md"] = self.fill(read(f"content/{e['slug']}.md"), {"QUESTIONS_MD": qmd})
+            self.out[f"{e['slug']}.md"] = self.fill(read(f"content/{e['slug']}.md"), self.note_md_extra(parts))
         else:
             self.out[f"{e['slug']}.md"] = self.md_for(e)
         self.site.add_page(path, "0.6" if k == "note" else "0.5", "monthly")
@@ -612,7 +805,8 @@ class Research:
 
     def schemas_map(self):
         s = self.schema
-        return {"entry": f"{s}entry.schema.json", "index": f"{s}index.schema.json", "query_manifest": f"{s}query-manifest.schema.json", "query_trace": f"{s}query-trace.schema.json"}
+        return {"entry": f"{s}entry.schema.json", "index": f"{s}index.schema.json", "query_manifest": f"{s}query-manifest.schema.json", "query_trace": f"{s}query-trace.schema.json",
+                "explanation": f"{s}explanation.schema.json"}
 
     def feed(self):
         b = self.base
@@ -692,7 +886,8 @@ class Research:
                  ("describedby", "application/schema+json", "/research/schema/0/index.schema.json", "JSON Schema for the research index"),
                  ("describedby", "application/schema+json", "/research/schema/0/entry.schema.json", "JSON Schema for a research entry"),
                  ("describedby", "application/schema+json", "/research/schema/0/query-manifest.schema.json", "JSON Schema for a query manifest"),
-                 ("describedby", "application/schema+json", "/research/schema/0/query-trace.schema.json", "JSON Schema for a query trace")]
+                 ("describedby", "application/schema+json", "/research/schema/0/query-trace.schema.json", "JSON Schema for a query trace"),
+                 ("describedby", "application/schema+json", "/research/schema/0/explanation.schema.json", "JSON Schema for an explanation")]
         self.out["index.html"] = self.page("/research/", INDEX["title"], INDEX["desc"], main, scripts=js("research-library.js") if full else "", ld=ld,
                                            links=links, crumbs=[("Universal Paper", f"{b}/"), ("Research", f"{b}/research/")])
         self.out["index.json"] = pretty(self.index_json())
@@ -710,7 +905,7 @@ class Research:
 
 - [Research index, as JSON]({b}/research/index.json): every entry with its kind, status, topics, what it is built on, and the entries it came from
 - [Research feed]({b}/research/feed.xml): new and changed entries (Atom)
-- [JSON Schemas for Research]({s}entry.schema.json): an entry, the index ({s}index.schema.json), a query manifest ({s}query-manifest.schema.json) and a query trace ({s}query-trace.schema.json)
+- [JSON Schemas for Research]({s}entry.schema.json): an entry, the index ({s}index.schema.json), a query manifest ({s}query-manifest.schema.json), a query trace ({s}query-trace.schema.json) and an explanation ({s}explanation.schema.json)
 """ + "\n".join(lines) + "\n"
 
     def agent_block(self):
@@ -727,8 +922,9 @@ class Research:
         for e in self.real:
             self.build_entry(e)
         self.out[f"{self.real[0]['slug']}/summary.json"] = pretty(self.summary)
-        for f in self.vec_files:  # served byte for byte: their fingerprints are published
-            self.out[f"{self.vec['slug']}/{f['name']}"] = (EX / f["name"]).read_bytes()
+        for n, files in self.files.items():  # served byte for byte: their fingerprints are published
+            for f in files:
+                self.out[f"{self.by[n]['slug']}/{f['name']}"] = (EX / f["name"]).read_bytes()
         for name, sch in research_schemas.all_schemas(self.schema).items():
             if not sch["$id"].startswith(f"{self.base}/research/schema/0/"):
                 raise SystemExit(f"research schema {name}: $id {sch['$id']} must be served under /research/schema/0/")
@@ -739,7 +935,7 @@ class Research:
         for name, text in self.out.items():
             if isinstance(text, bytes) or not name.endswith((".html", ".md", ".json", ".xml")):
                 continue
-            for h in set(re.findall(r'(?:href="|https://universalpaper\.org)(/research/[^"\s<>)#?]*)', text)):
+            for h in set(re.findall(r'(?:href="|https://universalpaper\.org)(/research/[^"\s<>)#?&\\]*)', text)):
                 h = re.sub(r"[.,;:]+$", "", h)
                 if h not in served:
                     raise SystemExit(f"research/{name} links to {h}, which this build does not write")

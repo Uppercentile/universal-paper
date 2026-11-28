@@ -465,6 +465,14 @@ EXAMPLE_FINGERPRINTS = {
     "trace-fee.json": "sha256:c398d0b7052d0c4ee706011a41363091198a66a3c2906ba1130ceb97d52326d0",
     "trace-amendment.json": "sha256:5210769fdb99b09fe422cc202350117c5f77b369d1258a211029769558eee6df",
 }
+# the published fingerprints of the five files of Reusable 012 (explanations and the traces they cite); they must never change
+EXPLANATION_FINGERPRINTS = {
+    "explanation-fee.json": "sha256:4a4d0bf6892d661da46b30b852333959dabd5a5c832c1b9816ed052d3b28349a",
+    "explanation-rate.json": "sha256:b7843805d27d86804d79e1b58eea45a03234c6427d50e01074ed18f295389cea",
+    "explanation-prices.json": "sha256:7018a0dac8cd63b78865ff610f6a151d043942975a87f0995720e5edd6ae10f0",
+    "trace-fee-claimed.json": "sha256:f20088bb40352e5b0bef366f526c488037b5cdddc0c0d30440f986d2d87a1af2",
+    "trace-prices.json": "sha256:ae5062217db835669d061d2dbaebc3e542666ecfb53f9441c5ef60b72504bbcd",
+}
 
 
 def test_header_groups_on_every_page(dist):
@@ -505,7 +513,8 @@ def test_research_pages_carry_the_notice_and_files(dist):
         s = page_file(dist, f"/research/{e['slug']}/").read_text(encoding="utf-8")
         assert f'data-research-kind="{e["kind"]}" data-research-number="{e["n"]}"' in s
         assert "/* A thin progress line while reading a note. */" in s  # research-read.js on every entry
-        assert ("Research note: recompute each example trace" in s) == (e["kind"] == "experiment")  # research.js on the experiment only
+        assert ("Research experiments: recompute the fingerprint of each example file" in s) == (e["kind"] == "experiment")  # research.js on experiments only
+        assert ('<script type="application/json" id="rs-data">' in s) == (e["kind"] == "experiment")
         assert (dist / "research" / e["slug"] / "entry.json").is_file() and (dist / "research" / f"{e['slug']}.md").is_file()
         ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)]
         crumbs = [x for x in ld if x["@type"] == "BreadcrumbList"]
@@ -514,6 +523,13 @@ def test_research_pages_carry_the_notice_and_files(dist):
     assert "Research library: search, facets, sort and paging" in index and index.count('<li class="rs-row"') == len(research_library.ENTRIES)
     exp = (dist / "research/three-traces-recomputed/index.html").read_text(encoding="utf-8")
     assert '<p class="rs-result-v">Held in part</p>' in exp and "The repository&#39;s JavaScript engine was not run for this experiment." in exp
+    cited = (dist / "research/three-answers-cited/index.html").read_text(encoding="utf-8")
+    assert '<p class="rs-result-v">Held in part</p>' in cited and cited.count('role="tabpanel"') == 3 and cited.count('data-label="Change one detail"') == 3
+    data = json.loads(re.search(r'<script type="application/json" id="rs-data">(.*?)</script>', cited, re.S).group(1).replace("<\\/", "</"))
+    assert [x["fingerprint"] for x in data] == [EXPLANATION_FINGERPRINTS[f"explanation-{k}.json"] for k in ("fee", "rate", "prices")]
+    assert all(x["change"]["path"] == ["answer"] and x["change"]["to"] != x["trace"]["answer"] for x in data)
+    note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
+    assert 'class="rs-file rs-worked"' in note and "explanation-fee.json" in note and "summary.json" not in note
     # the research schemas live apart from the language's /schema/
     assert not list((dist / "schema").rglob("*research*")) and not (dist / "schema/entry.schema.json").exists()
     search = (dist / "assets/search-index.js").read_text(encoding="utf-8")
@@ -526,6 +542,13 @@ def test_research_example_files_are_served_byte_for_byte(dist):
         served = (dist / "research/query-test-vectors" / name).read_bytes()
         assert served == (EXAMPLE / name).read_bytes(), name
         assert content_hash(json.loads(served)) == fp, name
+    for name, fp in EXPLANATION_FINGERPRINTS.items():
+        served = (dist / "research/explanation-test-vectors" / name).read_bytes()
+        assert served == (EXAMPLE / name).read_bytes(), name
+        assert content_hash(json.loads(served)) == fp, name
+    explain = json.loads((EXAMPLE / "explain.json").read_text(encoding="utf-8"))
+    assert {f["name"]: f["fingerprint"] for f in explain["files"]} == EXPLANATION_FINGERPRINTS
+    assert not (dist / "research/explanation-test-vectors/explain.json").exists()  # an input to the build, not a published file
     summary = json.loads((EXAMPLE / "summary.json").read_text(encoding="utf-8"))
     assert summary["manifest"]["fingerprint"] == EXAMPLE_FINGERPRINTS["manifest.json"]
     assert [t["fingerprint"] for t in summary["example"]["traces"]] == [EXAMPLE_FINGERPRINTS[f"trace-{q}.json"] for q in ("eligibility", "fee", "amendment")]
@@ -541,14 +564,51 @@ def test_research_trace_states_are_the_reference_engines():
         if name.startswith("trace-"):
             for s in json.loads((EXAMPLE / name).read_text(encoding="utf-8"))["state"]:
                 assert state[s["chain"]] == s["fingerprint"], (name, s["chain"])
+    for name in ("trace-fee-claimed.json", "trace-prices.json"):  # asked about other moments
+        t = json.loads((EXAMPLE / name).read_text(encoding="utf-8"))
+        then = {content_hash(bundle["chains"][c["chain"]][0]): c["state_hash"] for c in mcp_server.derive_state(bundle, t["inputs"]["at"])["chains"]}
+        for s in t["state"]:
+            assert then[s["chain"]] == s["fingerprint"], (name, s["chain"])
+
+
+def test_research_explanation_citations_check_out():
+    """Experiment 011's checks, rerun on the reference interpreter: every quotation is in the text render_text returns,
+    every cited event is on its chain and accepted, the Mandate bound is the Mandate's, and every cited trace is the
+    published file with that fingerprint."""
+    bundle = json.loads((ROOT / "examples/generative/bundle.json").read_text(encoding="utf-8"))
+    checked = mcp_server.validate_bundle(bundle)
+    position = {c["chain_id"]: c["chain"] for c in checked["chains"]}
+    events = {e["event_hash"]: (c["chain_id"], e) for c in checked["chains"] for e in c["events"]}
+    mandates = {content_hash(m): m for m in bundle["mandates"]}
+    seen = {"clause": 0, "event": 0, "mandate": 0, "trace": 0}
+    for name in ("explanation-fee.json", "explanation-rate.json", "explanation-prices.json"):
+        x = json.loads((EXAMPLE / name).read_text(encoding="utf-8"))
+        for c in x["cites"]:
+            seen[c["type"]] += 1
+            if c["type"] == "clause":
+                assert c["quote"] in mcp_server.render_text(bundle, position[c["chain"]]), (name, c["clause"])
+            elif c["type"] == "event":
+                chain, e = events[c["event"]]
+                assert (chain, e["kind"], e["at"], e["accepted"]) == (c["chain"], c["kind"], c["at"], True), (name, c["event"])
+            elif c["type"] == "mandate":
+                assert mandates[c["fingerprint"]]["scope"]["terms"][c["term"]][c["param"]] == c["bound"], name
+            else:
+                path = c["url"].removeprefix("https://universalpaper.org/research/")
+                folder, file = path.split("/")
+                src = EXAMPLE / file
+                assert folder in ("query-test-vectors", "explanation-test-vectors") and content_hash(json.loads(src.read_text(encoding="utf-8"))) == c["fingerprint"], (name, path)
+        if x.get("action"):
+            chain, e = events[x["action"]["event"]]
+            assert (chain, e["kind"], e["at"], e["accepted"]) == (x["action"]["chain"], x["action"]["kind"], x["action"]["at"], x["action"]["accepted"]), name
+    assert seen == {"clause": 4, "event": 5, "mandate": 1, "trace": 3}, seen
 
 
 def _research_validator(dist):
-    """A standard draft 2020-12 validator (jsonschema), with the four research schemas registered at their $id."""
+    """A standard draft 2020-12 validator (jsonschema), with the five research schemas registered at their $id."""
     jsonschema = pytest.importorskip("jsonschema")
     referencing = pytest.importorskip("referencing")
     schemas = {n: json.loads((dist / "research/schema/0" / f"{n}.schema.json").read_text(encoding="utf-8"))
-               for n in ("entry", "index", "query-manifest", "query-trace")}
+               for n in ("entry", "index", "query-manifest", "query-trace", "explanation")}
     registry = referencing.Registry().with_resources(
         (s["$id"], referencing.Resource.from_contents(s, default_specification=referencing.jsonschema.DRAFT202012)) for s in schemas.values())
     for s in schemas.values():
@@ -573,26 +633,36 @@ def test_research_json_validates_against_its_schemas(dist):
     errors["manifest.json"] = [e.message for e in v["query-manifest"].iter_errors(json.loads((vec / "manifest.json").read_text()))]
     for q in ("eligibility", "fee", "amendment"):
         errors[f"trace-{q}.json"] = [e.message for e in v["query-trace"].iter_errors(json.loads((vec / f"trace-{q}.json").read_text()))]
-    assert len(errors) == 1 + 9 + 1 + 3 and not any(errors.values()), {k: x for k, x in errors.items() if x}
+    exp = dist / "research/explanation-test-vectors"
+    for name in EXPLANATION_FINGERPRINTS:
+        schema = "explanation" if name.startswith("explanation-") else "query-trace"
+        errors[f"explanation-test-vectors/{name}"] = [e.message for e in v[schema].iter_errors(json.loads((exp / name).read_text()))]
+    n = len(research_library.ENTRIES)
+    assert len(errors) == 1 + n + 1 + 3 + 5 and not any(errors.values()), {k: x for k, x in errors.items() if x}
+    assert set(index["schemas"].values()) == {s["$id"] for s in (json.loads(f.read_text(encoding="utf-8")) for f in (dist / "research/schema/0").glob("*.json"))}
     for k in ("summary.json",):
         json.loads((dist / "research/query-surfaces" / k).read_text(encoding="utf-8"))
 
 
 def test_research_schemas_refuse_bad_records(dist):
-    """The six records validate.rb refuses are refused by a standard validator too."""
+    """The nine records validate.rb refuses are refused by a standard validator too."""
     v = _research_validator(dist)
     question = json.loads((dist / "research/who-may-name-questions/entry.json").read_text(encoding="utf-8"))
     note = json.loads((dist / "research/query-surfaces/entry.json").read_text(encoding="utf-8"))
     manifest = json.loads((dist / "research/query-test-vectors/manifest.json").read_text(encoding="utf-8"))
+    explanation = json.loads((dist / "research/explanation-test-vectors/explanation-fee.json").read_text(encoding="utf-8"))
     bad = [("a question with status exploring", "entry", {**question, "status": "exploring"}),
            ("an unknown kind", "entry", {**question, "kind": "paper"}),
            ("four topics", "entry", {**question, "topics": ["queries", "fees", "pricing", "sealing"]}),
            ("an answered question with no answered_by", "entry", {**question, "status": "answered"}),
            ("a note with a parent", "entry", {**note, "parent": 2}),
-           ("a manifest that names a new engine call", "query-manifest", {**manifest, "questions": [{**manifest["questions"][0], "call": "my_new_call"}]})]
+           ("a manifest that names a new engine call", "query-manifest", {**manifest, "questions": [{**manifest["questions"][0], "call": "my_new_call"}]}),
+           ("an explanation with no left_open list", "explanation", {k: x for k, x in explanation.items() if k != "left_open"}),
+           ("a clause citation with no quotation", "explanation", {**explanation, "cites": [{k: x for k, x in explanation["cites"][0].items() if k != "quote"}]}),
+           ("a citation of an unknown type", "explanation", {**explanation, "cites": [{"type": "reasoning", "says": "I thought about it."}]})]
     accepted = [label for label, schema, data in bad if v[schema].is_valid(data)]
     assert not accepted, accepted
-    assert v["entry"].is_valid(question) and v["entry"].is_valid(note) and v["query-manifest"].is_valid(manifest)
+    assert v["entry"].is_valid(question) and v["entry"].is_valid(note) and v["query-manifest"].is_valid(manifest) and v["explanation"].is_valid(explanation)
 
 
 def test_research_check_stops_the_build_on_a_bad_entry():
@@ -611,9 +681,13 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The nine entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The seventeen entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 10)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 18)) and by[2]["outcome"] == "held_in_part"
+    assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
+                                                                          "The trace, and `prev` of the event in the bundle", "different")
+    assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
+    assert by[15]["known"][1].startswith("`simulate_amendment` does not.")
     assert len(by[2]["limits"]) == 4 and by[2]["limits"][0] == "One engine derived the verdicts. The repository's JavaScript engine was not run for this experiment."
     assert "`no base reported yet`" in by[6]["known"][2]
 
