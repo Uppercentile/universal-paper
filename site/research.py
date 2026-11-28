@@ -431,7 +431,7 @@ class Research:
     # ---- the record: the same shape in index.json and in each entry.json
     def record(self, e):
         r = {"format": "up-research/entry/0", "number": e["n"], "kind": e["kind"], "slug": e["slug"], "title": e["title"], "summary": e["summary"],
-             "status": e["status"], "topics": e["topics"], "language_change": e["impact"], "built_on": e["built_on"], "published": e["date"], "updated": e["date"]}
+             "status": e["status"], "topics": e["topics"], "language_change": e["impact"], "built_on": e["built_on"], "published": e["date"], "updated": e.get("updated") or e["date"]}
         if e.get("parent"):
             r["parent"] = e["parent"]
         parts = [p["n"] for p in L.parts_of(self.real, e["n"])]
@@ -469,7 +469,7 @@ class Research:
         if k == "experiment":
             return {"claim": e["claim"], "method": e["method"], "result": {"outcome": e["outcome"], "summary": e["result"]},
                     "checks": [{"what": w, "by": by, "result": res} for w, by, res in e["checks"]], "limits": e["limits"],
-                    "run": [{"label": lab, "command": c} for lab, c in RUN], "files": self.files_of(self.vectors_for(e))}
+                    "run": [{"label": lab, "command": c} for lab, c in (e.get("run") or RUN)], "files": self.files_of(self.vectors_for(e))}
         if k == "reusable":
             files = self.files_of(e)
             return {"files": files, "schemas": list(dict.fromkeys(f["schema"] for f in files)),
@@ -489,7 +489,7 @@ class Research:
         parent = self.by.get(e.get("parent"))
         parts = L.parts_of(self.real, e["n"])
         o = {"@context": "https://schema.org", "@type": LD_TYPE[e["kind"]], "@id": url, "url": url, "name": e["title"], "description": bare(e["summary"]),
-             "inLanguage": "en", "datePublished": e["date"], "dateModified": e["date"],
+             "inLanguage": "en", "datePublished": e["date"], "dateModified": e.get("updated") or e["date"],
              "identifier": {"@type": "PropertyValue", "propertyID": "Universal Paper Research number", "value": L.no(e["n"])},
              "additionalType": f"{b}/research/#kind-{e['kind']}", "creativeWorkStatus": L.STATUS[e["status"]][0], "disambiguatingDescription": NOTICE,
              "author": ORG, "publisher": ORG, "license": LICENSES[e.get("license") or "CC-BY-4.0"], "isAccessibleForFree": True,
@@ -514,8 +514,11 @@ class Research:
                 {"@type": "DataDownload", "name": f["name"], "description": f["describes"], "contentUrl": f["url"], "encodingFormat": f["media_type"],
                  "contentSize": f"{f['bytes']} B"} for f in self.files_of(e)]})
         else:
-            o["mainEntity"] = {"@type": "Question", "name": e["title"], "text": bare(f"{e['summary']} {e['why']}"), "answerCount": 0,
+            ans = self.by.get(e.get("answered_by"))
+            o["mainEntity"] = {"@type": "Question", "name": e["title"], "text": bare(f"{e.get('asked') or e['summary']} {e['why']}"), "answerCount": 1 if ans else 0,
                                "dateCreated": e["date"], "author": ORG}
+            if ans:
+                o["mainEntity"]["acceptedAnswer"] = {"@type": "Answer", "text": bare(e["summary"]), "url": self.base + path_of(ans), "dateCreated": ans["date"], "author": ORG}
         return o
 
     # ---- generated bodies for the short kinds
@@ -528,16 +531,21 @@ class Research:
 <p class="fine">These are candidates. None of them is a decision.</p>
 """
         known = "".join(f"<li>{rich(k)}</li>" for k in e["known"])
-        return f"""<p class="intro">{rich(e['summary'])}</p>
-<h2>Why it matters</h2>
+        ans = self.by.get(e.get("answered_by"))
+        answer = (f'<aside class="rs-result" data-outcome="held" aria-label="Answer"><p class="rs-brief-h">Answer</p><p class="rs-result-v">Answered</p><p>{rich(e["summary"])}</p></aside>\n'
+                  f'<p><a href="{path_of(ans)}">{L.label(ans)}, {esc(ans["title"])}</a>, settles it.</p>') if ans else ""
+        close = (f'If the answer looks wrong, <a href="{self.repo_url}/issues">open an issue</a> and mention Question {L.no(e["n"])}.' if ans else
+                 f'If you have a view, or evidence either way, <a href="{self.repo_url}/issues">open an issue</a> and mention Question {L.no(e["n"])}.')
+        return f"""<p class="intro">{rich((ans and e.get('asked')) or e['summary'])}</p>{answer}
+<h2>Why it {'mattered' if ans else 'matters'}</h2>
 <p>{rich(e['why'])}</p>
 <h2>What we know</h2>
 <ul>{known}</ul>
 {opts}
-<h2>What would settle it</h2>
+<h2>What {'settled' if ans else 'would settle'} it</h2>
 <p class="rs-settle">{rich(e['settle'])}</p>
-<p>If you have a view, or evidence either way, <a href="{self.repo_url}/issues">open an issue</a> and mention Question {L.no(e['n'])}.</p>
-<div class="doc-foot"><p>Research question by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Asked {on(e)}.</p></div>
+<p>{close}</p>
+<div class="doc-foot"><p>Research question by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Asked {on(e)}.{f" Answered {on(ans)}." if ans else ""}</p></div>
 """
 
     def reusable_body(self, e):
@@ -596,6 +604,7 @@ class Research:
             "CHECKS": ('<div class="tablewrap"><table><thead><tr><th>What was compared</th><th>Computed by</th><th>Result</th></tr></thead><tbody>'
                        + "".join(f"<tr><td>{esc(w)}</td><td>{rich(by)}</td><td>{word[r]}</td></tr>" for w, by, r in e["checks"]) + "</tbody></table></div>"),
             "LIMITS": "<ul>" + "".join(f"<li>{rich(x)}</li>" for x in e["limits"]) + "</ul>",
+            "IDS": "\n".join(f'<p class="fp"><span>{esc(lab)}</span><code>{v}</code></p>' for lab, v in e.get("ids") or []),
             "EXPLORER": self.explain_explorer() if e.get("explorer") == "explanations" else read("content/_explorer.html"), "WAYS": read("content/_ways.html"),
         }
 
@@ -607,6 +616,9 @@ class Research:
                  f"Research {e['kind']} {L.no(e['n'])} · Status: {L.STATUS[e['status']][0].lower()} · {verb} {on(e)} · {L.IMPACT[e['impact']]}"]
         if parent:
             lines.append(f"{'Raised by' if e['kind'] == 'question' else 'Part of'}: {L.label(parent)}, {parent['title']} ({self.base}{path_of(parent)})")
+        ans = self.by.get(e.get("answered_by"))
+        if ans:
+            lines.append(f"Answered by: {L.label(ans)}, {ans['title']} ({self.base}{md_of(ans)}) · Answered {on(ans)}")
         lines += ["", f"HTML: {self.base}{path_of(e)}", f"Record (JSON): {self.base}{path_of(e)}entry.json", "", e["summary"], ""]
         return "\n".join(lines)
 
@@ -638,8 +650,10 @@ class Research:
         if k == "question":
             opts = ("## Possible answers\n\n" + "\n".join(f"- **{lab}.** {t}" for lab, t in e["options"]) + "\n\nThese are candidates. None of them is a decision.\n\n"
                     if e.get("options") else "")
-            body = (f"## Why it matters\n\n{e['why']}\n\n## What we know\n\n" + "\n".join(f"- {x}" for x in e["known"]) + f"\n\n{opts}## What would settle it\n\n{e['settle']}\n\n"
-                    f"If you have a view, or evidence either way, open an issue and mention Question {L.no(e['n'])}: {self.repo_url}/issues\n\n")
+            done = bool(e.get("answered_by"))
+            body = (f"## Why it {'mattered' if done else 'matters'}\n\n{e['why']}\n\n## What we know\n\n" + "\n".join(f"- {x}" for x in e["known"])
+                    + f"\n\n{opts}## What {'settled' if done else 'would settle'} it\n\n{e['settle']}\n\n"
+                    f"{'If the answer looks wrong' if done else 'If you have a view, or evidence either way'}, open an issue and mention Question {L.no(e['n'])}: {self.repo_url}/issues\n\n")
         elif k == "reusable":
             files = self.files_of(e)
             body = ("\n".join(f"- **{b}.** {t}" for b, t in e["before"])
@@ -652,13 +666,15 @@ class Research:
             word = {"equal": "Equal", "different": "Different", "not_compared": "Not compared"}
             body = (f"## The claim\n\n{e['claim']}\n\n## Result: {L.OUTCOME[e['outcome']].lower()}\n\n{e['result']}\n\n## What was run\n\n" + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(e["method"]))
                     + "\n\n## What matched\n\n| What was compared | Computed by | Result |\n|---|---|---|\n" + "\n".join(f"| {w} | {by} | {word[r]} |" for w, by, r in e["checks"])
-                    + "\n\n" + ("| Question | Explanation fingerprint |\n|---|---|\n" + "\n".join(f"| {x['trace']['asked']} | `{x['fingerprint']}` |" for x in self.explanations)
+                    + "\n\n" + ("\n".join(f"- {lab}: `{v}`" for lab, v in e["ids"]) if e.get("ids") else
+                                  "| Question | Explanation fingerprint |\n|---|---|\n" + "\n".join(f"| {x['trace']['asked']} | `{x['fingerprint']}` |" for x in self.explanations)
                                   if e.get("explorer") == "explanations" else
                                   f"State fingerprint of Master X: `{self.values['STATE_X']}`\nManifest fingerprint: `{self.values['MANIFEST_FP']}`\n\n| Question | Trace fingerprint |\n|---|---|\n"
                                   + "\n".join(f"| {t['trace']['question']} | `{t['fingerprint']}` |" for t in self.traces))
                     + "\n\n## What this does not show\n\n" + "\n".join(f"- {x}" for x in e["limits"])
-                    + "\n\n## Run it yourself\n\nThe MCP server is a convenience, not the source. The answer comes from the bytes, and a local engine must be able to recompute every trace.\n\n"
-                    + "\n".join(f"- {lab}: `{c}`" for lab, c in RUN) + f"\n- Files: {self.base}{path_of(self.vectors_for(e))}\n\n")
+                    + "\n\n## Run it yourself\n\nThe MCP server is a convenience, not the source. The answer comes from the bytes, and a local engine must "
+                    + ("give the same answers" if e.get("ids") else "be able to recompute every trace") + ".\n\n"
+                    + "\n".join(f"- {lab}: `{c}`" for lab, c in (e.get("run") or RUN)) + f"\n- Files: {self.base}{path_of(self.vectors_for(e))}\n\n")
         return self.md_head(e) + body + self.md_filed(e)
 
     # ---- one entry: page, record and Markdown
@@ -716,22 +732,22 @@ class Research:
         with_toc = len(toc) >= 5
         withs = ""
         if parts:
-            qs = sum(1 for p in parts if p["kind"] == "question")
+            qs = sum(1 for p in parts if p["kind"] == "question" and p["status"] == "open")
             withs = ('<b class="rs-toc-h">With this note</b>' + "".join(f'<a class="rs-w" href="{path_of(p)}">{L.label(p)}</a>' for p in parts if p["kind"] != "question")
-                     + (f'<a class="rs-w" href="#what-we-are-not-sure-about">{qs} open questions</a>' if qs else ""))
+                     + (f'<a class="rs-w" href="#what-we-are-not-sure-about">{qs} open {"question" if qs == 1 else "questions"}</a>' if qs else ""))
         toc_html = ('<aside class="toc" aria-label="On this page"><b>On this page</b>' + "".join(f'<a href="#{i}"><span class="tn">{n:02d}</span>{t}</a>' for i, t, n in toc)
                     + withs + "</aside>") if with_toc else ""
-        meta = {"note": f"Published {on(e)} · {minutes} min read · {L.IMPACT[e['impact']]}",
+        meta = {"note": f"Published {on(e)}{' · Updated ' + L.long_day(e['updated']) if e.get('updated') else ''} · {minutes} min read · {L.IMPACT[e['impact']]}",
                 "experiment": f"Run {on(e)} · Result: {L.OUTCOME.get(e.get('outcome'), '').lower()} · {L.IMPACT[e['impact']]}",
                 "reusable": f"Published {on(e)} · {len(self.files_of(e)) if k == 'reusable' else 0} files · CC0 1.0 · Simulated",
-                "question": f"Asked {on(e)} · {L.IMPACT[e['impact']]}"}[k]
+                "question": f"Asked {on(e)}{' · Answered ' + on(self.by[e['answered_by']]) if e.get('answered_by') else ''} · {L.IMPACT[e['impact']]}"}[k]
         vec = self.vectors_for(e) if k != "question" else None
         acts = [(md_of(e), "doc", "View as Markdown"), (f"{path}entry.json", "hash", "Record (JSON)")] + {
             "note": ([(f"{path}summary.json", "hash", "Summary (JSON)")] if e.get("summary_json") else [])
                     + [(f"{path_of(vec)}{vec['show']}" if vec else "", "link", e.get("example")), (BUNDLE_URL, "ext", "Source bundle")],
             "experiment": [(path_of(vec) if vec else "", "link", "The files"), (BUNDLE_URL, "ext", "Source bundle")],
             "reusable": [(f"{path}{e.get('show')}", "link", e.get("show")), (BUNDLE_URL, "ext", "Source bundle")],
-            "question": [(f"{self.repo_url}/issues", "ext", "Open an issue")]}[k]
+            "question": ([(path_of(self.by[e["answered_by"]]), "link", "The answer")] if e.get("answered_by") else []) + [(f"{self.repo_url}/issues", "ext", "Open an issue")]}[k]
         up = f'<a class="rs-up" href="{path_of(parent)}">{ico("left")}From {L.label(parent)}</a>' if parent else ""
         long_ = " rs-long" if len(e["title"]) > 30 else ""
         main = f"""<main id="main" data-research-kind="{k}" data-research-number="{e['n']}" data-research-status="{e['status']}">
@@ -765,7 +781,7 @@ class Research:
             links.append(("alternate", "application/json", f"{path_of(vec)}{vec['show']}", f"{e['example']} (JSON, simulated)"))
             if e.get("summary_json"):
                 links.append(("describedby", "application/json", f"{path}summary.json", "Machine-readable summary (JSON)"))
-        if k == "experiment":
+        if k == "experiment" and e.get("explorer") != "none":
             data = compact(self.page_data(e)).replace("</", "<\\/")
             scripts = f'<script type="application/json" id="rs-data">{data}</script>\n' + js("research.js", "research-read.js")
         else:
@@ -816,7 +832,7 @@ class Research:
                     + "".join(f'<category scheme="{b}/research/#topics" term="{k}" label="{esc(L.topic_name(k))}"/>' for k in e["topics"]))
             items.append(f'  <entry><title>{esc(e["title"])}</title><id>{b}{path_of(e)}</id><link href="{b}{path_of(e)}"/>'
                          f'<link rel="alternate" type="application/json" href="{b}{path_of(e)}entry.json"/>'
-                         f'<published>{e["date"]}T00:00:00Z</published><updated>{e["date"]}T00:00:00Z</updated><summary>{esc(bare(e["summary"]))}</summary>{cats}</entry>')
+                         f'<published>{e["date"]}T00:00:00Z</published><updated>{e.get("updated") or e["date"]}T00:00:00Z</updated><summary>{esc(bare(e["summary"]))}</summary>{cats}</entry>')
         newest = max(e["date"] for e in self.real)
         nl = "\n"
         return f"""<?xml version="1.0" encoding="utf-8"?>

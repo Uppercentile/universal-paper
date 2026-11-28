@@ -518,8 +518,8 @@ def test_research_pages_carry_the_notice_and_files(dist):
         s = page_file(dist, f"/research/{e['slug']}/").read_text(encoding="utf-8")
         assert f'data-research-kind="{e["kind"]}" data-research-number="{e["n"]}"' in s
         assert "/* A thin progress line while reading a note. */" in s  # research-read.js on every entry
-        assert ("Research experiments: recompute the fingerprint of each example file" in s) == (e["kind"] == "experiment")  # research.js on experiments only
-        assert ('<script type="application/json" id="rs-data">' in s) == (e["kind"] == "experiment")
+        assert ("Research experiments: recompute the fingerprint of each example file" in s) == (e["kind"] == "experiment" and e.get("explorer") != "none")  # research.js on experiments with an explorer
+        assert ('<script type="application/json" id="rs-data">' in s) == (e["kind"] == "experiment" and e.get("explorer") != "none")
         assert (dist / "research" / e["slug"] / "entry.json").is_file() and (dist / "research" / f"{e['slug']}.md").is_file()
         ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)]
         crumbs = [x for x in ld if x["@type"] == "BreadcrumbList"]
@@ -676,7 +676,7 @@ def test_research_check_stops_the_build_on_a_bad_entry():
     q = next(e for e in good if e["kind"] == "question")
     for change, why in [({"kind": "paper"}, "unknown kind"), ({"status": "exploring"}, "not allowed"), ({"topics": ["queries", "fees", "pricing", "sealing"]}, "one to three"),
                         ({"topics": ["queries", "queries"]}, "one to three"), ({"topics": ["nope"]}, "unknown topic"), ({"impact": "maybe"}, "impact"),
-                        ({"parent": 99}, "does not exist"), ({"status": "answered"}, "answered_by")]:
+                        ({"parent": 99}, "does not exist"), ({"status": "answered"}, "answered_by"), ({"answered_by": 2}, "must be answered")]:
         with pytest.raises(SystemExit, match=why):
             research_library.check([e if e is not q else {**q, **change} for e in good])
     with pytest.raises(SystemExit, match="a note has no parent"):
@@ -686,9 +686,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The seventeen entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The eighteen entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 18)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 19)) and by[2]["outcome"] == "held_in_part"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -725,3 +725,46 @@ def test_research_index_spaces_the_library_like_every_other_section(dist):
     main = s.split('<main id="main">', 1)[1].split("</main>", 1)[0]
     assert '<section class="band tight" aria-label="Start here">' in main
     assert "padding-bottom:0" not in main
+
+
+def test_research_answered_question_links_its_answer(dist):
+    """Question 009 is answered by Experiment 018: the page, Markdown, record and structured data all say so, and nothing still counts it as open."""
+    page = (dist / "research/positions-and-chain-ids/index.html").read_text(encoding="utf-8")
+    assert 'data-research-status="answered"' in page and '<p class="rs-result-v">Answered</p>' in page
+    assert '<a href="/research/same-answer-by-chain-id/">Experiment 018, The same answer by ChainId and by position</a>, settles it.' in page
+    assert '<h2 id="why-it-mattered"' in page and '<h2 id="what-settled-it"' in page and "Why it matters" not in page
+    assert "Answered November 28, 2026." in page and ">The answer<" in page
+    ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+    q = next(o for o in ld if o.get("mainEntity"))["mainEntity"]
+    assert q["answerCount"] == 1 and q["acceptedAnswer"]["url"] == "https://universalpaper.org/research/same-answer-by-chain-id/"
+    assert q["text"].startswith("Manifests name agreements by ChainId. Several engine calls took a position")
+    md = (dist / "research/positions-and-chain-ids.md").read_text(encoding="utf-8")
+    assert "Answered by: Experiment 018, The same answer by ChainId and by position (https://universalpaper.org/research/same-answer-by-chain-id.md)" in md
+    rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
+    assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-28" and rec["published"] == "2026-11-27"
+    note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
+    assert ">5 open questions</a>" in note and "Updated November 28, 2026" in note
+    exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
+    assert 'id="rs-data"' not in exp and "research.js" not in exp.replace("research-read.js", "")  # no explorer on this experiment
+    assert "{{" not in exp and exp.count('<p class="fp">') == 4
+
+
+def test_research_chain_id_experiment_holds_on_the_reference_engine():
+    """Experiment 018 was run on the hosted engine. Its ChainIds and state fingerprints are the reference engine's, and each pair gives the same answer here too."""
+    by = {e["n"]: e for e in research_library.ENTRIES}
+    ids = dict(by[18]["ids"])
+    b = json.loads((ROOT / "examples/generative/bundle.json").read_text(encoding="utf-8"))
+    chains = {c["chain"]: c for c in mcp_server.validate_bundle(b)["chains"]}
+    assert chains[0]["chain_id"] == ids["ChainId of Master X"] and chains[2]["chain_id"] == ids["ChainId of the participation"]
+    assert chains[0]["state_hash"] == ids["State fingerprint of Master X"] and chains[2]["state_hash"] == ids["State fingerprint of the participation"]
+    x, px, t = ids["ChainId of Master X"], ids["ChainId of the participation"], "2027-03-01T00:00:00Z"
+    prices = [{"item": {"scheme": "GTIN", "id": "00000000000017"}, "price": {"value": "9.40", "currency": "USD"}},
+              {"item": {"scheme": "GTIN", "id": "00000000000024"}, "price": {"value": "21.75", "currency": "USD"}}]
+    pairs = [(mcp_server.simulate_eligibility, "parent", 0, x, {"member": "ed25519:cbc69eb9202b2b08ea7e717c774f5fb866d9d186bda8dd16fe05ae348d7e48b1", "at": t}),
+             (mcp_server.simulate_price_conformity, "chain", 2, px, {"prices": prices, "at": "2027-01-31T00:00:00Z"}),
+             (mcp_server.simulate_amendment, "chain", 0, x, {"clause": "fee", "param": "rate", "value": "0.03",
+                                                            "mandate": "sha256:39b55f724b9ee68bc51ce7c01ef72c640dc7ed0dd7cc2ccccf13095ef4277918", "at": t}),
+             (mcp_server.simulate_termination, "chain", 0, x, {"by": "supplier", "at": t}),
+             (mcp_server.render_text, "chain", 0, x, {}), (mcp_server.render_text, "chain", 2, px, {})]
+    for fn, param, pos, cid, args in pairs:
+        assert fn(bundle=b, **args, **{param: pos}) == fn(bundle=b, **args, **{param: cid}), fn.__name__

@@ -51,7 +51,7 @@ ENTRIES: list[dict] = [
          lede="The signed agreement is the interface. A party names the questions it will answer, and anyone holding the bytes can compute the answer and show it is the same one.",
          desc="Research note: a signed agreement names the questions it will answer. Anyone with the bytes runs an engine and gets a trace a second engine can recompute.",
          summary="A signed agreement names the questions it will answer. Anyone with the bytes runs an engine and gets a trace that a second engine can recompute.",
-         topics=["queries", "fingerprints", "mandates"], status="exploring", impact="none", date=DAY,
+         topics=["queries", "fingerprints", "mandates"], status="exploring", impact="none", date=DAY, updated=DAY2,
          built_on=["simulate_eligibility", "derive_state", "simulate_amendment", "UP:Admin-Fee", "A9"], featured=True,
          summary_json=True, example="Example manifest"),
 
@@ -151,16 +151,26 @@ ENTRIES: list[dict] = [
                 "The example agreement has no sealed values, so this has not been tried where it matters."],
          settle="A manifest written for the repository's confidential example bundle, reviewed for what a reader with no disclosed values learns from it."),
 
-    dict(n=9, kind="question", slug="positions-and-chain-ids", parent=1, title="Should every engine call take a ChainId instead of a position?",
+    dict(n=9,
+         kind="question",
+         slug="positions-and-chain-ids",
+         parent=1,
+         related=[18],
+         title="Should every engine call take a ChainId instead of a position?",
          short="ChainIds or positions in engine calls?",
-         summary="Manifests name agreements by ChainId. Several engine calls take a position in the caller's file, so the caller has to look the position up first.",
-         topics=["engines", "queries"], status="open", impact="none", date=DAY, built_on=["simulate_eligibility", "simulate_amendment"],
+         summary="Yes, as well as a position. Since release 0.1.4, every engine call that names a chain takes its ChainId or its position, and gives the same answer either way.",
+         desc="Research question, answered: since release 0.1.4, every engine call that names a chain takes its ChainId or its position.",
+         asked="Manifests name agreements by ChainId. Several engine calls took a position in the caller's file, so the caller had to look the position up first.",
+         topics=["engines", "queries"],
+         status="answered",
+         answered_by=18,
+         impact="none",
+         date=DAY,
+         updated=DAY2,
+         built_on=["simulate_eligibility", "simulate_amendment"],
          why="Two parties rarely hold the same file. Each may hold the agreements in a different order, or hold only some of them. A position means something in one file. A ChainId means the same thing in all of them.",
-         known=["Manifests and traces use ChainIds only.",
-                "On the reference engine, `simulate_amendment`, `simulate_price_conformity` and `simulate_termination` take a `chain` position, and `simulate_eligibility` takes a `parent` position.",
-                "To run a named question, a caller finds the position of the chain whose ChainId the manifest names.",
-                "The language already identifies every chain by its ChainId. This concerns the engine's interface only."],
-         settle="The engine calls accepting a ChainId wherever they accept a position. That would change the engine's interface, not the language."),
+         known=["Manifests and traces use ChainIds only.", "Until release 0.1.4, `simulate_amendment`, `simulate_price_conformity` and `simulate_termination` took a `chain` position, and `simulate_eligibility` took a `parent` position. A caller had to find the position of the chain a manifest names.", "Release 0.1.4, on November 28, 2026, made each of those parameters accept a ChainId as well, and `chain` on `render_text` too. Positions work as before.", "The engine's answers still name a chain by its position. `validate_bundle` lists the position and the ChainId of every chain.", "The language already identifies every chain by its ChainId. The change was to the engine's interface only."],
+         settle="The engine calls accepting a ChainId wherever they accept a position. Release 0.1.4 did that, and Experiment 018 asked each call both ways and got the same answers. The language did not change."),
 
     dict(n=10,
          kind="note",
@@ -364,6 +374,30 @@ ENTRIES: list[dict] = [
                   ("A separate checker", "The person, or their auditor, runs a checker from a different maker than the agent."),
                   ("Spot checks", "An auditor checks a sample of explanations after the fact.")],
          settle="A checker written without the agent's code, run on the three example explanations and on copies with one value changed."),
+
+    dict(n=18,
+         kind="experiment",
+         slug="same-answer-by-chain-id",
+         parent=1,
+         related=[9, 3],
+         title="The same answer by ChainId and by position",
+         explorer="none",
+         desc="Research experiment: six engine calls, each asked by position and by ChainId on release 0.1.4. Every pair of answers was the same.",
+         summary="Six engine calls were each asked twice on release 0.1.4, once naming the chain by position and once by ChainId. Every pair of answers was the same.",
+         lede="Six engine calls, each asked two ways. The answers matched every time, so a caller can use the ChainId a manifest names and skip the look-up.",
+         topics=["engines", "queries"],
+         status="exploring",
+         impact="none",
+         date=DAY2,
+         built_on=["simulate_eligibility", "simulate_price_conformity", "simulate_amendment", "simulate_termination", "render_text", "validate_bundle"],
+         claim="Since release 0.1.4, an engine call that names a chain gives the same answer whether the chain is named by its ChainId or by its position.",
+         method=["Took the public generative example bundle. `validate_bundle` lists its four chains, each with a position and a ChainId.", "Asked six calls twice each on the hosted engine, which reported release 0.1.4. One time the chain was named by position, the other time by ChainId. Nothing else in the call changed.", "Compared the two answers of each pair as whole values, and the two rendered texts character by character.", "Asked three calls that should fail: a ChainId that is not in the bundle, a position past the end of the bundle, and a name that is neither."],
+         outcome="held",
+         result="All six pairs of answers were the same. The three calls that should fail were refused, each with a reason.",
+         checks=[("simulate_eligibility, parent: position 0 and the ChainId of Master X", "Hosted engine, release 0.1.4, asked both ways", "equal"), ("simulate_price_conformity, chain: position 2 and the ChainId of the participation", "Hosted engine, release 0.1.4, asked both ways", "equal"), ("simulate_amendment, chain: position 0 and the ChainId of Master X", "Hosted engine, release 0.1.4, asked both ways", "equal"), ("simulate_termination, chain: position 0 and the ChainId of Master X", "Hosted engine, release 0.1.4, asked both ways", "equal"), ("render_text, chain: position 0 and the ChainId of Master X", "Hosted engine, release 0.1.4, asked both ways", "equal"), ("render_text, chain: position 2 and the ChainId of the participation", "Hosted engine, release 0.1.4, asked both ways", "equal")],
+         ids=[("ChainId of Master X", "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af"), ("State fingerprint of Master X", "sha256:c198cefe6c519bf30af389a71fb0bc346f5fd3906865d1662941b47db3e31424"), ("ChainId of the participation", "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059"), ("State fingerprint of the participation", "sha256:a2089a7aab47d8fb55cbb29702f75a4a12a11636d5d7f11ee835f1525c268965")],
+         run=[("Local server", "uvx universal-paper-mcp")],
+         limits=["The calls were run on the hosted engine only. The local server from the same release was not run for this experiment.", "One bundle. Two of its four chains were named.", "The answers still name a chain by its position. The price answer, for example, carries `\"chain\": 2`. A caller who needs the ChainId back reads it from `validate_bundle`.", "`simulate_events` and `check_event` name the chain inside each event. They were not part of this."])
 ]
 
 # Sample entries for checking the layout at scale (build_site.py --research-sample N). Never published: that build is
@@ -522,6 +556,8 @@ def check(entries):
             raise EntryError(f"{who}: a note has no parent")
         if e["status"] == "answered" and not e.get("answered_by") and not e.get("sample"):  # the schema requires it too
             raise EntryError(f"{who}: an answered question names the entry that settles it in answered_by")
+        if e.get("answered_by") and e["status"] != "answered":
+            raise EntryError(f"{who}: answered_by is set, so the status must be answered")
         if e["kind"] == "experiment" and not e.get("sample") and e.get("outcome") not in OUTCOME:
             raise EntryError(f"{who}: unknown experiment outcome {e.get('outcome')}")
 
