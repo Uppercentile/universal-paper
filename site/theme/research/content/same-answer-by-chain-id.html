@@ -1,0 +1,34 @@
+<p class="intro">A manifest names an agreement by its ChainId. Until release 0.1.4, several engine calls took only the agreement&rsquo;s position in the caller&rsquo;s file. This experiment asks each of those calls both ways and compares the answers.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+<p class="rs-pull">{{CLAIM}}</p>
+<p>If this holds, a caller can pass the ChainId a manifest names straight to the engine, with no look-up first. That is what <a href="/research/positions-and-chain-ids/">Question 009</a> asked for. The question came from <a href="/research/query-surfaces/">Note 001, Agreements as query surfaces</a>.</p>
+
+<h2>What was run</h2>
+{{METHOD}}
+<p>Everything used is public. The bundle is <a href="{{BUNDLE_URL}}">the generative example</a> in the repository, with hypothetical parties. Two of its chains were named: Master X, at position 0, and the participation of Hypothetical Rural Hospital under it, at position 2.</p>
+
+<h2>What matched</h2>
+{{CHECKS}}
+<p>The two chains, as <code>validate_bundle</code> lists them, each with the state fingerprint it returned:</p>
+{{IDS}}
+<p>The three calls that should fail did fail. For a ChainId that is not in the bundle, the engine answered that <code>chain</code> must be a position or a ChainId in the bundle. For position 9, it answered that the bundle has no chain 9.</p>
+
+<h2>What this does not show</h2>
+{{LIMITS}}
+
+<h2>Run it yourself</h2>
+<p><strong>The MCP server is a convenience, not the source.</strong> The answers come from the bundle, and a local engine must give the same ones.</p>
+<div class="rs-ways">
+  <div><span class="fn">Local server</span><b>The same engine, on your machine</b><div class="cmd plain"><code>uvx universal-paper-mcp</code><button class="cbtn" type="button" data-copy="uvx universal-paper-mcp">Copy</button></div></div>
+</div>
+<p>Ask <code>simulate_termination</code> twice with these arguments. Only <code>chain</code> differs, and the two answers should be the same.</p>
+<pre data-lang="json"><code>{ "bundle": "example:generative", "by": "supplier", "at": "2027-03-01T00:00:00Z",
+  "chain": 0 }
+
+{ "bundle": "example:generative", "by": "supplier", "at": "2027-03-01T00:00:00Z",
+  "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af" }</code></pre>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data is CC0 1.0. Run November 28, 2026.</p></div>

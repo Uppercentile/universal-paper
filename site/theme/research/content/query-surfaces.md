@@ -17,12 +17,13 @@ In brief:
 - **The proof.** An answer is a trace with a fingerprint. Two parties who get the same fingerprint have the same answer.
 - **The cost.** Nothing is added to the language. The questions use engine calls that already exist.
 - **The status.** An idea with one simulated example. None of it is built into a product.
-- **The parts.** One experiment, one set of files to reuse, and six open questions, each on its own page.
+- **The parts.** Two experiments, one set of files to reuse, and six questions, each on its own page. One of the questions is answered.
 
 Parts of this note:
 
 - Experiment 002, Three traces, recomputed: https://universalpaper.org/research/three-traces-recomputed.md
 - Reusable 003, A query manifest and three traces: https://universalpaper.org/research/query-test-vectors.md
+- Experiment 018, The same answer by ChainId and by position: https://universalpaper.org/research/same-answer-by-chain-id.md
 - Questions 004 to 009, listed in section 7
 
 Kind: Note. Topics: Queries and discovery, Fingerprints and state, Mandates and agents. Built on: `simulate_eligibility`, `derive_state`, `simulate_amendment`, `UP:Admin-Fee`, `A9`.
@@ -114,7 +115,7 @@ None of that is built. If it is built, it belongs in an app or a layer above the
 
 ## 7. What we are not sure about
 
-Six questions are open. Each has its own page, with what is known so far and what would settle it.
+Five questions are open and one is answered. Each has its own page, with what is known so far and what would settle it.
 
 {{QUESTIONS_MD}}
 
