@@ -1,0 +1,84 @@
+{
+  "simulated": true,
+  "bundle": {
+    "bundle": "examples/generative/bundle.json",
+    "url": "https://github.com/Uppercentile/universal-paper/blob/main/examples/generative/bundle.json",
+    "license": "CC0-1.0"
+  },
+  "files": [
+    {
+      "name": "explanation-fee.json",
+      "describes": "One answer, with its citations, to: How did you know $21.89 was the full fee for January before you accepted the supplier's payment?",
+      "format": "up-research/explanation/0",
+      "fingerprint": "sha256:4a4d0bf6892d661da46b30b852333959dabd5a5c832c1b9816ed052d3b28349a"
+    },
+    {
+      "name": "explanation-rate.json",
+      "describes": "One answer, with its citations, to: Why is the administrative fee still 2.5%? You were going to raise it to 3.5%.",
+      "format": "up-research/explanation/0",
+      "fingerprint": "sha256:b7843805d27d86804d79e1b58eea45a03234c6427d50e01074ed18f295389cea"
+    },
+    {
+      "name": "explanation-prices.json",
+      "describes": "One answer, with its citations, to: How do you know the supplier charged Rural Hospital the right prices in January?",
+      "format": "up-research/explanation/0",
+      "fingerprint": "sha256:7018a0dac8cd63b78865ff610f6a151d043942975a87f0995720e5edd6ae10f0"
+    },
+    {
+      "name": "trace-fee-claimed.json",
+      "describes": "One answer to: What administrative fee is owed for January 2027, as of the supplier's payment claim?",
+      "format": "up-research/query-trace/0",
+      "fingerprint": "sha256:f20088bb40352e5b0bef366f526c488037b5cdddc0c0d30440f986d2d87a1af2"
+    },
+    {
+      "name": "trace-prices.json",
+      "describes": "One answer to: Do the unit prices in the supplier's January 2027 report equal the member's contract prices?",
+      "format": "up-research/query-trace/0",
+      "fingerprint": "sha256:ae5062217db835669d061d2dbaebc3e542666ecfb53f9441c5ef60b72504bbcd"
+    }
+  ],
+  "fee_clause": {
+    "def": "sha256:86262a69a7bfba34d47e0f3052aecb541702abea12286e098e60333fa1e24168",
+    "n": "fee",
+    "params": {
+      "due": {
+        "count": 30,
+        "unit": "day"
+      },
+      "payee": "aggregator",
+      "payer": "supplier",
+      "period": {
+        "count": 1,
+        "unit": "month"
+      },
+      "rate": "0.025",
+      "report_clause": "reporting",
+      "rounding": {
+        "mode": "half-even",
+        "scale": 2
+      }
+    },
+    "term": "UP:Admin-Fee"
+  },
+  "cited_elsewhere": [
+    {
+      "name": "trace-amendment.json",
+      "url": "https://universalpaper.org/research/query-test-vectors/trace-amendment.json",
+      "fingerprint": "sha256:5210769fdb99b09fe422cc202350117c5f77b369d1258a211029769558eee6df"
+    }
+  ],
+  "values": {
+    "agreement": "sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a",
+    "participation_agreement": "sha256:81f5c4c8bd40036be685d8d93c6fe15ef68b4368fa2a5cd28fb160ab09e356f7",
+    "chain_x": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+    "chain_px": "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059",
+    "mandate": "sha256:39b55f724b9ee68bc51ce7c01ef72c640dc7ed0dd7cc2ccccf13095ef4277918",
+    "state_x_paid": "sha256:68917189932a7cb89b5d7de1f9b727f9a061658f5d63ae49a8fc2dbc79ebe45c",
+    "state_x_jan": "sha256:202f0e077963c0ff7a2fcd57da5d67e957fea793f70d4614e10e56852ef33610",
+    "state_px_jan": "sha256:a2089a7aab47d8fb55cbb29702f75a4a12a11636d5d7f11ee835f1525c268965",
+    "event_proposal": "sha256:b463b1325769e966574314c354347b7c06f71b5634948e02047d6b23bbba1cb9",
+    "event_accepted": "sha256:655a8a216277532a42cb5efa81d0dbc113c6c54c5f1af5808208afc59d39780a",
+    "event_report": "sha256:fd394eeed748e728c4d81e463c14037c707e74cd8e8f861ef5524aead59953e6",
+    "event_paid": "sha256:815f64271bee9ca17530ef3d40c8dd7b9b2ccc682f71b651ea89816f259571b6"
+  }
+}

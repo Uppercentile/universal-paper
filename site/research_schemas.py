@@ -1,5 +1,5 @@
-"""JSON Schemas (draft 2020-12) for the Research section (ported from schemas.rb): one entry, the index, and the two
-research formats used by Note 001. The lists of kinds, topics and statuses come from research_library, so the schemas
+"""JSON Schemas (draft 2020-12) for the Research section (ported from schemas.rb): one entry, the index, the two research
+formats used by Note 001 (query manifest, query trace) and the one used by Note 010 (explanation). The lists of kinds, topics and statuses come from research_library, so the schemas
 cannot drift from the pages. Each schema is served at its $id, under /research/schema/0/, apart from the language's
 own schemas at /schema/.
 """
@@ -164,17 +164,66 @@ def all_schemas(base):
     trace = {
         "$schema": DRAFT, "$id": f"{base}query-trace.schema.json",
         "title": "Query trace (up-research/query-trace/0)",
-        "description": "One answer to a named question: the inputs, the state fingerprint of every agreement read, and the verdict. Two parties who compute "
-                       f"the same content hash for a trace hold the same question, inputs, state and verdict. {NOTE}",
-        "type": "object", "required": ["format", "spec", "manifest", "question", "call", "inputs", "state", "verdict"], "additionalProperties": False,
+        "description": "One answer from an engine call: the inputs, the state fingerprint of every agreement read, and the verdict. Two parties who compute "
+                       "the same content hash for a trace hold the same question, inputs, state and verdict. A trace may answer a question named in a manifest, "
+                       f"or stand alone. {NOTE}",
+        "type": "object", "required": ["format", "spec", "call", "inputs", "state", "verdict"], "additionalProperties": False,
         "properties": {
             "format": {"const": "up-research/query-trace/0"}, "spec": TEXT, "simulated": {"type": "boolean"},
-            "manifest": m(HASH, description="The fingerprint of the manifest the question came from."),
-            "question": m(TEXT, description="The id of the question in that manifest."), "call": {"enum": CALLS},
+            "manifest": m(HASH, description="The fingerprint of the manifest the question came from, when it came from one."),
+            "question": m(TEXT, description="The id of the question in that manifest."),
+            "asks": m(TEXT, description="The question in plain words, for a trace that does not come from a manifest."),
+            "reads": {"type": "object", "description": "For a call that returns a whole state, the part the verdict holds, when no manifest says so."},
+            "call": {"enum": CALLS},
             "inputs": {"type": "object", "required": ["at"], "properties": {"at": {"type": "string", "format": "date-time"}},
                        "description": "Every argument the call was given, including the time. Chains are named by ChainId, never by position."},
             "state": lst(strict(["chain", "fingerprint"], {"chain": HASH, "fingerprint": m(HASH, description="The state_hash that derive_state returns for the chain.")}), minItems=1),
             "verdict": {"type": "object", "description": "The values the call returned that the specification determines."},
         },
     }
-    return {"entry.schema.json": entry, "index.schema.json": index, "query-manifest.schema.json": manifest, "query-trace.schema.json": trace}
+    key = {"type": "string", "pattern": "^ed25519:[0-9a-f]{64}$"}
+    time = {"type": "string", "format": "date-time"}
+
+    def needs(typ, fields):
+        return {"if": {"properties": {"type": {"const": typ}}}, "then": {"required": fields}}
+    cite = {
+        "type": "object", "required": ["type"], "additionalProperties": False,
+        "description": "One thing the answer rests on. Each type can be checked with an engine call that already exists.",
+        "properties": {
+            "type": {"enum": ["clause", "event", "mandate", "trace"],
+                     "description": "clause: words of the agreement. event: a signed event on a chain. mandate: a bound in the Mandate of the agent. trace: an engine verdict."},
+            "chain": m(HASH, description="The ChainId."), "agreement": m(HASH, description="The content hash of the agreement the clause is in."),
+            "clause": m(TEXT, description="The name of the clause in that agreement."), "term": m(TEXT, description="The Term the clause or the bound belongs to, such as UP:Admin-Fee."),
+            "quote": m(TEXT, description="Words copied exactly from the text render_text returns for that clause."),
+            "event": m(HASH, description="The content hash of the event."), "kind": TEXT, "at": time, "says": m(TEXT, description="What the event records, in plain words."),
+            "fingerprint": m(HASH, description="For a mandate, its content hash. For a trace, the content hash of the trace."),
+            "param": TEXT, "bound": {"type": "object", "description": "The bound as the Mandate states it."},
+            "call": {"enum": CALLS}, "url": URI,
+        },
+        "allOf": [needs("clause", ["chain", "agreement", "clause", "term", "quote"]), needs("event", ["chain", "event", "kind", "at"]),
+                  needs("mandate", ["fingerprint"]), needs("trace", ["fingerprint", "call"])],
+    }
+    explanation = {
+        "$schema": DRAFT, "$id": f"{base}explanation.schema.json",
+        "title": "Explanation (up-research/explanation/0)",
+        "description": "An agent's answer to a question about what it did under an agreement: the answer in words, what it cites, and what the agreement leaves open. "
+                       "Every citation can be checked with an engine call that already exists. It adds no Term, Event kind or required field. "
+                       f"See https://universalpaper.org/research/cited-explanations/. {NOTE}",
+        "type": "object", "required": ["format", "spec", "asked", "answered_by", "about", "answer", "cites", "left_open"], "additionalProperties": False,
+        "properties": {
+            "format": {"const": "up-research/explanation/0"}, "spec": m(TEXT, description="The version of the language the agreement is written in."),
+            "simulated": {"type": "boolean"}, "note": TEXT, "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+            "asked": m(TEXT, description="The question, in the words of the person who asked it."),
+            "answered_by": strict(["role"], {"role": TEXT, "name": TEXT, "agent": m(key, description="The key of the agent that answers."),
+                                            "mandate": m(HASH, description="The content hash of the Mandate the agent acts under.")}),
+            "about": strict(["chain", "fingerprint"], {"chain": m(HASH, description="The ChainId."), "fingerprint": m(HASH, description="The content hash of the agreement in force."), "label": TEXT}),
+            "action": strict(["chain", "event", "kind", "at", "accepted"], {"chain": HASH, "event": m(HASH, description="The content hash of the event the question is about."),
+                                                                           "kind": TEXT, "at": time,
+                                                                           "accepted": {"type": "boolean", "description": "Whether validate_bundle accepts the event."}}),
+            "answer": m(TEXT, description="The answer as the person was given it. It is inside the fingerprint, so the words can be shown later."),
+            "cites": lst(cite, minItems=1),
+            "left_open": lst(TEXT, description="What no citation supports: the parts of the answer the agreement does not decide. Required, and may be empty."),
+            "sigs": {"type": "array", "description": "Signatures, in the form the language already uses. Left out of the fingerprint, as everywhere else."},
+        },
+    }
+    return {"entry.schema.json": entry, "index.schema.json": index, "query-manifest.schema.json": manifest, "query-trace.schema.json": trace, "explanation.schema.json": explanation}

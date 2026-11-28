@@ -1,0 +1,188 @@
+    <section class="band tight" aria-label="The idea in one picture" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="cg-demo rs-demo">
+          <div class="cg-start">
+            <p class="eyebrow">In one picture</p>
+            <h2 class="h3">One question. One answer. Four things to check.</h2>
+            <p class="cg-sub">The agent does not describe its own reasoning. It points at the agreement, and it says where the agreement stops.</p>
+            <ul class="rs-none">
+              <li>{{ICO:check}}No story about its reasoning</li>
+              <li>{{ICO:check}}No claimed industry lore</li>
+              <li>{{ICO:check}}No model internals</li>
+            </ul>
+          </div>
+          <figure class="cg-win rs-fig">
+            <figcaption>Example<span class="cg-tag">Simulated</span></figcaption>
+            <div class="rs-pic">
+              <p class="rs-q"><span class="cg-who">A person asks</span>How did you know $21.89 was the full fee for January?</p>
+              <div class="rs-src"><span class="cg-who">The agent answers, in part</span><p>The supplier reported $875.50 for January 2027. 2.5% of that is $21.8875, which rounds to $21.89.</p></div>
+              <ul class="rs-chips" aria-label="What the answer cites">
+                <li><span class="cg-who">Clause</span>fee, UP:Admin-Fee</li>
+                <li><span class="cg-who">Event</span>The sales report</li>
+                <li><span class="cg-who">Event</span>The payment claim</li>
+                <li><span class="cg-who">Trace</span><code>{{SHORT:FP_TRACE_FEE_CLAIMED}}</code></li>
+              </ul>
+              <p class="rs-ans"><span class="vd rs-open">Left open</span>Whether the money arrived</p>
+            </div>
+            <p class="cg-foot">Each of the four can be checked with an engine. The last line is the agent saying where the agreement stops.</p>
+          </figure>
+        </div>
+        <div class="glance">
+          <div><span class="b">{{ICO:check}}</span><span><b>No new language.</b> No Term, no Event kind and no required field is added.</span></div>
+          <div><span class="b">{{ICO:check}}</span><span><b>Checkable.</b> Every citation can be recomputed with an engine call that already exists.</span></div>
+          <div><span class="b note">{{ICO:i}}</span><span><b>Simulated example.</b> Built from a public example bundle with hypothetical parties. No agent wrote the answers.</span></div>
+        </div>
+      </div>
+    </section>
+<!-- body -->
+<p class="intro">If agents come to run purchasing for the organizations they work for, the people accountable for that work will ask them two questions, again and again. How did you know to do it this way? Why did you do it this way? This note tests one way to answer: the agent cites the agreement, and anyone can check the citation.</p>
+
+<aside class="rs-brief" aria-label="In brief">
+  <p class="rs-brief-h">In brief</p>
+  <ul>
+    <li><b>The idea.</b> An agent explains an action by citing the agreement, not by describing its own reasoning.</li>
+    <li><b>The proof.</b> A citation is a clause in words, an event, a Mandate bound or a trace. Each one can be recomputed from the bytes.</li>
+    <li><b>The limit.</b> An agreement says what was allowed and what was required. It does not say why the agent picked one allowed action over another. An explanation has to say so.</li>
+    <li><b>The cost.</b> Nothing is added to the language.</li>
+    <li><b>The status.</b> An idea with three simulated examples. No agent wrote them, and none of it is built into a product.</li>
+    <li><b>The parts.</b> One experiment, one set of files to reuse, and five open questions, each on its own page.</li>
+  </ul>
+</aside>
+<details class="rs-words">
+  <summary>Six words used in this note</summary>
+  <dl class="gloss">
+    <div><dt>Agent</dt><dd>Software that acts for a party. It proposes, accepts and attests on that party&rsquo;s behalf.</dd></div>
+    <div><dt>Mandate</dt><dd>The signed statement of what an agent may do for a party, with limits. It is part of the language.</dd></div>
+    <div><dt>Engine</dt><dd>A program that applies the rules of the language to an agreement.</dd></div>
+    <div><dt>Fingerprint</dt><dd>A short code computed from the exact bytes of something. Change one character and the fingerprint changes.</dd></div>
+    <div><dt>Trace</dt><dd>One answer from an engine: the inputs, the state fingerprint and the verdict. <a href="/research/query-surfaces/">Note 001</a> introduces it.</dd></div>
+    <div><dt>Explanation</dt><dd>An agent&rsquo;s answer to a question about what it did: the words, what it cites, and what the agreement leaves open.</dd></div>
+  </dl>
+</details>
+
+<h2>The setting</h2>
+<p>Picture a purchasing cooperative whose daily work is done by an agent. The agent proposes agreements to suppliers, admits members, checks reports and accepts payments. A group purchasing organization could run this way. So could a buyer, or a supplier.</p>
+<p>The people who answer for that work are still people: a contract manager, a procurement lead, an auditor. They will talk to the agent, and much of what they ask will be one of two questions.</p>
+<ol class="rs-qs">
+  <li><span class="fn">Question 1</span><b>How did you know to do it this way?</b><p>What told you the amount, the date, the price or the party?</p></li>
+  <li><span class="fn">Question 2</span><b>Why did you do it this way?</b><p>Why this action and not another? Why did the thing I asked for not happen?</p></li>
+</ol>
+<p>The same questions will come from the other side of every deal, and from other agents.</p>
+
+<h2>Three ways to answer</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>The agent answers with</th><th>What that is</th><th>The trouble</th></tr></thead>
+<tbody>
+<tr><td>Know-how</td><td>&ldquo;This is how it is done in this industry.&rdquo;</td><td>Nobody can check it, and no agent should claim it. A practice that matters to a deal belongs in the deal.</td></tr>
+<tr><td>An account of its reasoning</td><td>The agent describes how it decided.</td><td>The account is written afterward, by the same system. It can change each time it is asked for, and it can differ from what the agent did.</td></tr>
+<tr><td>A citation</td><td>The clause, the event, the Mandate bound and the trace the action rests on.</td><td>It covers what the agreement decides and nothing else. Much of this note is about making that limit visible.</td></tr>
+</tbody></table></div>
+<p>Methods that explain a model are a fourth thing. They describe the model: which inputs weighed most in an output. That helps the people who build and test an agent. It is a different layer, and it does not know what a contract says.</p>
+<p class="rs-pull">The people who build a model can explain the model. The agreement should explain the action.</p>
+
+<h2>One agreement, two readers</h2>
+<p>An agent reads an agreement as data. A person reads it as text. In most systems those are two documents, kept in step by hand, and over time they drift apart.</p>
+<p>In Universal Paper they are one. The text a person reads is generated from the agreement and from the Term definitions it pins by fingerprint. The engine call is <code>render_text</code>, and it returns the same words for the same agreement every time. Here is the fee clause of the example agreement, as each reader has it.</p>
+<div class="rs-readers">
+  <figure><figcaption>What the person reads</figcaption><blockquote>For each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to 2.5% of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends. The fee is fixed at that rate for the term of this Agreement unless the Agreement is amended.</blockquote></figure>
+  <figure><figcaption>What the agent reads</figcaption><pre data-lang="json"><code>{{FEE_CLAUSE_JSON}}</code></pre></figure>
+</div>
+<p class="fp"><span>One agreement</span><code>{{AGREEMENT}}</code></p>
+<p>So when an agent quotes a clause, the person is not taking the agent&rsquo;s word for what the agreement says. The quotation can be looked up in text that the agreement&rsquo;s own fingerprint fixes.</p>
+
+<h2>What an agent can cite</h2>
+<p>An agent has four kinds of thing to point at. Each one already exists in the language or in an engine, and each has a mechanical check.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Citation</th><th>What it shows</th><th>How anyone checks it</th></tr></thead>
+<tbody>
+<tr><td>A clause, quoted</td><td>What the agreement says, in words</td><td>Find the words in the text <code>render_text</code> returns for that agreement</td></tr>
+<tr><td>An event</td><td>What a party signed, and when</td><td><code>validate_bundle</code> lists the event by its fingerprint, accepted or rejected</td></tr>
+<tr><td>A Mandate bound</td><td>What the agent was allowed to do</td><td>Read the bound in the Mandate. <a href="/spec/axioms/">Axiom A9</a>, bounded delegation, makes an action outside it invalid</td></tr>
+<tr><td>A trace</td><td>What the agreement computes: an amount, a due date, a price, a verdict</td><td>Run the same engine call on the same inputs and compare fingerprints, as in <a href="/research/query-surfaces/">Note 001</a></td></tr>
+</tbody></table></div>
+<p>The two questions map onto them.</p>
+<dl class="kv">
+  <div><dt>How did you know?</dt><dd>A clause and a trace. The clause states the rule in words. The trace shows what the rule computes for this agreement at this moment.</dd></div>
+  <div><dt>Why this way?</dt><dd>A Mandate bound and a what-if trace. The bound says what the agent could do. The what-if shows what would have been accepted and what would not.</dd></div>
+</dl>
+
+<h2>A worked answer</h2>
+<p>The examples come from <a href="{{BUNDLE_URL}}">the generative example bundle</a> in the repository. It records a purchasing cooperative run by an agent, a supplier, and a member hospital with an agent of its own. All of the parties are hypothetical.</p>
+<p>On February 20, 2027, the supplier claimed it had paid the fee for January, $21.89. Five minutes later the cooperative&rsquo;s agent accepted the claim. Suppose someone at the cooperative asks about it.</p>
+{{WORKED}}
+<p>Nothing in that answer asks to be believed. The clause can be looked up. The two events are on the chain. The trace can be recomputed. The last two lines say what the agreement cannot tell anyone.</p>
+<p>The trace names the state it read. The agent&rsquo;s acceptance names the state it was built on, as <code>prev</code>, which every event carries. In this example the two are the same fingerprint, so the trace describes exactly the state the agent acted on.</p>
+<p class="fp"><span>Both name</span><code>{{X_STATE_X_PAID}}</code></p>
+{{PART:11}}
+
+<h2>The explanation</h2>
+<p>The answer above is a small file, called an <strong>explanation</strong> here. It is optional. It sits beside the agreement, and it is fingerprinted with the rule the language already uses.</p>
+<dl class="gloss">
+  <div><dt>asked</dt><dd>The question, in the words of the person who asked it.</dd></div>
+  <div><dt>action</dt><dd>The event the question is about, by its fingerprint, when the question is about one.</dd></div>
+  <div><dt>answer</dt><dd>The answer in words, as the person was given it. It is inside the fingerprint, so nobody can later claim the agent said something else.</dd></div>
+  <div><dt>cites</dt><dd>The clauses, events, Mandate bounds and traces the answer rests on.</dd></div>
+  <div><dt>left_open</dt><dd>What no citation supports. The list is required, and it may be empty.</dd></div>
+</dl>
+{{PART:12}}
+<p class="fp"><span>Explanation fingerprint</span><code>{{FP_EXPLANATION_FEE}}</code></p>
+<p class="fine">Canonical JSON (RFC 8785), then SHA-256, the rule in <a href="/spec/domain/#1-encoding-canonical-form-and-hashes">section 1 of the domain</a>. The hosted engine&rsquo;s <code>hash_object</code> and a separate script written for this note returned the same value.</p>
+
+<h2>Three kinds of drift</h2>
+<p>The worry behind all of this is drift: two things that should say the same, and stop saying it. There are three kinds.</p>
+<ol class="rs-qs">
+  <li><span class="fn">Drift 1</span><b>The text and the data</b><p>The words a person signed and the data a system runs come apart. Here the text is generated from the data, and both have one fingerprint.</p></li>
+  <li><span class="fn">Drift 2</span><b>The person and the agent</b><p>Each believes the agreement says something different. Here both can name the agreement and its state by fingerprint, and compare.</p></li>
+  <li><span class="fn">Drift 3</span><b>The explanation and the action</b><p>The agent says one thing and did another. Here an explanation names the event it is about, and its traces name the state they read.</p></li>
+</ol>
+<p>The third is the hardest, and this note does not close it. <a href="/research/paraphrase-and-drift/">Question 014</a> and <a href="/research/explanations-after-the-fact/">Question 015</a> say what is missing.</p>
+
+<h2>What it adds to the language</h2>
+<p class="sum rs-zero"><b>Nothing.</b><span>No Term, no Event kind and no required field.</span></p>
+<p>An explanation is a file beside the agreement. It can cite only what already exists: clauses, events, Mandates, and traces from engine calls that already exist. An agreement with no explanations is exactly as valid as one with a thousand. Delete every explanation and every agreement still computes the same.</p>
+<p>The examples use <code>render_text</code>, <code>validate_bundle</code>, <code>derive_state</code>, <code>simulate_price_conformity</code> and <code>simulate_amendment</code>. <strong>The MCP server is a convenience, not the source.</strong> It runs the reference engine for you. A local engine must be able to recompute every citation. The commands are in <a href="/research/three-answers-cited/#run-it-yourself">Experiment 011</a>.</p>
+
+<h2>What a citation does not explain</h2>
+<p>The second example is a fee change that did not happen. Someone asks why the fee is still 2.5% when the agent was going to raise it to 3.5%.</p>
+<p>The agent can cite everything about the outcome. It proposed 3.5%. Its Mandate allows at most 3%. A proposal outside the Mandate is invalid, so the agreement in force still says 2.5%. What the agent cannot cite is why it proposed a rate above its own limit. Nothing in the agreement or the Mandate explains that.</p>
+{{LEFTOPEN}}
+<p>The pattern is general. An agreement decides what is allowed and what is required. It does not decide which allowed action is the wise one, whether a report is complete, or whether money reached a bank. An agent that cites correctly may still have chosen badly.</p>
+<p>So the format makes the gap a field. Every explanation has to list what it leaves open, even when the list is empty. A reader sees where the agreement stops, and knows which questions need another kind of answer.</p>
+
+<h2>Where this could go</h2>
+<p>Three things would follow if the idea holds.</p>
+<ul>
+  <li><strong>A checker.</strong> A small program takes an explanation and a bundle, runs the four checks, and says pass or fail. It should come from a different maker than the agent.</li>
+  <li><strong>Chat tools that check first.</strong> The application a person talks through declines to show an answer whose citations do not check.</li>
+  <li><strong>Asking before acting.</strong> <a href="/research/query-surfaces/">Note 001</a> lets anyone ask an agreement whether a change would be accepted. An agent that asks first never makes the proposal in the second example.</li>
+</ul>
+<p>None of that is built. If it is built, it belongs in an app or a layer above the language, not in the language.</p>
+
+<h2>What we are not sure about</h2>
+<p>Five questions are open. Each has its own page, with what is known so far and what would settle it.</p>
+{{QUESTIONS}}
+<p>If you have a view on any of these, <a href="{{REPO}}/issues">open an issue</a>.</p>
+
+<h2>For agents and tools</h2>
+<p>Everything on this page is available without reading the page.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><a href="/research/cited-explanations/entry.json">entry.json</a></td><td>This note as a record: kind, status, topics, what it is built on, and its seven parts</td></tr>
+<tr><td><a href="/research/cited-explanations.md">cited-explanations.md</a></td><td>This note as Markdown</td></tr>
+<tr><td><a href="/research/explanation-test-vectors/explanation-fee.json">explanation-fee.json</a></td><td>The worked answer, labeled simulated. It belongs to <a href="/research/explanation-test-vectors/">Reusable 012</a>, with two more explanations and two traces</td></tr>
+<tr><td><a href="/research/schema/0/explanation.schema.json">explanation.schema.json</a></td><td>JSON Schema for the explanation format</td></tr>
+<tr><td><a href="{{BUNDLE_URL}}">bundle.json</a></td><td>The public example bundle the answers were written from</td></tr>
+</tbody></table></div>
+<p>To write an explanation:</p>
+<ol>
+  <li>Record the question as it was asked, and the event it is about if there is one.</li>
+  <li>Run <code>render_text</code> and quote the clause exactly. Keep your own wording out of the quotation.</li>
+  <li>Run the engine call that computes the value in question, and build its trace.</li>
+  <li>Cite the events and the Mandate bound the answer depends on, by fingerprint.</li>
+  <li>List what no citation supports, under <code>left_open</code>.</li>
+  <li>Fingerprint the explanation, and give the fingerprint with the answer.</li>
+</ol>
+<p>To check one, run the check for each citation, then recompute the fingerprint.</p>
+
+<div class="doc-foot"><p>Research note by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data is CC0 1.0. Published November 28, 2026.</p></div>

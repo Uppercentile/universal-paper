@@ -1,0 +1,72 @@
+{
+  "format": "up-research/explanation/0",
+  "spec": "UP/0.1-draft",
+  "simulated": true,
+  "note": "Simulated research example. Not part of the Universal Paper language. Parties and values are hypothetical. No agent wrote this and no party signed it.",
+  "id": "prices",
+  "asked": "How do you know the supplier charged Rural Hospital the right prices in January?",
+  "answered_by": {
+    "role": "aggregator",
+    "name": "Hypothetical Agent-Run Purchasing Cooperative",
+    "agent": "ed25519:0b2edec9123ee813c7316355fe86e329a92b03a9cbcb6746cfd36c2ac5eac627",
+    "mandate": "sha256:39b55f724b9ee68bc51ce7c01ef72c640dc7ed0dd7cc2ccccf13095ef4277918"
+  },
+  "about": {
+    "chain": "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059",
+    "fingerprint": "sha256:81f5c4c8bd40036be685d8d93c6fe15ef68b4368fa2a5cd28fb160ab09e356f7",
+    "label": "Participation of Hypothetical Rural Hospital under X"
+  },
+  "answer": "Rural Hospital has been on tier B since January 2, 2027, when the supplier acknowledged its attestation. The supplier's January report shows 70 units of item 00000000000017 for $658.00 and 10 units of item 00000000000024 for $217.50. That is $9.40 and $21.75 a unit, the tier B prices for those items.",
+  "cites": [
+    {
+      "type": "clause",
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "agreement": "sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a",
+      "clause": "tiers",
+      "term": "UP:Tiers",
+      "quote": "GTIN 00000000000017: A: USD 9.10; B: USD 9.40; C: USD 9.80. GTIN 00000000000024: A: USD 21.00; B: USD 21.75; C: USD 22.50."
+    },
+    {
+      "type": "clause",
+      "chain": "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059",
+      "agreement": "sha256:81f5c4c8bd40036be685d8d93c6fe15ef68b4368fa2a5cd28fb160ab09e356f7",
+      "clause": "tier",
+      "term": "UP:Tier-Selection",
+      "quote": "The Member's tier is C until changed under this clause. The Member may attest that it meets the conditions of another tier, stating the basis. The change takes effect when the Supplier acknowledges the attestation, upon acknowledgment."
+    },
+    {
+      "type": "event",
+      "chain": "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059",
+      "event": "sha256:e9f79bc8d25f9e155c8668ba140637860fa4f10e703e7f794c77f0b72784c062",
+      "kind": "attest",
+      "at": "2027-01-02T09:00:00Z",
+      "says": "Rural Hospital's attestation that it meets tier B."
+    },
+    {
+      "type": "event",
+      "chain": "sha256:05abdba1a9767eb41cda54473f08571bf772c177079382567f14f1917c929059",
+      "event": "sha256:9aeb1e3af75e49cc7cfdf244371a8bb47fa62bb6aa1d408eb09306ed5d8cb888",
+      "kind": "accept",
+      "at": "2027-01-02T12:00:00Z",
+      "says": "The supplier's acknowledgment of that attestation."
+    },
+    {
+      "type": "event",
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "event": "sha256:fd394eeed748e728c4d81e463c14037c707e74cd8e8f861ef5524aead59953e6",
+      "kind": "attest",
+      "at": "2027-02-05T12:00:00Z",
+      "says": "The supplier's sales report for January 2027, by item."
+    },
+    {
+      "type": "trace",
+      "fingerprint": "sha256:ae5062217db835669d061d2dbaebc3e542666ecfb53f9441c5ef60b72504bbcd",
+      "call": "simulate_price_conformity",
+      "url": "https://universalpaper.org/research/explanation-test-vectors/trace-prices.json"
+    }
+  ],
+  "left_open": [
+    "Sales on January 1 and 2. Rural Hospital was on tier C until the supplier acknowledged tier B, and a monthly report does not date each sale.",
+    "Whether the report lists every sale. The check covers the lines the supplier reported."
+  ]
+}

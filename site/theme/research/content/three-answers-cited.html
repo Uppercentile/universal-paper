@@ -1,0 +1,33 @@
+<p class="intro">Note 010 says an agent can answer &ldquo;why did you do it this way&rdquo; with citations that anyone can check. This experiment builds three such answers from a public example and checks every citation in them.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+<p class="rs-pull">{{CLAIM}}</p>
+<p>If this holds, a person does not have to take an agent&rsquo;s account of itself on trust. They check what the answer cites, and they see what it leaves open. The claim comes from <a href="/research/cited-explanations/">Note 010, Explanations that cite the agreement</a>.</p>
+
+<h2>What was run</h2>
+{{METHOD}}
+<p>Everything used is public. The bundle is <a href="{{BUNDLE_URL}}">the generative example</a> in the repository, with hypothetical parties. The three explanations and the two new traces are published as files in <a href="/research/explanation-test-vectors/">Reusable 012</a>.</p>
+
+<h2>Check it here</h2>
+<p>Each tab is one question. Under each citation is the check that anyone can run. The page recomputes the fingerprint of the whole explanation in your browser, with no request to any server. Change one detail of the answer and the fingerprint stops matching.</p>
+{{EXPLORER}}
+
+<h2>What matched</h2>
+{{CHECKS}}
+<p>One row reads Different, and it is a finding. The trace behind the rate answer was made after the agent acted, so it reads a later state than the one the proposal was built on. The fee answer does not have that gap.</p>
+<p class="fp"><span>Fee: the trace and the event both name</span><code>{{X_STATE_X_PAID}}</code></p>
+<p class="fp"><span>Rate: the proposal was built on</span><code>{{X_STATE_X_JAN}}</code></p>
+<p class="fp"><span>Rate: the trace read</span><code>{{STATE_X}}</code></p>
+
+<h2>What this does not show</h2>
+{{LIMITS}}
+<p>The largest gap is the first. The answers show that the format can hold a checkable answer. They do not show that an agent would write one, or that a person would find it enough. <a href="/research/paraphrase-and-drift/">Question 014</a> and <a href="/research/checking-without-an-engine/">Question 017</a> describe the tests that would.</p>
+
+<h2>Run it yourself</h2>
+<p><strong>The MCP server is a convenience, not the source.</strong> The answer comes from the bytes, and a local engine must be able to recompute every citation.</p>
+{{WAYS}}
+<p class="fine">On the local server, <code>render_text</code> returns the text the quotations were checked against, and <code>validate_bundle</code> lists every event with its fingerprint.</p>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data is CC0 1.0. Run November 28, 2026.</p></div>

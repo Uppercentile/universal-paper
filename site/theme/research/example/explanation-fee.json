@@ -1,0 +1,63 @@
+{
+  "format": "up-research/explanation/0",
+  "spec": "UP/0.1-draft",
+  "simulated": true,
+  "note": "Simulated research example. Not part of the Universal Paper language. Parties and values are hypothetical. No agent wrote this and no party signed it.",
+  "id": "fee",
+  "asked": "How did you know $21.89 was the full fee for January before you accepted the supplier's payment?",
+  "answered_by": {
+    "role": "aggregator",
+    "name": "Hypothetical Agent-Run Purchasing Cooperative",
+    "agent": "ed25519:0b2edec9123ee813c7316355fe86e329a92b03a9cbcb6746cfd36c2ac5eac627",
+    "mandate": "sha256:39b55f724b9ee68bc51ce7c01ef72c640dc7ed0dd7cc2ccccf13095ef4277918"
+  },
+  "about": {
+    "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+    "fingerprint": "sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a",
+    "label": "Master X (agent-run cooperative, hypothetical)"
+  },
+  "action": {
+    "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+    "event": "sha256:655a8a216277532a42cb5efa81d0dbc113c6c54c5f1af5808208afc59d39780a",
+    "kind": "accept",
+    "at": "2027-02-20T12:05:00Z",
+    "accepted": true
+  },
+  "answer": "The fee clause sets the fee at 2.5% of the net sales the supplier reports for the month, rounded to two decimal places. The supplier reported $875.50 for January 2027. 2.5% of that is $21.8875, which rounds to $21.89. The supplier claimed a payment of $21.89, so I accepted the claim.",
+  "cites": [
+    {
+      "type": "clause",
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "agreement": "sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a",
+      "clause": "fee",
+      "term": "UP:Admin-Fee",
+      "quote": "For each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to 2.5% of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends."
+    },
+    {
+      "type": "event",
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "event": "sha256:fd394eeed748e728c4d81e463c14037c707e74cd8e8f861ef5524aead59953e6",
+      "kind": "attest",
+      "at": "2027-02-05T12:00:00Z",
+      "says": "The supplier's sales report for January 2027. Total net sales: USD 875.50."
+    },
+    {
+      "type": "event",
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "event": "sha256:815f64271bee9ca17530ef3d40c8dd7b9b2ccc682f71b651ea89816f259571b6",
+      "kind": "attest",
+      "at": "2027-02-20T12:00:00Z",
+      "says": "The supplier's claim that it paid USD 21.89 for January 2027."
+    },
+    {
+      "type": "trace",
+      "fingerprint": "sha256:f20088bb40352e5b0bef366f526c488037b5cdddc0c0d30440f986d2d87a1af2",
+      "call": "derive_state",
+      "url": "https://universalpaper.org/research/explanation-test-vectors/trace-fee-claimed.json"
+    }
+  ],
+  "left_open": [
+    "Whether the money arrived. The agreement records the supplier's claim and my acceptance of it. A bank record is outside the agreement.",
+    "Whether the sales report is complete. The fee is computed from the sales the supplier reported."
+  ]
+}

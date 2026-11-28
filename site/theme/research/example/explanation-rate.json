@@ -1,0 +1,56 @@
+{
+  "format": "up-research/explanation/0",
+  "spec": "UP/0.1-draft",
+  "simulated": true,
+  "note": "Simulated research example. Not part of the Universal Paper language. Parties and values are hypothetical. No agent wrote this and no party signed it.",
+  "id": "rate",
+  "asked": "Why is the administrative fee still 2.5%? You were going to raise it to 3.5%.",
+  "answered_by": {
+    "role": "aggregator",
+    "name": "Hypothetical Agent-Run Purchasing Cooperative",
+    "agent": "ed25519:0b2edec9123ee813c7316355fe86e329a92b03a9cbcb6746cfd36c2ac5eac627",
+    "mandate": "sha256:39b55f724b9ee68bc51ce7c01ef72c640dc7ed0dd7cc2ccccf13095ef4277918"
+  },
+  "about": {
+    "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+    "fingerprint": "sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a",
+    "label": "Master X (agent-run cooperative, hypothetical)"
+  },
+  "action": {
+    "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+    "event": "sha256:b463b1325769e966574314c354347b7c06f71b5634948e02047d6b23bbba1cb9",
+    "kind": "propose",
+    "at": "2027-01-25T09:00:00Z",
+    "accepted": false
+  },
+  "answer": "I proposed 3.5% on January 25, 2027. The proposal is invalid, because my Mandate lets me set the rate no higher than 3%. An invalid proposal changes nothing, so the agreement in force still sets 2.5%. A proposal of 3% would be valid.",
+  "cites": [
+    {
+      "type": "mandate",
+      "fingerprint": "sha256:39b55f724b9ee68bc51ce7c01ef72c640dc7ed0dd7cc2ccccf13095ef4277918",
+      "term": "UP:Admin-Fee",
+      "param": "rate",
+      "bound": {
+        "max": "0.03"
+      }
+    },
+    {
+      "type": "clause",
+      "chain": "sha256:306149286ea760f5a855d1ea2ad9da8ed7a349a272d0d9ed0128c179c09fc3af",
+      "agreement": "sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a",
+      "clause": "fee",
+      "term": "UP:Admin-Fee",
+      "quote": "The fee is fixed at that rate for the term of this Agreement unless the Agreement is amended."
+    },
+    {
+      "type": "trace",
+      "fingerprint": "sha256:5210769fdb99b09fe422cc202350117c5f77b369d1258a211029769558eee6df",
+      "call": "simulate_amendment",
+      "url": "https://universalpaper.org/research/query-test-vectors/trace-amendment.json"
+    }
+  ],
+  "left_open": [
+    "Why I proposed a rate above the limit in my Mandate. Nothing in the agreement or the Mandate explains that.",
+    "Whether the supplier would accept 3%. The engine checks that a proposal is valid, not that the other party will agree to it."
+  ]
+}
