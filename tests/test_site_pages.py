@@ -702,8 +702,15 @@ def test_research_discovery_files(dist):
     for u in [agent["index"], agent["feed"], agent["page"], *agent["schemas"]]:
         f = dist / u.removeprefix("https://universalpaper.org/")
         assert f.is_file() or (f / "index.html").is_file(), u
-    feed = (dist / "research/feed.xml").read_text(encoding="utf-8")
+    feed = (dist / "research/feed.atom").read_text(encoding="utf-8")
     assert feed.count("<entry>") == len(research_library.ENTRIES) and research.NOTICE in feed
+    # .atom is served as application/atom+xml (the registered Atom type); feed.xml is the same bytes, kept for older links
+    assert agent["feed"].endswith("/research/feed.atom") and (dist / "research/feed.xml").read_text(encoding="utf-8") == feed
+    assert '<link rel="self" type="application/atom+xml" href="https://universalpaper.org/research/feed.atom"/>' in feed
+    index = (dist / "research/index.html").read_text(encoding="utf-8")
+    assert '<link rel="alternate" type="application/atom+xml" href="/research/feed.atom"' in index and "/research/feed.xml" not in index
+    for f in list(dist.rglob("*.html")) + list(dist.rglob("*.txt")) + list(dist.rglob("*.json")):
+        assert "/research/feed.xml" not in f.read_text(encoding="utf-8"), f  # every link names feed.atom
 
 
 def test_research_index_spaces_the_library_like_every_other_section(dist):

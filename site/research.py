@@ -12,7 +12,7 @@ Inputs (read only):
   theme/research/*.css, *.js           styles for every Research page; the index, experiment and reading scripts
 
 One function, build_entry, builds the page, entry.json and Markdown for an entry of any kind. build() then writes the
-index, index.json, feed.xml, the schemas and the example files, and checks that every /research/ link it wrote points at
+index, index.json, the feed (feed.atom, with feed.xml as a copy for older links), the schemas and the example files, and checks that every /research/ link it wrote points at
 something it serves. --research-sample N (build_site.py) adds sample rows to the index for checking the layout at scale;
 that build is marked "Preview only" and noindex, and must never be published.
 """
@@ -798,7 +798,7 @@ class Research:
                       "built_on names real Terms, rules and engine calls.", "An entry keeps its number and address after it is withdrawn.",
                       "parent names the entry another entry came out of. parts is the inverse. A note has no parent.",
                       "A question is open or answered. An answered question names the entry that settles it in answered_by."],
-            "feed": f"{b}/research/feed.xml",
+            "feed": f"{b}/research/feed.atom",
             "schemas": self.schemas_map(),
             "entries": [self.record(e) for e in L.newest(self.real)],
         }
@@ -825,7 +825,7 @@ class Research:
   <subtitle>{esc(NOTICE)}</subtitle>
   <id>{b}/research/</id>
   <link href="{b}/research/"/>
-  <link rel="self" href="{b}/research/feed.xml"/>
+  <link rel="self" type="application/atom+xml" href="{b}/research/feed.atom"/>
   <updated>{newest}T00:00:00Z</updated>
   <author><name>Uppercentile</name></author>
 {nl.join(items)}
@@ -874,7 +874,7 @@ class Research:
              "description": INDEX["desc"], "disambiguatingDescription": NOTICE, "inLanguage": "en",
              "dateModified": ISO, "publisher": ORG, "license": LICENSES["CC-BY-4.0"],
              "encoding": [self.media("/research/index.json", "application/json", "Machine-readable list of research entries"),
-                          self.media("/research/feed.xml", "application/atom+xml", "Feed of research entries")],
+                          self.media("/research/feed.atom", "application/atom+xml", "Feed of research entries")],
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(self.real),
                             "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {**self.ld_ref(e), "additionalType": f"{b}/research/#kind-{e['kind']}"}}
                                                 for i, e in enumerate(self.real)]}},
@@ -882,7 +882,7 @@ class Research:
             term_set("topics", "Research topics", [(f"topic-{k}", t, d) for k, t, d in L.TOPICS]),
         ]
         links = [("alternate", "application/json", "/research/index.json", "Research entries (JSON)"),
-                 ("alternate", "application/atom+xml", "/research/feed.xml", "Universal Paper Research (feed)"),
+                 ("alternate", "application/atom+xml", "/research/feed.atom", "Universal Paper Research (feed)"),
                  ("describedby", "application/schema+json", "/research/schema/0/index.schema.json", "JSON Schema for the research index"),
                  ("describedby", "application/schema+json", "/research/schema/0/entry.schema.json", "JSON Schema for a research entry"),
                  ("describedby", "application/schema+json", "/research/schema/0/query-manifest.schema.json", "JSON Schema for a query manifest"),
@@ -891,7 +891,9 @@ class Research:
         self.out["index.html"] = self.page("/research/", INDEX["title"], INDEX["desc"], main, scripts=js("research-library.js") if full else "", ld=ld,
                                            links=links, crumbs=[("Universal Paper", f"{b}/"), ("Research", f"{b}/research/")])
         self.out["index.json"] = pretty(self.index_json())
-        self.out["feed.xml"] = self.feed()
+        # GitHub Pages serves .atom as application/atom+xml, the registered type for Atom; .xml goes out as application/xml.
+        # feed.xml stays, the same bytes, so links and subscriptions made before feed.atom keep working.
+        self.out["feed.atom"] = self.out["feed.xml"] = self.feed()
         self.site.add_page("/research/", "0.7", "weekly")
         self.site.add_search("/research/", "Research", "Notes, experiments, reusable files and open questions. Not part of the language.", "research", main, rank=12)
 
@@ -904,13 +906,13 @@ class Research:
 {NOTICE} Entries are of four kinds: notes, experiments, reusables (files to build on) and questions. Each has a page, a Markdown copy and a JSON record.
 
 - [Research index, as JSON]({b}/research/index.json): every entry with its kind, status, topics, what it is built on, and the entries it came from
-- [Research feed]({b}/research/feed.xml): new and changed entries (Atom)
+- [Research feed]({b}/research/feed.atom): new and changed entries (Atom)
 - [JSON Schemas for Research]({s}entry.schema.json): an entry, the index ({s}index.schema.json), a query manifest ({s}query-manifest.schema.json), a query trace ({s}query-trace.schema.json) and an explanation ({s}explanation.schema.json)
 """ + "\n".join(lines) + "\n"
 
     def agent_block(self):
         b = self.base
-        return {"notice": NOTICE, "index": f"{b}/research/index.json", "feed": f"{b}/research/feed.xml", "page": f"{b}/research/",
+        return {"notice": NOTICE, "index": f"{b}/research/index.json", "feed": f"{b}/research/feed.atom", "page": f"{b}/research/",
                 "schemas": list(self.schemas_map().values()), "kinds": [k[0] for k in L.KINDS],
                 "entryRecord": f"{b}/research/{{slug}}/entry.json", "entryMarkdown": f"{b}/research/{{slug}}.md"}
 
