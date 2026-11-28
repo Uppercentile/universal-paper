@@ -84,6 +84,19 @@ def _label(chain: list[dict], pos: int) -> str:
     return ag.get("label", f"chain {pos}") if isinstance(ag, dict) else f"chain {pos}"
 
 
+def _position(b: Bundle, chain: int | str) -> int:
+    """A chain named by its position in `chains` (0, 1, ...) or by its ChainId -> its position."""
+    if isinstance(chain, str) and chain.isdigit():
+        chain = int(chain)
+    if isinstance(chain, int) and not isinstance(chain, bool):
+        if 0 <= chain < len(b.chain_list) and b.chain_list[chain]:
+            return chain
+        raise InputError(f"no chain {chain} in the bundle (it has {len(b.chain_list)})")
+    if isinstance(chain, str) and chain in b.chain_pos:
+        return b.chain_pos[chain]
+    raise InputError("chain must be a position (0, 1, ...) or a ChainId (sha256:...) of a chain in the bundle")
+
+
 # ---------------------------------------------------------------------------
 # Tool implementations (plain functions, so they can be tested without MCP)
 # ---------------------------------------------------------------------------
@@ -144,13 +157,12 @@ def simulate_events(bundle: dict | str, events: list[dict], at: str | None = Non
     return simulate(_data(bundle), events, at)
 
 
-def simulate_amendment(bundle: dict | str, clause: str, param: str, value: Any, chain: int = 0,
+def simulate_amendment(bundle: dict | str, clause: str, param: str, value: Any, chain: int | str = 0,
                        mandate: str | None = None, at: str | None = None) -> dict:
     """Try changing one clause parameter by amendment, proposed by an agent under its Mandate. Unsigned and hypothetical."""
     data = _data(bundle)
     b = Bundle(data)
-    if not 0 <= chain < len(b.chain_list) or not b.chain_list[chain]:
-        raise InputError(f"no chain {chain} in the bundle (it has {len(b.chain_list)})")
+    chain = _position(b, chain)
     ev = Evaluator(b)
     cid = content_hash(b.chain_list[chain][0])
     current = ev.agreement(ev.state_at(cid))
@@ -189,7 +201,7 @@ def simulate_amendment(bundle: dict | str, clause: str, param: str, value: Any, 
             "failed_checks": [c for c in step.get("checks", []) if not c.get("passed", True)]}
 
 
-def simulate_price_conformity(bundle: dict | str, chain: int, prices: list[dict], at: str | None = None,
+def simulate_price_conformity(bundle: dict | str, chain: int | str, prices: list[dict], at: str | None = None,
                              tier: str | None = None) -> dict:
     """Do the prices given for items equal the member's contract prices at `at`? Optionally as if it moved to `tier`."""
     try:
@@ -198,7 +210,7 @@ def simulate_price_conformity(bundle: dict | str, chain: int, prices: list[dict]
         raise InputError(str(e)) from None
 
 
-def simulate_termination(bundle: dict | str, chain: int, by: str, at: str | None = None, clause: str | None = None) -> dict:
+def simulate_termination(bundle: dict | str, chain: int | str, by: str, at: str | None = None, clause: str | None = None) -> dict:
     """If a party gave notice of termination at `at`: is it allowed, when does it take effect, and what is still owed."""
     try:
         return whatif.simulate_termination(_data(bundle), chain, by, at, clause)
@@ -206,7 +218,7 @@ def simulate_termination(bundle: dict | str, chain: int, by: str, at: str | None
         raise InputError(str(e)) from None
 
 
-def simulate_eligibility(bundle: dict | str, member: str, at: str | None = None, parent: int | None = None) -> dict:
+def simulate_eligibility(bundle: dict | str, member: str, at: str | None = None, parent: int | str | None = None) -> dict:
     """Is a member a real, active participant at `at`, so the aggregator agreement's terms and contract prices apply to it?"""
     try:
         return whatif.simulate_eligibility(_data(bundle), member, at, parent)
@@ -214,14 +226,14 @@ def simulate_eligibility(bundle: dict | str, member: str, at: str | None = None,
         raise InputError(str(e)) from None
 
 
-def render_text(bundle: dict | str, chain: int | None = None, hashes_only: bool = False) -> str:
+def render_text(bundle: dict | str, chain: int | str | None = None, hashes_only: bool = False) -> str:
     """The human-readable agreement text, fixed by the agreement's hash."""
     b = Bundle(_data(bundle))
     if hashes_only:
         b.disclosures = {}
     ev = Evaluator(b)
-    if chain is not None and not 0 <= chain < len(b.chain_list):
-        raise InputError(f"no chain {chain} in the bundle (it has {len(b.chain_list)})")
+    if chain is not None:
+        chain = _position(b, chain)
     out = []
     for pos in [chain] if chain is not None else range(len(b.chain_list)):
         first = b.chain_list[pos][0]
@@ -277,8 +289,9 @@ _BUNDLE = (
 )
 _AT = ("The time to evaluate at, as a UP Time: RFC 3339 UTC with seconds and a Z, e.g. \"2027-03-01T00:00:00Z\". "
        "Omit it to use the bundle's latest event.")
-_CHAIN = ("A chain's position in the bundle's `chains` list, counting from 0 (each chain is one agreement's history). "
-          "derive_state and validate_bundle list every chain with its position and label.")
+_CHAIN = ("A chain, by its ChainId (\"sha256:...\", the hash of its first event, as traces and manifests name it) or by its "
+          "position in the bundle's `chains` list, counting from 0 (each chain is one agreement's history). "
+          "validate_bundle lists every chain with its position, ChainId and label.")
 
 TOOL_DOCS: dict[str, str] = {
     "validate_bundle": (

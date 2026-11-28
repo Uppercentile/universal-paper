@@ -4,8 +4,11 @@ All notable changes to the specification, the Term library, and the reference im
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-28
+
 ### Changed
 
+- MCP tools: every parameter that names a chain (`chain` on `simulate_amendment`, `simulate_price_conformity`, `simulate_termination` and `render_text`; `parent` on `simulate_eligibility`) now accepts the chain's ChainId (`"sha256:…"`, as traces and research manifests name agreements) as well as its position. Positions work as before, and both give the same answer. This settles the engine-interface side of Research Question 009. No change to the spec or to what any tool computes.
 - MCP tools: `hash_object`'s `obj` and `simulate_amendment`'s `value` now declare their JSON types in the input schema, and a test checks that every tool parameter has a type. `obj`'s description no longer says null is accepted: as spec 01 §1 says, Universal Paper JSON has no null and no fractional numbers. No change to what any tool accepts or computes.
 
 ## [0.1.3] - 2026-11-27
