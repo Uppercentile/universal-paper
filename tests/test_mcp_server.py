@@ -311,3 +311,34 @@ def test_every_tool_and_parameter_is_described_for_agents():
     text += " " + " ".join(m.TOOL_TITLES.values())
     for banned in ("net new", "net-new", "early termination fee", "threshold"):
         assert banned not in text.lower()
+
+
+def test_every_chain_parameter_takes_a_chain_id_or_a_position():
+    """Research Question 009: traces and manifests name agreements by ChainId, so every tool that takes a chain accepts
+    one, with the same answer as the position. Positions keep working, and the input schema says both."""
+    w = m._data("example:what-if")
+    ids = [c["chain_id"] for c in m.validate_bundle(w)["chains"]]
+    assert m.simulate_termination(w, ids[0], "aggregator") == m.simulate_termination(w, 0, "aggregator")
+    assert m.simulate_eligibility(w, "HYP000001", parent=ids[0]) == m.simulate_eligibility(w, "HYP000001", parent=0)
+    assert m.render_text(w, ids[1]) == m.render_text(w, 1) and m.render_text(w, "1") == m.render_text(w, 1)
+    g = m._data("example:generative")
+    gid = m.validate_bundle(g)["chains"]
+    prices = [{"item": {"scheme": "GTIN", "id": "00000000000017"}, "price": {"value": "9.40", "currency": "USD"}}]
+    px = next(c for c in gid if c["label"].startswith("Participation") and c["label"].endswith("under X"))
+    assert (m.simulate_price_conformity(g, px["chain_id"], prices, "2027-01-31T00:00:00Z")
+            == m.simulate_price_conformity(g, px["chain"], prices, "2027-01-31T00:00:00Z"))
+    assert m.simulate_amendment(g, "fee", "rate", "0.035", chain=gid[0]["chain_id"]) == m.simulate_amendment(g, "fee", "rate", "0.035", chain=0)
+    for bad in ("sha256:" + "0" * 64, 99, "nope"):
+        with pytest.raises(m.InputError):
+            m.render_text(g, bad)
+    pytest.importorskip("mcp")
+    import anyio
+    seen = 0
+    for t in anyio.run(m.build_server().list_tools):
+        for name, spec in (getattr(t, "input_schema", None) or t.inputSchema)["properties"].items():
+            if name in ("chain", "parent") and t.name != "simulate_events":
+                types = {b.get("type") for b in spec.get("anyOf") or [spec]}
+                assert {"integer", "string"} <= types, (t.name, name, spec)
+                assert "ChainId" in spec["description"], (t.name, name)
+                seen += 1
+    assert seen == 5
