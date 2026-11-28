@@ -101,7 +101,8 @@ def test_faq_anchors_and_structured_data(dist):
 def test_home_figures_come_from_the_recorded_run(dist):
     s = (dist / "index.html").read_text(encoding="utf-8")
     r = json.loads((ROOT / "explorer/conformance-results.json").read_text())
-    assert f'<b>{r["pytest"]["passed"]}/{r["pytest"]["passed"] + r["pytest"]["failed"]}</b> conformance tests passing' in s
+    assert f'<b>{r["pytest"]["passed"]}/{r["pytest"]["passed"] + r["pytest"]["failed"]}</b> tests passing' in s
+    assert "conformance tests passing" not in s  # the count includes site and integration tests, not only conformance
     assert f'data-count="{r["js"]["passed"]}"' in s and f'data-count="{r["lab"]["runs"]}"' in s
     assert r["run"] in s
     # old links to the Playground on the home page still arrive at it

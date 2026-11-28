@@ -275,7 +275,7 @@ def build_home(site):
     main = fill(main, {**facts, **stage}, "home")
     scripts = fill(scripts, stage, "home")
     announce = ('<div class="announce" role="region" aria-label="Announcement"><div class="wrap"><span class="pill">UP/0.1</span>'
-                f'<span>The draft specification is open for review. <b>{facts["TESTS_PASSED"]}/{facts["TESTS_TOTAL"]}</b> conformance tests passing.</span>'
+                f'<span>The draft specification is open for review. <b>{facts["TESTS_PASSED"]}/{facts["TESTS_TOTAL"]}</b> tests passing.</span>'
                 '<a href="/spec/">Read the draft</a></div></div>')
     page = site.page("/", title, desc, main, style=style, scripts=PLAYGROUND_REDIRECT + "\n" + scripts, ld=ld, announce=announce)
     site.write("index.html", page)
@@ -301,7 +301,7 @@ def build_developers(site):
           {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "universal_paper (reference interpreter)",
            "programmingLanguage": ["Python", "JavaScript"], "license": LIC["apache"][1], "author": CREATOR,
            **({"codeRepository": site.a.repo_url} if site.a.repo_url else {}),
-           "description": "Reference interpreter and CLI (up) for Universal Paper, plus an independent JavaScript engine."}]
+           "description": "Reference interpreter and CLI (up) for Universal Paper, plus a second engine written separately in JavaScript."}]
     style, main, scripts = L.fragment("developers")
     require_links("developers", main, ["/spec/", "/faq/"])
     site.write("developers/index.html", site.page("/developers/", title, desc, main, style=style, scripts=scripts, kind="article", ld=ld))

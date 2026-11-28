@@ -1,5 +1,5 @@
 /* Universal Paper — JavaScript engine, part 1: canonical JSON, SHA-256/512, Ed25519, decimals, time.
- * A second, independent implementation of spec/01-domain.md §1–3 and spec/04-inference.md §2, §6.
+ * A second, separately written implementation of spec/01-domain.md §1–3 and spec/04-inference.md §2, §6.
  * No dependencies. Works in browsers and in Node. Licensed Apache-2.0. */
 (function (root) {
   "use strict";

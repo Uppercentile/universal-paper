@@ -124,7 +124,7 @@ Open `explorer/index.html` in a browser. It is one self-contained file; apart fr
 
 On universalpaper.org the Playground has its own page, [/playground/](https://universalpaper.org/playground/), which shows this file's Playground section in the site's look; the rest of the site is built by `site/build_site.py` (see `site/README.md`).
 
-Everything live runs on a second, independent engine in JavaScript (`explorer/src/`). `tests/test_js_conformance.py` requires it to reproduce every Python trace, rendering, and simulation byte for byte, and to pass every invariant on 60 fixed seeds. Rebuild the page after editing `explorer/src/` with `python3 tools/build_explorer.py`; add `--run-tests` to run the suite first and record the result shown on the page (`explorer/conformance-results.json`). The plain build is deterministic so CI can check the committed page.
+Everything live runs on a second engine, written separately in JavaScript (`explorer/src/`) as a port of the Python reference. It is not independent in the auditor's sense: both come from one team (see [AUDIT.md](AUDIT.md)). `tests/test_js_conformance.py` requires it to reproduce every Python trace, rendering, and simulation byte for byte, and to pass every invariant on 60 fixed seeds. Rebuild the page after editing `explorer/src/` with `python3 tools/build_explorer.py`; add `--run-tests` to run the suite first and record the result shown on the page (`explorer/conformance-results.json`). The plain build is deterministic so CI can check the committed page.
 
 ## How it is tested
 
