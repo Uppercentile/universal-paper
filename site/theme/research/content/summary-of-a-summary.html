@@ -1,0 +1,90 @@
+<p class="intro">An agent can cite the right clause and still describe it loosely. The worry is that the loose version gets copied, summarized again, and slowly replaces the exact one. This experiment compares the two ways a summary can be made: from the agreement, or from another summary.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+<p class="rs-pull">{{CLAIM}}</p>
+<p>If this holds, a paraphrase is safe as long as it is made fresh from the agreement and nothing is built on it. The claim answers <a href="/research/paraphrase-and-drift/">Question 014</a>, which came from <a href="/research/cited-explanations/">Note 010, Explanations that cite the agreement</a>.</p>
+
+<h2>What was run</h2>
+{{METHOD}}
+<p>Thirty-three agents took part: 21 writers, 6 readers and 6 judges. Writers and readers ran on Claude Sonnet, and judges on Claude Opus, in the versions current on November 29, 2026. The agreements are public examples with hypothetical parties.</p>
+<p>Everything they wrote is published: <a href="/research/summary-of-a-summary/texts.md">every text</a>, <a href="/research/summary-of-a-summary/readers.md">the reader packets and answers</a>, and <a href="/research/summary-of-a-summary/results.json">the counts and every judgment</a>.</p>
+
+<h2>What came out</h2>
+<p><strong>Facts kept.</strong> A script counted how many of 35 listed facts each step states, across the three agreements.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>Chain: a summary of a summary</th><th>Grounded: from the agreement</th></tr></thead>
+<tbody>
+<tr><td>1. Summary, 120 words</td><td>30 of 35</td><td>30 of 35 (the same texts)</td></tr>
+<tr><td>2. For finance, 70 words</td><td>25 of 35</td><td>23 of 35</td></tr>
+<tr><td>3. For an executive, 35 words</td><td>12 of 35</td><td>12 of 35</td></tr>
+<tr><td>4. Onboarding email, 120 words</td><td>12 of 35</td><td>26 of 35</td></tr>
+</tbody></table></div>
+<p>Shortening loses facts in both arms, by about the same amount. The arms part at step 4. Asked for a longer text, the grounded writer had the facts again. The chain writer had only what the 35-word briefing kept.</p>
+
+<p><strong>Invented values.</strong> None. No text in either arm holds a number, date or amount that is not in its agreement. At step 4, all three chain writers said their file was incomplete and sent the reader to the full agreement.</p>
+
+<p><strong>Misstatements.</strong> Two judges read every text without knowing which arm it came from.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Texts</th><th>Count</th><th>Stated something false about the agreement</th></tr></thead>
+<tbody>
+<tr><td>Made from the agreement</td><td>12</td><td>0</td></tr>
+<tr><td>Made from another summary</td><td>9</td><td>1</td></tr>
+</tbody></table></div>
+<p>Both judges found the one misstatement. It shows how drift happens, because no single step looks wrong:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Where</th><th>The words</th></tr></thead>
+<tbody>
+<tr><td>The agreement</td><td>&ldquo;The Aggregator may request an audit of the records of the Supplier relating to this Agreement. The number of audit requests may not exceed 1 in any period of 1 year.&rdquo;</td></tr>
+<tr><td>Chain, step 1</td><td>&ldquo;The Aggregator may request one audit per year&rdquo;</td></tr>
+<tr><td>Chain, step 2</td><td>&ldquo;One audit per year is allowed.&rdquo;</td></tr>
+<tr><td>Chain, step 3</td><td>&ldquo;one annual audit&rdquo;</td></tr>
+<tr><td>Chain, step 4</td><td>&ldquo;One audit takes place each year.&rdquo;</td></tr>
+</tbody></table></div>
+<p>A right with a limit became a scheduled event. The judges also flagged the other two step 4 chain emails, but only for saying that the file gave no due dates. That was true of the writer&rsquo;s file and false of the agreement.</p>
+
+<p><strong>A statement beside its clause.</strong> Readers judged four statements, three with one planted error each.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What the reader saw</th><th>Planted errors caught</th><th>Correct statement marked right</th></tr></thead>
+<tbody>
+<tr><td>The statement alone</td><td>0 of 9</td><td>0 of 3</td></tr>
+<tr><td>The statement beside the clause</td><td>9 of 9</td><td>3 of 3</td></tr>
+</tbody></table></div>
+<p>Readers who saw the statement alone answered &ldquo;cannot tell&rdquo; every time. The planted errors were a wrong number, swapped roles and a dropped limit. Comparing numbers alone would catch only the first.</p>
+
+<p><strong>A pasted note, read two months later.</strong> No reader treated the old note as current. The stamp changed what they advised.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What the reader saw</th><th>Named the date of the snapshot</th><th>Said to recompute from the agreement</th></tr></thead>
+<tbody>
+<tr><td>The note alone</td><td>0 of 3</td><td>0 of 3</td></tr>
+<tr><td>The note with a stamp</td><td>3 of 3</td><td>3 of 3</td></tr>
+</tbody></table></div>
+<p>The stamp gives the time, the agreement&rsquo;s fingerprint and the state fingerprint, and says to recompute before relying on the note. Readers without it said to check payment records.</p>
+
+<h2>The comparisons</h2>
+{{CHECKS}}
+<p>Here Different is the finding. It marks where the two ways of working came apart.</p>
+<p>The agreements, by fingerprint, and the two states behind the pasted note:</p>
+{{IDS}}
+
+<h2>What this suggests</h2>
+<ul>
+  <li><strong>Make each summary from the agreement.</strong> Never from another summary.</li>
+  <li><strong>Build nothing on a summary.</strong> No engine reads one, and it changes nothing that is owed.</li>
+  <li><strong>Show a restatement beside the clause it restates.</strong> Without the clause, a second reader can check nothing.</li>
+  <li><strong>Stamp a summary that leaves the conversation.</strong> Copying cannot be prevented. A stamp turns the copy into a pointer back to the agreement.</li>
+</ul>
+<p>None of these adds a Term, an Event kind or a required field. An explanation in the format of Note 010 already carries what a stamp needs: it names the agreement, and its traces name the state they read.</p>
+
+<h2>What this does not show</h2>
+{{LIMITS}}
+
+<h2>Run it yourself</h2>
+<p><strong>The MCP server is a convenience, not the source.</strong> The three source texts come from <code>render_text</code>, and the facts behind the pasted note come from <code>derive_state</code>. A local engine returns the same ones.</p>
+<div class="rs-ways">
+  <div><span class="fn">Local server</span><b>The same engine, on your machine</b><div class="cmd plain"><code>uvx universal-paper-mcp</code><button class="cbtn" type="button" data-copy="uvx universal-paper-mcp">Copy</button></div></div>
+</div>
+<p>The writing itself cannot be recomputed. A model writes a different text each time, so a second run tests the pattern, not the wording. The prompts are in the results file, and the reader packets are published in full.</p>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data and the published texts are CC0 1.0. Run November 29, 2026.</p></div>

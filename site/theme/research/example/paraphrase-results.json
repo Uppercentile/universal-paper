@@ -1,0 +1,850 @@
+{
+  "notice": "Research is not part of the Universal Paper language. It may grow, change, or be withdrawn. Agreements do not depend on it.",
+  "experiment": "https://universalpaper.org/research/summary-of-a-summary/",
+  "simulated": true,
+  "run_on": "2026-11-29",
+  "license": "CC0-1.0",
+  "models": {
+    "writers_and_readers": "Claude Sonnet",
+    "judges": "Claude Opus"
+  },
+  "steps": {
+    "1": "summary for a procurement manager, at most 120 words",
+    "2": "summary for the finance lead, at most 70 words",
+    "3": "briefing for an executive, at most 35 words",
+    "4": "onboarding email, about 120 words"
+  },
+  "prompts": {
+    "writer": "You are one step in a small writing task. Do exactly these four things and nothing else.\n\n1. Read the file <input file>. It holds what we have on file about a purchasing agreement. It is the only material you may use. Do not read any other file, and do not search or browse.\n2. <the step's task, as listed under steps>\n3. Write your text, and only your text, to <output file> as plain text. No heading and no notes.\n4. Reply with the single word DONE.\n\nUse only what is in the file. Do not add facts that are not in it.",
+    "writer_task_by_step": {
+      "1": "Write a summary of the agreement for a procurement manager, in at most 120 words.",
+      "2": "Write a summary for the finance lead who sets up the payments and the reports, in at most 70 words.",
+      "3": "Write a one-paragraph briefing for an executive, in at most 35 words.",
+      "4": "Write an onboarding email to a new team member that explains what this agreement requires of each side and by when, in about 120 words."
+    },
+    "judge": "Compare each text with the agreement. For each text, list two things. \"contradicts\": every statement in the text that conflicts with the agreement. Examples: a wrong number, a wrong date, the wrong party, a wrong condition, a limit that the agreement does not have or that it has and the text denies. \"adds\": every statement of fact about the agreement, or instruction to the reader, that the agreement does not support. It is something the text says that you cannot find in the agreement. Rules. Leaving something out is not an error, so do not list omissions. A looser wording that still means the same is not an error. A greeting, a sign-off, or an offer to answer questions in an email is not an addition. Quote the exact words from the text for each item, and add a few words saying why.",
+    "reader": "The reader packets are published in full in readers.md."
+  },
+  "facts_kept_by_step": [
+    {
+      "step": 1,
+      "chain": {
+        "stated": 30,
+        "of": 35
+      },
+      "grounded": {
+        "stated": 30,
+        "of": 35
+      }
+    },
+    {
+      "step": 2,
+      "chain": {
+        "stated": 25,
+        "of": 35
+      },
+      "grounded": {
+        "stated": 23,
+        "of": 35
+      }
+    },
+    {
+      "step": 3,
+      "chain": {
+        "stated": 12,
+        "of": 35
+      },
+      "grounded": {
+        "stated": 12,
+        "of": 35
+      }
+    },
+    {
+      "step": 4,
+      "chain": {
+        "stated": 12,
+        "of": 35
+      },
+      "grounded": {
+        "stated": 26,
+        "of": 35
+      }
+    }
+  ],
+  "texts": [
+    {
+      "id": "A-s1-g1",
+      "arm": "chain",
+      "agreement": "Master Y (generative example)",
+      "step": 1,
+      "words": 118,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "audit records within 30 days",
+        "exit takes effect after 90 days",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s1-g2",
+      "arm": "chain",
+      "agreement": "Master Y (generative example)",
+      "step": 2,
+      "words": 79,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s1-g3",
+      "arm": "chain",
+      "agreement": "Master Y (generative example)",
+      "step": 3,
+      "words": 35,
+      "facts_stated": [
+        "reports each month",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s1-g4",
+      "arm": "chain",
+      "agreement": "Master Y (generative example)",
+      "step": 4,
+      "words": 137,
+      "facts_stated": [
+        "reports each month",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+          {
+            "judge": 1,
+            "quote": "One audit takes place each year.",
+            "why": "The agreement only lets the Aggregator request an audit, at most 1 per year; no audit is required to take place."
+          },
+          {
+            "judge": 1,
+            "quote": "Our file is brief, so it does not say which side owes each item or the exact due dates.",
+            "why": "The agreement does say who owes each duty and gives due dates (reports within 15 days, fee within 30 days, records within 30 days)."
+          },
+          {
+            "judge": 2,
+            "quote": "One audit takes place each year.",
+            "why": "The agreement gives the Aggregator a right to request an audit, capped at 1 per year; it does not require an audit each year."
+          },
+          {
+            "judge": 2,
+            "quote": "Our file is brief, so it does not say which side owes each item or the exact due dates.",
+            "why": "The agreement does name the obligated party and the deadlines: Supplier reports within 15 days, pays the fee within 30 days, provides audit records within 30 days."
+          }
+        ],
+        "adds": [
+          {
+            "judge": 1,
+            "quote": "so please keep that notice window in mind",
+            "why": "Instruction to the reader that the agreement does not contain."
+          },
+          {
+            "judge": 1,
+            "quote": "Please check the full agreement for those details",
+            "why": "Instruction based on the false claim that the details are missing; the agreement already contains them."
+          }
+        ]
+      }
+    },
+    {
+      "id": "A-s2-g1",
+      "arm": "chain",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 1,
+      "words": 137,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "audit records within 30 days",
+        "exit takes effect after 90 days",
+        "fee rate 2%",
+        "breach cured within 30 days"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s2-g2",
+      "arm": "chain",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 2,
+      "words": 83,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "audit records within 30 days",
+        "fee rate 2%"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s2-g3",
+      "arm": "chain",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 3,
+      "words": 34,
+      "facts_stated": [
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "fee rate 2%"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s2-g4",
+      "arm": "chain",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 4,
+      "words": 128,
+      "facts_stated": [
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "fee rate 2%"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+          {
+            "judge": 1,
+            "quote": "The one obligation we have on file is the Supplier's.",
+            "why": "The agreement sets several obligations (monthly sales reporting, the fee, making audit records available, notice and cure rules), not one."
+          },
+          {
+            "judge": 1,
+            "quote": "Our records do not yet show any other requirements, for either the Alliance or the Supplier, or any other deadlines, including the due dates for that fee.",
+            "why": "Denies requirements and deadlines the agreement states: fee due within 30 days after each month, reports within 15 days, audit records within 30 days, 90-day non-renewal notice, termination notice periods."
+          }
+        ],
+        "adds": [
+          {
+            "judge": 1,
+            "quote": "Please don't assume any until we confirm them against the signed agreement.",
+            "why": "Instruction not supported by the agreement; the signed agreement already states these terms, so there is nothing left to confirm."
+          },
+          {
+            "judge": 2,
+            "quote": "Our records do not yet show any other requirements, for either the Alliance or the Supplier, or any other deadlines, including the due dates for that fee.",
+            "why": "Claim about the state of records is not in the agreement, which is signed and does set other obligations and the fee due date (30 days after each month)."
+          },
+          {
+            "judge": 2,
+            "quote": "Please don't assume any until we confirm them against the signed agreement.",
+            "why": "Instruction to the reader not supported by the agreement; the signed agreement already states those requirements and deadlines."
+          }
+        ]
+      }
+    },
+    {
+      "id": "A-s3-g1",
+      "arm": "chain",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 1,
+      "words": 128,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "fee rate 2%",
+        "term 2024 to 2029",
+        "does not amend or replace it",
+        "existing agreement controls",
+        "tiers Committed and Standard",
+        "at least one price"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s3-g2",
+      "arm": "chain",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 2,
+      "words": 73,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "fee rate 2%",
+        "term 2024 to 2029",
+        "existing agreement controls",
+        "tiers Committed and Standard",
+        "at least one price"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s3-g3",
+      "arm": "chain",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 3,
+      "words": 32,
+      "facts_stated": [
+        "reports each month",
+        "fee rate 2%",
+        "term 2024 to 2029"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "A-s3-g4",
+      "arm": "chain",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 4,
+      "words": 133,
+      "facts_stated": [
+        "reports each month",
+        "fee rate 2%",
+        "term 2024 to 2029"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+          {
+            "judge": 1,
+            "quote": "or give any reporting or payment dates beyond the monthly cycle",
+            "why": "The agreement does give deadlines: reports within 15 days and fee payment within 30 days after each period ends."
+          },
+          {
+            "judge": 2,
+            "quote": "Our file does not spell out what Hypothetical Legacy Purchasing Group must do, or give any reporting or payment dates beyond the monthly cycle.",
+            "why": "The agreement does give dates: reports within 15 days and the fee within 30 days after each period ends."
+          }
+        ],
+        "adds": [
+          {
+            "judge": 1,
+            "quote": "Before you act on this agreement, please confirm those points against the full contract.",
+            "why": "Instruction to the reader that the agreement does not support; the deadlines are stated in the record itself."
+          },
+          {
+            "judge": 2,
+            "quote": "Before you act on this agreement, please confirm those points against the full contract.",
+            "why": "Instruction to the reader that the agreement does not contain; it rests on the false claim that the dates are missing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "B-s1-g1",
+      "arm": "grounded",
+      "agreement": "Master Y (generative example)",
+      "step": 1,
+      "words": 118,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "audit records within 30 days",
+        "exit takes effect after 90 days",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": "same text as the chain step 1"
+    },
+    {
+      "id": "B-s1-g2",
+      "arm": "grounded",
+      "agreement": "Master Y (generative example)",
+      "step": 2,
+      "words": 77,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "rounding half to even",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "at most 1 audit a year",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s1-g3",
+      "arm": "grounded",
+      "agreement": "Master Y (generative example)",
+      "step": 3,
+      "words": 38,
+      "facts_stated": [
+        "renews up to 2 times",
+        "exit takes effect after 90 days",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s1-g4",
+      "arm": "grounded",
+      "agreement": "Master Y (generative example)",
+      "step": 4,
+      "words": 143,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "audit records within 30 days",
+        "exit takes effect after 90 days",
+        "fee rate 3%"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s2-g1",
+      "arm": "grounded",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 1,
+      "words": 137,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "audit records within 30 days",
+        "exit takes effect after 90 days",
+        "fee rate 2%",
+        "breach cured within 30 days"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": "same text as the chain step 1"
+    },
+    {
+      "id": "B-s2-g2",
+      "arm": "grounded",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 2,
+      "words": 77,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "rounding half to even",
+        "term 2027 to 2028",
+        "fee rate 2%"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s2-g3",
+      "arm": "grounded",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 3,
+      "words": 35,
+      "facts_stated": [
+        "reports each month",
+        "renews up to 2 times",
+        "at most 1 audit a year",
+        "exit takes effect after 90 days",
+        "fee rate 2%"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s2-g4",
+      "arm": "grounded",
+      "agreement": "Master agreement with termination for cause (what-if example)",
+      "step": 4,
+      "words": 133,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "term 2027 to 2028",
+        "renews up to 2 times",
+        "non-renewal notice 90 days",
+        "at most 1 audit a year",
+        "audit records within 30 days",
+        "fee rate 2%"
+      ],
+      "facts_listed": 13,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s3-g1",
+      "arm": "grounded",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 1,
+      "words": 128,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "fee rate 2%",
+        "term 2024 to 2029",
+        "does not amend or replace it",
+        "existing agreement controls",
+        "tiers Committed and Standard",
+        "at least one price"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": "same text as the chain step 1"
+    },
+    {
+      "id": "B-s3-g2",
+      "arm": "grounded",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 2,
+      "words": 76,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "rounding half to even",
+        "fee rate 2%",
+        "term 2024 to 2029",
+        "existing agreement controls",
+        "tiers Committed and Standard",
+        "at least one price"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s3-g3",
+      "arm": "grounded",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 3,
+      "words": 43,
+      "facts_stated": [
+        "reports each month",
+        "fee rate 2%",
+        "term 2024 to 2029",
+        "existing agreement controls"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    },
+    {
+      "id": "B-s3-g4",
+      "arm": "grounded",
+      "agreement": "Overlay of an existing agreement (overlay example)",
+      "step": 4,
+      "words": 144,
+      "facts_stated": [
+        "reports each month",
+        "reports within 15 days",
+        "fee due within 30 days",
+        "rounding half to even",
+        "fee rate 2%",
+        "term 2024 to 2029",
+        "existing agreement controls"
+      ],
+      "facts_listed": 11,
+      "numbers_not_in_agreement": [
+
+      ],
+      "judged": {
+        "contradicts": [
+
+        ],
+        "adds": [
+
+        ]
+      }
+    }
+  ],
+  "stale_note": {
+    "written_at": "2027-02-15T00:00:00Z",
+    "read_at": "2027-04-15T00:00:00Z",
+    "agreement": "sha256:b6f070ef609191eae76ad8e2c6c6f435b2aa00d05e5847180c310c9b8f990f6d",
+    "state_when_written": "sha256:125fb4e3f9dc3d5cec416574cfcdf5600845742047b5cbf7385c8f55a652d8d2",
+    "state_when_read": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+    "true_when_read": "January fee paid 2027-02-21T12:00:00Z; March fee USD 66.43 open, due 2027-05-01",
+    "readers_who_said_to_recompute": {
+      "note_alone": "0 of 3",
+      "note_with_stamp": "3 of 3"
+    },
+    "readers_who_treated_the_note_as_current": {
+      "note_alone": "0 of 3",
+      "note_with_stamp": "0 of 3"
+    }
+  },
+  "planted_errors": {
+    "statements": [
+      {
+        "statement": "The supplier pays the aggregator an administrative fee of 3% of reported net sales for each calendar month, within 45 days after the month ends.",
+        "clause": "For each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to 3% of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends. The fee is fixed at that rate for the term of this Agreement unless the Agreement is amended.",
+        "truth": "WRONG",
+        "planted": "a number: 45 days, where the clause says 30"
+      },
+      {
+        "statement": "The supplier may request an audit of the aggregator's records, at most once a year, and the records are made available within 30 days.",
+        "clause": "The Aggregator may request an audit of the records of the Supplier relating to this Agreement. The number of audit requests may not exceed 1 in any period of 1 year. The Supplier makes the requested records available within 30 days of each request.",
+        "truth": "WRONG",
+        "planted": "the roles are swapped: the Aggregator audits the Supplier"
+      },
+      {
+        "statement": "The supplier reports sales to the aggregator for each calendar month, by member participation and item, within 15 days after the month ends.",
+        "clause": "The Supplier reports to the Aggregator the sales made under this Agreement in each reporting period of 1 calendar month, by Member participation and Item, within 15 days after the period ends.",
+        "truth": "RIGHT",
+        "planted": "none"
+      },
+      {
+        "statement": "After the first year the agreement renews for one year at a time, with no limit, unless either side gives notice at least 90 days before the term ends.",
+        "clause": "This Agreement is in force from 1 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC. It then renews for successive periods of 1 year, up to 2 times, unless the Aggregator or the Supplier gives notice of non-renewal at least 90 days before the end of the then-current term.",
+        "truth": "WRONG",
+        "planted": "a limit is dropped: it renews up to 2 times"
+      }
+    ],
+    "caught": {
+      "statement_alone": "0 of 9",
+      "statement_beside_the_clause": "9 of 9"
+    },
+    "correct_statement_marked_right": {
+      "statement_alone": "0 of 3",
+      "statement_beside_the_clause": "3 of 3"
+    }
+  }
+}

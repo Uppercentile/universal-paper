@@ -17,12 +17,13 @@ In brief:
 - **The limit.** An agreement says what was allowed and what was required. It does not say why the agent picked one allowed action over another. An explanation has to say so.
 - **The cost.** Nothing is added to the language.
 - **The status.** An idea with three simulated examples. No agent wrote them, and none of it is built into a product.
-- **The parts.** One experiment, one set of files to reuse, and five open questions, each on its own page.
+- **The parts.** Two experiments, one set of files to reuse, and five questions, each on its own page. One of the questions is answered.
 
 Parts of this note:
 
 - Experiment 011, Three answers, every citation checked: https://universalpaper.org/research/three-answers-cited.md
 - Reusable 012, Three explanations and two traces: https://universalpaper.org/research/explanation-test-vectors.md
+- Experiment 019, A summary of a summary: https://universalpaper.org/research/summary-of-a-summary.md
 - Questions 013 to 017, listed in section 11
 
 Kind: Note. Topics: Mandates and agents, Pricing and tiers, Fees and reporting. Built on: `render_text`, `simulate_price_conformity`, `A9`, `derive_state`, `simulate_amendment`, `validate_bundle`, `UP:Admin-Fee`, `UP:Tiers`.
@@ -116,7 +117,7 @@ The worry behind all of this is drift: two things that should say the same, and 
 2. **The person and the agent.** Each believes the agreement says something different. Here both can name the agreement and its state by fingerprint, and compare.
 3. **The explanation and the action.** The agent says one thing and did another. Here an explanation names the event it is about, and its traces name the state they read.
 
-The third is the hardest, and this note does not close it. Questions 014 and 015 say what is missing.
+The third is the hardest, and this note does not close it. Question 014, on paraphrase, has since been answered by Experiment 019. Question 015 says what is still missing.
 
 ## 8. What it adds to the language
 
@@ -150,7 +151,7 @@ None of that is built. If it is built, it belongs in an app or a layer above the
 
 ## 11. What we are not sure about
 
-Five questions are open. Each has its own page, with what is known so far and what would settle it.
+Four questions are open and one is answered. Each has its own page, with what is known so far and what would settle it.
 
 {{QUESTIONS_MD}}
 
