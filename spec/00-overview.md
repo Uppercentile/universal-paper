@@ -103,6 +103,6 @@ Every Term rendering reads the same whichever party reads it. Renderings name ro
 
 ## 9. Versioning and governance [PROVISIONAL]
 
-Each spec version is immutable once published. An Agreement declares exactly one spec version ([A1](03-axioms.md)). Changes are proposed through a public RFC-style process and recorded in a public changelog ([08-neutrality-charter](08-neutrality-charter.md)). The brief names Uppercentile as steward (not owner). The name the spec is published under is an open question (see DESIGN_NOTES).
+Each spec version is immutable once published. An Agreement declares exactly one spec version ([A1](03-axioms.md)). Changes are proposed in public and recorded in a public changelog ([08-neutrality-charter](08-neutrality-charter.md)). Today a change starts as a GitHub issue using the specification template; a wording fix can go straight to a pull request that follows the contributing guide. Numbered RFCs are planned, but that process is provisional and no RFC has been opened. Uppercentile publishes the specification as steward (not owner), under the name Universal Paper.
 
 Version strings take the form `UP/<major>.<minor>[-draft]`. A Term definition's hash changes whenever its text changes, so an Agreement that pins a hash is unaffected by later edits to the library.

@@ -26,12 +26,12 @@ The steward maintains the specification on behalf of everyone who uses it. The s
 ## 4. Changes go through a public, versioned process
 
 - Every published version of the spec is immutable and identified by its version string. Agreements pin one version ([A1](03-axioms.md)), so a later change never alters an existing agreement's meaning.
-- Changes are proposed as public, numbered requests for comment (RFCs), open to anyone. Each RFC states the problem, the change, its effect on existing agreements, and the proposer's affiliations.
-- Each RFC has a public comment period before a decision. Decisions and their reasons are recorded.
+- Changes are proposed in public. Today a change starts as a GitHub issue using the specification template; a wording fix can go straight to a pull request that follows the contributing guide ([CONTRIBUTING.md](../CONTRIBUTING.md)).
+- The charter plans public, numbered requests for comment (RFCs), open to anyone. Each RFC would state the problem, the change, its effect on existing agreements, and the proposer's affiliations, and would have a public comment period before a decision. Decisions and their reasons are recorded. That process is provisional and no RFC has been opened.
 - A public changelog lists every change in every version.
 - Term definitions record their drafters, reviewers by segment, and version history ([01-domain §6.1](01-domain.md#61-term-definition)). A Term should be reviewed by counsel from more than one segment (aggregator, supplier, member) before it is marked stable.
 
-**[PROVISIONAL]** This process is the default assumption in the brief (open question 3). Comment periods, decision rules, and who decides are not yet defined.
+**[PROVISIONAL]** The RFC process is a provisional assumption ([Design notes](../DESIGN_NOTES.md#6-open-questions-for-the-steward), open question 3). Comment periods, decision rules, and who decides are not yet defined.
 
 ## 5. A path to a neutral body
 

@@ -21,7 +21,7 @@ Use GitHub's private vulnerability reporting for this repository (**Security →
 
 Please include the smallest Bundle or input that shows the problem, which engine (Python, JavaScript, or both), and what you expected. Use hypothetical data only. Never send real agreements, real prices, or private keys.
 
-We aim to acknowledge a report within 5 working days and to agree a disclosure date with you. We will credit you in the advisory and in `CHANGELOG.md` unless you prefer otherwise.
+We read every report and reply on a best-effort basis, with no guaranteed response time, and we agree a disclosure date with you. We will credit you in the advisory and in `CHANGELOG.md` unless you prefer otherwise.
 
 ## Supported versions
 

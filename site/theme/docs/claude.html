@@ -130,7 +130,7 @@
     <figcaption><span class="who">What came back</span><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Accepted as a proposal</span></figcaption>
     <div class="paper">
       <p class="pt">4. Administrative fee</p>
-      <p>For each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to <mark>3%</mark> of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends.</p>
+      <p>For each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to <mark>3%</mark> of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends. The fee is fixed at that rate for the term of this Agreement unless the Agreement is amended.</p>
       <p class="pt">6. Termination for convenience</p>
       <p>The Aggregator or the Supplier may terminate this Agreement without cause by notice. Termination takes effect <mark>60 days</mark> after the notice is given.</p>
     </div>
@@ -347,7 +347,7 @@
   <thead><tr><th>Question</th><th>Answer</th></tr></thead>
   <tbody>
     <tr><td>What does the server receive?</td><td>Only what Claude puts in a tool call: the bundle or values for that question.</td></tr>
-    <tr><td>What does it keep?</td><td>Nothing you send. No sessions, storage or access logs. It counts calls per tool name and nothing else.</td></tr>
+    <tr><td>What does it keep?</td><td>Nothing you send. No sessions, storage or access logs. It counts calls per tool name and writes one log line per call with the tool name, the outcome and the duration.</td></tr>
     <tr><td>Does it need my account?</td><td>No. There is no sign-in and no key.</td></tr>
     <tr><td>Can I keep everything on my machine?</td><td>Yes. Run <code>uvx universal-paper-mcp</code> and connect to that instead.</td></tr>
   </tbody>

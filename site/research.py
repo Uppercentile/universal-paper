@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "theme" / "research"
 EX = SRC / "example"
 NOTICE = "Research is not part of the Universal Paper language. It may grow, change, or be withdrawn. Agreements do not depend on it."
-ISO = max(e["date"] for e in L.ENTRIES)
+ISO = max(max(e["date"], e.get("updated") or e["date"]) for e in L.ENTRIES)
 FULL_AT = 6  # the search and filters appear once there are this many entries
 BUNDLE_URL = "/examples/generative/bundle.json"
 LICENSES = {"CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/", "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/"}
@@ -441,6 +441,8 @@ class Research:
             r["related"] = e["related"]
         if e.get("answered_by"):
             r["answered_by"] = e["answered_by"]
+        if e.get("outcome"):
+            r["outcome"] = e["outcome"]
         if e.get("simulated"):
             r["simulated"] = True
         r["license"] = e.get("license") or "CC-BY-4.0"
@@ -833,7 +835,7 @@ class Research:
             items.append(f'  <entry><title>{esc(e["title"])}</title><id>{b}{path_of(e)}</id><link href="{b}{path_of(e)}"/>'
                          f'<link rel="alternate" type="application/json" href="{b}{path_of(e)}entry.json"/>'
                          f'<published>{e["date"]}T00:00:00Z</published><updated>{e.get("updated") or e["date"]}T00:00:00Z</updated><summary>{esc(bare(e["summary"]))}</summary>{cats}</entry>')
-        newest = max(e["date"] for e in self.real)
+        newest = max(max(e["date"], e.get("updated") or e["date"]) for e in self.real)
         nl = "\n"
         return f"""<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">

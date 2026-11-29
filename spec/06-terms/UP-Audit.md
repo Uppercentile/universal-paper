@@ -75,4 +75,6 @@ No parameter has a default value (A6).
 
 ## Provenance
 
-Drafted by: Universal Paper v0 working draft (publisher name pending open question 2). Reviewed by: none yet. Initial draft. Not yet reviewed by counsel from any segment.
+Drafted by: Universal Paper v0 working draft, published by Uppercentile as steward. Reviewed by: none yet. Initial draft. Not yet reviewed by counsel from any segment.
+
+The `drafted_by` field in the definition still reads "publisher name pending open question 2". That question is resolved: Uppercentile is the publisher and steward ([Design notes](../../DESIGN_NOTES.md#6-open-questions-for-the-steward)). The field is part of the hashed definition, so it changes only in a new version of this Term.

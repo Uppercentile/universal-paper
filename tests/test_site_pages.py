@@ -741,9 +741,13 @@ def test_research_answered_question_links_its_answer(dist):
     md = (dist / "research/positions-and-chain-ids.md").read_text(encoding="utf-8")
     assert "Answered by: Experiment 018, The same answer by ChainId and by position (https://universalpaper.org/research/same-answer-by-chain-id.md)" in md
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
-    assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-28" and rec["published"] == "2026-11-27"
+    assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
+    idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-11-29"
+    assert "<updated>2026-11-29T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
-    assert ">5 open questions</a>" in note and "Updated November 28, 2026" in note
+    assert ">5 open questions</a>" in note and "Updated November 29, 2026" in note
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
     assert 'id="rs-data"' not in exp and "research.js" not in exp.replace("research-read.js", "")  # no explorer on this experiment
     assert "{{" not in exp and exp.count('<p class="fp">') == 4
@@ -768,3 +772,41 @@ def test_research_chain_id_experiment_holds_on_the_reference_engine():
              (mcp_server.render_text, "chain", 0, x, {}), (mcp_server.render_text, "chain", 2, px, {})]
     for fn, param, pos, cid, args in pairs:
         assert fn(bundle=b, **args, **{param: pos}) == fn(bundle=b, **args, **{param: cid}), fn.__name__
+
+
+def test_research_verdicts_follow_the_published_trim_rule():
+    """Reusable 003 says how a trace's verdict is cut from the engine's answer. Applying that rule to the reference
+    engine's answers gives the published verdicts exactly, so a reader can rebuild each trace and its fingerprint."""
+    rule = dict(next(e for e in research_library.ENTRIES if e["n"] == 3)["use"])["Trim the answer"]
+    for word in ("`eligible`", "`status` and `tier`", "without its `chain` key", "`failed_checks` as `failed`", "`rule` and `label`"):
+        assert word in rule, word
+
+    def trim(call, ans, reads):
+        if call == "simulate_eligibility":
+            return {"eligible": ans["eligible"], "participations": [
+                {"chain": p["chain_id"], "parent": p["parent"]["chain_id"], "status": p["status"], "tier": p["tier"]} for p in ans["participations"]]}
+        if call == "derive_state":
+            return {"obligations": [{k: v for k, v in o.items() if k != "chain"} for c in ans["chains"] for o in c.get("obligations", [])
+                                    if o["chain"] == reads["chain"] and o["clause"] == reads["obligations"]["clause"]]}
+        return {"accepted": ans["accepted"], "change": ans["change"], "failed": [{"rule": c["rule"], "label": c["label"]} for c in ans["failed_checks"]]}
+
+    b = json.loads((ROOT / "examples/generative/bundle.json").read_text(encoding="utf-8"))
+    questions = {q["id"]: q for q in json.loads((EXAMPLE / "manifest.json").read_text(encoding="utf-8"))["questions"]}
+    for name in ("trace-eligibility.json", "trace-fee.json", "trace-amendment.json"):
+        t = json.loads((EXAMPLE / name).read_text(encoding="utf-8"))
+        ans = getattr(mcp_server, t["call"])(bundle=b, **t["inputs"])
+        assert trim(t["call"], ans, questions[t["question"]].get("reads")) == t["verdict"], name
+        assert content_hash(t) == EXAMPLE_FINGERPRINTS[name]
+
+
+def test_research_says_how_answers_name_a_chain():
+    """Question 009 and Experiment 018 say which answers carry a ChainId; that matches the reference engine."""
+    b = json.loads((ROOT / "examples/generative/bundle.json").read_text(encoding="utf-8"))
+    t = "2027-03-01T00:00:00Z"
+    elig = mcp_server.simulate_eligibility(bundle=b, member="ed25519:cbc69eb9202b2b08ea7e717c774f5fb866d9d186bda8dd16fe05ae348d7e48b1", parent=0, at=t)
+    assert all("chain_id" in p for p in elig["participations"])
+    term = mcp_server.simulate_termination(bundle=b, chain=0, by="supplier", at=t)
+    assert "chain" in json.dumps(term) and "chain_id" not in json.dumps(term)
+    by = {e["n"]: e for e in research_library.ENTRIES}
+    assert "the engine calls that took a chain's position also take its ChainId" in by[9]["summary"]
+    assert by[9]["known"][3].startswith("Answers are mixed.") and by[18]["limits"][2].startswith("The answers do not all name a chain the same way.")

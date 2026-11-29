@@ -10,7 +10,7 @@ The official Universal Paper MCP server ships three ways from this repository:
 
 ## What the hosted endpoint does and doesn't do
 
-- Read-only tools only, the same nine as the local server. No keys, no signing, no writes.
+- Read-only tools only, the same 13 as the local server. No keys, no signing, no writes.
 - Stateless Streamable HTTP with JSON responses. No sessions, no database, no volume.
 - Never reads file paths. Never makes outbound calls (the example bundles are baked into the image).
 - No access logs: uvicorn's access log is off, so client addresses and request lines are never written.

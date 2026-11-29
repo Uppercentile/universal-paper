@@ -463,9 +463,10 @@ def build_license(site):
 
 # ----------------------------------------------------------------------------- trust pages (site/theme/trust/)
 TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
-PRIVACY_DATE, PRIVACY_ISO = "28 November 2026", "2026-11-28"  # footer badge removed: no third-party requests
+PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
 LEGAL_DATE, LEGAL_ISO = "28 November 2026", "2026-11-28"
-TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO}
+UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
+TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
     ("/privacy/", "Privacy policy", "Privacy policy | Universal Paper",
      "Universal Paper collects almost nothing: no accounts, cookies or analytics, and the hosted MCP server stores nothing you send. Full details here.",
@@ -485,12 +486,12 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
     ("/security/", "Security", "Security | Universal Paper",
      "How to report a vulnerability in Universal Paper privately, what counts as a security bug, and how the hosted services limit risk.",
      "Universal Paper exists so that anyone can check an agreement without trusting anyone else. A flaw that breaks that is a security bug "
-     "in the strongest sense, and we want to hear about it privately.", f"Updated {TRUST_DATE} · UP/0.1-draft", "0.4", "monthly",
+     "in the strongest sense, and we want to hear about it privately.", f"Updated {UPDATED_DATE} · UP/0.1-draft", "0.4", "monthly",
      "Report a vulnerability privately"),
     ("/support/", "Support and contact", "Support and contact | Universal Paper",
      "Get help with Universal Paper: ask a question, report a bug, fix an MCP server connection, or contact Uppercentile, the steward.",
      "Using Universal Paper never requires contacting anyone. When you do want help, these are the places to ask, and what to expect from each.",
-     f"Updated {TRUST_DATE}", "0.5", "monthly", "Get help and troubleshoot the MCP server"),
+     f"Updated {UPDATED_DATE}", "0.5", "monthly", "Get help and troubleshoot the MCP server"),
     ("/accessibility/", "Accessibility", "Accessibility | Universal Paper",
      "How universalpaper.org supports keyboard, screen reader and reduced-motion use, where it falls short today, and how to report a barrier.",
      "An open language should be open to everyone who wants to read it. This page says what the site does to be usable, where it falls "
@@ -808,6 +809,23 @@ def render_md(site, src_file, text, lmap):
     return h, md.toc_tokens
 
 
+def md_copy(site, src_file, text, lmap):
+    """The raw Markdown copy served beside a rendered page (/spec/axioms.md and so on). Relative links in the
+    repository sources name repository files (03-axioms.md); rewrite them to the site's Markdown copies, or to
+    the repository on GitHub, so every link in a served .md file resolves. Fenced code is left untouched."""
+    def fix(m):
+        href = m.group(2)
+        new = resolve(src_file, href, lmap, site)
+        if not new or new == href:
+            return m.group(0)
+        path, _, frag = new.partition("#")
+        if path.startswith("/") and path.endswith("/") and (path.startswith("/spec/") or path.startswith("/integrations/")) and path not in ("/spec/", "/integrations/"):
+            new = path.rstrip("/") + ".md" + ("#" + frag if frag else "")
+        return m.group(1) + new + m.group(3)
+    parts = re.split(r"(^```.*?^```[ \t]*$)", text, flags=re.S | re.M)
+    return "".join(x if i % 2 else re.sub(r"(\]\()([^)\s]+)(\))", fix, x) for i, x in enumerate(parts))
+
+
 def spec_side(current):
     items = []
     for f, slug, t, _ in SPEC_FILES:
@@ -886,7 +904,7 @@ def build_spec(site):
         text = (site.repo / f).read_text(encoding="utf-8")
         h, _ = render_md(site, f, text, lmap)
         raw = path.rstrip("/") + ".md"
-        site.write(raw, text)
+        site.write(raw, md_copy(site, f, text, lmap))
         lede, body, toc = L.article(h)
         extra, scripts = "", ""
         if slug == "terms":  # the library index: a filterable card grid above the README
@@ -916,7 +934,7 @@ def build_spec(site):
                    f"{tid}: a value-neutral Universal Paper Term with typed parameters, clauses and readable text. Free under CC BY 4.0.", limit=DESC_MAX)
         text = p.read_text(encoding="utf-8")
         raw = path.rstrip("/") + ".md"
-        site.write(raw, text)
+        site.write(raw, md_copy(site, src_file, text, lmap))
         h, _ = render_md(site, src_file, text, lmap)
         h = re.sub(r"^\s*<h1[^>]*>.*?</h1>\s*", "", h, count=1, flags=re.S)
         h = re.sub(r"^\s*<p><strong>Family:</strong>.*?</p>\s*", "", h, count=1, flags=re.S)
@@ -1290,6 +1308,7 @@ def card_text(desc):
 
 def build_integrations(site):
     lmap = spec_link_map(site)
+    lmap.update({f: f"/integrations/{slug}/" for f, slug, *_ in INTEGRATIONS})
     # the LCP worked examples: copied byte for byte, because atrHash pins their exact bytes
     src = site.repo / "examples/integrations/lcp"
     for p in sorted(src.glob("*/*.json")):
@@ -1331,7 +1350,7 @@ def build_integrations(site):
         text = (site.repo / f).read_text(encoding="utf-8")
         h, _ = render_md(site, f, text, lmap)
         raw = path.rstrip("/") + ".md"
-        site.write(raw, text)
+        site.write(raw, md_copy(site, f, text, lmap))
         h = re.sub(r"^\s*<h1[^>]*>.*?</h1>\s*", "", h, count=1, flags=re.S)
         _lede, body, toc = L.article("<p></p>" + h)  # keep the opening notice in the article; the hero carries the summary
         paths = [p for p, _ in seq]
@@ -1739,7 +1758,7 @@ The official Universal Paper MCP server gives an agent the reference interpreter
 - In Claude: listed in Claude's connector directory ({MCP["claudeDirectory"]}); search for "Universal Paper" in Claude. Guide: {site.url('/docs/claude/')}
 - In ChatGPT: listed as a plugin ({MCP["chatgptDirectory"]}); add it, then type @Universal Paper in a chat. Guide: {site.url('/docs/chatgpt/')}
 - MCP Registry name: {MCP["registry"]}
-- The hosted server is stateless: no sessions, storage, access logs or telemetry, and it never reads file paths (pass bundles as JSON). It only counts calls per tool name, shown at {MCP["stats"]}.
+- The hosted server is stateless: no sessions, storage, access logs or telemetry, and it never reads file paths (pass bundles as JSON). It only counts calls per tool name, shown at {MCP["stats"]}, and writes one log line per call with the tool name, the outcome and the duration (no arguments, addresses or identities).
 
 ## Community, registry and agents
 

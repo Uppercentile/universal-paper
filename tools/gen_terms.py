@@ -252,8 +252,15 @@ def md(t, d):
         lines += [f'| `{k}` | `{json.dumps(v["data"])}` | {v["doc"]} |' for k, v in d["claims"].items()]
     else:
         lines.append("None.")
+    drafted = d["provenance"]["drafted_by"]
+    pending = " (publisher name pending open question 2)"
     lines += ["", "## Human rendering", "", "```text", d["render"], "```", "", "## Provenance", "",
-              f'Drafted by: {d["provenance"]["drafted_by"]}. Reviewed by: none yet. {d["provenance"]["change_note"]}', ""]
+              f'Drafted by: {drafted.replace(pending, "")}, published by Uppercentile as steward. Reviewed by: none yet. {d["provenance"]["change_note"]}', ""]
+    if pending in drafted:
+        # The JSON field is part of the hashed definition, so it keeps its drafting-time wording until a new version.
+        lines += ['The `drafted_by` field in the definition still reads "publisher name pending open question 2". That question is resolved: '
+                  'Uppercentile is the publisher and steward ([Design notes](../../DESIGN_NOTES.md#6-open-questions-for-the-steward)). '
+                  'The field is part of the hashed definition, so it changes only in a new version of this Term.', ""]
     return fn, "\n".join(lines)
 
 def main():
