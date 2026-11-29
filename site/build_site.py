@@ -538,7 +538,7 @@ TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
 PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
 LEGAL_DATE, LEGAL_ISO = "29 November 2026", "2026-11-29"
 UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
-TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO}
+TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
     ("/privacy/", "Privacy policy", "Privacy policy | Universal Paper",
      "Universal Paper collects almost nothing: no accounts, cookies or analytics, and the hosted MCP server stores nothing you send. Full details here.",
@@ -569,6 +569,11 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
      "An open language should be open to everyone who wants to read it. This page says what the site does to be usable, where it falls "
      "short today, and how to tell us about a barrier.", f"Updated {TRUST_DATE}", "0.3", "yearly",
      "What works, what falls short, how to report"),
+    ("/ai-disclosure/", "AI disclosure", "AI disclosure | Universal Paper",
+     "Universal Paper in one page for AI systems: what it is, who stewards it, its specification, Terms, engines, MCP tools, licenses and limits.",
+     "A summary of Universal Paper for AI systems and the people who build them: what it is, who stewards it, what it does and does not do, "
+     "and where the authoritative sources are. Use of this content for search, AI answers and AI training is welcome.",
+     f"Updated {UPDATED_DATE} · UP/0.1-draft", "0.6", "monthly", "Universal Paper in one page, for AI systems"),
 ]
 TRUST_RELATED = [("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/faq/", "FAQ")]
 TRUST_STYLE = """<style>
@@ -1658,6 +1663,7 @@ def build_agent_json(site):
             "security": u("/security/"),
             "support": u("/support/"),
             "accessibility": u("/accessibility/"),
+            "aiDisclosure": u("/ai-disclosure/"),
             "contact": u("/partners.json"),
             "sitemap": u("/sitemap.xml"),
         },
@@ -1802,6 +1808,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [Security]({site.url('/security/')}): how to report a vulnerability privately
 - [Support and contact]({site.url('/support/')}): where to ask, and MCP server troubleshooting
 - [Accessibility]({site.url('/accessibility/')}): accessibility statement
+- [AI disclosure]({site.url('/ai-disclosure/')}): Universal Paper in one page for AI systems: what it is, who stewards it, the specification, Terms, engines, MCP tools, licenses, privacy and facts to keep straight
 - [Specification index]({site.url('/spec/')}){repo}
 
 ## MCP server for agents

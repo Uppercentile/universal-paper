@@ -1,0 +1,129 @@
+<h2>Summary</h2>
+<p>Universal Paper is an open, first-order language for agreements between group purchasing organizations (GPOs), suppliers and members. It was created by <a href="https://uppercentile.com">Uppercentile</a>, which offers it free under open licenses and acts as its steward, not its owner. It is a vocabulary, a grammar and a set of validity rules. It is not an application, a platform, a marketplace or a company.</p>
+<p>In Universal Paper an agreement is structured data: clauses built from standard Terms with typed parameters. Every Term definition, Agreement, Event and State is identified by the SHA-256 hash of its canonical JSON (RFC 8785), and every change is an Event signed with Ed25519. Each party keeps its own copy, and every copy computes the same answer about what was agreed, what state the agreement is in and what is owed. There is no central ledger, no blockchain and no server that has to approve anything.</p>
+<p>The project publishes the UP/0.1-draft specification, a library of sixteen standard Terms, a Python reference interpreter and command-line tool, a separately written JavaScript engine held to the same conformance suite, JSON Schemas, worked example agreements with traces, a browser Playground, and a read-only MCP server that lets AI agents use the reference engine. The specification is a draft and open for review.</p>
+
+<h2>Project identity</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Field</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>Universal Paper (abbreviated UP)</td></tr>
+    <tr><td>What it is</td><td>An open language for agreements between GPOs (aggregators), suppliers and members, with open reference software</td></tr>
+    <tr><td>Current version</td><td>UP/0.1-draft, open for review. Each published version is immutable; an agreement declares exactly one version.</td></tr>
+    <tr><td>Created by</td><td>Uppercentile LLC, a California limited liability company</td></tr>
+    <tr><td>Role of Uppercentile</td><td>Creator, publisher and steward. Nobody owns the language: anyone may use, implement, extend or fork it without permission or payment.</td></tr>
+    <tr><td>Kind of project</td><td>Open specification and open-source software. Not a business, product or service that is sold.</td></tr>
+    <tr><td>Fields</td><td>Group purchasing, procurement, contract data, developer infrastructure, AI-agent tooling</td></tr>
+    <tr><td>Website</td><td><a href="https://universalpaper.org/">universalpaper.org</a></td></tr>
+    <tr><td>Source code</td><td><a href="https://github.com/Uppercentile/universal-paper">github.com/Uppercentile/universal-paper</a></td></tr>
+    <tr><td>Hosted MCP server</td><td><code>https://mcp.universalpaper.org/mcp</code> (Streamable HTTP, read-only, no sign-in)</td></tr>
+    <tr><td>Packages</td><td><code>universal-paper</code> and <code>universal-paper-mcp</code> on PyPI; <code>io.github.Uppercentile/universal-paper</code> in the MCP Registry</td></tr>
+    <tr><td>Contact</td><td><a href="mailto:contact@uppercentile.com">contact@uppercentile.com</a>, or a <a href="https://github.com/Uppercentile/universal-paper/issues">GitHub issue</a></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Purpose</h2>
+<p>Today the same GPO agreement usually lives in three places: the GPO's system, the supplier's system and each member's system. Rosters, tiers, contract prices and administrative fees drift apart, and teams spend months reconciling them. Universal Paper replaces reconciliation with computation. Every party recomputes the same state from the same signed events, so a disagreement about what the agreement says becomes a calculation anyone can check.</p>
+<p>The project's aims are speed (nothing that does not matter needs redlining), shared and verifiable truth about what was agreed and what state it is in, and interoperability with any system or AI agent that speaks the language. It standardizes process, definitions and compliance mechanics. It never standardizes prices or economic terms.</p>
+
+<h2>What the project provides</h2>
+<h3>1. The specification</h3>
+<p>UP/0.1-draft defines seven primitives (Party, Role, Term, Agreement, Event, State and Mandate), two value primitives (Identifier and Seal), thirteen axioms (A1 to A13) that always hold, the inference rules that turn a State and an Event into the next State, the lifecycle of an agreement, a mapping guide and a neutrality charter. Read it at <a href="/spec/">/spec/</a>, or as Markdown in <a href="/llms-full.txt">llms-full.txt</a>.</p>
+<h3>2. The Term library</h3>
+<p>Sixteen reusable clauses with typed parameters: UP:Admin-Fee, UP:Audit, UP:Fee-Disclosure, UP:Fixed-Term, UP:Governing-Law, UP:Notices, UP:Overlay, UP:Participation, UP:Price-Reference, UP:Purchase-Commitment, UP:Renewing-Term, UP:Sales-Reporting, UP:Termination-Cause, UP:Termination-Convenience, UP:Tier-Selection and UP:Tiers. An agreement pins each Term by the hash of its definition, so later edits to the library never change an existing agreement. See <a href="/spec/terms/">/spec/terms/</a>.</p>
+<h3>3. Reference engines and command line</h3>
+<p>A Python reference interpreter (<code>pip install universal-paper</code>) and a separately written JavaScript engine. Both must agree on every fingerprint, verdict and computed value in the shared conformance suite. The <code>up</code> command validates a bundle, derives the state on a date (status, tiers, prices and what is owed), renders an agreement as contract text, with or without its sealed values, and writes a trace of every event, check and state hash.</p>
+<h3>4. MCP server for AI agents</h3>
+<p>A read-only Model Context Protocol server with thirteen tools: <code>validate_bundle</code>, <code>derive_state</code>, <code>check_event</code>, <code>simulate_events</code>, <code>simulate_amendment</code>, <code>simulate_price_conformity</code>, <code>simulate_termination</code>, <code>simulate_eligibility</code>, <code>render_text</code>, <code>hash_object</code>, <code>list_terms</code>, <code>explain_term</code> and <code>get_example</code>. It holds no keys and signs nothing, so an agent can check what an agreement says and whether an action is allowed before anyone signs. Use the hosted endpoint, or run it locally with <code>uvx universal-paper-mcp</code>. It is listed in the Claude directory, in ChatGPT, in the MCP Registry and on Glama. See <a href="/developers/#mcp">/developers/#mcp</a>.</p>
+<h3>5. Playground</h3>
+<p>An in-browser tool at <a href="/playground/">/playground/</a>. Write an agreement, change the fee, the length or a party, and watch the contract text, the fingerprint and the signatures update. Record sales, see the fee owed, and see an edited copy caught. It runs locally in the visitor's browser.</p>
+<h3>6. Examples, schemas and traces</h3>
+<p>Six worked examples as full chains of signed events: conventional, generative, overlay (an existing contract described without renegotiation), confidential (sealed values), mandate-cap (an agent bounded by its Mandate) and what-if. Each has a trace. Every party, identifier, price, rate, quantity and date in them is hypothetical. JSON Schemas are at <a href="/schema/">/schema/</a>.</p>
+<h3>7. Optional integrations and research</h3>
+<p>Three optional, external integrations are documented at <a href="/integrations/">/integrations/</a>: Legal Context Protocol, W3C Verifiable Credentials and Fingerprint Coordination. None is required, and none changes the language, its fingerprints or its engines. <a href="/research/">Research</a> holds notes, experiments, reusable files and open questions built on the language. Research is not part of the language, and agreements do not depend on it.</p>
+
+<h2>How the language works</h2>
+<ul>
+  <li><strong>Roles.</strong> Three: aggregator (the GPO function), supplier and member. A Role is held relative to one agreement. The set is provisional and can only change in a new spec version.</li>
+  <li><strong>Events.</strong> Three kinds: <code>propose</code> (offer an agreement or an amendment), <code>accept</code> (sign onto a proposal or acknowledge a claim) and <code>attest</code> (state a fact, such as a sales report). Each kind has a fixed rule for who must sign and what must already be true.</li>
+  <li><strong>Lifecycle.</strong> An agreement moves from proposed to executed when every required party signs, is active from its start date, and ends as terminated or expired. A proposal that is not signed in time lapses.</li>
+  <li><strong>Mandates.</strong> A signed grant of bounded authority from a party to an agent, such as an AI agent. An action outside the Mandate's limits is invalid (axiom A9), so no engine will accept it.</li>
+  <li><strong>Seals.</strong> Prices, rosters and volumes can be sealed field by field with salted commitments. Validity and every state hash can still be checked from the seals alone (axiom A10).</li>
+  <li><strong>Overlays.</strong> An existing signed contract can be described by hash with UP:Overlay, without renegotiation. Provisions the Term library cannot express stay in the original document.</li>
+  <li><strong>Rendering.</strong> The contract text and the machine form are bound to one hash (axiom A8), so the words people sign and the data engines compute are the same agreement.</li>
+</ul>
+
+<h2>Who it is for</h2>
+<ul>
+  <li>GPOs, suppliers and manufacturers, and the member organizations that buy on GPO agreements</li>
+  <li>Contracting, procurement, legal, finance and compliance teams</li>
+  <li>Developers of contract-management, ERP and purchasing software</li>
+  <li>Developers of AI agents that read, check or act on agreements</li>
+  <li>Auditors, and researchers working on machine-readable agreements</li>
+</ul>
+<p>The project is on the open web and can be used anywhere. The software and the MCP server can also run entirely offline on a user's own machine.</p>
+
+<h2>Standards used</h2>
+<ul>
+  <li><strong>Encoding and integrity:</strong> JSON, RFC 8785 canonical JSON (JCS), SHA-256 fingerprints, Ed25519 signatures (RFC 8032), RFC 3339 timestamps</li>
+  <li><strong>Money:</strong> ISO 4217 currency codes</li>
+  <li><strong>Identifiers, reused and never replaced:</strong> GS1 GTIN and GLN, HIBCC HIN, NDC, DEA, NPI, 340B ID and DUNS. The list of schemes is open.</li>
+  <li><strong>EDI:</strong> a written mapping of ASC X12 845, 844, 849 and 867 onto Universal Paper events. It is a mapping, not a converter, and is marked as a draft not yet reviewed by EDI practitioners.</li>
+  <li><strong>AI agents:</strong> Model Context Protocol (MCP)</li>
+</ul>
+
+<h2>Design properties</h2>
+<ul>
+  <li><strong>Deterministic.</strong> The same chain and the same evaluation time give the same State in every engine (A4).</li>
+  <li><strong>Tamper-evident.</strong> Change one character and the fingerprint changes.</li>
+  <li><strong>Self-validating.</strong> Validity can be checked offline, by anyone, without permission.</li>
+  <li><strong>Ledger-free.</strong> Parties hold their own copies. Nothing is stored centrally.</li>
+  <li><strong>Value-neutral.</strong> No Term or Mandate format defines a default, suggested or typical price, fee, rate, threshold, volume or period. The parties supply every value (A6).</li>
+  <li><strong>Role-symmetric.</strong> Rules refer to Roles, never to particular parties or organizations (A7).</li>
+  <li><strong>Confidential by construction.</strong> Private values can be sealed and still checked.</li>
+  <li><strong>Bounded delegation.</strong> Agents act only within signed Mandates.</li>
+  <li><strong>Conformance-tested.</strong> Two separately written engines run one shared suite of test vectors and must agree on every result.</li>
+</ul>
+
+<h2>Licensing and cost</h2>
+<p>Universal Paper is free, including for commercial use. Using it never requires an account, a payment, a license key or a connection to any company, and the neutrality charter forbids the core from requiring any of those.</p>
+<ul>
+  <li>Specification, documentation, Term library and site text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li>Reference code and JSON Schemas: <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></li>
+  <li>Example agreements and traces: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+</ul>
+<p>Uppercentile does not charge for Universal Paper. Anyone, including Uppercentile, may build products on the language, but no product may claim to be the language or to be required to use it.</p>
+
+<h2>Privacy and data</h2>
+<p>The website has no accounts, no cookies and no analytics, and it loads nothing from any other host. The Playground runs on the visitor's device. The hosted MCP server is stateless: it keeps no sessions, no storage and no access logs. It keeps only per-tool call counts, shown at <a href="https://mcp.universalpaper.org/stats">/stats</a>, and writes one log line per call with the tool name, the outcome and the duration. See the <a href="/privacy/">privacy policy</a>.</p>
+
+<h2>Support</h2>
+<p>Questions and bug reports go to <a href="https://github.com/Uppercentile/universal-paper/issues">GitHub issues</a> or <a href="mailto:contact@uppercentile.com">contact@uppercentile.com</a>. Replies are best-effort. Changes to the specification are proposed in public, as an issue or a pull request, and recorded in the changelog. See <a href="/support/">support and contact</a>.</p>
+
+<h2>Security and assurance</h2>
+<p>Integrity rests on public cryptography, not on trust in Uppercentile: anyone can recompute a fingerprint or check a signature. Vulnerabilities can be reported privately, as described on the <a href="/security/">security page</a>. A pre-release audit by Uppercentile's own team found 16 issues, all fixed with regression tests; it is not an independent review. Universal Paper does not claim any formal certification, such as ISO/IEC 27001 or SOC 2.</p>
+<p>The engineering guarantees shared, verifiable truth about what was agreed and what state it is in. It does not make an agreement a valid contract, which still depends on the applicable law, and it is not legal advice. See <a href="/legal/">legal and compliance</a>.</p>
+
+<h2>Facts to keep straight</h2>
+<ul>
+  <li>Universal Paper is a language, not a product, platform, marketplace, ledger or blockchain. The software is a reference implementation, never the language itself.</li>
+  <li>It does not set or suggest prices, fees, rates or tier volumes.</li>
+  <li>Uppercentile is the creator and steward, not the owner. Using the language never requires Uppercentile.</li>
+  <li>The JavaScript engine is separately written by the same project, not by an independent party.</li>
+  <li>The MCP server is read-only: it validates, simulates and renders, but never signs or stores an agreement.</li>
+  <li>Distributors have no Role in UP/0.1-draft. The X12 mapping records this gap.</li>
+  <li>Research and integrations are optional and outside the language.</li>
+  <li>The examples are hypothetical. Uppercentile publishes no customer case studies.</li>
+  <li>UP/0.1-draft is a draft. Text marked provisional in the specification may change.</li>
+</ul>
+
+<h2>Authoritative sources</h2>
+<p>The specification is the only authority. When sources disagree, it wins.</p>
+<ul>
+  <li><a href="/spec/">Specification</a> and <a href="/spec/terms/">Term library</a></li>
+  <li><a href="/developers/">Developers</a> and <a href="/faq/">FAQ</a></li>
+  <li><a href="/llms.txt">llms.txt</a> and <a href="/llms-full.txt">llms-full.txt</a> (the whole specification as text)</li>
+  <li><a href="/.well-known/agent.json">agent.json</a>, the <a href="/.well-known/mcp/server-card.json">MCP Server Card</a> and the <a href="/.well-known/api-catalog">API catalog</a></li>
+  <li><a href="https://github.com/Uppercentile/universal-paper">Source repository</a>, with <a href="https://github.com/Uppercentile/universal-paper/blob/main/CITATION.cff">CITATION.cff</a> for citing</li>
+</ul>
+<p>Use of this site's content for search, AI answers and AI training is welcome, as the site's robots.txt states. When you cite it, name it "Universal Paper (UP/0.1-draft), created by Uppercentile" and link to <a href="https://universalpaper.org/">universalpaper.org</a>.</p>
