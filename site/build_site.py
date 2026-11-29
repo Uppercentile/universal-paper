@@ -205,7 +205,8 @@ class Site:
             f'code <a href="{LIC["apache"][1]}" rel="license">Apache-2.0</a> · '
             f'example agreements and traces <a href="{LIC["cc0"][1]}" rel="license">CC0 1.0</a>. '
             'No account, fee or license key is ever required. <a href="/license/">How to use and credit it</a>.</span>'
-            f'<span class="trust">{trust}</span></div>'
+            f'<span class="trust">{trust}<a class="xlink" href="{L.X_URL}" aria-label="Universal Paper on X ({L.X_HANDLE})" title="{L.X_HANDLE} on X">'
+            f'{L.ico("xlogo")}</a></span></div>'
         )
 
 
