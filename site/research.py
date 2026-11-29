@@ -471,7 +471,8 @@ class Research:
         if k == "experiment":
             return {"claim": e["claim"], "method": e["method"], "result": {"outcome": e["outcome"], "summary": e["result"]},
                     "checks": [{"what": w, "by": by, "result": res} for w, by, res in e["checks"]], "limits": e["limits"],
-                    "run": [{"label": lab, "command": c} for lab, c in (e.get("run") or RUN)], "files": self.files_of(self.vectors_for(e))}
+                    "run": [{"label": lab, "command": c} for lab, c in (e.get("run") or RUN)],
+                    **({} if e.get("attach") else {"files": self.files_of(self.vectors_for(e))})}
         if k == "reusable":
             files = self.files_of(e)
             return {"files": files, "schemas": list(dict.fromkeys(f["schema"] for f in files)),
@@ -530,7 +531,7 @@ class Research:
             items = "".join(f'<li><span class="fn">Option {chr(65 + i)}</span><b>{esc(lab)}</b><p>{rich(t)}</p></li>' for i, (lab, t) in enumerate(e["options"]))
             opts = f"""<h2>Possible answers</h2>
 <ol class="rs-qs rs-opts">{items}</ol>
-<p class="fine">These are candidates. None of them is a decision.</p>
+<p class="fine">{esc(e.get("options_note") or "These are candidates. None of them is a decision.")}</p>
 """
         known = "".join(f"<li>{rich(k)}</li>" for k in e["known"])
         ans = self.by.get(e.get("answered_by"))
@@ -650,7 +651,7 @@ class Research:
     def md_for(self, e):
         k = e["kind"]
         if k == "question":
-            opts = ("## Possible answers\n\n" + "\n".join(f"- **{lab}.** {t}" for lab, t in e["options"]) + "\n\nThese are candidates. None of them is a decision.\n\n"
+            opts = ("## Possible answers\n\n" + "\n".join(f"- **{lab}.** {t}" for lab, t in e["options"]) + f"\n\n{e.get('options_note') or 'These are candidates. None of them is a decision.'}\n\n"
                     if e.get("options") else "")
             done = bool(e.get("answered_by"))
             body = (f"## Why it {'mattered' if done else 'matters'}\n\n{e['why']}\n\n## What we know\n\n" + "\n".join(f"- {x}" for x in e["known"])
@@ -667,7 +668,7 @@ class Research:
         else:  # experiment
             word = {"equal": "Equal", "different": "Different", "not_compared": "Not compared"}
             body = (f"## The claim\n\n{e['claim']}\n\n## Result: {L.OUTCOME[e['outcome']].lower()}\n\n{e['result']}\n\n## What was run\n\n" + "\n".join(f"{i + 1}. {x}" for i, x in enumerate(e["method"]))
-                    + "\n\n## What matched\n\n| What was compared | Computed by | Result |\n|---|---|---|\n" + "\n".join(f"| {w} | {by} | {word[r]} |" for w, by, r in e["checks"])
+                    + f"\n\n## {e.get('checks_title') or 'What matched'}\n\n| What was compared | Computed by | Result |\n|---|---|---|\n" + "\n".join(f"| {w} | {by} | {word[r]} |" for w, by, r in e["checks"])
                     + "\n\n" + ("\n".join(f"- {lab}: `{v}`" for lab, v in e["ids"]) if e.get("ids") else
                                   "| Question | Explanation fingerprint |\n|---|---|\n" + "\n".join(f"| {x['trace']['asked']} | `{x['fingerprint']}` |" for x in self.explanations)
                                   if e.get("explorer") == "explanations" else
@@ -676,7 +677,7 @@ class Research:
                     + "\n\n## What this does not show\n\n" + "\n".join(f"- {x}" for x in e["limits"])
                     + "\n\n## Run it yourself\n\nThe MCP server is a convenience, not the source. The answer comes from the bytes, and a local engine must "
                     + ("give the same answers" if e.get("ids") else "be able to recompute every trace") + ".\n\n"
-                    + "\n".join(f"- {lab}: `{c}`" for lab, c in (e.get("run") or RUN)) + f"\n- Files: {self.base}{path_of(self.vectors_for(e))}\n\n")
+                    + "\n".join(f"- {lab}: `{c}`" for lab, c in (e.get("run") or RUN)) + "\n- Files: " + (" ".join(f"{self.base}{path_of(e)}{n}" for n, _ in e["attach"]) if e.get("attach") else f"{self.base}{path_of(self.vectors_for(e))}") + "\n\n")
         return self.md_head(e) + body + self.md_filed(e)
 
     # ---- one entry: page, record and Markdown
@@ -747,7 +748,7 @@ class Research:
         acts = [(md_of(e), "doc", "View as Markdown"), (f"{path}entry.json", "hash", "Record (JSON)")] + {
             "note": ([(f"{path}summary.json", "hash", "Summary (JSON)")] if e.get("summary_json") else [])
                     + [(f"{path_of(vec)}{vec['show']}" if vec else "", "link", e.get("example")), (BUNDLE_URL, "ext", "Source bundle")],
-            "experiment": [(path_of(vec) if vec else "", "link", "The files"), (BUNDLE_URL, "ext", "Source bundle")],
+            "experiment": [(f"{path}{e['attach'][0][0]}", "link", "The texts") if e.get("attach") else (path_of(vec) if vec else "", "link", "The files"), (BUNDLE_URL, "ext", "Source bundle")],
             "reusable": [(f"{path}{e.get('show')}", "link", e.get("show")), (BUNDLE_URL, "ext", "Source bundle")],
             "question": ([(path_of(self.by[e["answered_by"]]), "link", "The answer")] if e.get("answered_by") else []) + [(f"{self.repo_url}/issues", "ext", "Open an issue")]}[k]
         up = f'<a class="rs-up" href="{path_of(parent)}">{ico("left")}From {L.label(parent)}</a>' if parent else ""
@@ -945,6 +946,9 @@ class Research:
         for n, files in self.files.items():  # served byte for byte: their fingerprints are published
             for f in files:
                 self.out[f"{self.by[n]['slug']}/{f['name']}"] = (EX / f["name"]).read_bytes()
+        for e in self.real:  # data files published beside an entry, unchanged
+            for name, src in e.get("attach") or []:
+                self.out[f"{e['slug']}/{name}"] = (EX / src).read_text(encoding="utf-8")
         for name, sch in research_schemas.all_schemas(self.schema).items():
             if not sch["$id"].startswith(f"{self.base}/research/schema/0/"):
                 raise SystemExit(f"research schema {name}: $id {sch['$id']} must be served under /research/schema/0/")

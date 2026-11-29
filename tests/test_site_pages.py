@@ -751,9 +751,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The eighteen entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The nineteen entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 19)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 20)) and by[2]["outcome"] == "held_in_part"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -810,7 +810,7 @@ def test_research_answered_question_links_its_answer(dist):
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
     assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-11-29"
     assert "<updated>2026-11-29T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held"}
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">5 open questions</a>" in note and "Updated November 29, 2026" in note
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
@@ -894,3 +894,22 @@ def test_x_account_in_footer_head_structured_data_and_contact(dist):
     assert partners["tag"]["x"] == ["@UP__ORG", "@uppercentile"]
     llms = (dist / "llms.txt").read_text(encoding="utf-8")
     assert "tag Universal Paper (@UP__ORG on X) or Uppercentile (LinkedIn, or @uppercentile on X) when you post about it, or both" in llms
+
+
+def test_research_question_014_is_answered_by_experiment_019_and_its_data_is_served(dist):
+    """Experiment 019 publishes its texts, packets and judgments beside its page, unchanged; Question 014 points at it; Note 010 counts four open questions."""
+    for name, src in [("texts.md", "paraphrase-texts.md"), ("readers.md", "paraphrase-readers.md"), ("results.json", "paraphrase-results.json")]:
+        assert (dist / "research/summary-of-a-summary" / name).read_bytes() == (ROOT / "site/theme/research/example" / src).read_bytes()
+    json.loads((dist / "research/summary-of-a-summary/results.json").read_text(encoding="utf-8"))
+    rec = json.loads((dist / "research/summary-of-a-summary/entry.json").read_text(encoding="utf-8"))
+    assert rec["status"] == "concluded" and rec["outcome"] == "held" and rec["parent"] == 10 and "files" not in rec["detail"]
+    page = (dist / "research/summary-of-a-summary/index.html").read_text(encoding="utf-8")
+    assert 'href="/research/summary-of-a-summary/texts.md"' in page and ">The texts<" in page and 'id="rs-data"' not in page and "{{" not in page
+    md = (dist / "research/summary-of-a-summary.md").read_text(encoding="utf-8")
+    assert "## What was compared\n" in md and "## What matched" not in md
+    assert "- Files: https://universalpaper.org/research/summary-of-a-summary/texts.md https://universalpaper.org/research/summary-of-a-summary/readers.md" in md
+    q = (dist / "research/paraphrase-and-drift/index.html").read_text(encoding="utf-8")
+    assert 'data-research-status="answered"' in q and "Experiment 019, A summary of a summary</a>, settles it." in q
+    assert "The evidence supports the second, with a stamp added" in q and "These are candidates." not in q
+    note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
+    assert ">4 open questions</a>" in note and 'href="/research/summary-of-a-summary/"' in note
