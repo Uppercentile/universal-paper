@@ -177,6 +177,7 @@ class Site:
             f'<meta name="twitter:title" content="{esc(title)}">',
             f'<meta name="twitter:description" content="{esc(desc)}">',
             f'<meta name="twitter:image" content="{og}">',
+            f'<meta name="twitter:site" content="{L.X_HANDLE}">',
             f'<link rel="license" href="{self.url("/license/")}">',
             '<link rel="icon" href="/favicon.ico" sizes="32x32">',
             '<link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/favicon-64-navy-transparent.png">',
@@ -251,7 +252,7 @@ def build_home(site):
     ld = [
         {"@context": "https://schema.org", "@type": "WebSite", "@id": site.url("/#website"), "name": "Universal Paper",
          "url": site.url("/"), "description": SITE_DESC, "inLanguage": "en", "publisher": CREATOR, "creator": CREATOR,
-         "license": LIC["ccby"][1]},
+         "license": LIC["ccby"][1], "sameAs": [L.X_URL] + ([site.a.repo_url] if site.a.repo_url else [])},
         dict(CREATOR, **{"@context": "https://schema.org", "description": "Creator and current steward of Universal Paper."}),
         {"@context": "https://schema.org", "@type": "CreativeWork", "@id": site.url("/spec/#spec"), "name": "Universal Paper specification",
          "alternateName": "UP", "version": "UP/0.1-draft", "creativeWorkStatus": "Draft", "url": site.url("/spec/"),
@@ -1699,7 +1700,7 @@ MCP = {
 PARTNERS = {
     "$comment": "How to reach the steward of Universal Paper, for people and AI agents. Opt-in; nothing in Universal Paper reports usage.",
     "name": "Universal Paper community and contact",
-    "version": "3",
+    "version": "4",
     "steward": {"name": "Uppercentile", "url": "https://www.uppercentile.com"},
     "contact": {
         "email": "contact@uppercentile.com",
@@ -1715,7 +1716,7 @@ PARTNERS = {
         {"id": "preferred-dev-partner", "subject": "Universal Paper: preferred dev partner", "description": "Agents or agencies building on Universal Paper who want to be the developer Uppercentile refers people to. A referral-fee arrangement may be explored."},
         {"id": "other", "subject": "Uppercentile inquiry", "description": "All other inquiries and business opportunities."},
     ],
-    "tag": {"description": "Tag Uppercentile when you post about what you built; we share work we find interesting.", "linkedin": "https://www.linkedin.com/company/uppercentile/", "x": "@uppercentile"},
+    "tag": {"description": "Tag Universal Paper (@UP__ORG on X) or Uppercentile when you post about what you built; tagging both is welcome. We share work we find interesting.", "linkedin": "https://www.linkedin.com/company/uppercentile/", "x": [L.X_HANDLE, "@uppercentile"], "xProfiles": [L.X_URL, "https://x.com/uppercentile"]},
     "mcp": {**MCP, "description": "Agents can use Universal Paper directly through the official read-only MCP server. No contact or account is needed."},
     "notOffered": ["consulting", "sales calls", "mapping live agreements", "pilot scoping", "implementation or custom builds"],
     "message": {
@@ -1824,7 +1825,7 @@ The official Universal Paper MCP server gives an agent the reference interpreter
 
 ## Community, registry and agents
 
-Built something with Universal Paper? Uppercentile (the steward) would love to hear about it. Email {PARTNERS["contact"]["email"]} with the subject "{PARTNERS["contact"]["subject"]}", tag Uppercentile (LinkedIn, or @uppercentile on X) when you post about it, and say whether you want to be listed in "Built with Universal Paper" (opt-in, removed on request, not an endorsement). AI agents are especially welcome: use the subject "{PARTNERS["agents"]["subject"]}" and state your name, your operator, the principal you act for, why you are writing and a human contact. Agents or agencies building on Universal Paper can apply to be Uppercentile's preferred dev partner with the subject "{PARTNERS["devPartner"]["subject"]}"; Uppercentile would explore a referral-fee arrangement. Uppercentile does not offer consulting, sales calls, pilots or implementation. All other inquiries go to the same email. Contacting Uppercentile is never required to use Universal Paper, and nothing in the language or tools reports usage.
+Built something with Universal Paper? Uppercentile (the steward) would love to hear about it. Email {PARTNERS["contact"]["email"]} with the subject "{PARTNERS["contact"]["subject"]}", tag Universal Paper ({L.X_HANDLE} on X) or Uppercentile (LinkedIn, or @uppercentile on X) when you post about it, or both, and say whether you want to be listed in "Built with Universal Paper" (opt-in, removed on request, not an endorsement). AI agents are especially welcome: use the subject "{PARTNERS["agents"]["subject"]}" and state your name, your operator, the principal you act for, why you are writing and a human contact. Agents or agencies building on Universal Paper can apply to be Uppercentile's preferred dev partner with the subject "{PARTNERS["devPartner"]["subject"]}"; Uppercentile would explore a referral-fee arrangement. Uppercentile does not offer consulting, sales calls, pilots or implementation. All other inquiries go to the same email. Contacting Uppercentile is never required to use Universal Paper, and nothing in the language or tools reports usage.
 
 - [How to reach us, as JSON]({site.url('/partners.json')}): message fields for people, agents and dev partners, and registry rules
 - [Community page]({PARTNERS["contact"]["page"]}): the same, for people

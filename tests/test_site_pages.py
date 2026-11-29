@@ -875,3 +875,20 @@ def test_research_says_how_answers_name_a_chain():
     by = {e["n"]: e for e in research_library.ENTRIES}
     assert "the engine calls that took a chain's position also take its ChainId" in by[9]["summary"]
     assert by[9]["known"][3].startswith("Answers are mixed.") and by[18]["limits"][2].startswith("The answers do not all name a chain the same way.")
+
+
+def test_x_account_in_footer_head_structured_data_and_contact(dist):
+    """The project's X account (@UP__ORG): a quiet footer link and twitter:site on every page, sameAs on the WebSite
+    JSON-LD, and both handles (@UP__ORG and @uppercentile) offered for tagging in partners.json and llms.txt."""
+    for path in sitemap_paths(dist) + ["/404.html"]:
+        s = page_file(dist, path).read_text(encoding="utf-8")
+        assert '<meta name="twitter:site" content="@UP__ORG">' in s, path
+        assert '<li><a href="https://x.com/UP__ORG">@UP__ORG on X ↗</a></li>' in s, path
+    home = (dist / "index.html").read_text(encoding="utf-8")
+    sites = [o for o in (json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S))
+             if o.get("@type") == "WebSite"]
+    assert len(sites) == 1 and "https://x.com/UP__ORG" in sites[0]["sameAs"]
+    partners = json.loads((dist / "partners.json").read_text(encoding="utf-8"))
+    assert partners["tag"]["x"] == ["@UP__ORG", "@uppercentile"]
+    llms = (dist / "llms.txt").read_text(encoding="utf-8")
+    assert "tag Universal Paper (@UP__ORG on X) or Uppercentile (LinkedIn, or @uppercentile on X) when you post about it, or both" in llms
