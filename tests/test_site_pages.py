@@ -58,7 +58,8 @@ def test_every_page_has_the_shared_chrome(dist):
         assert s.count('<main id="main"') == 1, path
         assert '<header class="nav" id="nav">' in s and '<dialog class="sd" id="search"' in s, path
         assert "/assets/site.css" in s and "/assets/site.js" in s and "/assets/search-index.js" in s, path
-        assert 'id="up-scroll-top"' in s, path
+        # the browser owns scroll position: new pages open at the top, Back returns to where the reader was
+        assert "scrollRestoration" not in s and "up-scroll-top" not in s, path
         assert "Created by <a href=\"https://uppercentile.com\">Uppercentile</a>" in s, path
         assert "submitllms" not in s.lower(), path  # badge removed (Joe, 2026-11-28)
         assert "design preview" not in s.lower(), path
