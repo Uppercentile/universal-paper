@@ -29,7 +29,23 @@ Config files that take a URL (Cline, Cursor, VS Code, Windsurf and others):
 }
 ```
 
-For Cline, set `"type": "streamableHttp"` on the entry if your version asks for a type.
+For Cline, save the entry in Cline's own MCP settings file, not in VS Code's `settings.json`:
+
+- Cline app or CLI: `~/.cline/data/settings/cline_mcp_settings.json`
+- Cline in VS Code: open the MCP Servers panel and use the Remote Servers tab.
+
+Cline's entry includes the type:
+
+```json
+{
+  "mcpServers": {
+    "universal-paper": {
+      "type": "streamableHttp",
+      "url": "https://mcp.universalpaper.org/mcp"
+    }
+  }
+}
+```
 
 VS Code uses a `servers` key instead, in `.vscode/mcp.json` (workspace) or the user `mcp.json`:
 
