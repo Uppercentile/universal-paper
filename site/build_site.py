@@ -175,7 +175,7 @@ class Site:
                 self._dates[key] = TODAY
             else:
                 ts = run("log", "-1", "--first-parent", "--format=%ct").strip()
-                self._dates[key] = datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).date().isoformat() if ts else None
+                self._dates[key] = datetime.datetime.fromtimestamp(int(ts), datetime.UTC).date().isoformat() if ts else None
         return self._dates[key]
 
     def add_search(self, path, title, sub, kind, main_html="", rank=50):
