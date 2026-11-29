@@ -42,7 +42,7 @@ from faq import SECTIONS as FAQ  # noqa: E402
 
 from universal_paper.canon import content_hash, jcs  # noqa: E402
 
-TODAY = datetime.date.today().isoformat()
+TODAY = datetime.date.today().isoformat()  # build-time facts only (security.txt expiry); never a page's last-changed date
 CREATOR = {"@type": "Organization", "@id": "https://uppercentile.com/#org", "name": "Uppercentile", "url": "https://uppercentile.com"}
 LIC = {
     "ccby": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
@@ -115,13 +115,34 @@ addEventListener("load",function(){top();setTimeout(function(){r.style.scrollBeh
 addEventListener("pageshow",function(e){if(e.persisted&&!location.hash)scrollTo(0,0)})})();</script>"""
 
 
+def git_history_ok(repo):
+    """True when repo is a git work tree with its full history, so per-file last-changed dates can be read from it."""
+    try:
+        r = subprocess.run(["git", "-C", str(repo), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    if r.returncode != 0:
+        return False
+    if r.stdout.strip() == "true":
+        print("warning: shallow git clone, so pages get no last-changed dates (check out with fetch-depth: 0)", file=sys.stderr)
+        return False
+    return True
+
+
+def date_field(iso):
+    """{"dateModified": iso}, or nothing when the date is unknown."""
+    return {"dateModified": iso} if iso else {}
+
+
 class Site:
     def __init__(self, a):
         self.a = a
         self.base = "https://" + a.domain
         self.out = Path(a.out)
         self.repo = Path(a.repo)
-        self.pages = []  # (path, priority, changefreq)
+        self.pages = []  # (path, priority, changefreq, source files)
+        self._dates = {}
+        self._git = git_history_ok(self.repo)
         self.search = []  # entries for /assets/search-index.js, in the order an empty search lists them
 
     def url(self, path):
@@ -134,8 +155,28 @@ class Site:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
 
-    def add_page(self, path, prio="0.6", freq="monthly"):
-        self.pages.append((path, prio, freq))
+    def add_page(self, path, prio="0.6", freq="monthly", src=()):
+        """List a page in the sitemap. src: the repository files (or folders) its content comes from, for its last-changed
+        date when its structured data states none. Required: no page may fall back to the build date."""
+        if not src:
+            raise SystemExit(f"{path}: add_page needs the source files its content comes from (src=...)")
+        self.pages.append((path, prio, freq, tuple(src)))
+
+    def modified(self, *src):
+        """The date (YYYY-MM-DD, UTC) of the last commit that changed any of src (repository-relative paths), or today if one
+        of them has uncommitted changes. None when no full git history is available (an export, or a shallow clone): the
+        page then states no date rather than a wrong one."""
+        if not self._git:
+            return None
+        key = tuple(sorted(src))
+        if key not in self._dates:
+            run = lambda *c: subprocess.run(["git", "-C", str(self.repo), *c, "--", *key], capture_output=True, text=True, check=True).stdout  # noqa: E731
+            if run("status", "--porcelain").strip():
+                self._dates[key] = TODAY
+            else:
+                ts = run("log", "-1", "--first-parent", "--format=%ct").strip()
+                self._dates[key] = datetime.datetime.fromtimestamp(int(ts), datetime.UTC).date().isoformat() if ts else None
+        return self._dates[key]
 
     def add_search(self, path, title, sub, kind, main_html="", rank=50):
         self.search.append({"t": title, "s": sub, "u": path, "k": kind, "h": L.headings(main_html), "rank": rank})
@@ -283,7 +324,7 @@ def build_home(site):
                 '<a href="/spec/">Read the draft</a></div></div>')
     page = site.page("/", title, desc, main, style=style, scripts=PLAYGROUND_REDIRECT + "\n" + scripts, ld=ld, announce=announce)
     site.write("index.html", page)
-    site.add_page("/", "1.0", "weekly")
+    site.add_page("/", "1.0", "weekly", src=("site/theme/pages/home.html", "examples/conventional/bundle.json", "spec/06-terms", "explorer/conformance-results.json", "AUDIT.md"))
     site.add_search("/", "Home", "Universal Paper", "page", main, rank=0)
 
 
@@ -294,13 +335,16 @@ def playground_ld(site):
             "description": "Write a Universal Paper agreement in the browser and watch its fingerprint, signatures, rendering and obligations update live."}
 
 
+DEVELOPERS_SRC = ("site/theme/pages/developers.html", "server.json", "src/universal_paper/mcp_server.py")
+
+
 def build_developers(site):
     title = "Universal Paper for Developers | Spec, engine and CLI"
     desc = ("Build on Universal Paper: canonical JSON, SHA-256 fingerprints, Ed25519 signatures, 16 Terms, a Python engine and CLI, "
             "and an MCP server. Open source.")
     ld = [{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Universal Paper for Developers",
            "url": site.url("/developers/"), "description": desc, "author": CREATOR, "publisher": CREATOR,
-           "license": LIC["ccby"][1], "isAccessibleForFree": True, "dateModified": TODAY, "inLanguage": "en",
+           "license": LIC["ccby"][1], "isAccessibleForFree": True, **date_field(site.modified(*DEVELOPERS_SRC)), "inLanguage": "en",
            "proficiencyLevel": "Expert", "about": {"@id": site.url("/spec/#spec")}},
           {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "universal_paper (reference interpreter)",
            "programmingLanguage": ["Python", "JavaScript"], "license": LIC["apache"][1], "author": CREATOR,
@@ -310,7 +354,7 @@ def build_developers(site):
     style, main, scripts = L.fragment("developers")
     require_links("developers", main, ["/spec/", "/faq/"])
     site.write("developers/index.html", site.page("/developers/", title, desc, main, style=style, scripts=scripts, kind="article", ld=ld))
-    site.add_page("/developers/", "0.9", "weekly")
+    site.add_page("/developers/", "0.9", "weekly", src=DEVELOPERS_SRC)
     site.add_search("/developers/", "Developers", "Spec, reference engine, CLI and MCP server", "page", main, rank=1)
 
 
@@ -417,7 +461,7 @@ up render bundle.json --chain 0      # the agreement as contract text</code></pr
     scripts = """<script>(function(){var f=document.getElementById("pgframe");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(600,d.documentElement.scrollHeight)+"px"}catch(e){}}
 f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){setInterval(fit,1000)}});addEventListener("resize",fit)})();</script>"""
     site.write("playground/index.html", site.page("/playground/", title, desc, main, style=style, scripts=scripts, ld=[playground_ld(site)]))
-    site.add_page("/playground/", "0.9", "weekly")
+    site.add_page("/playground/", "0.9", "weekly", src=("explorer/index.html",))
     site.add_search("/playground/", "Playground", "Write an agreement in your browser", "page", main, rank=3)
 
 
@@ -514,12 +558,12 @@ def build_faq(site):
     desc = ("What Universal Paper is, who created it, how hashes and signatures work, confidential pricing, AI agents and MCP, "
             "EDI, legal status and licenses.")
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "@id": site.url("/faq/"), "url": site.url("/faq/"), "name": title,
-           "description": desc, "inLanguage": "en", "dateModified": TODAY,
+           "description": desc, "inLanguage": "en", **date_field(site.modified("site/content/faq.py")),
            "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": site.url("/")},
            "publisher": {"@type": "Organization", "name": "Uppercentile", "url": "https://uppercentile.com"},
            "license": "https://creativecommons.org/licenses/by/4.0/", "mainEntity": ld_q}]
     site.write("faq/index.html", site.page("/faq/", title, desc, main, style=FAQ_STYLE, scripts=FAQ_JS, ld=ld))
-    site.add_page("/faq/", "0.9", "monthly")
+    site.add_page("/faq/", "0.9", "monthly", src=("site/content/faq.py",))
     site.search.append({"t": "FAQ", "s": "Questions, answered plainly", "u": "/faq/", "k": "page", "rank": 5,
                         "h": [(qid, q) for _g, _t, qs in FAQ for qid, q, _a, _r in qs]})
 
@@ -531,7 +575,7 @@ def build_license(site):
             "How to use, credit and contribute.")
     require_links("license", main, [LIC["ccby"][1], LIC["apache"][1], LIC["cc0"][1], "/spec/neutrality-charter/"])
     site.write("license/index.html", site.page("/license/", title, desc, main, style=style, scripts=scripts))
-    site.add_page("/license/", "0.7", "yearly")
+    site.add_page("/license/", "0.7", "yearly", src=("site/theme/pages/license.html",))
     site.add_search("/license/", "Licenses", "Free and open: CC BY 4.0, Apache-2.0, CC0", "page", main, rank=7)
 
 
@@ -672,7 +716,7 @@ def build_trust(site):
               {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
                "inLanguage": "en", "dateModified": TRUST_ISO_BY_PATH.get(path, TRUST_ISO), "isPartOf": {"@id": site.url("/#website")}, "publisher": CREATOR}]
         site.write(path.lstrip("/") + "index.html", site.page(path, title, desc, main, style=TRUST_STYLE, ld=ld))
-        site.add_page(path, prio, freq)
+        site.add_page(path, prio, freq, src=(f"site/theme/trust/{slug}.html",))
         site.add_search(path, nav, sub, "page", main, rank=8)
 
 
@@ -807,7 +851,7 @@ def build_guide(site, g):
            "step": [{"@type": "HowToStep", "position": k, "name": n, "text": t, "url": f"{url}#{a}"} for k, (n, a, t) in enumerate(g["steps"], 1)]}]
     style = TRUST_STYLE.replace("</style>", (L.THEME / "docs" / "claude.css").read_text(encoding="utf-8") + "</style>")
     site.write(g["path"].lstrip("/") + "index.html", site.page(g["path"], g["title"], g["desc"], main, style=style, ld=ld))
-    site.add_page(g["path"], "0.8", "monthly")
+    site.add_page(g["path"], "0.8", "monthly", src=(f"site/theme/docs/{g['src']}.html",))
     site.add_search(g["path"], g["nav"], g["search"], "page", main, rank=6)
     if not g["short"]:
         return
@@ -930,10 +974,10 @@ def term_layers(readme):
     return out
 
 
-def spec_ld(site, path, ttl, desc, raw):
+def spec_ld(site, path, ttl, desc, raw, src):
     return [{"@context": "https://schema.org", "@type": "TechArticle", "headline": f"Universal Paper specification: {ttl}",
              "url": site.url(path), "description": desc, "author": CREATOR, "publisher": CREATOR, "license": LIC["ccby"][1],
-             "isPartOf": {"@id": site.url("/spec/#spec")}, "version": "UP/0.1-draft", "inLanguage": "en", "dateModified": TODAY,
+             "isPartOf": {"@id": site.url("/spec/#spec")}, "version": "UP/0.1-draft", "inLanguage": "en", **date_field(site.modified(*src)),
              "encoding": {"@type": "MediaObject", "contentUrl": site.url(raw), "encodingFormat": "text/markdown"}}]
 
 
@@ -998,14 +1042,15 @@ def build_spec(site):
         if extra:
             main = main.replace('  <div class="wrap docs">', extra + '\n  <div class="wrap docs">', 1)
         site.write(path.lstrip("/") + "index.html", site.page(path, f"{ttl} | Universal Paper specification", desc, main,
-                                                              scripts=scripts, kind="article", ld=spec_ld(site, path, ttl, desc, raw)))
-        site.add_page(path, "0.7", "monthly")
+                                                              scripts=scripts, kind="article", ld=spec_ld(site, path, ttl, desc, raw, (f,))))
+        site.add_page(path, "0.7", "monthly", src=(f,))
         site.add_search(path, ttl, "Term library" if slug == "terms" else "Specification", "spec", main, rank=4 if slug == "terms" else 20)
 
     def term_page(p):
         j = terms[p.stem]
         tid, ttitle = j.get("id", p.stem.replace("UP-", "UP:")), j.get("title", "")
         path, src_file = f"/spec/terms/{p.stem}/", f"spec/06-terms/{p.name}"
+        term_src = (src_file, f"spec/06-terms/{p.stem}.json")
         ttl = f"{tid} ({ttitle})" if ttitle else tid
         page_title = fit(f"{ttitle} ({tid}) | Universal Paper", f"{ttitle} ({tid})", f"{tid} | Universal Paper Term", limit=TITLE_MAX)
         desc = fit(f"{tid}, the {ttitle.lower()} Term of Universal Paper: typed parameters, clauses and readable text. Value-neutral, free under CC BY 4.0.",
@@ -1052,8 +1097,8 @@ def build_spec(site):
   {L.pager_html(prev, nxt)}
 </main>"""
         site.write(path.lstrip("/") + "index.html", site.page(path, page_title, desc, main,
-                                                              kind="article", ld=spec_ld(site, path, ttl, desc, raw)))
-        site.add_page(path, "0.7", "monthly")
+                                                              kind="article", ld=spec_ld(site, path, ttl, desc, raw, term_src)))
+        site.add_page(path, "0.7", "monthly", src=term_src)
         site.add_search(path, tid, ttitle, "term", main, rank=30)
 
     for f, slug, ttl, desc in SPEC_FILES:
@@ -1074,7 +1119,7 @@ def build_spec(site):
            "license": LIC["ccby"][1], "isAccessibleForFree": True, "description": desc,
            "hasPart": [{"@type": "TechArticle", "name": t, "url": site.url(f"/spec/{slug}/")} for _, slug, t, _ in SPEC_FILES]}]
     site.write("spec/index.html", site.page("/spec/", title, desc, main, style=style, scripts=scripts, ld=ld))
-    site.add_page("/spec/", "0.8", "monthly")
+    site.add_page("/spec/", "0.8", "monthly", src=("site/theme/pages/spec.html",))
     site.add_search("/spec/", "Specification", "UP/0.1-draft: the language, defined", "page", main, rank=2)
 
 
@@ -1443,6 +1488,7 @@ def build_integrations(site):
                                         ' · <a href="/integrations/index.json">Machine-readable summary (JSON)</a>'),
                           pager=L.pager_html(seq[i - 1], seq[i + 1] if i + 1 < len(seq) else None))
         helper = item["helper"]
+        int_src = (f, helper["path"])
         ld = [{"@context": "https://schema.org", "@type": "TechArticle", "@id": site.url(path),
                "headline": f"Universal Paper optional integration: {ttl}",
                "url": site.url(path), "description": desc, "author": CREATOR, "publisher": CREATOR, "license": LIC["ccby"][1], "inLanguage": "en",
@@ -1452,12 +1498,12 @@ def build_integrations(site):
                "encoding": [{"@type": "MediaObject", "contentUrl": site.url(raw), "encodingFormat": "text/markdown"}, idx_media],
                "hasPart": {"@type": "SoftwareSourceCode", "name": helper["path"].rsplit("/", 1)[-1], "programmingLanguage": "Python",
                            "license": LIC["apache"][1], **({"codeRepository": site.a.repo_url, "url": helper["source"]} if "source" in helper else {})},
-               "isAccessibleForFree": True}]
+               "isAccessibleForFree": True, **date_field(site.modified(*int_src))}]
         links = [("alternate", "text/markdown", raw, f"{ttl} (Markdown)"),
                  ("describedby", "application/json", "/integrations/index.json", "Integrations index (JSON)")]
         site.write(path.lstrip("/") + "index.html", site.page(path, f"{ttl} | Universal Paper integration", desc, main,
                                                               kind="article", ld=ld, links=links))
-        site.add_page(path, "0.4", "monthly")
+        site.add_page(path, "0.4", "monthly", src=int_src)
         site.add_search(path, ttl, "Optional integration", "integration", main, rank=40)
         glyph, more = INTEGRATION_CARDS.get(slug, ("Optional", "Read more"))
         delay = f' style="transition-delay:{n * .06:.2f}s"' if n else ""
@@ -1477,7 +1523,7 @@ def build_integrations(site):
     links = [("alternate", "application/json", "/integrations/index.json", "Integrations index (JSON)")]
     site.write("integrations/index.html", site.page("/integrations/", "Optional integrations | Universal Paper", desc, main,
                                                      style=style, scripts=scripts, ld=ld, links=links))
-    site.add_page("/integrations/", "0.3", "monthly")
+    site.add_page("/integrations/", "0.3", "monthly", src=("site/theme/pages/integrations.html",))
     site.add_search("/integrations/", "Integrations", "Optional: LCP, Verifiable Credentials, Fingerprint Coordination", "page", main, rank=6)
 
 
@@ -1499,7 +1545,7 @@ def build_fpc_demo(site, page):
     out = site.page(path, title, desc, main, style=style, scripts=scripts, links=links)
     out = out.replace("</head>", howto + "\n</head>", 1)  # regenerate.py owns the HowTo; keep its exact bytes
     site.write(path.lstrip("/") + "index.html", out)
-    site.add_page(path, "0.3", "monthly")
+    site.add_page(path, "0.3", "monthly", src=(f"{FPC_DIR}/demo",))
     site.add_search(path, "Coordination demo", "Simulated: what shared fingerprints can tell you", "integration", main, rank=41)
 
 
@@ -1563,7 +1609,7 @@ jsonschema.validate(json.load(open("bundle.json")), schema)""")
     title = "JSON Schemas | Universal Paper"
     desc = "JSON Schema 2020-12 definitions for every Universal Paper object and for trace files, served at their $id URLs."
     site.write("schema/index.html", site.page("/schema/", title, desc, main, ld=ld))
-    site.add_page("/schema/", "0.6", "monthly")
+    site.add_page("/schema/", "0.6", "monthly", src=("schema", f"{FPC_DIR}/schemas"))
     site.add_search("/schema/", "JSON Schemas", "Machine-readable shapes", "page", main, rank=30)
 
 
@@ -1864,9 +1910,32 @@ Built something with Universal Paper? Uppercentile (the steward) would love to h
     site.write("llms-full.txt", "".join(full))
 
 
+LD_BLOCK = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+
+
+def ld_modified(page_html):
+    """The latest dateModified a page's own structured data states (top-level objects only), or None."""
+    dates = []
+    for block in LD_BLOCK.findall(page_html):
+        data = json.loads(block)
+        for obj in data if isinstance(data, list) else [data]:
+            if isinstance(obj, dict) and obj.get("dateModified"):
+                dates.append(obj["dateModified"][:10])
+    return max(dates) if dates else None
+
+
+def page_lastmod(site, path, src):
+    """A page's real last-changed date: the dateModified in its structured data where it states one (so the two always
+    agree), otherwise the last commit to its source files. Never the build date; None (no <lastmod>) when unknown."""
+    out = site.out / (path.lstrip("/") + "index.html")
+    return ld_modified(out.read_text(encoding="utf-8")) or site.modified(*src)
+
+
 def build_sitemap(site):
-    rows = "\n".join(f"  <url><loc>{site.url(p)}</loc><lastmod>{TODAY}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>"
-                     for p, pr, f in site.pages)
+    def row(p, pr, f, src):
+        d = page_lastmod(site, p, src)
+        return f"  <url><loc>{site.url(p)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}<changefreq>{f}</changefreq><priority>{pr}</priority></url>"
+    rows = "\n".join(row(*page) for page in site.pages)
     site.write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n')
 
 
@@ -1950,11 +2019,15 @@ def main():
     ap.add_argument("--domain", default="universalpaper.org")
     ap.add_argument("--repo-url", default="https://github.com/Uppercentile/universal-paper")
     ap.add_argument("--og", action="store_true", help="re-render the Open Graph image")
+    ap.add_argument("--require-dates", action="store_true",
+                    help="fail unless the full git history is there, so every page gets its real last-changed date (the deploy uses this)")
     ap.add_argument("--research-sample", type=int, default=0, metavar="N",
                     help="add sample Research entries up to N, to check the library layout at scale. The build is marked "
                          "'Preview only' and noindex: never publish it")
     a = ap.parse_args()
     site = Site(a)
+    if a.require_dates and not site._git:
+        raise SystemExit("--require-dates: no full git history here (a shallow clone or no git); check out with fetch-depth: 0")
     if site.out.exists():
         shutil.rmtree(site.out)
     site.out.mkdir(parents=True)

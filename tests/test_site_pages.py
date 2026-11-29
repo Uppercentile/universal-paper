@@ -913,3 +913,37 @@ def test_research_question_014_is_answered_by_experiment_019_and_its_data_is_ser
     assert "The evidence supports the second, with a stamp added" in q and "These are candidates." not in q
     note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and 'href="/research/summary-of-a-summary/"' in note
+
+
+def sitemap_lastmods(dist: Path) -> dict[str, str | None]:
+    xml = (dist / "sitemap.xml").read_text(encoding="utf-8")
+    return {loc.replace("https://universalpaper.org", ""): (m or None)
+            for loc, m in re.findall(r"<url><loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?", xml)}
+
+
+def test_sitemap_dates_are_each_pages_real_last_change(dist):
+    """No page claims the build date. Each <lastmod> is the dateModified the page's own structured data states, or, where
+    it states none, the last commit to its sources; so the sitemap and the structured data always agree."""
+    lastmods = sitemap_lastmods(dist)
+    assert len(lastmods) == len(sitemap_paths(dist))
+    git = build_site.git_history_ok(ROOT)
+    for path, d in lastmods.items():
+        ld = build_site.ld_modified(page_file(dist, path).read_text(encoding="utf-8"))
+        if ld:
+            assert d == ld, (path, d, ld)
+        if git:
+            assert d and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d), path
+        else:
+            assert d is None or d == ld, path
+    if git:
+        assert len(set(lastmods.values())) > 1, "every page has the same date"
+        # a page without dates in its structured data takes the last commit to its source
+        site = build_site.Site(type("A", (), {"domain": "universalpaper.org", "out": str(dist), "repo": str(ROOT)})())
+        assert lastmods["/playground/"] == site.modified("explorer/index.html")
+        assert lastmods["/spec/domain/"] == site.modified("spec/01-domain.md")  # stated in its TechArticle too (checked above)
+
+
+def test_every_sitemap_page_names_its_sources():
+    site = build_site.Site(type("A", (), {"domain": "universalpaper.org", "out": "unused", "repo": str(ROOT)})())
+    with pytest.raises(SystemExit):
+        site.add_page("/nowhere/")

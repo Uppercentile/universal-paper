@@ -20,12 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the full history: each sitemap entry's last-changed date comes from it
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: python -m pip install markdown pillow
       - name: Build the site
-        run: python site/build_site.py --out _site --domain universalpaper.org
+        run: python site/build_site.py --out _site --domain universalpaper.org --require-dates
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

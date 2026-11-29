@@ -797,7 +797,7 @@ class Research:
             self.out[f"{e['slug']}.md"] = self.fill(read(f"content/{e['slug']}.md"), self.note_md_extra(parts))
         else:
             self.out[f"{e['slug']}.md"] = self.md_for(e)
-        self.site.add_page(path, "0.6" if k == "note" else "0.5", "monthly")
+        self.site.add_page(path, "0.6" if k == "note" else "0.5", "monthly", src=(f"site/theme/research/content/{e['slug']}.html",))
         self.site.add_search(path, e["title"], f"Research {L.kind_name(k).lower()} {L.no(e['n'])}: {bare(e['summary'])}", "research", main, rank=40)
 
     # ---- the index
@@ -913,7 +913,7 @@ class Research:
         # GitHub Pages serves .atom as application/atom+xml, the registered type for Atom; .xml goes out as application/xml.
         # feed.xml stays, the same bytes, so links and subscriptions made before feed.atom keep working.
         self.out["feed.atom"] = self.out["feed.xml"] = self.feed()
-        self.site.add_page("/research/", "0.7", "weekly")
+        self.site.add_page("/research/", "0.7", "weekly", src=("site/theme/research",))
         self.site.add_search("/research/", "Research", "Notes, experiments, reusable files and open questions. Not part of the language.", "research", main, rank=12)
 
     # ---- discovery text for the site's own llms.txt and agent.json
