@@ -752,9 +752,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The nineteen entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 20)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 21)) and by[2]["outcome"] == "held_in_part"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -811,9 +811,9 @@ def test_research_answered_question_links_its_answer(dist):
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
     assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-11-29"
     assert "<updated>2026-11-29T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held"}
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
-    assert ">5 open questions</a>" in note and "Updated November 29, 2026" in note
+    assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
     assert 'id="rs-data"' not in exp and "research.js" not in exp.replace("research-read.js", "")  # no explorer on this experiment
     assert "{{" not in exp and exp.count('<p class="fp">') == 4
@@ -948,3 +948,22 @@ def test_every_sitemap_page_names_its_sources():
     site = build_site.Site(type("A", (), {"domain": "universalpaper.org", "out": "unused", "repo": str(ROOT)})())
     with pytest.raises(SystemExit):
         site.add_page("/nowhere/")
+
+
+def test_research_question_007_is_answered_by_experiment_020(dist):
+    """Experiment 020 serves its packets and results beside its page, points its bundle button at the conventional example, and answers Question 007."""
+    for name, src in [("packets.md", "freshness-packets.md"), ("results.json", "freshness-results.json")]:
+        assert (dist / "research/a-trace-is-dated" / name).read_bytes() == (ROOT / "site/theme/research/example" / src).read_bytes()
+    by = {e["n"]: e for e in research_library.ENTRIES}
+    page = (dist / "research/a-trace-is-dated/index.html").read_text(encoding="utf-8")
+    assert f'href="{by[20]["bundle"]}"' in page and f'>{by[20]["attach_label"]}<' in page and 'href="/research/a-trace-is-dated/packets.md"' in page
+    assert "conventional" in by[20]["bundle"] and "{{" not in page and 'id="rs-data"' not in page
+    q = (dist / "research/trace-freshness/index.html").read_text(encoding="utf-8")
+    assert 'data-research-status="answered"' in q and 'href="/research/a-trace-is-dated/"' in q
+    rec = json.loads((dist / "research/trace-freshness/entry.json").read_text(encoding="utf-8"))
+    assert rec["answered_by"] == 20 and rec["updated"] == "2026-11-29"
+    note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
+    assert ">4 open questions</a>" in note
+    # Experiment 019 still points at the generative example and says "The texts"
+    p19 = (dist / "research/summary-of-a-summary/index.html").read_text(encoding="utf-8")
+    assert ">The texts<" in p19 and f'href="{research.BUNDLE_URL}"' in p19

@@ -748,7 +748,8 @@ class Research:
         acts = [(md_of(e), "doc", "View as Markdown"), (f"{path}entry.json", "hash", "Record (JSON)")] + {
             "note": ([(f"{path}summary.json", "hash", "Summary (JSON)")] if e.get("summary_json") else [])
                     + [(f"{path_of(vec)}{vec['show']}" if vec else "", "link", e.get("example")), (BUNDLE_URL, "ext", "Source bundle")],
-            "experiment": [(f"{path}{e['attach'][0][0]}", "link", "The texts") if e.get("attach") else (path_of(vec) if vec else "", "link", "The files"), (BUNDLE_URL, "ext", "Source bundle")],
+            "experiment": [(f"{path}{e['attach'][0][0]}", "link", e.get("attach_label") or "The texts") if e.get("attach") else (path_of(vec) if vec else "", "link", "The files"),
+                           (e.get("bundle") or BUNDLE_URL, "ext", "Source bundle")],
             "reusable": [(f"{path}{e.get('show')}", "link", e.get("show")), (BUNDLE_URL, "ext", "Source bundle")],
             "question": ([(path_of(self.by[e["answered_by"]]), "link", "The answer")] if e.get("answered_by") else []) + [(f"{self.repo_url}/issues", "ext", "Open an issue")]}[k]
         up = f'<a class="rs-up" href="{path_of(parent)}">{ico("left")}From {L.label(parent)}</a>' if parent else ""

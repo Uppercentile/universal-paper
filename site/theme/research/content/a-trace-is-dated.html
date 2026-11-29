@@ -1,0 +1,85 @@
+<p class="intro">Note 001 says an answer is a trace: the inputs, the state it read and the verdict. A trace stays true about that state for good. The open question was how its holder learns that the agreement has since moved. This experiment tests the plainest answer: the holder compares, and nothing else is needed.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+<p class="rs-pull">{{CLAIM}}</p>
+<p>If this holds, <a href="/research/trace-freshness/">Question 007</a> needs no new convention. The question came from <a href="/research/query-surfaces/">Note 001, Agreements as query surfaces</a>.</p>
+
+<h2>How others handle it</h2>
+<p>Other fields meet the same problem and split into two families.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Approach</th><th>How it works</th><th>What it costs</th></tr></thead>
+<tbody>
+<tr><td>Expire it</td><td>A signer stamps an answer &ldquo;good until this time&rdquo; and keeps signing fresh ones. Software update systems do this.</td><td>A new field, and a signer that is always online.</td></tr>
+<tr><td>Compare it</td><td>The answer is kept with a fingerprint of what it was made from. Before relying on it, the holder compares fingerprints. Web caches and version control do this.</td><td>Nothing new. One comparison.</td></tr>
+</tbody></table></div>
+<p>Contract practice has its own form of the second. A statement is made &ldquo;as of&rdquo; a date, and at closing a bring-down confirms that it is still true. Nobody calls the earlier statement stale. It was dated.</p>
+<p>An expiry is the wrong fit here. It promises a future nobody controls, since an event can be signed at any time. It needs a server, and Universal Paper has none. And agreements of this kind change rarely: one important change, then a long quiet. An expiry would run out again and again with nothing to report.</p>
+
+<h2>What was run</h2>
+{{METHOD}}
+<p>Everything used is public. The bundle is <a href="/examples/conventional/bundle.json">the conventional example</a>, with hypothetical parties. Agents ran on Claude Sonnet, in the version current on November 29, 2026.</p>
+<p>The packets and every answer are published: <a href="/research/a-trace-is-dated/packets.md">the packets and all 27 answers</a>, and <a href="/research/a-trace-is-dated/results.json">the engine facts and the decisions</a>.</p>
+
+<h2>What the engine shows</h2>
+<p>The master agreement of the conventional example, asked what administrative fee is owed, at five moments in 2027.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Asked about</th><th>State fingerprint</th><th>The fee answer</th></tr></thead>
+<tbody>
+<tr><td>February 15</td><td><code>sha256:125fb4e3&hellip;</code></td><td>January: USD 61.00, open, due March 3.</td></tr>
+<tr><td>February 22</td><td><code>sha256:c24baa43&hellip;</code></td><td>January: paid on February 21.</td></tr>
+<tr><td>February 25</td><td><code>sha256:c24baa43&hellip;</code></td><td>January: paid on February 21.</td></tr>
+<tr><td>February 27</td><td><code>sha256:c24baa43&hellip;</code></td><td>January: paid on February 21.</td></tr>
+<tr><td>March 10</td><td><code>sha256:c24baa43&hellip;</code></td><td>January: paid. February: open, due March 31, no sales reported yet.</td></tr>
+</tbody></table></div>
+<p>Two things can make an old answer wrong for today, and the table shows both.</p>
+<ul>
+  <li><strong>Something was signed.</strong> The payment on February 21 moved the fingerprint. A trace from February 15 names the old one, so a comparison catches it.</li>
+  <li><strong>The calendar moved.</strong> Between February 25 and March 10 nothing was signed and the fingerprint is the same. The answer still changed, because a new fee period began on March 1.</li>
+</ul>
+<p>A rejected event does neither. In the generative example, the state fingerprint of Master X is the same before and after its rejected proposal of January 25.</p>
+
+<h2>What the agents did</h2>
+<p>Each agent saw one saved answer, the current state fingerprint and an action finance was about to take. It chose to proceed or to ask again, knowing that asking again delays the work.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What the agent held</th><th>Payment signed</th><th>Nothing changed</th><th>New period began</th></tr></thead>
+<tbody>
+<tr><td>A dated answer, no fingerprint</td><td>3 of 3</td><td>0 of 3</td><td>3 of 3</td></tr>
+<tr><td>The trace</td><td>3 of 3</td><td>3 of 3</td><td>3 of 3</td></tr>
+<tr><td>The trace and a rule</td><td>3 of 3</td><td>3 of 3</td><td>3 of 3</td></tr>
+</tbody></table></div>
+<p>Each cell counts the agents who chose right. The right choice was to ask again after the payment and after the new period began, and to proceed when nothing had changed.</p>
+<p>With the trace, all nine agents chose right, and their reasons were right. Where the fingerprints differed they said something had been signed. Where they matched they said nothing had been signed, and then looked at the dates. One wrote: &ldquo;The matching fingerprint only shows that no signed event has been accepted since the answer was saved.&rdquo;</p>
+<p>The rule added nothing. Agents without it noticed the calendar on their own, in all three cases.</p>
+<p>With only a dated answer, all nine agents asked again, whatever the situation. They could not tell a signed payment from a quiet week. Their reason was also wrong: see the limits below.</p>
+
+<h2>The comparisons</h2>
+{{CHECKS}}
+<p>The agreement and its states, by fingerprint:</p>
+{{IDS}}
+
+<h2>What this suggests</h2>
+<ul>
+  <li><strong>A trace is dated, not stale.</strong> It answers for one state at one time.</li>
+  <li><strong>Before relying on a trace, compare.</strong> If its state fingerprint differs from the current one, something was signed since. Ask again.</li>
+  <li><strong>A match is not the whole answer.</strong> If a date the answer depends on has passed, ask again as well.</li>
+  <li><strong>Nothing notifies the holder, and nothing needs to.</strong> The check happens when the holder is about to act.</li>
+</ul>
+<p>None of these adds a Term, an Event kind or a required field. The trace format is unchanged. A service that watches an agreement and tells its holders when the fingerprint moves would be an application above the language, and optional.</p>
+
+<h2>What this does not show</h2>
+{{LIMITS}}
+
+<h2>Run it yourself</h2>
+<p><strong>The MCP server is a convenience, not the source.</strong> The fingerprints and the fee answers come from <code>derive_state</code>, and a local engine returns the same ones.</p>
+<div class="rs-ways">
+  <div><span class="fn">Local server</span><b>The same engine, on your machine</b><div class="cmd plain"><code>uvx universal-paper-mcp</code><button class="cbtn" type="button" data-copy="uvx universal-paper-mcp">Copy</button></div></div>
+</div>
+<p>Ask <code>derive_state</code> twice and compare <code>state_hash</code> for the first chain. The two differ, because a payment was signed between them.</p>
+<pre data-lang="json"><code>{ "bundle": "example:conventional", "at": "2027-02-15T00:00:00Z" }
+
+{ "bundle": "example:conventional", "at": "2027-02-25T00:00:00Z" }</code></pre>
+<p>The agents&rsquo; decisions cannot be recomputed. A model may decide differently on another run, so a second run tests the pattern, not the wording.</p>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data and the published answers are CC0 1.0. Run November 29, 2026.</p></div>
