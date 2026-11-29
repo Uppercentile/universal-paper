@@ -184,6 +184,7 @@ class Site:
             '<link rel="manifest" href="/site.webmanifest">',
             '<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">',
             '<link rel="alternate" type="application/json" title="Agent discovery" href="/.well-known/agent.json">',
+            '<link rel="api-catalog" href="/.well-known/api-catalog">',
             '<link rel="sitemap" type="application/xml" href="/sitemap.xml">',
         ]
         # extra <link>s, as (rel, type, href, title): e.g. a page's plain Markdown or a JSON descriptor
@@ -327,6 +328,24 @@ def mcp_server_ld(site):
             "potentialAction": {"@type": "UseAction", "target": MCP["endpoint"], "name": "Connect over Streamable HTTP"},
             "sameAs": [f"https://registry.modelcontextprotocol.io/v0/servers?search={server['name']}", f"https://pypi.org/project/{MCP['pypi']}/",
                        MCP["claudeDirectory"], MCP["chatgptDirectory"]] + ([site.a.repo_url] if site.a.repo_url else [])}
+
+
+CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=yes"  # = mcp_http.ROBOTS
+
+
+def build_api_catalog(site):
+    """/.well-known/api-catalog: an API catalog (RFC 9727) listing the one API, the read-only MCP endpoint, with its Server
+    Card, docs and health check. The hosted server serves the same document with Content-Type application/linkset+json
+    (mcp_http.api_catalog; a test keeps them equal). GitHub Pages can only serve this extensionless path as
+    application/octet-stream, and can't send Link headers, so every page also links it in its <head>."""
+    host = MCP["endpoint"].rsplit("/", 1)[0]
+    doc = {"linkset": [{
+        "anchor": MCP["endpoint"],
+        "service-desc": [{"href": f"{host}/.well-known/mcp/server-card.json", "type": "application/json", "title": "MCP Server Card"}],
+        "service-doc": [{"href": MCP["docs"], "type": "text/html", "title": "Universal Paper MCP server"}],
+        "status": [{"href": f"{host}/healthz", "type": "application/json"}],
+    }]}
+    site.write(".well-known/api-catalog", json.dumps(doc, indent=2) + "\n")
 
 
 def build_server_card(site):
@@ -1554,48 +1573,15 @@ def build_misc(site):
   </div>
 </main>"""
     site.write("404.html", site.page("/404.html", "Page not found | Universal Paper", "This page could not be found on universalpaper.org.", main, robots="noindex"))
-    site.write("robots.txt", f"""# universalpaper.org: everything here is open (CC BY 4.0 / Apache-2.0 / CC0). Crawlers and AI agents are welcome.
-User-agent: *
-Allow: /
-
-# AI crawlers are explicitly welcome to read and cite Universal Paper.
-User-agent: GPTBot
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-SearchBot
-Allow: /
-User-agent: Claude-User
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: Applebot-Extended
-Allow: /
-User-agent: CCBot
-Allow: /
-User-agent: Perplexity-User
-Allow: /
-User-agent: Applebot
-Allow: /
-User-agent: Bingbot
-Allow: /
-User-agent: Amazonbot
-Allow: /
-User-agent: DuckAssistBot
-Allow: /
-User-agent: MistralAI-User
-Allow: /
-User-agent: meta-externalagent
-Allow: /
-
-Sitemap: {site.url('/sitemap.xml')}
-""")
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended",
+            "Applebot-Extended", "CCBot", "Perplexity-User", "Applebot", "Bingbot", "Amazonbot", "DuckAssistBot", "MistralAI-User", "meta-externalagent"]
+    # Content Signals (contentsignals.org, draft-romm-aipref-contentsignals): stated in every group, because a crawler
+    # with its own group reads only that group. Unknown lines are ignored by crawlers that do not read them.
+    allow = f"Allow: /\n{CONTENT_SIGNAL}\n"
+    site.write("robots.txt", "# universalpaper.org: everything here is open (CC BY 4.0 / Apache-2.0 / CC0). Crawlers and AI agents are welcome.\n"
+               "# Content Signals (contentsignals.org): use of this content for search, AI answers and AI training is welcome.\n"
+               f"User-agent: *\n{allow}\n# AI crawlers are explicitly welcome to read and cite Universal Paper.\n"
+               + "".join(f"User-agent: {b}\n{allow}" for b in bots) + f"\nSitemap: {site.url('/sitemap.xml')}\n")
     site.write("site.webmanifest", json.dumps({
         "name": "Universal Paper", "short_name": "Universal Paper", "description": SITE_DESC, "start_url": "/",
         "display": "standalone", "background_color": "#f7f5f0", "theme_color": "#f7f5f0",
@@ -1656,6 +1642,7 @@ def build_agent_json(site):
         "resources": {
             "llms": u("/llms.txt"),
             "mcpServerCard": u("/.well-known/mcp/server-card.json"),
+            "apiCatalog": u("/.well-known/api-catalog"),
             "llmsFull": u("/llms-full.txt"),
             "specification": u("/spec/"),
             "termLibrary": u("/spec/terms/"),
@@ -1844,6 +1831,7 @@ Built something with Universal Paper? Uppercentile (the steward) would love to h
 - [Full specification in one file]({site.url('/llms-full.txt')})
 - [Agent discovery document]({site.url('/.well-known/agent.json')}): the read-only MCP server, its tools and every machine-readable resource, in one JSON file
 - [MCP Server Card]({site.url('/.well-known/mcp/server-card.json')}): the MCP server's endpoint, packages and every tool with its description, before connecting (also served at https://mcp.universalpaper.org/.well-known/mcp/server-card.json)
+- [API catalog]({site.url('/.well-known/api-catalog')}): RFC 9727 linkset for the one API, the MCP endpoint, with its Server Card, docs and health check (also served at https://mcp.universalpaper.org/.well-known/api-catalog as application/linkset+json)
 - [JSON Schemas]({site.url('/schema/')}): the primitives schema ({site.url('/schema/UP-0.1-draft/universal-paper.schema.json')}) and the trace schema ({site.url('/schema/UP-0.1-draft/trace.schema.json')}), each served at its $id
 - [Example bundle: conventional GPO agreement]({site.url('/examples/conventional/bundle.json')})
 - [Optional integrations index, as JSON]({site.url('/integrations/index.json')}): for each optional integration, its docs, helper functions with signatures, claim shapes as JSON Schema, example files and the MCP tools to evaluate with. Universal Paper depends on none of them.
@@ -1978,6 +1966,7 @@ def main():
     build_llms(site)
     build_sitemap(site)
     build_server_card(site)
+    build_api_catalog(site)
     build_agent_json(site)  # last: it checks that everything it lists is served
     site.write("assets/search-index.js", L.search_index(sorted(site.search, key=lambda e: e["rank"])))
     n = sum(1 for _ in site.out.rglob("*") if _.is_file())

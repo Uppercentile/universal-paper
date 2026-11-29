@@ -248,6 +248,33 @@ def test_mcp_server_card_matches_the_hosted_server(dist):
     assert "/.well-known/mcp/server-card.json" in (dist / "llms.txt").read_text(encoding="utf-8")
 
 
+def test_api_catalog_matches_the_hosted_server_and_every_page_links_it(dist):
+    """/.well-known/api-catalog (RFC 9727) is the document the hosted server serves; Pages can't send Link headers,
+    so every page links it in its head, and agent.json and llms.txt list it."""
+    from universal_paper import mcp_http
+
+    cat = json.loads((dist / ".well-known/api-catalog").read_text(encoding="utf-8"))
+    assert cat == mcp_http.api_catalog()
+    (entry,) = cat["linkset"]
+    assert entry["anchor"] == build_site.L.MCP_URL and {"service-desc", "service-doc", "status"} <= set(entry)
+    for page in ("index.html", "developers/index.html", "faq/index.html", "spec/index.html", "404.html"):
+        assert '<link rel="api-catalog" href="/.well-known/api-catalog">' in (dist / page).read_text(encoding="utf-8"), page
+    assert json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))["resources"]["apiCatalog"].endswith("/.well-known/api-catalog")
+    assert "/.well-known/api-catalog" in (dist / "llms.txt").read_text(encoding="utf-8")
+
+
+def test_robots_welcomes_crawlers_and_states_content_signals_in_every_group(dist):
+    """Every robots.txt group allows everything and carries the same Content-Signal line as the hosted server's."""
+    from universal_paper import mcp_http
+
+    text = (dist / "robots.txt").read_text(encoding="utf-8")
+    groups = text.split("User-agent: ")[1:]
+    assert len(groups) >= 18 and "Disallow" not in text
+    for g in groups:
+        assert "Allow: /\n" + build_site.CONTENT_SIGNAL + "\n" in g, g.splitlines()[0]
+    assert build_site.CONTENT_SIGNAL in mcp_http.ROBOTS and "Sitemap: https://" in text
+
+
 def test_agent_discovery_links_and_mcp_structured_data(dist):
     """Every page links agent.json in its head, and Developers describes the MCP server as a SoftwareApplication."""
     for page in ("index.html", "developers/index.html", "faq/index.html", "spec/index.html"):
