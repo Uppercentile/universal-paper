@@ -464,7 +464,7 @@ def build_license(site):
 # ----------------------------------------------------------------------------- trust pages (site/theme/trust/)
 TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
 PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
-LEGAL_DATE, LEGAL_ISO = "28 November 2026", "2026-11-28"
+LEGAL_DATE, LEGAL_ISO = "29 November 2026", "2026-11-29"
 UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
 TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
