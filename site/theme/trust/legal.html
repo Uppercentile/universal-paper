@@ -16,7 +16,7 @@
   <tbody>
     <tr><td>Agreements, signatures and events</td><td>Nothing. The parties hold them as a self-contained bundle in their own systems (<a href="/spec/domain/#12-bundle">Domain §12</a>).</td><td>Nothing.</td></tr>
     <tr><td>Software the parties run</td><td>Nothing. The reference interpreter, the <code>up</code> command line tool and the local MCP server run on the user’s machine.</td><td>Nothing.</td></tr>
-    <tr><td>Hosted MCP server</td><td>Whatever an AI assistant chooses to send for one request, such as a bundle to validate.</td><td>Nothing from the request. It is processed in memory and discarded. Only a count of calls per tool name is kept. The hosting provider, Fly.io, routes the traffic and may keep its own operational records.</td></tr>
+    <tr><td>Hosted MCP server</td><td>Whatever an AI assistant chooses to send for one request, such as a bundle to validate.</td><td>Nothing from the request. It is processed in memory and discarded. Only a count of calls per tool name and one log line per call (tool name, outcome, duration) are kept, with no arguments. The hosting provider, Fly.io, routes the traffic and may keep its own operational records.</td></tr>
     <tr><td>Website and Playground</td><td>Ordinary web requests, handled by the host, GitHub Pages. The Playground runs in the browser.</td><td>Nothing. No cookies, analytics or visitor logs.</td></tr>
     <tr><td>Email to Uppercentile</td><td>The message and the sender’s address.</td><td>The message, in Uppercentile’s mailbox.</td></tr>
   </tbody>
