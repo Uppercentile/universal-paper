@@ -18,6 +18,8 @@ SPRITE = (THEME / "sprite.svg").read_text(encoding="utf-8").strip()
 MCP_URL = "https://mcp.universalpaper.org/mcp"
 CLAUDE_DIRECTORY = "https://claude.ai/directory/universal-paper"  # the connector's listing in Claude's directory
 CHATGPT_DIRECTORY = "https://chatgpt.com/plugins/plugin_asdk_app_6b09c3ea78c48191a51566aae625917a"  # the plugin's listing in ChatGPT
+X_HANDLE = "UP__Org"  # the project's X account
+X_URL = f"https://x.com/{X_HANDLE}"
 LISTINGS = ((CLAUDE_DIRECTORY, "Claude"), (CHATGPT_DIRECTORY, "ChatGPT"))  # one-step listings; the developer page shows them as pills
 
 # The header: three dropdown groups (Language, Build, Research) and one plain link (FAQ). Each group has two columns
@@ -166,7 +168,7 @@ def footer(legal, tagline, repo_url, extra_build=()):
       </div>
       <div><h4>Protocol</h4><ul>{col([("/spec/", "Specification"), ("/spec/overview/", "Overview"), ("/spec/axioms/", "Axioms"), ("/spec/terms/", "Term library"), ("/spec/mapping-guide/", "Mapping guide")])}</ul></div>
       <div><h4>Build</h4><ul>{col(build)}</ul></div>
-      <div><h4>Project</h4><ul>{col([("/faq/", "FAQ"), ("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/spec/design-notes/", "Design notes"), ("/research/", "Research")])}</ul></div>
+      <div><h4>Project</h4><ul>{col([("/faq/", "FAQ"), ("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/spec/design-notes/", "Design notes"), ("/research/", "Research"), (X_URL, "X ↗")])}</ul></div>
     </div>
     <div class="giant" aria-hidden="true"><span class="mark"></span>Universal Paper</div>
     {legal}

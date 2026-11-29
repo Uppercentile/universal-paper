@@ -174,6 +174,7 @@ class Site:
             '<meta property="og:image:alt" content="Universal Paper: the open language for GPO, supplier and member agreements">',
             '<meta property="og:locale" content="en_US">',
             '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:site" content="@{L.X_HANDLE}">',
             f'<meta name="twitter:title" content="{esc(title)}">',
             f'<meta name="twitter:description" content="{esc(desc)}">',
             f'<meta name="twitter:image" content="{og}">',
@@ -251,7 +252,7 @@ def build_home(site):
     ld = [
         {"@context": "https://schema.org", "@type": "WebSite", "@id": site.url("/#website"), "name": "Universal Paper",
          "url": site.url("/"), "description": SITE_DESC, "inLanguage": "en", "publisher": CREATOR, "creator": CREATOR,
-         "license": LIC["ccby"][1]},
+         "license": LIC["ccby"][1], "sameAs": [L.X_URL]},
         dict(CREATOR, **{"@context": "https://schema.org", "description": "Creator and current steward of Universal Paper."}),
         {"@context": "https://schema.org", "@type": "CreativeWork", "@id": site.url("/spec/#spec"), "name": "Universal Paper specification",
          "alternateName": "UP", "version": "UP/0.1-draft", "creativeWorkStatus": "Draft", "url": site.url("/spec/"),
