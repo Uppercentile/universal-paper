@@ -17,13 +17,14 @@ In brief:
 - **The proof.** An answer is a trace with a fingerprint. Two parties who get the same fingerprint have the same answer.
 - **The cost.** Nothing is added to the language. The questions use engine calls that already exist.
 - **The status.** An idea with one simulated example. None of it is built into a product.
-- **The parts.** Two experiments, one set of files to reuse, and six questions, each on its own page. One of the questions is answered.
+- **The parts.** Three experiments, one set of files to reuse, and six questions, each on its own page. Two of the questions are answered.
 
 Parts of this note:
 
 - Experiment 002, Three traces, recomputed: https://universalpaper.org/research/three-traces-recomputed.md
 - Reusable 003, A query manifest and three traces: https://universalpaper.org/research/query-test-vectors.md
 - Experiment 018, The same answer by ChainId and by position: https://universalpaper.org/research/same-answer-by-chain-id.md
+- Experiment 020, A trace is dated, not stale: https://universalpaper.org/research/a-trace-is-dated.md
 - Questions 004 to 009, listed in section 7
 
 Kind: Note. Topics: Queries and discovery, Fingerprints and state, Mandates and agents. Built on: `simulate_eligibility`, `derive_state`, `simulate_amendment`, `UP:Admin-Fee`, `A9`.
@@ -93,6 +94,8 @@ How these were checked, and what was not checked, is Experiment 002: https://uni
 
 The state fingerprint is not new either. Every event already carries one as `prev`, the fingerprint of the state it builds on, and `derive_state` returns it as `state_hash`. If two parties name the same state fingerprint, they hold the same history, whatever else differs in their files.
 
+A trace does not go stale. It is an answer for one state at one time. To rely on it later, compare its state fingerprint with the current one, and ask again if they differ or if a date the answer depends on has passed. Experiment 020 tried this: https://universalpaper.org/research/a-trace-is-dated.md
+
 ## 5. Recompute it yourself
 
 **The MCP server is a convenience, not the source.** It runs the reference engine for you, which is handy inside an assistant. The answer comes from the bytes. A local engine must be able to recompute every trace. An answer that only one server can produce is a claim, and this idea has no use for it.
@@ -115,7 +118,7 @@ None of that is built. If it is built, it belongs in an app or a layer above the
 
 ## 7. What we are not sure about
 
-Five questions are open and one is answered. Each has its own page, with what is known so far and what would settle it.
+Four questions are open and two are answered. Each has its own page, with what is known so far and what would settle it.
 
 {{QUESTIONS_MD}}
 
