@@ -7,6 +7,7 @@ All notable changes to the specification, the Term library, and the reference im
 ### Changed
 
 - Hosted MCP server: `GET /robots.txt` welcomes crawlers, and a GET of `/mcp` that does not ask for `text/event-stream` (a browser, crawler or link checker) now gets 405 with a pointer to the docs at once, instead of an event stream that sent nothing and never ended. MCP clients are unaffected. The server now reports an icon in `serverInfo`, and `server.json` lists the same icon for the MCP Registry. No change to any tool.
+- MCP Server Card (the SEP-1649 proposal, not final) at `/.well-known/mcp/server-card.json`, on both mcp.universalpaper.org and universalpaper.org: the endpoint, packages and every tool with its title, description and read-only annotations, readable before connecting. A test keeps the two copies equal.
 
 ## [0.1.4] - 2026-11-28
 

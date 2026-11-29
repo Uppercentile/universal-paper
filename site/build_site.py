@@ -183,6 +183,7 @@ class Site:
             '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
             '<link rel="manifest" href="/site.webmanifest">',
             '<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">',
+            '<link rel="alternate" type="application/json" title="Agent discovery" href="/.well-known/agent.json">',
             '<link rel="sitemap" type="application/xml" href="/sitemap.xml">',
         ]
         # extra <link>s, as (rel, type, href, title): e.g. a page's plain Markdown or a JSON descriptor
@@ -301,12 +302,53 @@ def build_developers(site):
           {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "universal_paper (reference interpreter)",
            "programmingLanguage": ["Python", "JavaScript"], "license": LIC["apache"][1], "author": CREATOR,
            **({"codeRepository": site.a.repo_url} if site.a.repo_url else {}),
-           "description": "Reference interpreter and CLI (up) for Universal Paper, plus a second engine written separately in JavaScript."}]
+           "description": "Reference interpreter and CLI (up) for Universal Paper, plus a second engine written separately in JavaScript."},
+          mcp_server_ld(site)]
     style, main, scripts = L.fragment("developers")
     require_links("developers", main, ["/spec/", "/faq/"])
     site.write("developers/index.html", site.page("/developers/", title, desc, main, style=style, scripts=scripts, kind="article", ld=ld))
     site.add_page("/developers/", "0.9", "weekly")
     site.add_search("/developers/", "Developers", "Spec, reference engine, CLI and MCP server", "page", main, rank=1)
+
+
+def mcp_server_ld(site):
+    """schema.org SoftwareApplication for the official MCP server, so search and answer engines can name it, its
+    endpoint, its package and its listings."""
+    server = json.loads((site.repo / "server.json").read_text(encoding="utf-8"))
+    return {"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": site.url("/developers/#mcp-server"),
+            "name": "Universal Paper MCP server", "alternateName": server["name"], "softwareVersion": server["version"],
+            "description": "The official, read-only Model Context Protocol server for Universal Paper: tools that validate, simulate "
+                           "and render GPO, supplier and member agreements. Hosted with no sign-in, or run locally with uvx.",
+            "applicationCategory": "DeveloperApplication", "applicationSubCategory": "MCP server", "operatingSystem": "Any",
+            "url": MCP["docs"], "installUrl": f"https://pypi.org/project/{MCP['pypi']}/", "downloadUrl": f"https://pypi.org/project/{MCP['pypi']}/",
+            "image": server["icons"][0]["src"], "isAccessibleForFree": True, "license": LIC["apache"][1],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": CREATOR, "publisher": CREATOR,
+            "featureList": [f"{n}: {t}" for n, t in mcp_tool_docs(site, "TOOL_TITLES").items()],
+            "potentialAction": {"@type": "UseAction", "target": MCP["endpoint"], "name": "Connect over Streamable HTTP"},
+            "sameAs": [f"https://registry.modelcontextprotocol.io/v0/servers?search={server['name']}", f"https://pypi.org/project/{MCP['pypi']}/",
+                       MCP["claudeDirectory"], MCP["chatgptDirectory"]] + ([site.a.repo_url] if site.a.repo_url else [])}
+
+
+def build_server_card(site):
+    """/.well-known/mcp/server-card.json: the MCP Server Card (proposal SEP-1649), the same document the hosted server
+    serves at mcp.universalpaper.org/.well-known/mcp/server-card.json (mcp_http.server_card; a test keeps them equal)."""
+    server = json.loads((site.repo / "server.json").read_text(encoding="utf-8"))
+    titles, docs = mcp_tool_docs(site, "TOOL_TITLES"), mcp_tool_docs(site)
+    card = {
+        "$comment": "MCP Server Card (proposal SEP-1649, not final). Universal Paper's official MCP server: read-only, no sign-in.",
+        "serverInfo": {"name": server["name"], "title": server["title"], "version": server["version"],
+                       "websiteUrl": server["websiteUrl"], "icons": server["icons"]},
+        "description": server["description"],
+        "documentationUrl": MCP["docs"],
+        "repository": server["repository"],
+        "transport": {"type": server["remotes"][0]["type"], "endpoint": server["remotes"][0]["url"]},
+        "authentication": {"required": False},
+        "capabilities": {"tools": {"listChanged": False}},
+        "packages": server["packages"],
+        "tools": [{"name": n, "title": titles[n], "description": d,
+                   "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}} for n, d in docs.items()],
+    }
+    site.write(".well-known/mcp/server-card.json", json.dumps(card, indent=2, ensure_ascii=False) + "\n")
 
 
 def build_playground(site):
@@ -1613,6 +1655,7 @@ def build_agent_json(site):
         },
         "resources": {
             "llms": u("/llms.txt"),
+            "mcpServerCard": u("/.well-known/mcp/server-card.json"),
             "llmsFull": u("/llms-full.txt"),
             "specification": u("/spec/"),
             "termLibrary": u("/spec/terms/"),
@@ -1800,6 +1843,7 @@ Built something with Universal Paper? Uppercentile (the steward) would love to h
 
 - [Full specification in one file]({site.url('/llms-full.txt')})
 - [Agent discovery document]({site.url('/.well-known/agent.json')}): the read-only MCP server, its tools and every machine-readable resource, in one JSON file
+- [MCP Server Card]({site.url('/.well-known/mcp/server-card.json')}): the MCP server's endpoint, packages and every tool with its description, before connecting (also served at https://mcp.universalpaper.org/.well-known/mcp/server-card.json)
 - [JSON Schemas]({site.url('/schema/')}): the primitives schema ({site.url('/schema/UP-0.1-draft/universal-paper.schema.json')}) and the trace schema ({site.url('/schema/UP-0.1-draft/trace.schema.json')}), each served at its $id
 - [Example bundle: conventional GPO agreement]({site.url('/examples/conventional/bundle.json')})
 - [Optional integrations index, as JSON]({site.url('/integrations/index.json')}): for each optional integration, its docs, helper functions with signatures, claim shapes as JSON Schema, example files and the MCP tools to evaluate with. Universal Paper depends on none of them.
@@ -1933,6 +1977,7 @@ def main():
     build_misc(site)
     build_llms(site)
     build_sitemap(site)
+    build_server_card(site)
     build_agent_json(site)  # last: it checks that everything it lists is served
     site.write("assets/search-index.js", L.search_index(sorted(site.search, key=lambda e: e["rank"])))
     n = sum(1 for _ in site.out.rglob("*") if _.is_file())

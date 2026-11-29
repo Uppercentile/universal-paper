@@ -145,6 +145,8 @@ def test_hosted_endpoint_is_stateless_and_counts_only_tool_names():
         with TestClient(mcp_http.create_app(usage), base_url="https://mcp.universalpaper.org") as c:
             assert c.get("/healthz").json() == {"ok": True}
             assert c.get("/").json()["endpoint"] == "/mcp"
+            card = c.get("/.well-known/mcp/server-card.json").json()
+            assert card == mcp_http.server_card() and card["transport"]["endpoint"] == "https://mcp.universalpaper.org/mcp"
             robots = c.get("/robots.txt")
             assert robots.status_code == 200 and "User-agent: *\nAllow: /" in robots.text and "Disallow" not in robots.text
             # A browser or crawler GET of /mcp gets an answer at once, not an event stream that never ends.

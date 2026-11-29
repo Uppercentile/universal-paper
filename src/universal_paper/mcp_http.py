@@ -10,7 +10,8 @@ differences, all of which follow from "confidential by construction":
   the totals at /stats. A restart resets them. It also writes one log line per call to the host's
   log view with the tool name, the outcome and the duration. That is the whole of its usage signal.
 
-Other routes: GET / (what this is, as JSON), GET /healthz (liveness), GET /robots.txt (crawlers welcome).
+Other routes: GET / (what this is, as JSON), GET /healthz (liveness), GET /robots.txt (crawlers welcome),
+GET /.well-known/mcp/server-card.json (what the server offers, before connecting; the same file is on universalpaper.org).
 A GET of /mcp that does not ask for an event stream (a browser or a crawler) gets 405 with a pointer to
 the docs at once, instead of an event stream that never sends anything and never ends.
 """
@@ -24,10 +25,37 @@ from datetime import UTC, datetime
 from typing import Any
 
 from . import SPEC, __version__
-from .mcp_server import build_server
+from .mcp_server import ICON_URL, TOOL_DOCS, TOOL_TITLES, build_server
 
 MAX_BODY = 2 * 1024 * 1024  # 2 MiB: far above any real bundle, small enough to bound the work per request
 DOCS = "https://universalpaper.org/developers/#mcp"
+ENDPOINT = "https://mcp.universalpaper.org/mcp"
+REGISTRY_NAME = "io.github.Uppercentile/universal-paper"
+REPO = "https://github.com/Uppercentile/universal-paper"
+CARD_DESCRIPTION = "Validate, simulate and render GPO, supplier and member agreements. Read-only; holds no keys."  # = server.json
+
+
+def server_card() -> dict[str, Any]:
+    """An MCP Server Card: what this server is and offers, readable before connecting. It follows the Server Card
+    proposal for MCP (SEP-1649, not yet final) and is served at /.well-known/mcp/server-card.json here and on
+    universalpaper.org. site/build_site.py writes the site copy from server.json; a test keeps the two equal."""
+    return {
+        "$comment": "MCP Server Card (proposal SEP-1649, not final). Universal Paper's official MCP server: read-only, no sign-in.",
+        "serverInfo": {"name": REGISTRY_NAME, "title": "Universal Paper", "version": __version__,
+                       "websiteUrl": DOCS, "icons": [{"src": ICON_URL, "mimeType": "image/png", "sizes": ["512x512"]}]},
+        "description": CARD_DESCRIPTION,
+        "documentationUrl": DOCS,
+        "repository": {"url": REPO, "source": "github"},
+        "transport": {"type": "streamable-http", "endpoint": ENDPOINT},
+        "authentication": {"required": False},
+        "capabilities": {"tools": {"listChanged": False}},
+        "packages": [{"registryType": "pypi", "registryBaseUrl": "https://pypi.org", "identifier": "universal-paper-mcp", "version": __version__,
+                      "runtimeHint": "uvx", "transport": {"type": "stdio"}}],
+        "tools": [{"name": n, "title": TOOL_TITLES[n], "description": d,
+                   "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}} for n, d in TOOL_DOCS.items()],
+    }
+
+
 ROBOTS = """# mcp.universalpaper.org: the hosted Universal Paper MCP server. Crawlers and AI agents are welcome.
 # The endpoint is /mcp (POST, Streamable HTTP). What it is: /  Docs: https://universalpaper.org/developers/#mcp
 User-agent: *
@@ -76,7 +104,7 @@ def create_app(usage: Usage | None = None):
             "name": "Universal Paper MCP server", "spec": SPEC, "version": __version__,
             "endpoint": "/mcp", "transport": "streamable-http", "auth": "none",
             "read_only": True, "stateless": True, "docs": DOCS,
-            "source": "https://github.com/Uppercentile/universal-paper",
+            "source": REPO, "server_card": "/.well-known/mcp/server-card.json",
             "privacy": "No sessions, storage, access logs or telemetry. Only per-tool call counts, shown at /stats, and one log line per call with the tool name, outcome and duration.",
         })
 
@@ -87,6 +115,10 @@ def create_app(usage: Usage | None = None):
     @server.custom_route("/robots.txt", methods=["GET"], include_in_schema=False)
     async def robots(_: Request):
         return PlainTextResponse(ROBOTS)
+
+    @server.custom_route("/.well-known/mcp/server-card.json", methods=["GET"], include_in_schema=False)
+    async def card(_: Request):
+        return JSONResponse(server_card())
 
     @server.custom_route("/stats", methods=["GET"], include_in_schema=False)
     async def stats(_: Request):

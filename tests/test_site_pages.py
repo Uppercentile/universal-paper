@@ -234,6 +234,29 @@ def test_agent_json_describes_only_what_exists(dist):
         f = dist / u.removeprefix("https://universalpaper.org/")
         assert f.is_file() or (f / "index.html").is_file(), u
     assert "/.well-known/agent.json" in (dist / "llms.txt").read_text(encoding="utf-8")
+    assert r["mcpServerCard"].endswith("/.well-known/mcp/server-card.json")
+
+
+def test_mcp_server_card_matches_the_hosted_server(dist):
+    """The site's MCP Server Card is the same document the hosted server serves, built from server.json there."""
+    from universal_paper import mcp_http
+
+    card = json.loads((dist / ".well-known/mcp/server-card.json").read_text(encoding="utf-8"))
+    assert card == mcp_http.server_card()
+    assert [t["name"] for t in card["tools"]] == list(mcp_server.TOOL_DOCS)
+    assert card["transport"]["endpoint"] == build_site.L.MCP_URL and card["authentication"] == {"required": False}
+    assert "/.well-known/mcp/server-card.json" in (dist / "llms.txt").read_text(encoding="utf-8")
+
+
+def test_agent_discovery_links_and_mcp_structured_data(dist):
+    """Every page links agent.json in its head, and Developers describes the MCP server as a SoftwareApplication."""
+    for page in ("index.html", "developers/index.html", "faq/index.html", "spec/index.html"):
+        assert 'href="/.well-known/agent.json"' in (dist / page).read_text(encoding="utf-8"), page
+    s = (dist / "developers/index.html").read_text(encoding="utf-8")
+    apps = [d for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+            for d in [json.loads(m)] if d.get("@type") == "SoftwareApplication"]
+    assert len(apps) == 1 and apps[0]["potentialAction"]["target"] == build_site.L.MCP_URL
+    assert [f.split(":")[0] for f in apps[0]["featureList"]] == list(mcp_server.TOOL_DOCS)
 
 
 def test_home_hero_copy(dist):
