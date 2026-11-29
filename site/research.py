@@ -441,6 +441,8 @@ class Research:
             r["related"] = e["related"]
         if e.get("answered_by"):
             r["answered_by"] = e["answered_by"]
+        if e.get("outcome"):
+            r["outcome"] = e["outcome"]
         if e.get("simulated"):
             r["simulated"] = True
         r["license"] = e.get("license") or "CC-BY-4.0"

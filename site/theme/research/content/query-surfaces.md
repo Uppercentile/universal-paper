@@ -79,7 +79,7 @@ An answer is a trace with three parts.
 
 - **Inputs.** Every argument the call was given, including the time. Agreements are named by ChainId, never by their position in someone's file.
 - **State.** The state fingerprint of each agreement the answer read. It pins the exact history the answer rests on.
-- **Verdict.** What the engine returned: eligible or not, the fee and its status, accepted or rejected and by which rule.
+- **Verdict.** The part of the engine's answer that settles the question: eligible or not, the fee and its status, accepted or rejected and by which rule. Which fields a verdict keeps for each call is listed in Reusable 003: https://universalpaper.org/research/query-test-vectors.md
 
 The trace has a fingerprint of its own, computed the same way.
 
@@ -128,7 +128,7 @@ To answer a named question:
 1. Fetch the manifest and check its fingerprint.
 2. Load the bundle and run `validate_bundle`. It names any rejected events. They are skipped, and they leave the state fingerprint unchanged.
 3. Run the call the question names, with its fixed arguments and your own open ones.
-4. Build the trace: inputs, the state fingerprint of each agreement read, and the verdict.
+4. Build the trace: inputs, the state fingerprint of each agreement read, and the verdict, trimmed as Reusable 003 says.
 5. Fingerprint the trace and compare it with the other side's.
 
 Research note by Uppercentile, licensed under CC BY 4.0. Example data is CC0 1.0.

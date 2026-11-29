@@ -2,7 +2,7 @@
 
 The axioms are the consensus rules. They always hold. An object or chain that violates any of them is invalid, whoever produced it and whatever any system says about it.
 
-Each axiom says how it is checked, so that it can be verified by hand. A1–A10 are the axioms in the brief, tightened. A11–A13 are additions, explained at the end.
+Each axiom says how it is checked, so that it can be verified by hand. A1–A10 are the axioms of the original design, tightened. A11–A13 were added while drafting, explained at the end.
 
 ## A1 Composition
 
@@ -91,8 +91,8 @@ Where two Clauses of an Agreement would give different answers to the same quest
 ## Notes on the axioms
 
 - **A2** names who the required signers are on amendment, which the first pass left open.
-- **A3** keeps the brief's choice that Events reference the prior *State* hash. Since State includes the last Event's hash, this links the chain, and it also makes each signer commit to their computed view of the State, so divergent interpreters are caught at the first Event where they disagree. This is what the Explorer's side-by-side evaluators make visible.
+- **A3** keeps the original design's choice that Events reference the prior *State* hash. Since State includes the last Event's hash, this links the chain, and it also makes each signer commit to their computed view of the State, so divergent interpreters are caught at the first Event where they disagree. This is what the Explorer's side-by-side evaluators make visible.
 - **A10** is satisfiable because of a design rule rather than cryptography: State never stores computed numbers, and nothing structural may be sealed.
 - **A11 Closed evidence** (added) is needed because "intrinsic validity" is otherwise ambiguous: tier qualification and purchases depend on facts outside any chain.
 - **A12 Single attribution** (added) is what lets one member take part in two aggregators' agreements without conflict: a purchase is attested on exactly one chain.
-- **A13 Resolved precedence** (added) turns the brief's requirement that exceptions be first-class into a validity rule. An ambiguous agreement is rejected when it is proposed, not discovered in a dispute.
+- **A13 Resolved precedence** (added) turns the original design's requirement that exceptions be first-class into a validity rule. An ambiguous agreement is rejected when it is proposed, not discovered in a dispute.

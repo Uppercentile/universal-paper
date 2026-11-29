@@ -304,7 +304,9 @@ TOOL_DOCS: dict[str, str] = {
         "Read what every agreement in a bundle means at one time: each chain's status (e.g. proposed, active, expired, terminated), "
         "term window, the tier each member attested, contract prices per item, and obligations with due dates and status (e.g. "
         "overdue). Use it to answer \"what is in force on date X, and what is owed\". Rejected events are skipped, not "
-        "reported, so run validate_bundle first on a bundle you did not build. Use render_text instead for the agreement's "
+        "reported, so run validate_bundle first on a bundle you did not build. Note that \"chain\" means two things in the "
+        "answer: in each chains[] entry it is the chain's position in the bundle (0, 1, 2), and inside obligations[] it is the "
+        "ChainId (sha256:...) of the chain that holds the obligation. Use render_text instead for the agreement's "
         "wording, simulate_events for the state after hypothetical events, and the simulate_* what-if tools for one "
         "specific question (price conformity, termination, eligibility, an amendment)."),
     "check_event": (
@@ -561,7 +563,7 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="up-mcp", description=f"Read-only Universal Paper MCP server ({SPEC}, v{__version__})")
     p.add_argument("--transport", choices=["stdio", "streamable-http"], default="stdio")
     p.add_argument("--hosted", action="store_true",
-                   help="run the public, stateless HTTP endpoint (no file paths, no access logs, request counts only)")
+                   help="run the public, stateless HTTP endpoint (no file paths, no access logs, per-tool counts and one log line per call)")
     p.add_argument("--host", default=None, help="with --hosted: interface to bind (default 0.0.0.0)")
     p.add_argument("--port", type=int, default=None, help="with --hosted: port (default $PORT or 8080)")
     a = p.parse_args()

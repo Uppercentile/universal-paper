@@ -51,7 +51,7 @@ Other clients:
 
 ## Privacy
 
-The local server runs entirely on your machine. The hosted server is stateless: no sessions, storage, access logs or telemetry. It counts calls per tool name, in memory, and shows the totals at [/stats](https://mcp.universalpaper.org/stats). Universal Paper never sets or suggests prices.
+The local server runs entirely on your machine. The hosted server is stateless: no sessions, storage, access logs or telemetry. It counts calls per tool name, in memory, and shows the totals at [/stats](https://mcp.universalpaper.org/stats), and it writes one log line per call with the tool name, the outcome and the duration, with no arguments, addresses or identities. Universal Paper never sets or suggests prices.
 
 ## Links
 

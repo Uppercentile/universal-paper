@@ -1,7 +1,7 @@
 <section class="band tight" aria-label="At a glance" style="padding-bottom:0">
   <div class="wrap glance">
     <div><span class="b"><svg class="ico"><use href="#i-check"/></svg></span><span><b>Report privately.</b> Use GitHub’s private vulnerability reporting, not a public issue.</span></div>
-    <div><span class="b"><svg class="ico"><use href="#i-check"/></svg></span><span><b>Acknowledged within 5 working days.</b> We then agree a disclosure date with you.</span></div>
+    <div><span class="b"><svg class="ico"><use href="#i-check"/></svg></span><span><b>Read by the steward.</b> Replies are best effort, and we agree a disclosure date with you.</span></div>
     <div><span class="b note"><svg class="ico"><use href="#i-i"/></svg></span><span><b>Use hypothetical data only.</b> Never send real agreements, real prices or private keys.</span></div>
   </div>
 </section>
@@ -19,7 +19,7 @@
 
 <h2>What happens next</h2>
 <ul>
-  <li>We aim to acknowledge your report within 5 working days.</li>
+  <li>We read every report and reply on a best-effort basis. There is no guaranteed response time.</li>
   <li>We agree a disclosure date with you.</li>
   <li>We credit you in the advisory and in the <a href="https://github.com/Uppercentile/universal-paper/blob/main/CHANGELOG.md">changelog</a>, unless you prefer otherwise.</li>
 </ul>
@@ -41,7 +41,7 @@
 
 <h2>How the hosted services limit risk</h2>
 <ul>
-  <li><strong>The MCP server is read-only and stateless.</strong> It holds no keys, signs nothing, writes nothing and never reads file paths. It keeps no sessions, storage or access logs.</li>
+  <li><strong>The MCP server is read-only and stateless.</strong> It holds no keys, signs nothing, writes nothing and never reads file paths. It keeps no sessions, storage or access logs. It writes one log line per call with the tool name, the outcome and the duration, and nothing you send.</li>
   <li><strong>No sign-in means no credentials to steal.</strong> There are no accounts, passwords or tokens.</li>
   <li><strong>The Playground runs in your browser.</strong> It sends nothing to a server.</li>
   <li><strong>Everything is served over HTTPS.</strong></li>
@@ -52,7 +52,7 @@
 
 <h2>How releases and code are protected</h2>
 <ul>
-  <li><strong>Releases are signed.</strong> Version 0.1.2 on PyPI carries a signed provenance attestation that ties it to <a href="https://github.com/Uppercentile/universal-paper/blob/main/.github/workflows/release.yml">release.yml</a> in the repository. Publishing uses trusted publishing, so there are no stored upload tokens to steal.</li>
+  <li><strong>Releases are signed.</strong> Each release on PyPI carries a signed provenance attestation that ties it to <a href="https://github.com/Uppercentile/universal-paper/blob/main/.github/workflows/release.yml">release.yml</a> in the repository. Publishing uses trusted publishing, so there are no stored upload tokens to steal.</li>
   <li><strong>Dependencies are updated automatically.</strong> Dependabot checks the Python packages and GitHub Actions monthly.</li>
   <li><strong>Two engines are checked against each other.</strong> On every change, CI runs differential tests between the Python and JavaScript engines, plus fuzz tests, with a read-only token.</li>
 </ul>

@@ -99,6 +99,7 @@ def all_schemas(base):
             "parts": numbers("The numbers of the entries that came out of this one. The inverse of parent."),
             "related": numbers("Other entries worth reading with this one."),
             "answered_by": {"type": "integer", "minimum": 1, "description": "For a question: the number of the entry that settles it. Required when status is answered."},
+            "outcome": {"enum": list(L.OUTCOME), "description": "For an experiment: its result, one of the outcomes the index defines."},
             "simulated": {"type": "boolean", "description": "True when the data is an example with hypothetical parties."},
             "license": m(TEXT, description="An SPDX identifier."),
             "reading_minutes": {"type": "integer", "minimum": 1},

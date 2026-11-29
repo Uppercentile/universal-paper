@@ -7,7 +7,8 @@ differences, all of which follow from "confidential by construction":
 - No file paths. A bundle is passed as an object or JSON text; the server never reads its own files.
 - No access logs. Client addresses, headers and tool arguments are never logged or kept.
 - Request counts only. The server counts calls per tool name and outcome, in memory, and shows
-  the totals at /stats. A restart resets them. That is the whole of its usage signal.
+  the totals at /stats. A restart resets them. It also writes one log line per call to the host's
+  log view with the tool name, the outcome and the duration. That is the whole of its usage signal.
 
 Other routes: GET / (what this is, as JSON), GET /healthz (liveness).
 """
@@ -67,7 +68,7 @@ def create_app(usage: Usage | None = None):
             "endpoint": "/mcp", "transport": "streamable-http", "auth": "none",
             "read_only": True, "stateless": True, "docs": DOCS,
             "source": "https://github.com/Uppercentile/universal-paper",
-            "privacy": "No sessions, storage, access logs or telemetry. Only per-tool call counts, shown at /stats.",
+            "privacy": "No sessions, storage, access logs or telemetry. Only per-tool call counts, shown at /stats, and one log line per call with the tool name, outcome and duration.",
         })
 
     @server.custom_route("/healthz", methods=["GET"], include_in_schema=False)

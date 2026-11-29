@@ -54,7 +54,8 @@
 <ul>
   <li><strong>What reaches it.</strong> Only the tool name and the arguments your assistant chooses to send, for example an agreement bundle to validate. The server cannot see your conversation, your assistant’s memory or your files.</li>
   <li><strong>What happens to it.</strong> The server computes an answer and returns it. It keeps no sessions, storage, access logs or telemetry, so the arguments and the result are gone when the request ends.</li>
-  <li><strong>What it counts.</strong> The number of calls per tool name since the server last started, published at <a href="https://mcp.universalpaper.org/stats">mcp.universalpaper.org/stats</a>. No arguments, addresses or identities are kept.</li>
+  <li><strong>What it counts.</strong> The number of calls per tool name since the server last started, published at <a href="https://mcp.universalpaper.org/stats">mcp.universalpaper.org/stats</a>.</li>
+  <li><strong>What it logs.</strong> One line per call in our hosting provider’s log view, with the tool name, whether the call succeeded and how long it took. No arguments, addresses or identities are logged or kept.</li>
   <li><strong>What it cannot do.</strong> It holds no keys, signs nothing, writes nothing and never reads file paths.</li>
   <li><strong>What the network sees.</strong> Our hosting provider, Fly.io, handles your IP address to route the request and may keep its own operational records.</li>
 </ul>

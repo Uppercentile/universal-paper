@@ -107,7 +107,7 @@
 <dl class="kv">
   <div><dt>Inputs</dt><dd>Every argument the call was given, including the time. Agreements are named by ChainId, never by their position in someone&rsquo;s file.</dd></div>
   <div><dt>State</dt><dd>The state fingerprint of each agreement the answer read. It pins the exact history the answer rests on.</dd></div>
-  <div><dt>Verdict</dt><dd>What the engine returned: eligible or not, the fee and its status, accepted or rejected and by which rule.</dd></div>
+  <div><dt>Verdict</dt><dd>The part of the engine’s answer that settles the question: eligible or not, the fee and its status, accepted or rejected and by which rule. Which fields a verdict keeps for each call is listed in <a href="/research/query-test-vectors/">Reusable 003</a>.</dd></div>
 </dl>
 <p>The trace has a fingerprint of its own, computed the same way. Here are the three example questions, asked about March 1, 2027.</p>
 <ol class="rs-qs rs-answers">
@@ -154,7 +154,7 @@
   <li>Fetch the manifest and check its fingerprint.</li>
   <li>Load the bundle and run <code>validate_bundle</code>. It names any rejected events. They are skipped, and they leave the state fingerprint unchanged.</li>
   <li>Run the call the question names, with its fixed arguments and your own open ones.</li>
-  <li>Build the trace: inputs, the state fingerprint of each agreement read, and the verdict.</li>
+  <li>Build the trace: inputs, the state fingerprint of each agreement read, and the verdict, trimmed as <a href="/research/query-test-vectors/">Reusable 003</a> says.</li>
   <li>Fingerprint the trace and compare it with the other side&rsquo;s.</li>
 </ol>
 

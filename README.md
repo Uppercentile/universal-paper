@@ -83,7 +83,7 @@ The official Universal Paper [Model Context Protocol](https://modelcontextprotoc
 
 Claude: Universal Paper is [listed in Claude's connector directory](https://claude.ai/directory/universal-paper); search for it in Claude and add it (guide: [universalpaper.org/docs/claude](https://universalpaper.org/docs/claude/)). ChatGPT: it is [listed as a ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b09c3ea78c48191a51566aae625917a); add it, then type @Universal Paper in a chat (guide: [universalpaper.org/docs/chatgpt](https://universalpaper.org/docs/chatgpt/)). Claude Code: `claude mcp add --transport http universal-paper https://mcp.universalpaper.org/mcp`, or locally `claude mcp add universal-paper -- uvx universal-paper-mcp`. Other clients: `{"mcpServers": {"universal-paper": {"command": "uvx", "args": ["universal-paper-mcp"]}}}`, or the hosted URL wherever a client takes a remote server. Agents setting it up for you can follow [llms-install.md](llms-install.md). It is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.Uppercentile/universal-paper`.
 
-The hosted endpoint (`up-mcp --hosted`, built from the [Dockerfile](Dockerfile)) is stateless: no sessions, storage, access logs or telemetry, and it never reads file paths, so a bundle is passed as an object or JSON text. It counts calls per tool name in memory and shows the totals at [/stats](https://mcp.universalpaper.org/stats); that is its only usage signal. How it is deployed and released: [deploy/README.md](deploy/README.md).
+The hosted endpoint (`up-mcp --hosted`, built from the [Dockerfile](Dockerfile)) is stateless: no sessions, storage, access logs or telemetry, and it never reads file paths, so a bundle is passed as an object or JSON text. It counts calls per tool name in memory and shows the totals at [/stats](https://mcp.universalpaper.org/stats), and writes one log line per call with the tool name, the outcome and the duration (no arguments, addresses or identities); that is its only usage signal. How it is deployed and released: [deploy/README.md](deploy/README.md).
 
 | Tool | Does |
 |---|---|
@@ -110,6 +110,8 @@ All parties, identifiers, prices, rates, quantities, and dates in the examples a
 - **Generative**: an aggregator with no staff, run entirely by an agent under a Mandate, alongside a conventional aggregator. One hospital, acting through its own agent, participates in both at once without conflict. Two out-of-bounds agent actions are rejected under A9.
 - **Overlay**: a 2024 contract described in Universal Paper in 2027, identified by its document hash, without renegotiation.
 - **Confidential**: the conventional story with every price, rate, quantity, and amount sealed. An evaluator with no disclosures reaches the same verdicts and state hashes.
+- **Mandate cap**: an agent whose Mandate caps price changes at 2% either way, so a 5% price proposal is rejected under A9. MCP tools accept it as `example:mandate-cap`.
+- **What-if**: one master agreement and three members (active, terminated, and not yet signed by the supplier), for price-conformity, termination and eligibility questions. MCP tools accept it as `example:what-if`.
 
 `python3 examples/build_examples.py` rebuilds every bundle and trace. Output is byte-identical across runs. Example keys and salts are derived from fixed seeds so the examples are reproducible; real keys and salts must be random.
 

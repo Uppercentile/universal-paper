@@ -1,12 +1,12 @@
 # Design notes
 
-This file records every place the v0 draft cut, merged, or added a primitive relative to the brief's first-pass lists, and why. It also records known limits, one design tension, future extensions kept out of the core, and the open questions for the steward.
+This file records every place the v0 draft cut, merged, or added a primitive relative to the first-pass lists in the drafting brief (an internal working document, not published), and why. It also records known limits, one design tension, future extensions kept out of the core, and the open questions for the steward.
 
 Status: spec drafted and reviewed at the pause on 2026-11-22; reference interpreter, schemas, examples, traces, tests, and Explorer built on it as drafted.
 
 ## 1. The primitive set after pressure-testing
 
-| | Brief's candidates (14) | v0 draft |
+| | Drafting brief's candidates (14) | v0 draft |
 |---|---|---|
 | Kept as primitives (7) | Party, Role, Term, Agreement, Event, State, Mandate | same |
 | Kept as value primitives (2) | Identifier, Seal | Value types inside other objects, with no identity or lifecycle of their own |
@@ -20,7 +20,7 @@ Status: spec drafted and reviewed at the pause on 2026-11-22; reference interpre
 A tier is "a named set of conditions that selects a price schedule". That is two separate ideas: *recording which option applies to a party* (Selection) and *looking up a value by option* (Valuation). Neither is specific to pricing tiers. The same Selection form records any designation, and the same Valuation form prices anything. Keeping Tier as a primitive would bake one commercial structure into the core, against "use-case blind" and "orthogonal". `InTier` and `tier()` survive as defined abbreviations ([02 §3](spec/02-predicates-functions.md)).
 
 ### Merged: Attestation → an Event kind
-The brief lists Attestation as a primitive and "attestation" as an Event type. That is the same thing twice. An attestation is an `attest` Event. Purchases, sales reports, tier qualification, payments, notices, and termination notices are all attestations whose meaning is supplied by the Term that consumes them.
+The drafting brief lists Attestation as a primitive and "attestation" as an Event type. That is the same thing twice. An attestation is an `attest` Event. Purchases, sales reports, tier qualification, payments, notices, and termination notices are all attestations whose meaning is supplied by the Term that consumes them.
 
 ### Merged: Item → Identifier
 An Item has no lifecycle and no rules of its own in the core. Everything the core needs from it is a reference into an existing scheme (GTIN, NDC, …), which is exactly what Identifier is. Item is now "an Identifier used where an Item is expected".
@@ -124,13 +124,13 @@ The findings of the audit done before publication, and what changed because of t
 
 ## 6. Open questions for the steward
 
-From the brief (asked, not decided). Each has a provisional assumption so drafting could continue, marked **[PROVISIONAL]** in the spec.
+Raised while drafting. Each open one has a provisional assumption so drafting could continue, marked **[PROVISIONAL]** in the spec.
 
 | # | Question | Provisional assumption |
 |---|---|---|
 | 1 | Which layer should the Term library emphasize: aggregator–supplier, member participation and price activation, or both? | Both about equally. The library has Terms for each layer, and several (term, termination, notices) serve both. |
-| 2 | Publish under Jo's name, Uppercentile, or a neutral project name? | Uppercentile as steward (as the expanded brief says), "Universal Paper" as the project name, publisher field left blank in Term provenance. |
-| 3 | How are spec changes proposed and versioned? | Public changelog plus RFC process, written into the Neutrality Charter. Comment periods and decision rules not yet set. |
+| 2 | Who publishes the specification, and under what name? | **Resolved:** Uppercentile publishes it as steward (not owner), under the project name "Universal Paper". Term definitions drafted before this was settled still say "publisher name pending open question 2" in their hashed `provenance.drafted_by` field; that wording changes only in a new version of each Term. |
+| 3 | How are spec changes proposed and versioned? | Public changelog plus a planned RFC process, written into the Neutrality Charter. Until it is set up, a change starts as a GitHub issue using the specification template, and a wording fix can go straight to a pull request. Comment periods and decision rules not yet set. |
 | 4 | Should Role stay fixed at three or be extensible from the start? | Fixed at three in v0, extensible only by spec version. The mapping guide suggests distributor will be needed soon. |
 
 Design choices made in drafting that the steward may want to confirm:
