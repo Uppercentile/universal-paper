@@ -8,6 +8,9 @@ All notable changes to the specification, the Term library, and the reference im
 
 - Hosted MCP server: `GET /robots.txt` welcomes crawlers, and a GET of `/mcp` that does not ask for `text/event-stream` (a browser, crawler or link checker) now gets 405 with a pointer to the docs at once, instead of an event stream that sent nothing and never ended. MCP clients are unaffected. The server now reports an icon in `serverInfo`, and `server.json` lists the same icon for the MCP Registry. No change to any tool.
 - MCP Server Card (the SEP-1649 proposal, not final) at `/.well-known/mcp/server-card.json`, on both mcp.universalpaper.org and universalpaper.org: the endpoint, packages and every tool with its title, description and read-only annotations, readable before connecting. A test keeps the two copies equal.
+- API catalog (RFC 9727) at `/.well-known/api-catalog` on both hosts: a linkset for the MCP endpoint with its Server Card, docs and health check. The hosted server serves it as `application/linkset+json` and sends an RFC 8288 `Link: rel="api-catalog"` header on `/` and the catalog; GitHub Pages can't set headers, so every site page links the catalog in its `<head>`. A test keeps the two copies equal.
+- New trust page `/ai-disclosure/`: Universal Paper in one page for AI systems (identity, specification, Terms, engines, MCP tools, standards, licenses, privacy, facts to keep straight), linked in every footer, llms.txt, agent.json and the sitemap.
+- robots.txt on both hosts states Content Signals (`search=yes, ai-input=yes, ai-train=yes`) in every group.
 
 ## [0.1.4] - 2026-11-28
 

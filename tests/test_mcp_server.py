@@ -149,6 +149,15 @@ def test_hosted_endpoint_is_stateless_and_counts_only_tool_names():
             assert card == mcp_http.server_card() and card["transport"]["endpoint"] == "https://mcp.universalpaper.org/mcp"
             robots = c.get("/robots.txt")
             assert robots.status_code == 200 and "User-agent: *\nAllow: /" in robots.text and "Disallow" not in robots.text
+            assert "User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n" in robots.text
+            # RFC 9727 API catalog, with its registered media type, and an RFC 8288 Link header pointing to it
+            cat = c.get("/.well-known/api-catalog")
+            assert cat.status_code == 200 and cat.headers["content-type"].startswith("application/linkset+json")
+            assert cat.json() == mcp_http.api_catalog() and cat.json()["linkset"][0]["anchor"] == mcp_http.ENDPOINT
+            for path in ("/", "/.well-known/api-catalog"):
+                assert c.get(path).headers["link"] == '</.well-known/api-catalog>; rel="api-catalog"', path
+            head = c.head("/.well-known/api-catalog")
+            assert head.status_code == 200 and 'rel="api-catalog"' in head.headers["link"]
             # A browser or crawler GET of /mcp gets an answer at once, not an event stream that never ends.
             for accept in ("*/*", "text/html,application/xhtml+xml,*/*;q=0.8"):
                 r = c.get("/mcp", headers={"accept": accept})

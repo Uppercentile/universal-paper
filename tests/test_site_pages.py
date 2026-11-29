@@ -248,6 +248,33 @@ def test_mcp_server_card_matches_the_hosted_server(dist):
     assert "/.well-known/mcp/server-card.json" in (dist / "llms.txt").read_text(encoding="utf-8")
 
 
+def test_api_catalog_matches_the_hosted_server_and_every_page_links_it(dist):
+    """/.well-known/api-catalog (RFC 9727) is the document the hosted server serves; Pages can't send Link headers,
+    so every page links it in its head, and agent.json and llms.txt list it."""
+    from universal_paper import mcp_http
+
+    cat = json.loads((dist / ".well-known/api-catalog").read_text(encoding="utf-8"))
+    assert cat == mcp_http.api_catalog()
+    (entry,) = cat["linkset"]
+    assert entry["anchor"] == build_site.L.MCP_URL and {"service-desc", "service-doc", "status"} <= set(entry)
+    for page in ("index.html", "developers/index.html", "faq/index.html", "spec/index.html", "404.html"):
+        assert '<link rel="api-catalog" href="/.well-known/api-catalog">' in (dist / page).read_text(encoding="utf-8"), page
+    assert json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))["resources"]["apiCatalog"].endswith("/.well-known/api-catalog")
+    assert "/.well-known/api-catalog" in (dist / "llms.txt").read_text(encoding="utf-8")
+
+
+def test_robots_welcomes_crawlers_and_states_content_signals_in_every_group(dist):
+    """Every robots.txt group allows everything and carries the same Content-Signal line as the hosted server's."""
+    from universal_paper import mcp_http
+
+    text = (dist / "robots.txt").read_text(encoding="utf-8")
+    groups = text.split("User-agent: ")[1:]
+    assert len(groups) >= 18 and "Disallow" not in text
+    for g in groups:
+        assert "Allow: /\n" + build_site.CONTENT_SIGNAL + "\n" in g, g.splitlines()[0]
+    assert build_site.CONTENT_SIGNAL in mcp_http.ROBOTS and "Sitemap: https://" in text
+
+
 def test_agent_discovery_links_and_mcp_structured_data(dist):
     """Every page links agent.json in its head, and Developers describes the MCP server as a SoftwareApplication."""
     for page in ("index.html", "developers/index.html", "faq/index.html", "spec/index.html"):
@@ -307,11 +334,11 @@ def test_hero_timeline_uses_the_real_fingerprint(dist):
     assert "animation: underline-in 2.8s" in s and "const START = 600, DRAW = 2800" in s  # CSS and script keep one clock
 
 
-TRUST = ("/privacy/", "/terms/", "/legal/", "/security/", "/support/", "/accessibility/")
+TRUST = ("/privacy/", "/terms/", "/legal/", "/security/", "/support/", "/accessibility/", "/ai-disclosure/")
 
 
 def test_trust_pages_are_served_and_linked_everywhere(dist):
-    """The six trust pages exist, every page's footer links all six, and llms.txt, agent.json and the sitemap list them."""
+    """The seven trust pages exist, every page's footer links all seven, and llms.txt, agent.json and the sitemap list them."""
     for p in TRUST:
         s = (dist / p.strip("/") / "index.html").read_text(encoding="utf-8")
         assert s.count("<h1") == 1 and f'<a href="{p}" aria-current="page">' in s
@@ -324,6 +351,21 @@ def test_trust_pages_are_served_and_linked_everywhere(dist):
     for p in TRUST:
         assert f"https://universalpaper.org{p}" in llms and f"<loc>https://universalpaper.org{p}</loc>" in sitemap
         assert f"https://universalpaper.org{p}" in agent.values()
+
+
+def test_ai_disclosure_page_matches_the_project(dist):
+    """/ai-disclosure/ summarizes Universal Paper for AI systems. Its counts and names follow the repository, and it
+    keeps the project's rules: a language, not a business; separately (not independently) written engines; no reply times."""
+    s = (dist / "ai-disclosure/index.html").read_text(encoding="utf-8")
+    terms = sorted(p.stem for p in (ROOT / "spec/06-terms").glob("UP-*.json"))
+    assert len(terms) == 16 and "sixteen" in s and all(t.replace("UP-", "UP:", 1) in s for t in terms)
+    assert "thirteen tools" in s and len(mcp_server.TOOL_DOCS) == 13 and all(f"<code>{n}</code>" in s for n in mcp_server.TOOL_DOCS)
+    assert "thirteen axioms (A1 to A13)" in s and "## A13" in (ROOT / "spec/03-axioms.md").read_text(encoding="utf-8")
+    for fact in ("California limited liability company", "contact@uppercentile.com", "CC BY 4.0", "Apache-2.0", "CC0 1.0",
+                 "X12 845, 844, 849 and 867", "separately written", "best-effort", "https://mcp.universalpaper.org/mcp"):
+        assert fact in s, fact
+    for bad in ("independently implemented", "Founder", "business days", "within 30"):
+        assert bad not in s, bad
 
 
 def test_legal_page_quotes_the_spec_it_cites(dist):

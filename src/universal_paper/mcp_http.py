@@ -11,12 +11,15 @@ differences, all of which follow from "confidential by construction":
   log view with the tool name, the outcome and the duration. That is the whole of its usage signal.
 
 Other routes: GET / (what this is, as JSON), GET /healthz (liveness), GET /robots.txt (crawlers welcome),
-GET /.well-known/mcp/server-card.json (what the server offers, before connecting; the same file is on universalpaper.org).
+GET /.well-known/mcp/server-card.json (what the server offers, before connecting; the same file is on universalpaper.org),
+GET /.well-known/api-catalog (RFC 9727 API catalog, as application/linkset+json; the same document is on universalpaper.org).
+GET / and the catalog also send a Link header (RFC 8288) pointing to the catalog.
 A GET of /mcp that does not ask for an event stream (a browser or a crawler) gets 405 with a pointer to
 the docs at once, instead of an event stream that never sends anything and never ends.
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 import threading
@@ -56,10 +59,30 @@ def server_card() -> dict[str, Any]:
     }
 
 
+HEALTH = "https://mcp.universalpaper.org/healthz"
+CARD_URL = "https://mcp.universalpaper.org/.well-known/mcp/server-card.json"
+LINKSET_TYPE = 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"'
+CATALOG_LINK = '</.well-known/api-catalog>; rel="api-catalog"'
+
+
+def api_catalog() -> dict[str, Any]:
+    """An API catalog (RFC 9727, a linkset per RFC 9264): the one API Universal Paper has, the read-only MCP endpoint,
+    with its description (the Server Card), its documentation and its health check. Served at /.well-known/api-catalog
+    here and on universalpaper.org; site/build_site.py writes the site copy and a test keeps the two equal."""
+    return {"linkset": [{
+        "anchor": ENDPOINT,
+        "service-desc": [{"href": CARD_URL, "type": "application/json", "title": "MCP Server Card"}],
+        "service-doc": [{"href": DOCS, "type": "text/html", "title": "Universal Paper MCP server"}],
+        "status": [{"href": HEALTH, "type": "application/json"}],
+    }]}
+
+
 ROBOTS = """# mcp.universalpaper.org: the hosted Universal Paper MCP server. Crawlers and AI agents are welcome.
 # The endpoint is /mcp (POST, Streamable HTTP). What it is: /  Docs: https://universalpaper.org/developers/#mcp
+# Content Signals (contentsignals.org): use of this content for search, AI answers and AI training is welcome.
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://universalpaper.org/sitemap.xml
 """
@@ -93,7 +116,7 @@ def create_app(usage: Usage | None = None):
     """The ASGI app: the MCP endpoint at /mcp plus /, /healthz and /stats."""
     from starlette.middleware.cors import CORSMiddleware
     from starlette.requests import Request
-    from starlette.responses import JSONResponse, PlainTextResponse
+    from starlette.responses import JSONResponse, PlainTextResponse, Response
 
     usage = usage or Usage()
     server = build_server(hosted=True, on_call=usage.record)
@@ -105,8 +128,9 @@ def create_app(usage: Usage | None = None):
             "endpoint": "/mcp", "transport": "streamable-http", "auth": "none",
             "read_only": True, "stateless": True, "docs": DOCS,
             "source": REPO, "server_card": "/.well-known/mcp/server-card.json",
+            "api_catalog": "/.well-known/api-catalog",
             "privacy": "No sessions, storage, access logs or telemetry. Only per-tool call counts, shown at /stats, and one log line per call with the tool name, outcome and duration.",
-        })
+        }, headers={"link": CATALOG_LINK})
 
     @server.custom_route("/healthz", methods=["GET"], include_in_schema=False)
     async def healthz(_: Request):
@@ -119,6 +143,10 @@ def create_app(usage: Usage | None = None):
     @server.custom_route("/.well-known/mcp/server-card.json", methods=["GET"], include_in_schema=False)
     async def card(_: Request):
         return JSONResponse(server_card())
+
+    @server.custom_route("/.well-known/api-catalog", methods=["GET", "HEAD"], include_in_schema=False)
+    async def catalog(_: Request):  # HEAD gets the same headers; the HTTP server drops the body
+        return Response(json.dumps(api_catalog(), indent=2) + "\n", media_type=LINKSET_TYPE, headers={"link": CATALOG_LINK})
 
     @server.custom_route("/stats", methods=["GET"], include_in_schema=False)
     async def stats(_: Request):
