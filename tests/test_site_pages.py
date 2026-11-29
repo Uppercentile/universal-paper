@@ -878,12 +878,14 @@ def test_research_says_how_answers_name_a_chain():
 
 
 def test_x_account_in_footer_head_structured_data_and_contact(dist):
-    """The project's X account (@UP__ORG): a quiet footer link and twitter:site on every page, sameAs on the WebSite
+    """The project's X account (@UP__ORG): a small X icon in the footer's legal row and twitter:site on every page, sameAs on the WebSite
     JSON-LD, and both handles (@UP__ORG and @uppercentile) offered for tagging in partners.json and llms.txt."""
     for path in sitemap_paths(dist) + ["/404.html"]:
         s = page_file(dist, path).read_text(encoding="utf-8")
         assert '<meta name="twitter:site" content="@UP__ORG">' in s, path
-        assert '<li><a href="https://x.com/UP__ORG">@UP__ORG on X ↗</a></li>' in s, path
+        assert s.count('href="https://x.com/UP__ORG"') == 1, path  # one quiet icon link in the legal row, not a column entry
+        assert '<a class="xlink" href="https://x.com/UP__ORG" aria-label="Universal Paper on X (@UP__ORG)"' in s, path
+        assert '<symbol id="i-xlogo"' in s, path
     home = (dist / "index.html").read_text(encoding="utf-8")
     sites = [o for o in (json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S))
              if o.get("@type") == "WebSite"]

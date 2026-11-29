@@ -570,6 +570,9 @@ a.ccard:hover .go { opacity: 1; transform: none; }
 /* Footer: trust pages */
 .legal .trust { display: flex; flex-wrap: wrap; gap: 4px 18px; flex-basis: 100%; }
 .legal .trust a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; font-size: 14px; }
+.legal .trust .xlink { margin-left: auto; min-width: 44px; justify-content: flex-end; color: var(--ink-3); }
+.legal .trust .xlink .ico { width: 14px; height: 14px; }
+.legal .trust .xlink:hover { color: var(--ink); text-decoration: none; }
 .legal .trust a:hover, .legal .trust a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }
 
 /* "Listed in Claude · ChatGPT": the hosted MCP server's one-step listings (footer, developer page) */
