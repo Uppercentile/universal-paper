@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{ name = "Uppercentile" }]
-keywords = ["mcp", "model context protocol", "agents", "agreements", "contracts", "group purchasing", "GPO"]
+keywords = ["mcp", "mcp server", "model context protocol", "ai agents", "agentic commerce", "agreements", "contracts", "group purchasing", "GPO", "procurement"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -22,8 +22,10 @@ universal-paper-mcp = "universal_paper_mcp:main"
 
 [project.urls]
 Homepage = "https://universalpaper.org/developers/#mcp"
+Documentation = "https://universalpaper.org/docs/claude/"
 Source = "https://github.com/Uppercentile/universal-paper"
 Issues = "https://github.com/Uppercentile/universal-paper/issues"
+Changelog = "https://github.com/Uppercentile/universal-paper/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["setuptools>=77"]

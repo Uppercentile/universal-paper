@@ -145,6 +145,12 @@ def test_hosted_endpoint_is_stateless_and_counts_only_tool_names():
         with TestClient(mcp_http.create_app(usage), base_url="https://mcp.universalpaper.org") as c:
             assert c.get("/healthz").json() == {"ok": True}
             assert c.get("/").json()["endpoint"] == "/mcp"
+            robots = c.get("/robots.txt")
+            assert robots.status_code == 200 and "User-agent: *\nAllow: /" in robots.text and "Disallow" not in robots.text
+            # A browser or crawler GET of /mcp gets an answer at once, not an event stream that never ends.
+            for accept in ("*/*", "text/html,application/xhtml+xml,*/*;q=0.8"):
+                r = c.get("/mcp", headers={"accept": accept})
+                assert r.status_code == 405 and r.headers["allow"] == "POST, OPTIONS" and r.json()["docs"].startswith("https://")
             init = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
                     "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}}
             r = c.post("/mcp", json=init, headers=headers)
@@ -180,6 +186,7 @@ def test_release_versions_agree():
     readme = (root / "packages/universal-paper-mcp/README.md").read_text(encoding="utf-8")
     assert f"mcp-name: {server['name']} -->" in readme
     assert len(server["description"]) <= 100
+    assert [i["src"] for i in server["icons"]] == [m.ICON_URL]  # the registry and the server's own serverInfo show one icon
 
 
 def test_simulate_amendment_blocks_an_agent_past_its_mandate_cap():

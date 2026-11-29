@@ -10,7 +10,9 @@ differences, all of which follow from "confidential by construction":
   the totals at /stats. A restart resets them. It also writes one log line per call to the host's
   log view with the tool name, the outcome and the duration. That is the whole of its usage signal.
 
-Other routes: GET / (what this is, as JSON), GET /healthz (liveness).
+Other routes: GET / (what this is, as JSON), GET /healthz (liveness), GET /robots.txt (crawlers welcome).
+A GET of /mcp that does not ask for an event stream (a browser or a crawler) gets 405 with a pointer to
+the docs at once, instead of an event stream that never sends anything and never ends.
 """
 from __future__ import annotations
 
@@ -26,6 +28,13 @@ from .mcp_server import build_server
 
 MAX_BODY = 2 * 1024 * 1024  # 2 MiB: far above any real bundle, small enough to bound the work per request
 DOCS = "https://universalpaper.org/developers/#mcp"
+ROBOTS = """# mcp.universalpaper.org: the hosted Universal Paper MCP server. Crawlers and AI agents are welcome.
+# The endpoint is /mcp (POST, Streamable HTTP). What it is: /  Docs: https://universalpaper.org/developers/#mcp
+User-agent: *
+Allow: /
+
+Sitemap: https://universalpaper.org/sitemap.xml
+"""
 
 
 class Usage:
@@ -56,7 +65,7 @@ def create_app(usage: Usage | None = None):
     """The ASGI app: the MCP endpoint at /mcp plus /, /healthz and /stats."""
     from starlette.middleware.cors import CORSMiddleware
     from starlette.requests import Request
-    from starlette.responses import JSONResponse
+    from starlette.responses import JSONResponse, PlainTextResponse
 
     usage = usage or Usage()
     server = build_server(hosted=True, on_call=usage.record)
@@ -74,6 +83,10 @@ def create_app(usage: Usage | None = None):
     @server.custom_route("/healthz", methods=["GET"], include_in_schema=False)
     async def healthz(_: Request):
         return JSONResponse({"ok": True})
+
+    @server.custom_route("/robots.txt", methods=["GET"], include_in_schema=False)
+    async def robots(_: Request):
+        return PlainTextResponse(ROBOTS)
 
     @server.custom_route("/stats", methods=["GET"], include_in_schema=False)
     async def stats(_: Request):
@@ -94,7 +107,32 @@ def create_app(usage: Usage | None = None):
     # Browser-based MCP clients (inspectors, directory playgrounds) need CORS. Nothing here uses cookies.
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
                        allow_headers=["*"], expose_headers=["Mcp-Session-Id", "Mcp-Protocol-Version"])
-    return app
+    return _GetWithoutStream(app)
+
+
+class _GetWithoutStream:
+    """Answer GET /mcp at once when the client did not ask for text/event-stream (a browser, a crawler or a
+    link checker). Stateless with JSON responses, the server never sends anything on a GET stream, so such a
+    request used to hang until the client gave up. MCP clients ask for the stream explicitly and are unaffected;
+    the transport spec allows 405 for a GET the server does not stream."""
+
+    def __init__(self, app):
+        self.app = app
+
+    def __getattr__(self, name):  # keep the wrapped app's attributes (state, router, ...) reachable
+        return getattr(self.app, name)
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["method"] == "GET" and scope["path"].rstrip("/") == "/mcp":
+            accept = dict(scope.get("headers") or []).get(b"accept", b"").decode("latin-1").lower()
+            if "text/event-stream" not in accept:
+                from starlette.responses import JSONResponse
+                body = {"error": "This is an MCP endpoint: send MCP requests with POST (Streamable HTTP).",
+                        "server": "Universal Paper MCP server", "about": "/", "docs": DOCS}
+                await JSONResponse(body, status_code=405, headers={"Allow": "POST, OPTIONS",
+                                                                     "Access-Control-Allow-Origin": "*"})(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
 
 
 def serve(host: str | None = None, port: int | None = None) -> None:

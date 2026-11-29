@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you cite Universal Paper, please cite it as below."
+title: "Universal Paper"
+type: software
+abstract: >-
+  An open first-order language for agreements between group purchasing organizations (GPOs),
+  suppliers and members: signed, content-addressed JSON that every party verifies the same way.
+  This repository holds the specification (UP/0.1-draft), the reference interpreter and the
+  official MCP server.
+authors:
+  - name: "Uppercentile"
+    website: "https://universalpaper.org"
+url: "https://universalpaper.org"
+repository-code: "https://github.com/Uppercentile/universal-paper"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - agreements
+  - group purchasing
+  - GPO
+  - procurement
+  - agentic commerce
+  - model context protocol
+  - content-addressed

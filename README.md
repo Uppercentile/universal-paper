@@ -11,7 +11,11 @@ A first-order language for agreements between group purchasing organizations, su
 
 Universal Paper is a vocabulary, a grammar, and a set of validity rules. It is not an application. Anyone can verify an agreement written in it, offline, from the specification alone. The code here is a reference implementation of the language, never the language itself.
 
-**Website:** [universalpaper.org](https://universalpaper.org) · [Playground](https://universalpaper.org/playground/) · [FAQ](https://universalpaper.org/faq/)
+[![PyPI](https://img.shields.io/pypi/v/universal-paper?label=PyPI)](https://pypi.org/project/universal-paper/) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.Uppercentile%2Funiversal--paper-15171b)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Uppercentile/universal-paper) [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-2f45c6)](LICENSE) [![Spec: CC BY 4.0](https://img.shields.io/badge/spec-CC_BY_4.0-2f45c6)](spec/LICENSE)
+
+**Website:** [universalpaper.org](https://universalpaper.org) · [Playground](https://universalpaper.org/playground/) · [FAQ](https://universalpaper.org/faq/) · [llms.txt](https://universalpaper.org/llms.txt)
+
+**For AI agents:** connect the official MCP server, hosted at `https://mcp.universalpaper.org/mcp` (Streamable HTTP, no sign-in), or run it locally with `uvx universal-paper-mcp`. Claude Code: `claude mcp add --transport http universal-paper https://mcp.universalpaper.org/mcp`. More clients and the 13 read-only tools: [MCP server for agents](#mcp-server-for-agents).
 
 **Status:** `UP/0.1-draft`. Working draft, not yet reviewed by counsel. Until 1.0, changes to the spec may change what is valid and the hashes of Term definitions. Open questions are listed in [DESIGN_NOTES.md](DESIGN_NOTES.md#6-open-questions-for-the-steward). The pre-release audit is in [AUDIT.md](AUDIT.md).
 
@@ -20,7 +24,8 @@ Universal Paper is a vocabulary, a grammar, and a set of validity rules. It is n
 | [spec/](spec/00-overview.md) | The language specification (start here) |
 | [DESIGN_NOTES.md](DESIGN_NOTES.md) | What was cut, merged, or added, and why |
 | [schema/](schema/) | JSON Schemas for every primitive and for trace files |
-| [src/universal_paper/](src/universal_paper/) | Reference interpreter (library and CLI) |
+| [src/universal_paper/](src/universal_paper/) | Reference interpreter (library and CLI) and the MCP server (`mcp_server.py`, hosted: `mcp_http.py`) |
+| [server.json](server.json) | The MCP Registry entry (`io.github.Uppercentile/universal-paper`) |
 | [examples/](examples/) | Worked examples as full chains of signed events, plus traces |
 | [explorer/index.html](explorer/index.html) | Universal Paper Playground: an ecosystem view, the Playground (write, compare, history), and conformance (built from `explorer/src/`) |
 | [explorer/src/](explorer/src/) | The JavaScript second engine (`up-crypto.js`, `up-engine.js`), the random-run lab (`up-lab.js`), the history player (`up-play.js`), and the page |
