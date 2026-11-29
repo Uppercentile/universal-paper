@@ -742,6 +742,10 @@ def test_research_answered_question_links_its_answer(dist):
     assert "Answered by: Experiment 018, The same answer by ChainId and by position (https://universalpaper.org/research/same-answer-by-chain-id.md)" in md
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
     assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
+    idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-11-29"
+    assert "<updated>2026-11-29T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">5 open questions</a>" in note and "Updated November 29, 2026" in note
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
