@@ -5,6 +5,15 @@
   "description": "Validate, simulate and render GPO, supplier and member agreements. Read-only; holds no keys.",
   "version": "0.1.4",
   "websiteUrl": "https://universalpaper.org/developers/#mcp",
+  "icons": [
+    {
+      "src": "https://universalpaper.org/assets/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Uppercentile/universal-paper",
     "source": "github"

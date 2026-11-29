@@ -378,7 +378,7 @@ section { padding-block: clamp(80px, 10vw, 150px); }
             <h2 class="tri-h">Data becomes agreement.</h2>
             <p>The whole agreement reduces to one 64-character fingerprint. Both parties sign exactly that, and anyone can recheck it.</p>
             <div class="seg2" role="group" aria-label="Which copy to hash"><button type="button" aria-pressed="true" data-rate="0.02">As signed</button><button type="button" aria-pressed="false" data-rate="0.015">Change one digit</button></div>
-            <p class="vd" role="status" id="vd2"><i aria-hidden="true"></i><span>Hashing in your browser…</span></p>
+            <p class="vd" role="status" id="vd2"><i aria-hidden="true"></i><span>Matches what both parties signed.</span></p>
             <p class="src2">Computed in your browser. Same hash as the reference engine.</p>
             <div class="sacts"><button class="sbtn next" type="button" data-go="3">Build on it <svg class="ico"><use href="#i-arrow"/></svg></button></div>
           </article>
@@ -417,7 +417,7 @@ section { padding-block: clamp(80px, 10vw, 150px); }
           <div class="sc sc2" data-beat="2" aria-hidden="true">
             <div class="ribbon"><pre id="stCanon"></pre></div>
             <div class="s2-arrow"><span>Canonical JSON · <b id="stBytes">{{AGREEMENT_BYTES}}</b> bytes</span><i></i><span>SHA-256</span></div>
-            <div class="bighash" id="hx"></div>
+            <div class="bighash" id="hx">{{AGREEMENT_HEX}}</div>
             <div class="seals">
               <div class="seal"><small>Aggregator’s key</small><code id="k0">ed25519:…</code><b>✓ signed this hash</b></div>
               <div class="seal"><small>Supplier’s key</small><code id="k1">ed25519:…</code><b>✓ signed this hash</b></div>

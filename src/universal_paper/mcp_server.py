@@ -40,6 +40,8 @@ EXAMPLES = ("conventional", "generative", "confidential", "overlay", "mandate-ca
 EXAMPLES_DIR = Path(os.environ.get("UP_EXAMPLES_DIR") or Path(__file__).resolve().parents[2] / "examples")
 EXAMPLES_URL = "https://universalpaper.org/examples/{name}/bundle.json"
 
+ICON_URL = "https://universalpaper.org/assets/icon-512.png"  # served by the website; also in server.json
+
 INSTRUCTIONS = (
     f"Universal Paper ({SPEC}) is an open language for agreements between group purchasing "
     "organizations (aggregators), suppliers and members. An agreement is signed, content-addressed "
@@ -500,9 +502,14 @@ def build_server(hosted: bool = False, on_call: Callable[[str, bool, float], Non
         raise SystemExit("up-mcp needs the MCP SDK:  pip install 'universal-paper[mcp]'")
     from pydantic import Field  # installed with the MCP SDK
 
+    try:  # the icon clients show next to the server (MCP 2025-11-25 serverInfo.icons); older SDKs have no Icon type
+        from mcp.types import Icon
+        icons: Any = [Icon.model_validate({"src": ICON_URL, "mimeType": "image/png", "sizes": ["512x512"]})]
+    except Exception:
+        icons = None
     try:
         server = Server("universal-paper", title="Universal Paper", instructions=INSTRUCTIONS,
-                        website_url="https://universalpaper.org", version=__version__)
+                        website_url="https://universalpaper.org", icons=icons, version=__version__)
     except TypeError:  # 1.x
         server = Server("universal-paper", instructions=INSTRUCTIONS)
     read_only: Any = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}

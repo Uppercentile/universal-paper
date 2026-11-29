@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{ name = "Uppercentile" }]
 license-files = ["LICENSE", "NOTICE", "spec/LICENSE"]
-keywords = ["agreements", "contracts", "group purchasing", "GPO", "ricardian", "canonical json", "ed25519"]
+keywords = ["agreements", "contracts", "group purchasing", "GPO", "procurement", "agentic commerce", "mcp", "model context protocol", "ai agents", "ricardian", "canonical json", "ed25519", "content-addressed"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -52,6 +52,8 @@ Homepage = "https://universalpaper.org"
 Documentation = "https://universalpaper.org/spec/"
 Source = "https://github.com/Uppercentile/universal-paper"
 Issues = "https://github.com/Uppercentile/universal-paper/issues"
+Changelog = "https://github.com/Uppercentile/universal-paper/blob/main/CHANGELOG.md"
+"MCP server" = "https://universalpaper.org/developers/#mcp"
 
 [tool.ruff]
 line-length = 140

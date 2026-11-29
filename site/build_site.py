@@ -336,10 +336,21 @@ def build_playground(site):
   </div>
   <div class="wrap" style="padding-bottom:clamp(64px,8vw,120px)">
     <iframe id="pgframe" class="pgframe" src="/playground/app.html" title="Universal Paper Playground" loading="eager"></iframe>
-    <noscript><p>The Playground needs JavaScript. The <a href="/developers/#quick-start">command line</a> does the same without a browser.</p></noscript>
+    <noscript><p>The Playground needs JavaScript. The command line below does the same without a browser.</p></noscript>
+    <section class="pg-cli" aria-labelledby="pg-cli-h">
+      <h2 id="pg-cli-h">The same, without a browser</h2>
+      <p>The Playground runs the same checks as the reference engine. The worked examples are plain JSON you can download: <a href="/examples/conventional/bundle.json">conventional</a>, <a href="/examples/confidential/bundle.json">confidential</a>, <a href="/examples/generative/bundle.json">generative</a> and <a href="/examples/overlay/bundle.json">overlay</a>. Check one from a terminal:</p>
+      <pre><code>pip install universal-paper
+curl -O https://universalpaper.org/examples/conventional/bundle.json
+up validate bundle.json              # every signature, hash and rule
+up render bundle.json --chain 0      # the agreement as contract text</code></pre>
+      <p>Agents can do the same through the <a href="/developers/#mcp">MCP server</a>: hosted at <code>https://mcp.universalpaper.org/mcp</code> with no sign-in, or locally with <code>uvx universal-paper-mcp</code>. More in the <a href="/developers/#quick-start">developer quick start</a> and the <a href="/spec/">specification</a>.</p>
+    </section>
   </div>
 </main>"""
-    style = """<style>.pgframe{display:block;width:100%;min-height:900px;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--canvas)}</style>"""
+    style = """<style>.pgframe{display:block;width:100%;min-height:900px;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--canvas)}
+.pg-cli{max-width:760px;margin-top:clamp(40px,5vw,64px)}.pg-cli h2{margin:0 0 12px}.pg-cli p{margin:0 0 16px}
+.pg-cli p code{overflow-wrap:anywhere}.pg-cli pre{max-width:100%;overflow-x:auto;margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg,12px);background:var(--canvas)}</style>"""
     scripts = """<script>(function(){var f=document.getElementById("pgframe");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(600,d.documentElement.scrollHeight)+"px"}catch(e){}}
 f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){setInterval(fit,1000)}});addEventListener("resize",fit)})();</script>"""
     site.write("playground/index.html", site.page("/playground/", title, desc, main, style=style, scripts=scripts, ld=[playground_ld(site)]))
@@ -1525,6 +1536,20 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 User-agent: CCBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: DuckAssistBot
+Allow: /
+User-agent: MistralAI-User
+Allow: /
+User-agent: meta-externalagent
 Allow: /
 
 Sitemap: {site.url('/sitemap.xml')}
