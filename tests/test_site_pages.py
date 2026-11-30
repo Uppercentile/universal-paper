@@ -752,9 +752,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-one entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-two entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 22)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 23)) and by[2]["outcome"] == "held_in_part"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -811,7 +811,7 @@ def test_research_answered_question_links_its_answer(dist):
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
     assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-11-29"
     assert "<updated>2026-11-29T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part"}
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
@@ -982,4 +982,20 @@ def test_research_experiment_021_serves_the_skill_and_its_data(dist):
     q = json.loads((dist / "research/checking-without-an-engine/entry.json").read_text(encoding="utf-8"))
     assert q["status"] == "open" and q["updated"] == "2026-11-29" and 21 in q["related"]
     note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
-    assert 'href="/research/cited-answers/"' in note and "its nine parts" in note
+    assert 'href="/research/cited-answers/"' in note and "its ten parts" in note
+
+
+def test_research_experiment_022_serves_its_data_and_names_the_skill(dist):
+    """Experiment 022 serves results.json beside its page, byte for byte; near the top it says the answers with records are Experiment 021's (Joe's sentence, not in the package); Experiment 021 and Note 010 link it."""
+    by = {e["n"]: e for e in research_library.ENTRIES}
+    assert by[22]["parent"] == 10 and by[22]["outcome"] == "held_in_part" and by[22]["status"] == "concluded" and 22 in by[21]["related"]
+    for name, src in by[22]["attach"]:
+        assert (dist / "research/one-signed-event" / name).read_bytes() == (ROOT / "site/theme/research/example" / src).read_bytes()
+    page = (dist / "research/one-signed-event/index.html").read_text(encoding="utf-8")
+    sentence = 'The 48 answers with records are the ones written with the skill tested in <a href="/research/cited-answers/">Experiment 021</a>.'
+    assert page.count(sentence) == 1 and page.index(sentence) < page.index('<h2 id="the-claim"')
+    assert 'href="/research/one-signed-event/results.json"' in page and ">The data<" in page and f'href="{by[22]["bundle"]}"' in page
+    assert page.count('class="srt-fig"') == 1 and ".srt-fig{" in page and "{{" not in page
+    assert 'href="/research/one-signed-event/"' in (dist / "research/cited-answers/index.html").read_text(encoding="utf-8")
+    note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
+    assert "Four experiments" in note and 'href="/research/one-signed-event/"' in note
