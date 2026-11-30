@@ -17,7 +17,7 @@ In brief:
 - **The limit.** An agreement says what was allowed and what was required. It does not say why the agent picked one allowed action over another. An explanation has to say so.
 - **The cost.** Nothing is added to the language.
 - **The status.** An idea with three simulated examples. No agent wrote them, and none of it is built into a product.
-- **The parts.** Three experiments, one set of files to reuse, and five questions, each on its own page. One of the questions is answered. The third experiment tests a skill that puts this note into practice.
+- **The parts.** Four experiments, one set of files to reuse, and five questions, each on its own page. One of the questions is answered. The third experiment tests a skill that puts this note into practice, and the fourth sorts its answers after something is signed.
 
 Parts of this note:
 
@@ -25,6 +25,7 @@ Parts of this note:
 - Reusable 012, Three explanations and two traces: https://universalpaper.org/research/explanation-test-vectors.md
 - Experiment 019, A summary of a summary: https://universalpaper.org/research/summary-of-a-summary.md
 - Experiment 021, A skill for cited answers: https://universalpaper.org/research/cited-answers.md
+- Experiment 022, One signed event, 96 answers: https://universalpaper.org/research/one-signed-event.md
 - Questions 013 to 017, listed in section 11
 
 Kind: Note. Topics: Mandates and agents, Pricing and tiers, Fees and reporting. Built on: `render_text`, `simulate_price_conformity`, `A9`, `derive_state`, `simulate_amendment`, `validate_bundle`, `UP:Admin-Fee`, `UP:Tiers`.

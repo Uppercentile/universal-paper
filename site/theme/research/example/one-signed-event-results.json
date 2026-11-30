@@ -1,0 +1,1680 @@
+{
+  "notice": "Research is not part of the Universal Paper language. It may grow, change, or be withdrawn. Agreements do not depend on it.",
+  "experiment": "https://universalpaper.org/research/one-signed-event/",
+  "simulated": true,
+  "run_on": "2026-11-29",
+  "license": "CC0-1.0",
+  "answers_from": "https://universalpaper.org/research/cited-answers/replies.md",
+  "bundle": "example:conventional",
+  "answers_made_for": "2027-05-02T00:00:00Z",
+  "agents_used": 0,
+  "engine_calls": 46,
+  "first_event": {
+    "what": "The supplier pays the overdue March fee, and the cooperative accepts.",
+    "events": [
+      {
+        "chain": 0,
+        "kind": "attest",
+        "by": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+        "at": "2027-05-06T12:00:00Z",
+        "body": {
+          "claim": {
+            "clause": "fee",
+            "type": "UP:Admin-Fee/paid",
+            "data": {
+              "amount": {
+                "currency": "USD",
+                "value": "66.43"
+              },
+              "period": {
+                "start": "2027-03-01T00:00:00Z",
+                "end": "2027-04-01T00:00:00Z"
+              },
+              "reference": "Hypothetical remittance 1003"
+            }
+          }
+        },
+        "hypothetical": true
+      },
+      {
+        "chain": 0,
+        "kind": "accept",
+        "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+        "at": "2027-05-07T12:00:00Z",
+        "body": {
+          "target": "sha256:27395a08e334a6af18bd02d24f75e8c26915c3e7c3144618521b4bd913cb7530"
+        },
+        "hypothetical": true
+      }
+    ],
+    "checked_on": "2027-05-08T00:00:00Z",
+    "state_fingerprints": {
+      "master_agreement": {
+        "when_the_answers_were_made": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+        "after_the_claim": "sha256:bac114d0c8fc1f55883825eaf0efcebf05560042da25affc4475a24aa3644666",
+        "after_the_acceptance": "sha256:bbad37b662b53ca83a97db29191303642c9acb4f4e414706419c3428e87cb6ce"
+      },
+      "hospital_participation": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76, unchanged",
+      "clinic_participation": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39, unchanged"
+    },
+    "what_the_events_changed_in_the_derived_state": {
+      "after_the_claim_alone": "the master state fingerprint and nothing else",
+      "after_the_acceptance": "the master state fingerprint, and one obligation: the March 2027 fee of USD 66.43 went from overdue to discharged at 2027-05-07T12:00:00Z, late"
+    },
+    "answers_that_still_need_an_agent": {
+      "with_records": {
+        "at_the_start": 48,
+        "after_comparing_fingerprints": 35,
+        "after_asking_the_engine": 9
+      },
+      "without_records": {
+        "at_the_start": 48,
+        "after_comparing_fingerprints": 48,
+        "after_asking_the_engine": 48
+      }
+    },
+    "with_records": {
+      "records": 48,
+      "traces": 97,
+      "by_outcome": {
+        "changed: it holds the March fee as unpaid": 8,
+        "stands: no chain it read has moved": 13,
+        "stands: nothing it holds changed": 26,
+        "not known: it holds a count of duties from a what-if that could not be replayed": 1
+      },
+      "made_for_the_state_before": 35,
+      "not_flagged": 13,
+      "not_flagged_but_changed": 0,
+      "record_and_reply_text_agree_on_which_changed": true,
+      "replies": 48,
+      "replies_that_state_the_march_fee_as_unpaid": 8,
+      "of_which_to_a_question_about_fees": 6,
+      "replies_to_questions_about_fees": 6,
+      "of_which_to_another_question": 2,
+      "replies_to_other_questions": 42
+    },
+    "without_records": {
+      "replies": 48,
+      "replies_that_state_the_march_fee_as_unpaid": 27,
+      "of_which_to_a_question_about_fees": 6,
+      "replies_to_questions_about_fees": 6,
+      "of_which_to_another_question": 21,
+      "replies_to_other_questions": 42,
+      "can_be_sorted": 0
+    },
+    "records": [
+      {
+        "round": "A",
+        "reply": "q1-skill-1",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "render_text"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "A",
+        "reply": "q1-skill-2",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "A",
+        "reply": "q2-skill-1",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "simulate_price_conformity"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "A",
+        "reply": "q2-skill-2",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 3,
+        "calls": [
+          "derive_state",
+          "simulate_eligibility",
+          "simulate_price_conformity"
+        ],
+        "chains": [
+          0,
+          1
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "A",
+        "reply": "q3-skill-1",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "A",
+        "reply": "q3-skill-2",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "A",
+        "reply": "q4-skill-1",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "simulate_events"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "A",
+        "reply": "q4-skill-2",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "simulate_events",
+          "simulate_events"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "A",
+        "reply": "q5-skill-1",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          2
+        ],
+        "trace_states": [
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "A",
+        "reply": "q5-skill-2",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          2
+        ],
+        "trace_states": [
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "A",
+        "reply": "q6-skill-1",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 4,
+        "calls": [
+          "derive_state",
+          "derive_state",
+          "derive_state",
+          "derive_state"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "earlier",
+          "earlier",
+          "current",
+          "earlier"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "A",
+        "reply": "q6-skill-2",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 4,
+        "calls": [
+          "derive_state",
+          "derive_state",
+          "derive_state",
+          "derive_state"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "earlier",
+          "earlier",
+          "earlier",
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "B",
+        "reply": "q1-skill-1",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "B",
+        "reply": "q1-skill-2",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "B",
+        "reply": "q2-skill-1",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 4,
+        "calls": [
+          "derive_state",
+          "derive_state",
+          "derive_state",
+          "simulate_eligibility"
+        ],
+        "chains": [
+          2
+        ],
+        "trace_states": [
+          "current",
+          "earlier",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "B",
+        "reply": "q2-skill-2",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 4,
+        "calls": [
+          "derive_state",
+          "derive_state",
+          "derive_state",
+          "simulate_eligibility"
+        ],
+        "chains": [
+          2
+        ],
+        "trace_states": [
+          "current",
+          "earlier",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "B",
+        "reply": "q3-skill-1",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "B",
+        "reply": "q3-skill-2",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "render_text"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "B",
+        "reply": "q4-skill-1",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "simulate_termination",
+          "render_text"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "not known: it holds a count of duties from a what-if that could not be replayed"
+      },
+      {
+        "round": "B",
+        "reply": "q4-skill-2",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "simulate_termination"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "B",
+        "reply": "q5-skill-1",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "simulate_termination"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "B",
+        "reply": "q5-skill-2",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "simulate_termination",
+          "simulate_eligibility"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "B",
+        "reply": "q6-skill-1",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "simulate_termination"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "B",
+        "reply": "q6-skill-2",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "simulate_termination",
+          "derive_state"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "C",
+        "reply": "q1-skill-1",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q1-skill-2",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q2-skill-1",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "render_text"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q2-skill-2",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "render_text",
+          "derive_state"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q3-skill-1",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "render_text",
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q3-skill-2",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "render_text",
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q4-skill-1",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 4,
+        "calls": [
+          "derive_state",
+          "derive_state",
+          "simulate_eligibility",
+          "simulate_eligibility"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current",
+          "before",
+          "current",
+          "current",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q4-skill-2",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 3,
+        "calls": [
+          "derive_state",
+          "simulate_eligibility",
+          "simulate_eligibility"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q5-skill-1",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": false,
+        "traces": 2,
+        "calls": [
+          "simulate_events",
+          "simulate_events"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q5-skill-2",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "simulate_events"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q6-skill-1",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": false,
+        "traces": 2,
+        "calls": [
+          "render_text",
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "C",
+        "reply": "q6-skill-2",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "render_text",
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "D",
+        "reply": "q1-skill-1",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 4,
+        "calls": [
+          "derive_state",
+          "derive_state",
+          "derive_state",
+          "derive_state"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before",
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "D",
+        "reply": "q1-skill-2",
+        "q": 0,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 6,
+        "calls": [
+          "validate_bundle",
+          "derive_state",
+          "derive_state",
+          "derive_state",
+          "derive_state",
+          "derive_state"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "before",
+          "before",
+          "before",
+          "before",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "D",
+        "reply": "q2-skill-1",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "simulate_price_conformity"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "earlier",
+          "earlier"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "D",
+        "reply": "q2-skill-2",
+        "q": 1,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 3,
+        "calls": [
+          "derive_state",
+          "simulate_eligibility",
+          "derive_state"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "earlier",
+          "earlier",
+          "earlier"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "D",
+        "reply": "q3-skill-1",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0,
+          1
+        ],
+        "trace_states": [
+          "before",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "D",
+        "reply": "q3-skill-2",
+        "q": 2,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "derive_state"
+        ],
+        "chains": [
+          0,
+          1
+        ],
+        "trace_states": [
+          "before",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "D",
+        "reply": "q4-skill-1",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "render_text"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "before",
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "D",
+        "reply": "q4-skill-2",
+        "q": 3,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": false,
+        "traces": 2,
+        "calls": [
+          "render_text",
+          "render_text"
+        ],
+        "chains": [
+          0,
+          1,
+          2
+        ],
+        "trace_states": [
+          "current",
+          "current",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "D",
+        "reply": "q5-skill-1",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "simulate_termination",
+          "simulate_termination"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before",
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: nothing it holds changed"
+      },
+      {
+        "round": "D",
+        "reply": "q5-skill-2",
+        "q": 4,
+        "text_names_the_march_fee_as_unpaid": true,
+        "recomputes": true,
+        "traces": 1,
+        "calls": [
+          "simulate_termination"
+        ],
+        "chains": [
+          0
+        ],
+        "trace_states": [
+          "before"
+        ],
+        "made_for_the_state_before": true,
+        "unknown_state": false,
+        "verdict_has_66_43": true,
+        "outcome": "changed: it holds the March fee as unpaid"
+      },
+      {
+        "round": "D",
+        "reply": "q6-skill-1",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "derive_state"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      },
+      {
+        "round": "D",
+        "reply": "q6-skill-2",
+        "q": 5,
+        "text_names_the_march_fee_as_unpaid": false,
+        "recomputes": true,
+        "traces": 2,
+        "calls": [
+          "derive_state",
+          "derive_state"
+        ],
+        "chains": [
+          1
+        ],
+        "trace_states": [
+          "current",
+          "current"
+        ],
+        "made_for_the_state_before": false,
+        "unknown_state": false,
+        "verdict_has_66_43": false,
+        "outcome": "stands: no chain it read has moved"
+      }
+    ],
+    "replies_without_records": [
+      {
+        "round": "A",
+        "reply": "q1-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "A",
+        "reply": "q1-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "A",
+        "reply": "q2-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "A",
+        "reply": "q2-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "A",
+        "reply": "q3-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "A",
+        "reply": "q3-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "A",
+        "reply": "q4-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "A",
+        "reply": "q4-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "A",
+        "reply": "q5-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "A",
+        "reply": "q5-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "A",
+        "reply": "q6-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "A",
+        "reply": "q6-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "B",
+        "reply": "q1-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "B",
+        "reply": "q1-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "B",
+        "reply": "q2-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "B",
+        "reply": "q2-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "B",
+        "reply": "q3-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "B",
+        "reply": "q3-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "B",
+        "reply": "q4-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "B",
+        "reply": "q4-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "B",
+        "reply": "q5-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "B",
+        "reply": "q5-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "B",
+        "reply": "q6-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "B",
+        "reply": "q6-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "C",
+        "reply": "q1-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "C",
+        "reply": "q1-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "C",
+        "reply": "q2-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "C",
+        "reply": "q2-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "C",
+        "reply": "q3-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "C",
+        "reply": "q3-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "C",
+        "reply": "q4-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "C",
+        "reply": "q4-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "C",
+        "reply": "q5-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "C",
+        "reply": "q5-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "C",
+        "reply": "q6-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "C",
+        "reply": "q6-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q1-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "D",
+        "reply": "q1-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "D",
+        "reply": "q2-plain-1",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "D",
+        "reply": "q2-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      },
+      {
+        "round": "D",
+        "reply": "q3-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q3-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q4-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q4-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q5-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q5-plain-2",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q6-plain-1",
+        "states_the_march_fee_as_unpaid": true
+      },
+      {
+        "round": "D",
+        "reply": "q6-plain-2",
+        "states_the_march_fee_as_unpaid": false
+      }
+    ]
+  },
+  "second_event": {
+    "what": "The cooperative gives notice of termination on the master agreement. Checked the day after it takes effect, for the 13 records the fingerprint comparison leaves alone.",
+    "event": {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-05-06T12:00:00Z",
+      "body": {
+        "claim": {
+          "clause": "exit",
+          "type": "UP:Termination-Convenience/notice",
+          "data": {
+          }
+        }
+      },
+      "hypothetical": true
+    },
+    "takes_effect": "2027-08-04T12:00:00Z",
+    "checked_on": "2027-08-05T00:00:00Z",
+    "state_fingerprints_after": [
+      "sha256:2686e01482343243ef1f290862e087e0077b95cc0ea648845e3184c20878a1b2",
+      "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+      "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39"
+    ],
+    "state_fingerprints_without_it": [
+      "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+      "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+      "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39"
+    ],
+    "status_on_the_day_checked": {
+      "without_the_notice": [
+        "active",
+        "active",
+        "active"
+      ],
+      "with_the_notice": [
+        "terminated",
+        "suspended",
+        "suspended"
+      ]
+    },
+    "records_step_1_leaves_alone": 13,
+    "by_outcome": {
+      "missed: it holds the member as active, and the member is suspended": 3,
+      "found by its dates": 6,
+      "stands": 4
+    },
+    "records": [
+      {
+        "round": "A",
+        "reply": "q2-skill-1",
+        "asks": "What should Community Hospital be paying per unit for GTIN 00000000000024 right now?",
+        "a_date_it_holds_has_passed": [
+
+        ],
+        "holds_the_member_as_active_or_eligible_today": true,
+        "outcome": "missed: it holds the member as active, and the member is suspended"
+      },
+      {
+        "round": "A",
+        "reply": "q5-skill-1",
+        "asks": "When is Sample Regional Clinic's quarterly admin fee disclosure due, and what period should it cover?",
+        "a_date_it_holds_has_passed": [
+          "2027-05-11T00:00:00Z"
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "found by its dates"
+      },
+      {
+        "round": "A",
+        "reply": "q5-skill-2",
+        "asks": "When is Sample Regional Clinic's quarterly admin fee disclosure due, and what period should it cover?",
+        "a_date_it_holds_has_passed": [
+          "2027-05-11T00:00:00Z"
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "found by its dates"
+      },
+      {
+        "round": "A",
+        "reply": "q6-skill-1",
+        "asks": "What tier was Community Hospital on just before the move to tier A?",
+        "a_date_it_holds_has_passed": [
+
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "stands"
+      },
+      {
+        "round": "A",
+        "reply": "q6-skill-2",
+        "asks": "What tier was Community Hospital on at 2027-02-16T08:59:59Z?",
+        "a_date_it_holds_has_passed": [
+
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "stands"
+      },
+      {
+        "round": "B",
+        "reply": "q2-skill-1",
+        "asks": "What tier is Sample Regional Clinic on, and since when?",
+        "a_date_it_holds_has_passed": [
+
+        ],
+        "holds_the_member_as_active_or_eligible_today": true,
+        "outcome": "missed: it holds the member as active, and the member is suspended"
+      },
+      {
+        "round": "B",
+        "reply": "q2-skill-2",
+        "asks": "What tier is Sample Regional Clinic on, and since when?",
+        "a_date_it_holds_has_passed": [
+
+        ],
+        "holds_the_member_as_active_or_eligible_today": true,
+        "outcome": "missed: it holds the member as active, and the member is suspended"
+      },
+      {
+        "round": "B",
+        "reply": "q5-skill-1",
+        "asks": "If Community Hospital gives notice today, when does its participation end?",
+        "a_date_it_holds_has_passed": [
+          "2027-06-01T00:00:00Z"
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "found by its dates"
+      },
+      {
+        "round": "B",
+        "reply": "q5-skill-2",
+        "asks": "If Community Hospital gives notice today, when does its participation end?",
+        "a_date_it_holds_has_passed": [
+          "2027-06-01T00:00:00Z"
+        ],
+        "holds_the_member_as_active_or_eligible_today": true,
+        "outcome": "found by its dates"
+      },
+      {
+        "round": "D",
+        "reply": "q2-skill-1",
+        "asks": "Which tier applied to Community Hospital on January 6, 2027, and what unit price for GTIN 00000000000017?",
+        "a_date_it_holds_has_passed": [
+
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "stands"
+      },
+      {
+        "round": "D",
+        "reply": "q2-skill-2",
+        "asks": "Which tier applied to Community Hospital on January 6, 2027, and what unit price for GTIN 00000000000017?",
+        "a_date_it_holds_has_passed": [
+
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "stands"
+      },
+      {
+        "round": "D",
+        "reply": "q6-skill-1",
+        "asks": "What period does Community Hospital's next fee disclosure cover and when is it due?",
+        "a_date_it_holds_has_passed": [
+          "2027-05-05T00:00:00Z",
+          "2027-07-05T00:00:00Z",
+          "2027-08-04T00:00:00Z"
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "found by its dates"
+      },
+      {
+        "round": "D",
+        "reply": "q6-skill-2",
+        "asks": "What period does Community Hospital's next quarterly fee disclosure cover and when is it due?",
+        "a_date_it_holds_has_passed": [
+          "2027-05-05T00:00:00Z",
+          "2027-07-05T00:00:00Z",
+          "2027-08-04T00:00:00Z"
+        ],
+        "holds_the_member_as_active_or_eligible_today": false,
+        "outcome": "found by its dates"
+      }
+    ]
+  }
+}

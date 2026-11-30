@@ -1,0 +1,132 @@
+<p class="intro">Experiment 021 left 96 answers about one agreement, all made for the same day. Half were written with a skill that keeps a record beside each reply. This experiment signs something and asks which of the 96 are now out of date. No agent was used.</p>
+<p>The 48 answers with records are the ones written with the skill tested in <a href="/research/cited-answers/">Experiment 021</a>.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+<p class="rs-pull">{{CLAIM}}</p>
+<p><a href="/research/a-trace-is-dated/">Experiment 020</a> showed this for one answer at a time, with agents doing the comparing. <a href="/research/cited-answers/">Experiment 021</a> said it would hold for a whole set and did not test it. This is that test.</p>
+
+<h2>The event</h2>
+<p>The supplier pays the overdue March fee. That takes two signed events on the master agreement.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>When</th><th>Who</th><th>What</th><th>Master state fingerprint after</th></tr></thead>
+<tbody>
+<tr><td>May 2, 2027</td><td></td><td>The 96 answers are made</td><td><code>sha256:dcedbfca&hellip;</code></td></tr>
+<tr><td>May 6, 12:00 UTC</td><td>Supplier</td><td>Attests that it paid USD 66.43 for March</td><td><code>sha256:bac114d0&hellip;</code></td></tr>
+<tr><td>May 7, 12:00 UTC</td><td>Cooperative</td><td>Accepts the claim</td><td><code>sha256:bbad37b6&hellip;</code></td></tr>
+</tbody></table></div>
+<p>The two members&rsquo; participations were not touched, and their state fingerprints stayed the same.</p>
+<p>The engine was asked for the full state on May 8 with the two events and without them. Exactly one thing differs: the March fee went from overdue to discharged, late. Everything else is the same, value for value.</p>
+
+<h2>What was run</h2>
+{{METHOD}}
+<p>Everything used is public. The bundle is <a href="/examples/conventional/bundle.json">the conventional example</a>, with hypothetical parties. The answers are <a href="/research/cited-answers/replies.md">the replies of Experiment 021</a>. The events, the fingerprints and the outcome for each reply are in <a href="/research/one-signed-event/results.json">results.json</a>.</p>
+
+<h2>With records</h2>
+<p>Forty-eight answers have a record. Sorting them took two steps.</p>
+<p><strong>Step 1. Compare fingerprints.</strong> One engine call gives the current state fingerprint of each agreement. Each record names the state it read.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What the record read</th><th>Records</th></tr></thead>
+<tbody>
+<tr><td>The master agreement as it stood on May 2</td><td>35</td></tr>
+<tr><td>Only agreements that have not moved</td><td>13</td></tr>
+</tbody></table></div>
+<p><strong>Step 2. Ask the engine what changed, for the 35.</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>What the record holds</th><th>Records</th><th>So the answer</th></tr></thead>
+<tbody>
+<tr><td>The March fee as unpaid</td><td>8</td><td>Is out of date. Ask again.</td></tr>
+<tr><td>Nothing that changed</td><td>26</td><td>Still stands.</td></tr>
+<tr><td>A count of duties from a termination what-if</td><td>1</td><td>Is not known. See the limits.</td></tr>
+</tbody></table></div>
+<figure class="srt-fig"><figcaption>Answers that still need an agent</figcaption><p class="srt-sub">Of 48 in each group, after one signed payment. Step 1 compares fingerprints. Step 2 asks the engine what changed.</p><p class="srt-key"><span><svg aria-hidden="true"><line x1="1" y1="6" x2="27" y2="6" class="srt-ls"/><circle cx="14" cy="6" r="4.5" class="srt-ms"/></svg>With records</span><span><svg aria-hidden="true"><line x1="1" y1="6" x2="27" y2="6" class="srt-lp"/><rect x="9.8" y="1.8" width="8.4" height="8.4" transform="rotate(45 14 6)" class="srt-mp"/></svg>Without records</span></p><svg class="srt-plot" height="280" role="img" aria-label="Line chart. Answers that still need an agent. With records: 48, 35, 9. Without records: 48, 48, 48."><style>.srt-fig{margin:36px 0;padding:22px 22px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);}.srt-fig figcaption{margin:0 0 6px;font:400 22px/1.22 var(--serif);letter-spacing:-.012em;color:var(--ink);}.cg .prose .srt-fig p{margin:0;max-width:none;}.cg .prose .srt-fig .srt-sub{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--ink-2);}.cg .prose .srt-fig .srt-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 4px;font-size:14px;line-height:1.2;color:var(--ink-2);}.srt-key span{display:inline-flex;align-items:center;gap:8px;}.srt-key svg{flex:none;width:28px;height:12px;}.srt-fig .srt-plot{display:block;width:100%;overflow:visible;}.srt-fig svg text{font-family:var(--sans);font-size:12px;fill:var(--ink-3);}.srt-fig svg .srt-x{font-size:12.5px;fill:var(--ink-2);}.srt-fig svg .srt-l{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;}.srt-g{stroke:var(--line);stroke-width:1;}.srt-g0{stroke:rgba(22,20,58,.34);stroke-width:1;}.srt-ls{stroke:#4a3bc4;stroke-width:2;stroke-linecap:round;}.srt-lp{stroke:#eb6834;stroke-width:2;stroke-linecap:round;}.srt-ms{fill:#4a3bc4;stroke:#fff;stroke-width:2;}.srt-mp{fill:#eb6834;stroke:#fff;stroke-width:2;}.srt-hit{fill:#fff;fill-opacity:0;}.cg .prose .srt-fig .srt-note{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-3);}</style><line x1="0" x2="100%" y1="246.0" y2="246.0" class="srt-g0"/><text x="0" y="240.0">0</text><line x1="0" x2="100%" y1="190.5" y2="190.5" class="srt-g"/><text x="0" y="184.5">12</text><line x1="0" x2="100%" y1="135.0" y2="135.0" class="srt-g"/><text x="0" y="129.0">24</text><line x1="0" x2="100%" y1="79.5" y2="79.5" class="srt-g"/><text x="0" y="73.5">36</text><line x1="0" x2="100%" y1="24.0" y2="24.0" class="srt-g"/><text x="0" y="18.0">48</text><text class="srt-x" x="16.0%" y="268" text-anchor="middle">At the start</text><text class="srt-x" x="52.0%" y="268" text-anchor="middle">After step 1</text><text class="srt-x" x="88.0%" y="268" text-anchor="middle">After step 2</text><line x1="16.0%" y1="24.0" x2="52.0%" y2="24.0" class="srt-lp"/><line x1="52.0%" y1="24.0" x2="88.0%" y2="24.0" class="srt-lp"/><line x1="16.0%" y1="24.0" x2="52.0%" y2="84.1" class="srt-ls"/><line x1="52.0%" y1="84.1" x2="88.0%" y2="204.4" class="srt-ls"/><svg x="16.0%" y="24.0" width="1" height="1" overflow="visible" style="overflow:visible"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" transform="rotate(45)" class="srt-mp"/><text class="srt-l" x="0" y="22" text-anchor="middle">48</text><circle r="13" class="srt-hit"><title>At the start: 48 answers in each group</title></circle></svg><svg x="52.0%" y="24.0" width="1" height="1" overflow="visible" style="overflow:visible"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" transform="rotate(45)" class="srt-mp"/><circle r="13" class="srt-hit"><title>After step 1, without records: 48 answers still need an agent</title></circle></svg><svg x="88.0%" y="24.0" width="1" height="1" overflow="visible" style="overflow:visible"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" transform="rotate(45)" class="srt-mp"/><text class="srt-l" x="0" y="-13" text-anchor="middle">48</text><circle r="13" class="srt-hit"><title>After step 2, without records: 48 answers still need an agent</title></circle></svg><svg x="52.0%" y="84.1" width="1" height="1" overflow="visible" style="overflow:visible"><circle r="4.5" class="srt-ms"/><text class="srt-l" x="0" y="22" text-anchor="middle">35</text><circle r="13" class="srt-hit"><title>After step 1, with records: 35 answers still need an agent</title></circle></svg><svg x="88.0%" y="204.4" width="1" height="1" overflow="visible" style="overflow:visible"><circle r="4.5" class="srt-ms"/><text class="srt-l" x="0" y="-13" text-anchor="middle">9</text><circle r="13" class="srt-hit"><title>After step 2, with records: 9 answers still need an agent</title></circle></svg></svg><p class="srt-note">The 9 are the 8 answers that changed and the 1 that could not be settled. Without a record there is nothing to compare, so the count stays at 48.</p></figure>
+<ul>
+  <li><strong>Of 48 answers, 8 need to be asked again.</strong> Thirty-nine are known to stand, and 1 is not known.</li>
+  <li><strong>Nothing was missed.</strong> None of the 13 records left alone holds the fee, and none of their replies mentions it. The engine confirms that the agreements they read are unchanged.</li>
+  <li><strong>The reply text agrees.</strong> Read separately, the same 8 replies and no others state the March fee as unpaid.</li>
+</ul>
+
+<h2>Without records</h2>
+<p>Forty-eight answers have no record. Nothing can be sorted, because no reply names the state it was made for. Every one has to be asked again, or taken on trust.</p>
+<p>Reading the text shows how many are now wrong on this point.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Replies that state the March fee as unpaid</th><th>With the skill</th><th>Without</th></tr></thead>
+<tbody>
+<tr><td>To the three questions about fees</td><td>6 of 6</td><td>6 of 6</td></tr>
+<tr><td>To the other 21 questions</td><td>2 of 42</td><td>21 of 42</td></tr>
+<tr><td>All</td><td>8 of 48</td><td>27 of 48</td></tr>
+</tbody></table></div>
+<p>This was not looked for. Replies without the skill carried the overdue fee into answers about audits, renewal, disclosures and termination. One began: &ldquo;One unrelated item I noticed while reading.&rdquo; It was true on May 2, and perhaps useful. After one payment, 27 of the 48 replies state something false, and nothing marks which.</p>
+<p>The skill tells an agent to answer what was asked. So one event reached 8 of its replies.</p>
+
+<h2>A claim alone moves the fingerprint</h2>
+<p>On May 6 the supplier had claimed the payment and the cooperative had not yet accepted it. The master state fingerprint had already moved. The rest of the engine&rsquo;s state was the same: the fee was still overdue.</p>
+<p>So on May 6 step 1 flags the same 35 records, and none of them has changed. A fingerprint that differs means something was signed. It does not mean the answer changed. Step 2 tells the two apart.</p>
+
+<h2>The past did not move</h2>
+<p>Thirteen traces asked about a moment before May 2, such as the hospital&rsquo;s tier on January 7. Their fingerprints were never the current one. For each of those moments the engine gives the same state with the new events and without them. An answer about a past moment stays true.</p>
+
+<h2>A second event, and a miss</h2>
+<p>The first event touched one agreement and changed one fact. A second was chosen to look for a miss: something signed on the master agreement that changes what is true for a member.</p>
+<p>On May 6 the cooperative gives notice of termination on the master agreement. The engine says it takes effect on August 4, 2027, at 12:00 UTC. On August 5:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Agreement</th><th>Status without the notice</th><th>Status with it</th><th>State fingerprint</th></tr></thead>
+<tbody>
+<tr><td>Master agreement</td><td>Active</td><td>Terminated</td><td>Moved</td></tr>
+<tr><td>Hospital&rsquo;s participation</td><td>Active</td><td>Suspended</td><td>The same</td></tr>
+<tr><td>Clinic&rsquo;s participation</td><td>Active</td><td>Suspended</td><td>The same</td></tr>
+</tbody></table></div>
+<p>A member&rsquo;s participation is suspended, and its own fingerprint has not moved. Nothing was signed on it.</p>
+<p>Step 1 flags the same 35 records. Of the 13 it leaves alone:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Records</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>Found another way. A date they hold had passed by August 5.</td></tr>
+<tr><td>4</td><td>Stand. They are about a past moment, or about a tier that did not change.</td></tr>
+<tr><td>3</td><td>Missed. They hold a member as active today, and name only the member&rsquo;s participation.</td></tr>
+</tbody></table></div>
+<p>The three answered what the hospital should pay now, and what tier the clinic is on. Each rests on the master agreement being in force. The engine read the master agreement to answer them. Their records did not name it.</p>
+<p>Had each record named the master agreement as well, step 1 would have flagged all three.</p>
+
+<h2>The comparisons</h2>
+{{CHECKS}}
+<p>The agreements and their states, by fingerprint:</p>
+{{IDS}}
+
+<h2>What this suggests</h2>
+<ul>
+  <li><strong>A record lets a set of answers be sorted without the agent.</strong> One comparison, then the engine. Here the agent was needed for 8 answers of 48.</li>
+  <li><strong>The comparison is safe and coarse.</strong> It flags by agreement: 35 flagged, 8 changed. The engine narrows it.</li>
+  <li><strong>A record should name every agreement its answer rests on.</strong> For a member, that is the participation and the master agreement. The trace format already allows it, since <code>state</code> is a list. Nothing is added.</li>
+  <li><strong>More facts in a reply means more to go out of date.</strong> A reply that answers what was asked ages more slowly than one that adds what the agent noticed.</li>
+  <li><strong>An answer about the past does not age.</strong></li>
+</ul>
+<p>None of these adds a Term, an Event kind or a required field.</p>
+
+<h2>What this does not show</h2>
+{{LIMITS}}
+
+<h2>Run it yourself</h2>
+<p><strong>The MCP server is a convenience, not the source.</strong> The fingerprints come from the bytes, and a local engine returns the same ones.</p>
+<div class="rs-ways">
+  <div><span class="fn">Local server</span><b>The same engine, on your machine</b><div class="cmd plain"><code>uvx universal-paper-mcp</code><button class="cbtn" type="button" data-copy="uvx universal-paper-mcp">Copy</button></div></div>
+</div>
+<p>Ask <code>simulate_events</code> to apply the supplier&rsquo;s claim. Nothing is signed or written.</p>
+<pre data-lang="json"><code>{
+  "bundle": "example:conventional",
+  "events": [
+    { "chain": 0, "kind": "attest",
+      "by": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+      "at": "2027-05-06T12:00:00Z",
+      "body": { "claim": { "clause": "fee", "type": "UP:Admin-Fee/paid",
+        "data": { "amount": { "currency": "USD", "value": "66.43" },
+                  "period": { "start": "2027-03-01T00:00:00Z", "end": "2027-04-01T00:00:00Z" },
+                  "reference": "Hypothetical remittance 1003" } } } }
+  ]
+}</code></pre>
+<p>The step is accepted, and the master agreement&rsquo;s state fingerprint becomes:</p>
+<pre data-lang="text"><code>sha256:bac114d0c8fc1f55883825eaf0efcebf05560042da25affc4475a24aa3644666</code></pre>
+<p>The March fee is still overdue in that state. The two participations keep the fingerprints they had.</p>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data and the published results are CC0 1.0. Run November 29, 2026.</p></div>
