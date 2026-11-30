@@ -189,6 +189,30 @@ def test_spec_pages_keep_their_section_anchors(dist):
     assert 'id="33-what-may-be-sealed"' in d and '<pre data-lang="json"><code><span class="p">{</span>' in d
 
 
+def test_every_dataset_in_structured_data_has_description_license_and_creator(dist):
+    # Google Search Console reads each Dataset node as an item, references inside isPartOf/hasPart included:
+    # no description makes it invalid, no license or creator draws a warning.
+    found = []
+
+    def walk(o, page):
+        if isinstance(o, dict):
+            t = o.get("@type")
+            if "Dataset" in (t if isinstance(t, list) else [t]):
+                found.append(page)
+                missing = [k for k in ("name", "description", "license", "creator") if not o.get(k)]
+                assert not missing, f"{page}: Dataset {o.get('@id') or o.get('name')} lacks {missing}"
+            for v in o.values():
+                walk(v, page)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, page)
+
+    for p in dist.rglob("*.html"):
+        for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', p.read_text(encoding="utf-8"), re.S):
+            walk(json.loads(m.group(1)), str(p.relative_to(dist)))
+    assert len(found) >= 3
+
+
 def test_every_schema_is_served_at_its_id_and_no_placeholders_remain(dist):
     sources = sorted((ROOT / "schema").glob("*.json")) + sorted((ROOT / "examples/integrations/fingerprint-coordination/schemas").glob("*.json"))
     assert len(sources) >= 4

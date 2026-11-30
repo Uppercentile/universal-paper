@@ -484,7 +484,12 @@ class Research:
 
     # ---- structured data, by kind
     def ld_ref(self, e):
-        return {"@type": LD_TYPE[e["kind"]], "@id": self.base + path_of(e), "name": e["title"], "url": self.base + path_of(e)}
+        r = {"@type": LD_TYPE[e["kind"]], "@id": self.base + path_of(e), "name": e["title"], "url": self.base + path_of(e)}
+        if r["@type"] == "Dataset":
+            # Google reads every Dataset node on a page as its own item, references included, and a Dataset
+            # without description is invalid (license and creator are recommended), so a reference carries all three.
+            r.update({"description": bare(e["summary"]), "creator": ORG, "license": LICENSES[e.get("license") or "CC-BY-4.0"]})
+        return r
 
     def entry_ld(self, e, words):
         b = self.base
