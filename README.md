@@ -11,7 +11,7 @@ A first-order language for agreements between group purchasing organizations, su
 
 Universal Paper is a vocabulary, a grammar, and a set of validity rules. It is not an application. Anyone can verify an agreement written in it, offline, from the specification alone. The code here is a reference implementation of the language, never the language itself.
 
-[![PyPI](https://img.shields.io/pypi/v/universal-paper?label=PyPI)](https://pypi.org/project/universal-paper/) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.Uppercentile%2Funiversal--paper-15171b)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Uppercentile/universal-paper) [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-2f45c6)](LICENSE) [![Spec: CC BY 4.0](https://img.shields.io/badge/spec-CC_BY_4.0-2f45c6)](spec/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/universal-paper?label=PyPI)](https://pypi.org/project/universal-paper/) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.Uppercentile%2Funiversal--paper-15171b)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Uppercentile/universal-paper) [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-2f45c6)](LICENSE) [![Spec: CC BY 4.0](https://img.shields.io/badge/spec-CC_BY_4.0-2f45c6)](spec/LICENSE) [![M8ven Score](https://m8ven.ai/badge/mcp/uppercentile-universal-paper-vwnqjx)](https://m8ven.ai/mcp/uppercentile-universal-paper-vwnqjx?s=readme)
 
 **Website:** [universalpaper.org](https://universalpaper.org) · [Playground](https://universalpaper.org/playground/) · [FAQ](https://universalpaper.org/faq/) · [llms.txt](https://universalpaper.org/llms.txt)
 
