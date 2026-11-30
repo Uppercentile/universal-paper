@@ -986,14 +986,15 @@ def test_research_experiment_021_serves_the_skill_and_its_data(dist):
 
 
 def test_research_experiment_022_serves_its_data_and_names_the_skill(dist):
-    """Experiment 022 serves results.json beside its page, byte for byte; near the top it says the answers with records are Experiment 021's (Joe's sentence, not in the package); Experiment 021 and Note 010 link it."""
+    """Experiment 022 serves results.json beside its page, byte for byte; its intro says the 48 answers with records were written with Experiment 021's skill (reworded from the package at Joe's request); Experiment 021 and Note 010 link it."""
     by = {e["n"]: e for e in research_library.ENTRIES}
     assert by[22]["parent"] == 10 and by[22]["outcome"] == "held_in_part" and by[22]["status"] == "concluded" and 22 in by[21]["related"]
     for name, src in by[22]["attach"]:
         assert (dist / "research/one-signed-event" / name).read_bytes() == (ROOT / "site/theme/research/example" / src).read_bytes()
     page = (dist / "research/one-signed-event/index.html").read_text(encoding="utf-8")
-    sentence = 'The 48 answers with records are the ones written with the skill tested in <a href="/research/cited-answers/">Experiment 021</a>.'
-    assert page.count(sentence) == 1 and page.index(sentence) < page.index('<h2 id="the-claim"')
+    intro = ('<p class="intro"><a href="/research/cited-answers/">Experiment 021</a> left 96 answers about one agreement, all made for the same day. '
+             'The 48 with records were written with the skill it tested, which keeps a record beside each reply. The other 48 were written without it.')
+    assert page.count(intro) == 1 and "The 48 answers with records are the ones" not in page
     assert 'href="/research/one-signed-event/results.json"' in page and ">The data<" in page and f'href="{by[22]["bundle"]}"' in page
     assert page.count('class="srt-fig"') == 1 and ".srt-fig{" in page and "{{" not in page
     assert 'href="/research/one-signed-event/"' in (dist / "research/cited-answers/index.html").read_text(encoding="utf-8")
