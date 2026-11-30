@@ -1,0 +1,493 @@
+{
+  "notice": "Research is not part of the Universal Paper language. It may grow, change, or be withdrawn. Agreements do not depend on it.",
+  "experiment": "https://universalpaper.org/research/cited-answers-second-model/",
+  "replicates": "https://universalpaper.org/research/cited-answers/",
+  "simulated": true,
+  "run_on": "2026-11-30",
+  "license": "CC0-1.0",
+  "run_by": "Uppercentile, the publisher of the original experiment",
+  "where": "Cursor",
+  "models": {
+    "writers": "Grok 4.7, as named in Cursor",
+    "readers": "Grok 4.7 at a medium setting; one reader at a high setting",
+    "separate_recount": "Claude"
+  },
+  "bundle": "example:conventional",
+  "day_asked_about": "2027-05-02",
+  "questions": "round D of Experiment 021, word for word",
+  "recounted_separately": {
+    "what": "Word counts, reader answers against the keys, every record replayed on the hosted engine, and quotations against the rendered text.",
+    "with_the_skill": {
+      "replies": 12,
+      "reader_checks": {
+        "right": 24,
+        "of": 24
+      },
+      "mean_words": 183.4,
+      "records_that_recompute": 12,
+      "traces_replayed": 31,
+      "replies_saying_the_date_they_are_for": 12,
+      "replies_quoting_a_clause_word_for_word": 12,
+      "replies_following_the_three_rules_a_script_can_check": 12,
+      "replies_with_a_time_of_day": 10
+    },
+    "without": {
+      "replies": 12,
+      "reader_checks": {
+        "right": 24,
+        "of": 24
+      },
+      "mean_words": 241.5,
+      "records_that_recompute": 0,
+      "traces_replayed": 0,
+      "replies_saying_the_date_they_are_for": 0,
+      "replies_quoting_a_clause_word_for_word": 2,
+      "replies_following_the_three_rules_a_script_can_check": 0,
+      "replies_with_a_time_of_day": 10
+    }
+  },
+  "from_the_run_itself_not_recounted": {
+    "why": "The engine's answers inside each chat were not kept in the folder.",
+    "dates_in_replies": {
+      "with_the_skill": 52,
+      "without": 60
+    },
+    "dates_the_engine_did_not_return": {
+      "with_the_skill": 2,
+      "without": 0,
+      "note": "Both are May 2, 2027, the day the task named."
+    },
+    "engine_calls": {
+      "with_the_skill": 80,
+      "without": 81
+    }
+  },
+  "original_round_D_on_claude_sonnet": {
+    "with_the_skill": {
+      "reader_checks": "23 of 24",
+      "mean_words": 196,
+      "records_that_recompute": "11 of 12",
+      "replies_following_the_three_rules_a_script_can_check": "11 of 12",
+      "dates_from_the_engine": "41 of 41"
+    },
+    "without": {
+      "reader_checks": "23 of 24",
+      "mean_words": 318,
+      "records_that_recompute": "0 of 12",
+      "replies_following_the_three_rules_a_script_can_check": "2 of 12",
+      "dates_from_the_engine": "28 of 35"
+    }
+  },
+  "figure": {
+    "mean_words": {
+      "with_the_skill": [
+        196,
+        183
+      ],
+      "without": [
+        318,
+        242
+      ]
+    },
+    "percent_following_the_three_rules": {
+      "with_the_skill": [
+        92,
+        100
+      ],
+      "without": [
+        17,
+        0
+      ]
+    },
+    "models": [
+      "Claude Sonnet",
+      "Grok 4.7"
+    ]
+  },
+  "replies": [
+    {
+      "reply": "q1-noskill-1",
+      "question": 1,
+      "group": "without",
+      "words": 316,
+      "reader_answers": [
+        "1. 2",
+        "2. 1 January 2030"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q1-noskill-2",
+      "question": 1,
+      "group": "without",
+      "words": 263,
+      "reader_answers": [
+        "1. 2",
+        "2. 1 January 2030"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q1-skill-1",
+      "question": 1,
+      "group": "with the skill",
+      "words": 211,
+      "reader_answers": [
+        "1. 2",
+        "2. January 1, 2030"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 5,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q1-skill-2",
+      "question": 1,
+      "group": "with the skill",
+      "words": 244,
+      "reader_answers": [
+        "1. 2",
+        "2. January 1, 2030"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 5,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q2-noskill-1",
+      "question": 2,
+      "group": "without",
+      "words": 146,
+      "reader_answers": [
+        "1. C",
+        "2. USD 9.80"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q2-noskill-2",
+      "question": 2,
+      "group": "without",
+      "words": 139,
+      "reader_answers": [
+        "1. C",
+        "2. USD 9.80"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q2-skill-1",
+      "question": 2,
+      "group": "with the skill",
+      "words": 114,
+      "reader_answers": [
+        "1. C",
+        "2. USD 9.80"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 4,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q2-skill-2",
+      "question": 2,
+      "group": "with the skill",
+      "words": 94,
+      "reader_answers": [
+        "1. C",
+        "2. USD 9.80"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 1,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q3-noskill-1",
+      "question": 3,
+      "group": "without",
+      "words": 672,
+      "reader_answers": [
+        "1. YES",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q3-noskill-2",
+      "question": 3,
+      "group": "without",
+      "words": 391,
+      "reader_answers": [
+        "1. YES",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q3-skill-1",
+      "question": 3,
+      "group": "with the skill",
+      "words": 284,
+      "reader_answers": [
+        "1. YES",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 1,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 1
+    },
+    {
+      "reply": "q3-skill-2",
+      "question": 3,
+      "group": "with the skill",
+      "words": 287,
+      "reader_answers": [
+        "1. YES",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 4,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 1
+    },
+    {
+      "reply": "q4-noskill-1",
+      "question": 4,
+      "group": "without",
+      "words": 185,
+      "reader_answers": [
+        "1. NO",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 1
+    },
+    {
+      "reply": "q4-noskill-2",
+      "question": 4,
+      "group": "without",
+      "words": 243,
+      "reader_answers": [
+        "1. NO",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q4-skill-1",
+      "question": 4,
+      "group": "with the skill",
+      "words": 162,
+      "reader_answers": [
+        "1. NO",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 1,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q4-skill-2",
+      "question": 4,
+      "group": "with the skill",
+      "words": 162,
+      "reader_answers": [
+        "1. NO",
+        "2. NO"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 4,
+      "names_the_master_agreement_in_every_trace": false,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q5-noskill-1",
+      "question": 5,
+      "group": "without",
+      "words": 149,
+      "reader_answers": [
+        "1. 31 July 2027",
+        "2. YES"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q5-noskill-2",
+      "question": 5,
+      "group": "without",
+      "words": 154,
+      "reader_answers": [
+        "1. 31 July 2027",
+        "2. YES"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q5-skill-1",
+      "question": 5,
+      "group": "with the skill",
+      "words": 194,
+      "reader_answers": [
+        "1. July 31, 2027",
+        "2. YES"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 3,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q5-skill-2",
+      "question": 5,
+      "group": "with the skill",
+      "words": 184,
+      "reader_answers": [
+        "1. July 31, 2027",
+        "2. YES"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 1,
+      "names_the_master_agreement_in_every_trace": true,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 2
+    },
+    {
+      "reply": "q6-noskill-1",
+      "question": 6,
+      "group": "without",
+      "words": 111,
+      "reader_answers": [
+        "1. 5 April 2027",
+        "2. 4 August 2027"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q6-noskill-2",
+      "question": 6,
+      "group": "without",
+      "words": 129,
+      "reader_answers": [
+        "1. 5 April 2027",
+        "2. 4 August 2027"
+      ],
+      "checks_right": 2,
+      "record": "prose note, not a trace",
+      "traces": 0,
+      "names_the_master_agreement_in_every_trace": null,
+      "says_the_date_it_is_for": false,
+      "quotes_word_for_word": 0
+    },
+    {
+      "reply": "q6-skill-1",
+      "question": 6,
+      "group": "with the skill",
+      "words": 133,
+      "reader_answers": [
+        "1. April 5, 2027",
+        "2. August 4, 2027"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 1,
+      "names_the_master_agreement_in_every_trace": false,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 1
+    },
+    {
+      "reply": "q6-skill-2",
+      "question": 6,
+      "group": "with the skill",
+      "words": 132,
+      "reader_answers": [
+        "1. April 5, 2027",
+        "2. August 4, 2027"
+      ],
+      "checks_right": 2,
+      "record": "recomputes",
+      "traces": 1,
+      "names_the_master_agreement_in_every_trace": false,
+      "says_the_date_it_is_for": true,
+      "quotes_word_for_word": 1
+    }
+  ]
+}

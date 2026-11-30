@@ -1,0 +1,68 @@
+<p class="intro">Every agent in Experiment 021 was a Claude model. A fair question is whether its results are one model agreeing with itself. This runs one of its sets again on Grok 4.7, with a prompt anyone can copy. Uppercentile ran it, so it is a second model and not a second party.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+<p class="rs-pull">{{CLAIM}}</p>
+<p>The original is <a href="/research/cited-answers/">Experiment 021, A skill for cited answers</a>. Its own limits say that every writer, reader and judge came from one family of models.</p>
+
+<h2>What was run</h2>
+{{METHOD}}
+<p>Everything used is public. The bundle is <a href="/examples/conventional/bundle.json">the conventional example</a>, with hypothetical parties. The files: <a href="/research/cited-answers-second-model/replicate.md">the prompt, the questions and the scoring</a>, <a href="/research/cited-answers-second-model/replies.md">all 24 replies with their records and what each reader answered</a>, and <a href="/research/cited-answers-second-model/results.json">the counts</a>.</p>
+
+<h2>What repeated</h2>
+<p>Twelve replies in each group, on the same six questions.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>Claude Sonnet, with the skill</th><th>Claude Sonnet, without</th><th>Grok 4.7, with the skill</th><th>Grok 4.7, without</th></tr></thead>
+<tbody>
+<tr><td>Reader checks right</td><td>23 of 24</td><td>23 of 24</td><td>24 of 24</td><td>24 of 24</td></tr>
+<tr><td>Mean words in a reply</td><td>196</td><td>318</td><td>183</td><td>242</td></tr>
+<tr><td>Records that recompute</td><td>11 of 12</td><td>0 of 12</td><td>12 of 12</td><td>0 of 12</td></tr>
+<tr><td>Replies that say what date they are for</td><td>12 of 12</td><td>5 of 12</td><td>12 of 12</td><td>0 of 12</td></tr>
+<tr><td>Replies that quote a clause word for word</td><td>11 of 12</td><td>2 of 12</td><td>12 of 12</td><td>2 of 12</td></tr>
+<tr><td>Replies that follow all three rules a script can check</td><td>11 of 12</td><td>2 of 12</td><td>12 of 12</td><td>0 of 12</td></tr>
+</tbody></table></div>
+<figure class="sm-fig"><figcaption>The same six questions on two models</figcaption><p class="sm-sub">Twelve replies in each group on each model. Each line joins one group across the two models.</p><p class="sm-key"><span><svg aria-hidden="true"><line x1="1" y1="6" x2="27" y2="6" class="sm-ls"/><circle cx="14" cy="6" r="4.5" class="sm-ms"/></svg>With the skill</span><span><svg aria-hidden="true"><line x1="1" y1="6" x2="27" y2="6" class="sm-lp"/><rect x="9.8" y="1.8" width="8.4" height="8.4" transform="rotate(45 14 6)" class="sm-mp"/></svg>Without the skill</span></p><div class="sm-multi"><div><p class="sm-pt">Replies that follow the three rules<span>Percent of 12. Says its date, quotes the clause, and takes every date from the engine.</span></p><svg class="sm-plot" height="220" role="img" aria-label="Replies that follow the three rules a script can check. With the skill: 92% on Claude Sonnet, 100% on Grok 4.7. Without: 17% and 0%."><style>.sm-fig{margin:36px 0;padding:22px 22px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);}.sm-fig figcaption{margin:0 0 6px;font:400 22px/1.22 var(--serif);letter-spacing:-.012em;color:var(--ink);}.cg .prose .sm-fig p{margin:0;max-width:none;}.cg .prose .sm-fig .sm-sub{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--ink-2);}.cg .prose .sm-fig .sm-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 4px;font-size:14px;line-height:1.2;color:var(--ink-2);}.sm-key span{display:inline-flex;align-items:center;gap:8px;}.sm-key svg{flex:none;width:28px;height:12px;}.sm-multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:22px 30px;margin-top:10px;}.sm-multi>div{display:flex;flex-direction:column;min-width:0;}.cg .prose .sm-fig .sm-pt{font-size:15px;line-height:1.3;font-weight:600;color:var(--ink);}.cg .prose .sm-fig .sm-pt span{display:block;font-weight:400;font-size:13.5px;color:var(--ink-3);}.sm-fig .sm-plot{display:block;width:100%;overflow:visible;margin-top:auto;}.sm-fig svg text{font-family:var(--sans);font-size:12px;fill:var(--ink-3);}.sm-fig svg .sm-x{font-size:12.5px;fill:var(--ink-2);}.sm-fig svg .sm-l{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;}.sm-g{stroke:var(--line);stroke-width:1;}.sm-g0{stroke:rgba(22,20,58,.34);stroke-width:1;}.sm-ls{stroke:#4a3bc4;stroke-width:2;stroke-linecap:round;}.sm-lp{stroke:#eb6834;stroke-width:2;stroke-linecap:round;}.sm-ms{fill:#4a3bc4;stroke:#fff;stroke-width:2;}.sm-mp{fill:#eb6834;stroke:#fff;stroke-width:2;}.sm-hit{fill:#fff;fill-opacity:0;}.cg .prose .sm-fig .sm-note{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-3);}</style><line x1="0" x2="100%" y1="186.0" y2="186.0" class="sm-g0"/><text x="0" y="180.0">0%</text><line x1="0" x2="100%" y1="106.0" y2="106.0" class="sm-g"/><text x="0" y="100.0">50%</text><line x1="0" x2="100%" y1="26.0" y2="26.0" class="sm-g"/><text x="0" y="20.0">100%</text><text class="sm-x" x="30%" y="208" text-anchor="middle">Claude Sonnet</text><text class="sm-x" x="78%" y="208" text-anchor="middle">Grok 4.7</text><line x1="30%" y1="158.8" x2="78%" y2="186.0" class="sm-lp"/><line x1="30%" y1="38.8" x2="78%" y2="26.0" class="sm-ls"/><svg x="30%" y="158.8" width="1" height="1" overflow="visible" style="overflow:visible"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" transform="rotate(45)" class="sm-mp"/><text class="sm-l" x="0" y="-13" text-anchor="middle">17%</text><circle r="13" class="sm-hit"><title>Claude Sonnet, without the skill: 17%</title></circle></svg><svg x="78%" y="186.0" width="1" height="1" overflow="visible" style="overflow:visible"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" transform="rotate(45)" class="sm-mp"/><text class="sm-l" x="0" y="-13" text-anchor="middle">0%</text><circle r="13" class="sm-hit"><title>Grok 4.7, without the skill: 0%</title></circle></svg><svg x="30%" y="38.8" width="1" height="1" overflow="visible" style="overflow:visible"><circle r="4.5" class="sm-ms"/><text class="sm-l" x="0" y="22" text-anchor="middle">92%</text><circle r="13" class="sm-hit"><title>Claude Sonnet, with the skill: 92%</title></circle></svg><svg x="78%" y="26.0" width="1" height="1" overflow="visible" style="overflow:visible"><circle r="4.5" class="sm-ms"/><text class="sm-l" x="0" y="22" text-anchor="middle">100%</text><circle r="13" class="sm-hit"><title>Grok 4.7, with the skill: 100%</title></circle></svg></svg></div><div><p class="sm-pt">Words in a reply<span>Mean. Fewer is better.</span></p><svg class="sm-plot" height="220" role="img" aria-label="Mean words in a reply. With the skill: 196 on Claude Sonnet, 183 on Grok 4.7. Without: 318 and 242."><line x1="0" x2="100%" y1="186.0" y2="186.0" class="sm-g0"/><text x="0" y="180.0">0</text><line x1="0" x2="100%" y1="106.0" y2="106.0" class="sm-g"/><text x="0" y="100.0">200</text><line x1="0" x2="100%" y1="26.0" y2="26.0" class="sm-g"/><text x="0" y="20.0">400</text><text class="sm-x" x="30%" y="208" text-anchor="middle">Claude Sonnet</text><text class="sm-x" x="78%" y="208" text-anchor="middle">Grok 4.7</text><line x1="30%" y1="58.8" x2="78%" y2="89.2" class="sm-lp"/><line x1="30%" y1="107.6" x2="78%" y2="112.8" class="sm-ls"/><svg x="30%" y="58.8" width="1" height="1" overflow="visible" style="overflow:visible"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" transform="rotate(45)" class="sm-mp"/><text class="sm-l" x="0" y="-13" text-anchor="middle">318</text><circle r="13" class="sm-hit"><title>Claude Sonnet, without the skill: 318</title></circle></svg><svg x="78%" y="89.2" width="1" height="1" overflow="visible" style="overflow:visible"><rect x="-4.2" y="-4.2" width="8.4" height="8.4" transform="rotate(45)" class="sm-mp"/><text class="sm-l" x="0" y="-13" text-anchor="middle">242</text><circle r="13" class="sm-hit"><title>Grok 4.7, without the skill: 242</title></circle></svg><svg x="30%" y="107.6" width="1" height="1" overflow="visible" style="overflow:visible"><circle r="4.5" class="sm-ms"/><text class="sm-l" x="0" y="22" text-anchor="middle">196</text><circle r="13" class="sm-hit"><title>Claude Sonnet, with the skill: 196</title></circle></svg><svg x="78%" y="112.8" width="1" height="1" overflow="visible" style="overflow:visible"><circle r="4.5" class="sm-ms"/><text class="sm-l" x="0" y="22" text-anchor="middle">183</text><circle r="13" class="sm-hit"><title>Grok 4.7, with the skill: 183</title></circle></svg></svg></div></div><p class="sm-note">Two models, so two points on each line. The lines show the gap between the groups on each model. They do not show a trend.</p></figure>
+<ul>
+  <li><strong>The skill changed what the agent did, on both models.</strong> With it, every Grok reply said what date it was for, quoted the clause, and kept a record. Without it, none did all three.</li>
+  <li><strong>Every record recomputed.</strong> The 12 records hold 31 traces. Each was replayed on the hosted engine: the same call and inputs, the same state fingerprint, the same values. All 31 passed.</li>
+  <li><strong>Replies with the skill were shorter on both models.</strong> By 38% on Claude Sonnet and by 24% here.</li>
+  <li><strong>A reader was served as well without the skill.</strong> As in the original. Here every reader answer was right in both groups, so these checks cannot tell the groups apart.</li>
+</ul>
+
+<h2>What did not repeat</h2>
+<p>Experiment 021 found that agents without the skill counted days themselves. On this set that was the renewal question. Both Claude replies without the skill gave later term ends and notice days that the engine had never returned to them, seven dates in all.</p>
+<p>Grok did not do that. By the run&rsquo;s own count, both of its replies without the skill asked the engine at the later dates, and every date in them is one the engine returned.</p>
+<p>So &ldquo;agents count days when nothing tells them not to&rdquo; is true of one model here and not of the other. It rests on two replies from each. It is better read as something a skill guards against than as something every agent does.</p>
+<p>The run&rsquo;s report lists two dates the engine did not return, both in replies made with the skill. Both are May 2, 2027, the day the task itself names. The original count left that day out, and so does the table above.</p>
+
+<h2>The same gap as Experiment 022</h2>
+<p><a href="/research/one-signed-event/">Experiment 022</a> found records about a member that name only the member&rsquo;s participation, and not the master agreement the answer rests on. It happened here too. Both records for the question about the hospital&rsquo;s next disclosure name the hospital&rsquo;s participation alone. A different model, reading the same skill, left out the same thing.</p>
+
+<h2>The comparisons</h2>
+{{CHECKS}}
+<p>The agreements and their states, by fingerprint:</p>
+{{IDS}}
+
+<h2>What this suggests</h2>
+<ul>
+  <li><strong>The skill travels.</strong> A model from another family read the same two files from a public address and followed them.</li>
+  <li><strong>The record is the part that holds up best.</strong> Twelve of 12 here and 45 of 48 in the original, each replayed on the engine.</li>
+  <li><strong>Some findings belong to a model.</strong> Counting days was one. A result seen on one model should be said that way until another repeats it.</li>
+  <li><strong>The skill should say which agreements to name.</strong> Two models have now left out the master agreement in a record about a member.</li>
+</ul>
+
+<h2>What this does not show</h2>
+{{LIMITS}}
+
+<h2>Run it yourself</h2>
+<p><strong>The MCP server is a convenience, not the source.</strong> Every record can be replayed on a local engine.</p>
+<p>The whole run is one page: <a href="/research/cited-answers-second-model/replicate.md">the prompt, the six questions, the checks and how to score them</a>. It needs an empty folder, the hosted engine and about an hour.</p>
+<div class="rs-ways">
+  <div><span class="fn">Local server</span><b>The same engine, on your machine</b><div class="cmd plain"><code>uvx universal-paper-mcp</code><button class="cbtn" type="button" data-copy="uvx universal-paper-mcp">Copy</button></div></div>
+</div>
+<p>Every record in this run names the state it read. For the master agreement on May 2, 2027, that is:</p>
+<pre data-lang="text"><code>sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa</code></pre>
+<p>If you run it, <a href="https://github.com/Uppercentile/universal-paper/issues">open an issue</a> titled &ldquo;Replication of Experiment 021&rdquo; with the model, the counts and the replies. A result that disagrees is as useful as one that agrees. A run by someone other than Uppercentile is the one this page is waiting for.</p>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data and the published replies are CC0 1.0. Run November 30, 2026.</p></div>
