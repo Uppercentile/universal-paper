@@ -752,9 +752,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-one entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 21)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 22)) and by[2]["outcome"] == "held_in_part"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -811,7 +811,7 @@ def test_research_answered_question_links_its_answer(dist):
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
     assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-11-29"
     assert "<updated>2026-11-29T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held"}
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
@@ -967,3 +967,19 @@ def test_research_question_007_is_answered_by_experiment_020(dist):
     # Experiment 019 still points at the generative example and says "The texts"
     p19 = (dist / "research/summary-of-a-summary/index.html").read_text(encoding="utf-8")
     assert ">The texts<" in p19 and f'href="{research.BUNDLE_URL}"' in p19
+
+
+def test_research_experiment_021_serves_the_skill_and_its_data(dist):
+    """Experiment 021 serves the skill and four data files beside its page, byte for byte; its figures keep their own styles; Question 017 stays open and links back."""
+    by = {e["n"]: e for e in research_library.ENTRIES}
+    for name, src in by[21]["attach"]:
+        assert (dist / "research/cited-answers" / name).read_bytes() == (ROOT / "site/theme/research/example" / src).read_bytes()
+    assert (dist / "research/cited-answers/SKILL.md").read_text(encoding="utf-8").startswith("---\n")  # front matter first, no notice line above it
+    page = (dist / "research/cited-answers/index.html").read_text(encoding="utf-8")
+    assert 'href="/research/cited-answers/SKILL.md"' in page and ">The skill<" in page and f'href="{by[21]["bundle"]}"' in page
+    assert page.count('class="cav-fig"') == 3 and ".cav-fig{" in page and "{{" not in page and 'id="rs-data"' not in page
+    assert by[21]["parent"] == 10 and by[21]["outcome"] == "held_in_part"
+    q = json.loads((dist / "research/checking-without-an-engine/entry.json").read_text(encoding="utf-8"))
+    assert q["status"] == "open" and q["updated"] == "2026-11-29" and 21 in q["related"]
+    note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
+    assert 'href="/research/cited-answers/"' in note and "its nine parts" in note

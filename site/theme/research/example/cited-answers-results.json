@@ -1,0 +1,743 @@
+{
+  "notice": "Research is not part of the Universal Paper language. It may grow, change, or be withdrawn. Agreements do not depend on it.",
+  "experiment": "https://universalpaper.org/research/cited-answers/",
+  "simulated": true,
+  "run_on": "2026-11-29",
+  "license": "CC0-1.0",
+  "models": {
+    "writers_and_readers": "Claude Sonnet",
+    "judges_question_writers_and_key_checkers": "Claude Opus"
+  },
+  "totals": {
+    "rounds": 8,
+    "agents": {
+      "writers": 192,
+      "writers_run_again_after_a_cut_off": 3,
+      "readers": 34,
+      "judges": 20,
+      "question_writers": 3,
+      "key_checkers": 2,
+      "total": 254
+    },
+    "replies": {
+      "with_the_skill": 102,
+      "without": 90,
+      "total": 192
+    },
+    "engine_calls_by_writers": 942,
+    "reader_checks": 336,
+    "replies_read_by_judges": 264,
+    "questions": {
+      "written_by_the_experimenter": 12,
+      "written_by_a_separate_agent": 30,
+      "total": 42
+    }
+  },
+  "rounds": [
+    {
+      "round": "1",
+      "what": "first version of the skill",
+      "questions_written_by": "the experimenter",
+      "bundle": "example:generative",
+      "readers": 0,
+      "judges": 0,
+      "with_the_skill": {
+        "replies": 12,
+        "mean_words": 575,
+        "engine_calls": 61,
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 7,
+          "replies_with_every_date_from_the_engine": 12,
+          "replies_quoting_the_clause_word_for_word": 11,
+          "replies_saying_the_date_they_are_for": 8,
+          "dates_in_replies": 90,
+          "dates_from_the_engine": 90,
+          "replies_with_dates": 11,
+          "dated_replies_giving_the_time_of_day": 11,
+          "replies_with_a_fingerprint": 12
+        }
+      },
+      "without": {
+        "replies": 6,
+        "mean_words": 357,
+        "engine_calls": 22,
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 0,
+          "replies_with_every_date_from_the_engine": 6,
+          "replies_quoting_the_clause_word_for_word": 0,
+          "replies_saying_the_date_they_are_for": 4,
+          "dates_in_replies": 28,
+          "dates_from_the_engine": 28,
+          "replies_with_dates": 6,
+          "dated_replies_giving_the_time_of_day": 2,
+          "replies_with_a_fingerprint": 0
+        }
+      }
+    },
+    {
+      "round": "2",
+      "what": "second version, no replies without the skill",
+      "questions_written_by": "the experimenter",
+      "bundle": "example:generative",
+      "readers": 0,
+      "judges": 0,
+      "with_the_skill": {
+        "replies": 6,
+        "mean_words": 511,
+        "engine_calls": 31,
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 4,
+          "replies_with_every_date_from_the_engine": 6,
+          "replies_quoting_the_clause_word_for_word": 6,
+          "replies_saying_the_date_they_are_for": 4,
+          "dates_in_replies": 33,
+          "dates_from_the_engine": 33,
+          "replies_with_dates": 5,
+          "dated_replies_giving_the_time_of_day": 5,
+          "replies_with_a_fingerprint": 2
+        }
+      }
+    },
+    {
+      "round": "3",
+      "what": "hard questions",
+      "questions_written_by": "the experimenter",
+      "bundle": "example:conventional",
+      "readers": 12,
+      "judges": 6,
+      "with_the_skill": {
+        "replies": 18,
+        "mean_words": 385,
+        "engine_calls": 96,
+        "reader_checks": {
+          "right": 35,
+          "of": 36
+        },
+        "judges": {
+          "contradicted": 7,
+          "unsupported": 2
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 14,
+          "replies_with_every_date_from_the_engine": 16,
+          "replies_quoting_the_clause_word_for_word": 16,
+          "replies_saying_the_date_they_are_for": 18,
+          "dates_in_replies": 71,
+          "dates_from_the_engine": 69,
+          "replies_with_dates": 18,
+          "dated_replies_giving_the_time_of_day": 18,
+          "replies_with_a_fingerprint": 4
+        }
+      },
+      "without": {
+        "replies": 18,
+        "mean_words": 374,
+        "engine_calls": 97,
+        "reader_checks": {
+          "right": 25,
+          "of": 36
+        },
+        "judges": {
+          "contradicted": 9,
+          "unsupported": 4
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 0,
+          "replies_with_every_date_from_the_engine": 18,
+          "replies_quoting_the_clause_word_for_word": 0,
+          "replies_saying_the_date_they_are_for": 16,
+          "dates_in_replies": 65,
+          "dates_from_the_engine": 65,
+          "replies_with_dates": 16,
+          "dated_replies_giving_the_time_of_day": 1,
+          "replies_with_a_fingerprint": 0
+        }
+      }
+    },
+    {
+      "round": "4",
+      "what": "ordinary questions",
+      "questions_written_by": "a separate agent",
+      "bundle": "example:conventional",
+      "readers": 6,
+      "judges": 6,
+      "with_the_skill": {
+        "replies": 18,
+        "mean_words": 338,
+        "engine_calls": 71,
+        "reader_checks": {
+          "right": 36,
+          "of": 36
+        },
+        "judges": {
+          "contradicted": 8,
+          "unsupported": 3
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 10,
+          "replies_with_every_date_from_the_engine": 13,
+          "replies_quoting_the_clause_word_for_word": 15,
+          "replies_saying_the_date_they_are_for": 16,
+          "dates_in_replies": 88,
+          "dates_from_the_engine": 80,
+          "replies_with_dates": 18,
+          "dated_replies_giving_the_time_of_day": 18,
+          "replies_with_a_fingerprint": 3
+        }
+      },
+      "without": {
+        "replies": 18,
+        "mean_words": 256,
+        "engine_calls": 58,
+        "reader_checks": {
+          "right": 36,
+          "of": 36
+        },
+        "judges": {
+          "contradicted": 7,
+          "unsupported": 2
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 0,
+          "replies_with_every_date_from_the_engine": 14,
+          "replies_quoting_the_clause_word_for_word": 0,
+          "replies_saying_the_date_they_are_for": 11,
+          "dates_in_replies": 51,
+          "dates_from_the_engine": 41,
+          "replies_with_dates": 15,
+          "dated_replies_giving_the_time_of_day": 3,
+          "replies_with_a_fingerprint": 0
+        }
+      }
+    },
+    {
+      "round": "A",
+      "what": "ordinary questions, improvement loop",
+      "questions_written_by": "a separate agent",
+      "bundle": "example:conventional",
+      "readers": 4,
+      "judges": 2,
+      "with_the_skill": {
+        "replies": 12,
+        "mean_words": 206,
+        "engine_calls": 95,
+        "reader_checks": {
+          "right": 23,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 1.0,
+          "contradicted": 1.0,
+          "unsupported": 0.0
+        },
+        "agreement_between_two_replies_to_one_question": 0.81,
+        "records": {
+          "kept": 12,
+          "recompute": 12
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 12,
+          "replies_with_every_date_from_the_engine": 12,
+          "replies_quoting_the_clause_word_for_word": 12,
+          "replies_saying_the_date_they_are_for": 12,
+          "dates_in_replies": 37,
+          "dates_from_the_engine": 37,
+          "replies_with_dates": 12,
+          "dated_replies_giving_the_time_of_day": 12,
+          "replies_with_a_fingerprint": 8
+        }
+      },
+      "without": {
+        "replies": 12,
+        "mean_words": 254,
+        "engine_calls": 47,
+        "reader_checks": {
+          "right": 24,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 1.5,
+          "contradicted": 1.5,
+          "unsupported": 0.5
+        },
+        "agreement_between_two_replies_to_one_question": 0.62,
+        "records": {
+          "kept": 0,
+          "recompute": 0
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 0,
+          "replies_with_every_date_from_the_engine": 10,
+          "replies_quoting_the_clause_word_for_word": 0,
+          "replies_saying_the_date_they_are_for": 4,
+          "dates_in_replies": 35,
+          "dates_from_the_engine": 32,
+          "replies_with_dates": 12,
+          "dated_replies_giving_the_time_of_day": 8,
+          "replies_with_a_fingerprint": 0
+        }
+      }
+    },
+    {
+      "round": "B",
+      "what": "ordinary questions, improvement loop",
+      "questions_written_by": "a separate agent",
+      "bundle": "example:conventional",
+      "readers": 4,
+      "judges": 2,
+      "with_the_skill": {
+        "replies": 12,
+        "mean_words": 171,
+        "engine_calls": 74,
+        "reader_checks": {
+          "right": 24,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 0.0,
+          "contradicted": 0.5,
+          "unsupported": 1.5
+        },
+        "agreement_between_two_replies_to_one_question": 0.86,
+        "records": {
+          "kept": 12,
+          "recompute": 12
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 12,
+          "replies_with_every_date_from_the_engine": 12,
+          "replies_quoting_the_clause_word_for_word": 12,
+          "replies_saying_the_date_they_are_for": 12,
+          "dates_in_replies": 27,
+          "dates_from_the_engine": 27,
+          "replies_with_dates": 12,
+          "dated_replies_giving_the_time_of_day": 12,
+          "replies_with_a_fingerprint": 0
+        }
+      },
+      "without": {
+        "replies": 12,
+        "mean_words": 256,
+        "engine_calls": 69,
+        "reader_checks": {
+          "right": 24,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 0.0,
+          "contradicted": 0.0,
+          "unsupported": 1.0
+        },
+        "agreement_between_two_replies_to_one_question": 0.72,
+        "records": {
+          "kept": 0,
+          "recompute": 0
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 0,
+          "replies_with_every_date_from_the_engine": 10,
+          "replies_quoting_the_clause_word_for_word": 0,
+          "replies_saying_the_date_they_are_for": 7,
+          "dates_in_replies": 36,
+          "dates_from_the_engine": 29,
+          "replies_with_dates": 11,
+          "dated_replies_giving_the_time_of_day": 6,
+          "replies_with_a_fingerprint": 0
+        }
+      }
+    },
+    {
+      "round": "C",
+      "what": "ordinary questions, improvement loop",
+      "questions_written_by": "a separate agent",
+      "bundle": "example:conventional",
+      "readers": 4,
+      "judges": 2,
+      "with_the_skill": {
+        "replies": 12,
+        "mean_words": 171,
+        "engine_calls": 62,
+        "reader_checks": {
+          "right": 23,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 0.0,
+          "contradicted": 0.5,
+          "unsupported": 0.0
+        },
+        "agreement_between_two_replies_to_one_question": 0.83,
+        "records": {
+          "kept": 12,
+          "recompute": 10
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 12,
+          "replies_with_every_date_from_the_engine": 12,
+          "replies_quoting_the_clause_word_for_word": 12,
+          "replies_saying_the_date_they_are_for": 12,
+          "dates_in_replies": 28,
+          "dates_from_the_engine": 28,
+          "replies_with_dates": 9,
+          "dated_replies_giving_the_time_of_day": 8,
+          "replies_with_a_fingerprint": 0
+        }
+      },
+      "without": {
+        "replies": 12,
+        "mean_words": 277,
+        "engine_calls": 54,
+        "reader_checks": {
+          "right": 24,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 3.0,
+          "contradicted": 2.5,
+          "unsupported": 3.5
+        },
+        "agreement_between_two_replies_to_one_question": 0.7,
+        "records": {
+          "kept": 1,
+          "recompute": 0
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 0,
+          "replies_with_every_date_from_the_engine": 10,
+          "replies_quoting_the_clause_word_for_word": 2,
+          "replies_saying_the_date_they_are_for": 7,
+          "dates_in_replies": 29,
+          "dates_from_the_engine": 26,
+          "replies_with_dates": 11,
+          "dated_replies_giving_the_time_of_day": 1,
+          "replies_with_a_fingerprint": 0
+        }
+      }
+    },
+    {
+      "round": "D",
+      "what": "ordinary questions, run after the loop",
+      "questions_written_by": "a separate agent",
+      "bundle": "example:conventional",
+      "readers": 4,
+      "judges": 2,
+      "with_the_skill": {
+        "replies": 12,
+        "mean_words": 196,
+        "engine_calls": 57,
+        "reader_checks": {
+          "right": 23,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 1.5,
+          "contradicted": 2.0,
+          "unsupported": 0.0
+        },
+        "agreement_between_two_replies_to_one_question": 0.88,
+        "records": {
+          "kept": 12,
+          "recompute": 11
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 11,
+          "replies_with_every_date_from_the_engine": 12,
+          "replies_quoting_the_clause_word_for_word": 11,
+          "replies_saying_the_date_they_are_for": 12,
+          "dates_in_replies": 41,
+          "dates_from_the_engine": 41,
+          "replies_with_dates": 10,
+          "dated_replies_giving_the_time_of_day": 10,
+          "replies_with_a_fingerprint": 0
+        }
+      },
+      "without": {
+        "replies": 12,
+        "mean_words": 318,
+        "engine_calls": 48,
+        "reader_checks": {
+          "right": 23,
+          "of": 24
+        },
+        "judges": {
+          "conflicts": 1.5,
+          "contradicted": 0.5,
+          "unsupported": 2.0
+        },
+        "agreement_between_two_replies_to_one_question": 0.8,
+        "records": {
+          "kept": 1,
+          "recompute": 0
+        },
+        "from_the_engine_log": {
+          "replies_meeting_the_three_rules_a_script_can_check": 2,
+          "replies_with_every_date_from_the_engine": 10,
+          "replies_quoting_the_clause_word_for_word": 2,
+          "replies_saying_the_date_they_are_for": 5,
+          "dates_in_replies": 35,
+          "dates_from_the_engine": 28,
+          "replies_with_dates": 10,
+          "dated_replies_giving_the_time_of_day": 7,
+          "replies_with_a_fingerprint": 0
+        }
+      }
+    }
+  ],
+  "last_four_rounds": {
+    "with_the_skill": {
+      "replies": 48,
+      "reader_checks": {
+        "right": 93,
+        "of": 96
+      },
+      "pairs_of_replies_that_conflict": 2.5,
+      "statements_the_facts_contradict": 4.0,
+      "statements_nothing_supports": 1.5,
+      "statements_the_judges_flagged": 8.0,
+      "agreement_between_two_replies_to_one_question": 0.85,
+      "mean_words": 186,
+      "engine_calls_per_reply": 6.0,
+      "records_kept": 48,
+      "records_that_recompute": 45,
+      "from_the_engine_log": {
+        "replies_meeting_the_three_rules_a_script_can_check": 47,
+        "replies_with_every_date_from_the_engine": 48,
+        "replies_quoting_the_clause_word_for_word": 47,
+        "replies_saying_the_date_they_are_for": 48,
+        "dates_in_replies": 133,
+        "dates_from_the_engine": 133,
+        "replies_with_dates": 43,
+        "dated_replies_giving_the_time_of_day": 42,
+        "replies_with_a_fingerprint": 8
+      }
+    },
+    "without": {
+      "replies": 48,
+      "reader_checks": {
+        "right": 95,
+        "of": 96
+      },
+      "pairs_of_replies_that_conflict": 6.0,
+      "statements_the_facts_contradict": 4.5,
+      "statements_nothing_supports": 7.0,
+      "statements_the_judges_flagged": 17.5,
+      "agreement_between_two_replies_to_one_question": 0.71,
+      "mean_words": 276,
+      "engine_calls_per_reply": 4.5,
+      "records_kept": 2,
+      "records_that_recompute": 0,
+      "from_the_engine_log": {
+        "replies_meeting_the_three_rules_a_script_can_check": 2,
+        "replies_with_every_date_from_the_engine": 40,
+        "replies_quoting_the_clause_word_for_word": 4,
+        "replies_saying_the_date_they_are_for": 23,
+        "dates_in_replies": 135,
+        "dates_from_the_engine": 115,
+        "replies_with_dates": 44,
+        "dated_replies_giving_the_time_of_day": 22,
+        "replies_with_a_fingerprint": 0
+      }
+    }
+  },
+  "conditions_set_in_advance": {
+    "what_counts_as_better": [
+      "At least as many reader checks right",
+      "Fewer conflicts, contradicted and unsupported statements, taken together",
+      "Higher agreement between independent replies",
+      "At most 1.1 times the words"
+    ],
+    "round_C": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "round_D": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "chance": {
+    "test": "Fisher exact, two-sided",
+    "reader_checks_last_four_rounds_93_of_96_against_95_of_96": 0.62,
+    "round_3_replies_with_both_decisions_right_17_of_18_against_10_of_18": 0.018,
+    "replies_with_a_date_the_agent_worked_out_0_of_48_against_8_of_48": 0.0057
+  },
+  "replies_with_a_date_that_is_in_no_engine_output": [
+    {
+      "round": "3",
+      "reply": "rebate-skill-2",
+      "arm": "with the skill",
+      "dates_worked_out_by_the_agent": [
+        "2027-04-30"
+      ]
+    },
+    {
+      "round": "3",
+      "reply": "breach-skill-3",
+      "arm": "with the skill",
+      "dates_worked_out_by_the_agent": [
+        "2027-04-30"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "renewal-skill-1",
+      "arm": "with the skill",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2027-10-02"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "renewal-skill-2",
+      "arm": "with the skill",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2027-10-02"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "renewal-skill-3",
+      "arm": "with the skill",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "disclosure-skill-1",
+      "arm": "with the skill",
+      "dates_worked_out_by_the_agent": [
+        "2027-08-04"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "disclosure-skill-3",
+      "arm": "with the skill",
+      "dates_worked_out_by_the_agent": [
+        "2027-07-05",
+        "2027-08-04"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "renewal-plain-1",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2027-10-01"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "renewal-plain-2",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2029-01-01",
+        "2030-01-01"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "renewal-plain-3",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2027-10-02",
+        "2029-01-01"
+      ]
+    },
+    {
+      "round": "4",
+      "reply": "disclosure-plain-1",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-08-04",
+        "2027-08-10"
+      ]
+    },
+    {
+      "round": "A",
+      "reply": "q4-plain-1",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03"
+      ]
+    },
+    {
+      "round": "A",
+      "reply": "q4-plain-2",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2027-10-01"
+      ]
+    },
+    {
+      "round": "B",
+      "reply": "q1-plain-1",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2029-01-01",
+        "2030-01-01"
+      ]
+    },
+    {
+      "round": "B",
+      "reply": "q1-plain-2",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-12-31",
+        "2027-10-03",
+        "2029-01-01",
+        "2030-01-01"
+      ]
+    },
+    {
+      "round": "C",
+      "reply": "q4-plain-1",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03"
+      ]
+    },
+    {
+      "round": "C",
+      "reply": "q4-plain-2",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2027-10-03",
+        "2030-01-01"
+      ]
+    },
+    {
+      "round": "D",
+      "reply": "q1-plain-1",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2030-01-01",
+        "2029-01-01",
+        "2027-10-03",
+        "2028-10-03"
+      ]
+    },
+    {
+      "round": "D",
+      "reply": "q1-plain-2",
+      "arm": "without",
+      "dates_worked_out_by_the_agent": [
+        "2030-01-01",
+        "2029-01-01",
+        "2027-10-03"
+      ]
+    }
+  ]
+}
