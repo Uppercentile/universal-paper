@@ -1110,10 +1110,13 @@ def charter_page(site, f, desc, lede, body):
     """The neutrality charter's page additions: the status line under the page description, the panel above the text, and
     paragraphs that start with a label drawn as notes. The charter text itself is the source and nothing else."""
     day = site.modified(f)
-    status = re.sub(r"^<strong>Status:</strong>\s*", "", lede)
-    badge = re.search(r'<span class="badge"[^>]*>.*?</span>', status)
-    words = re.sub(r"<[^>]+>", "", status.replace(badge.group(0), "") if badge else status).strip()
-    line = ((badge.group(0) if badge else "") + f"<span>{words[:1].upper() + words[1:]}</span>"
+    if lede:  # the charter has no status line of its own: its first paragraph stays at the top of the text
+        body = f"<p>{lede}</p>\n" + body
+    # the status line says where the commitments stand, from the same statuses as the panel below it
+    kinds = [k for *_, k in CHARTER_LEDGER if k != "scope"]
+    rest = [f"{kinds.count(k)} {CHARTER_KINDS[k].lower()}" for k in ("part", "open") if kinds.count(k)]
+    line = (f'<span class="badge ch-in" title="Commitments that are true today">{kinds.count("in")} of {len(kinds)} in place</span>'
+            + (f"<span>{esc(', '.join(rest))}</span>" if rest else "")
             + (f'<span>Last changed <time datetime="{day}">{day}</time></span>' if day else ""))
     new_lede = f'{esc(desc)}</p>\n      <p class="ch-status">{line}'
     body = body.replace('<p><strong><span class="badge"', '<p class="ch-note"><strong><span class="badge"')
