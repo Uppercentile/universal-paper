@@ -21,9 +21,7 @@ The steward maintains the specification on behalf of everyone who uses it. It do
 
 - The steward publishes, and keeps current, a statement of its commercial affiliations with any GPO, supplier, member, distributor, or technology vendor, and of any product it offers that builds on Universal Paper.
 - Anyone who proposes or reviews a change discloses affiliations relevant to that change. A proposal or review without a disclosure is not considered.
-- Current steward: **Uppercentile**, which created Universal Paper and publishes the specification.
-
-**Open.** The steward's affiliation statement is not yet published.
+- Current steward: **Uppercentile**, which created Universal Paper and publishes the specification. Affiliation statement: [/affiliations/statement.json](/affiliations/statement.json).
 
 ## 4. Changes go through a public, versioned process
 
