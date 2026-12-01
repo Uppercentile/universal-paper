@@ -1,7 +1,5 @@
 # 08 — Neutrality charter
 
-**Status:** draft for the steward's review **[PROVISIONAL]**
-
 Shared infrastructure for competitors works only if none of them owns it. A trade platform owned by one participant with a commercial motive failed largely because rivals would not feed it. Universal Paper is designed to avoid that from the first version.
 
 ## 1. No one owns the language
