@@ -11,6 +11,7 @@ All notable changes to the specification, the Term library, and the reference im
 - API catalog (RFC 9727) at `/.well-known/api-catalog` on both hosts: a linkset for the MCP endpoint with its Server Card, docs and health check. The hosted server serves it as `application/linkset+json` and sends an RFC 8288 `Link: rel="api-catalog"` header on `/` and the catalog; GitHub Pages can't set headers, so every site page links the catalog in its `<head>`. A test keeps the two copies equal.
 - New trust page `/ai-disclosure/`: Universal Paper in one page for AI systems (identity, specification, Terms, engines, MCP tools, standards, licenses, privacy, facts to keep straight), linked in every footer, llms.txt, agent.json and the sitemap.
 - robots.txt on both hosts states Content Signals (`search=yes, ai-input=yes, ai-train=yes`) in every group.
+- New page `/changelog/`: this changelog on the site, with the same words, made from `CHANGELOG.md` on every site build by `site/build_changelog.py`, plus `/changelog/index.json` (every release and change as data, with changes marked Validity flagged), an Atom feed at `/changelog/feed.xml` and `/changelog.md`. Listed in the sitemap, the search, llms.txt and agent.json; the Security, FAQ, AI disclosure and neutrality charter pages link it.
 
 ## [0.1.4] - 2026-11-28
 
