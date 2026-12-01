@@ -1,0 +1,1045 @@
+{
+ "$comment": "Every file on the Universal Paper downloads page, for agents and tools. sha256 is the SHA-256 of the file bytes. It is not a Universal Paper content hash, which is taken over canonical JSON.",
+ "name": "Universal Paper downloads",
+ "url": "https://universalpaper.org/downloads/",
+ "markdown": "https://universalpaper.org/downloads.md",
+ "updated": "2026-11-30",
+ "language_version": "UP/0.1-draft",
+ "link_to": "https://universalpaper.org/",
+ "rules": {
+  "source": "https://universalpaper.org/terms/#names-and-logos",
+  "may": [
+   "Say truthfully that something reads, writes, implements or is built on Universal Paper.",
+   "Link a badge or the logo to https://universalpaper.org/.",
+   "Resize the files, and pick navy, white or black to suit the background."
+  ],
+  "must_not": [
+   "Suggest that Uppercentile made, endorses or certifies a product.",
+   "Present another version of the language as the official one.",
+   "Redraw, recolor or stretch the logo, or use it as the logo of another product."
+  ],
+  "note": "There is no certification program. The name and the logo are not covered by the open licenses that cover the language."
+ },
+ "for_agents": [
+  "A badge is a statement made by the project that shows it. Add one only when the person you act for says the claim is true, or when you have checked it yourself.",
+  "Do not add a badge because a project mentions Universal Paper. Mentioning it is not the same as reading, writing or implementing it.",
+  "For \"Speaks\", the claim can be checked: run the published test vectors and compare every verdict and State hash.",
+  "Use the files from these addresses. Each has a SHA-256 of its bytes here, so a copy can be checked against it.",
+  "A click on a badge should go to https://universalpaper.org/. The picture may be loaded from this site or copied into the project."
+ ],
+ "badge_address": "https://universalpaper.org/badges/{claim}-universal-paper-{small-}{dark|light}.{svg|png}",
+ "badges": [
+  {
+   "claim": "built-with",
+   "says": "Built with Universal Paper",
+   "true_when": "The product, service or agent uses Universal Paper somewhere in how it works.",
+   "variants": [
+    {
+     "size": "large",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-dark.svg",
+      "format": "svg",
+      "bytes": 20570,
+      "sha256": "0824fb5994f26e84aedc46d1310d0ef5f8e53573de249ec81f702650fe279617",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-dark.png",
+      "format": "png",
+      "bytes": 20670,
+      "sha256": "1740d25a2c3a86fae6ceb11fe9a94823a4eabc7a661954299633e66207ddc7d4",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/built-with-universal-paper-dark.svg\" alt=\"Built with Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Built with Universal Paper](https://universalpaper.org/badges/built-with-universal-paper-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "large",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-light.svg",
+      "format": "svg",
+      "bytes": 20571,
+      "sha256": "bdf123463917b3beef39616e90896a35377515edbd8eda685b0a5dd40b7bf5ab",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-light.png",
+      "format": "png",
+      "bytes": 20820,
+      "sha256": "c83ab52fc62ebd8d5b05568a951ac31a1faa407acfbb7973ddb4b7f5b2558b24",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/built-with-universal-paper-light.svg\" alt=\"Built with Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Built with Universal Paper](https://universalpaper.org/badges/built-with-universal-paper-light.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 196,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-small-dark.svg",
+      "format": "svg",
+      "bytes": 19542,
+      "sha256": "67b038d9ec5c01f64aeff1c5665bd77c4db69e6d487d0931b8b76093f47fc781",
+      "width": 196,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-small-dark.png",
+      "format": "png",
+      "bytes": 14511,
+      "sha256": "202049418be1d95369740c120494f1ff833a525f7ab4e549cc8a4541ab0364c0",
+      "width": 588,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/built-with-universal-paper-small-dark.svg\" alt=\"Built with Universal Paper\" width=\"196\" height=\"24\"></a>",
+     "markdown": "[![Built with Universal Paper](https://universalpaper.org/badges/built-with-universal-paper-small-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 196,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-small-light.svg",
+      "format": "svg",
+      "bytes": 19543,
+      "sha256": "517a204a73c8d780da3b9257567e3703051efc6577944a0f47cd8ac848000b79",
+      "width": 196,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/built-with-universal-paper-small-light.png",
+      "format": "png",
+      "bytes": 14178,
+      "sha256": "c86d47998ec1b47430990d922d1894a4075df89472a18a997171fd56e6a4d77d",
+      "width": 588,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/built-with-universal-paper-small-light.svg\" alt=\"Built with Universal Paper\" width=\"196\" height=\"24\"></a>",
+     "markdown": "[![Built with Universal Paper](https://universalpaper.org/badges/built-with-universal-paper-small-light.svg)](https://universalpaper.org/)"
+    }
+   ]
+  },
+  {
+   "claim": "reads",
+   "says": "Reads Universal Paper",
+   "true_when": "It takes in Universal Paper agreements and checks them, shows them or acts on them.",
+   "variants": [
+    {
+     "size": "large",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-dark.svg",
+      "format": "svg",
+      "bytes": 19010,
+      "sha256": "5e34b0aa4979617fda876e0c2d6b391a1cff92dbc38acdfaefcb53b3b60145a0",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-dark.png",
+      "format": "png",
+      "bytes": 20549,
+      "sha256": "c608dc1b590414a3e2bb112aefebc50a316ca07f7ddf2267b414a35088cd262d",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/reads-universal-paper-dark.svg\" alt=\"Reads Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Reads Universal Paper](https://universalpaper.org/badges/reads-universal-paper-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "large",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-light.svg",
+      "format": "svg",
+      "bytes": 19011,
+      "sha256": "9da7cd321b7ebfdd351d9c9a8e21e3b6afa52d962fa491728c96056f87fb24ec",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-light.png",
+      "format": "png",
+      "bytes": 20643,
+      "sha256": "b1db87ffe5bb1288b3845f9c0dffd2fceef5f15d6ee46b7dcf8cc4d3abf87866",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/reads-universal-paper-light.svg\" alt=\"Reads Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Reads Universal Paper](https://universalpaper.org/badges/reads-universal-paper-light.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 179,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-small-dark.svg",
+      "format": "svg",
+      "bytes": 18512,
+      "sha256": "a3ebd9e9b3200e4ddaebcf230b307e080d65c20b41a041143fa3395870f953be",
+      "width": 179,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-small-dark.png",
+      "format": "png",
+      "bytes": 14018,
+      "sha256": "fb1df40a44492865122ce86afcd86a7c1618632376307457bdd51ae022038a81",
+      "width": 537,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/reads-universal-paper-small-dark.svg\" alt=\"Reads Universal Paper\" width=\"179\" height=\"24\"></a>",
+     "markdown": "[![Reads Universal Paper](https://universalpaper.org/badges/reads-universal-paper-small-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 179,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-small-light.svg",
+      "format": "svg",
+      "bytes": 18513,
+      "sha256": "1cf55b4f75bc2819ba98c2ad452b1b3c7df7b68a145d493f9f8c6b21409b63c2",
+      "width": 179,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/reads-universal-paper-small-light.png",
+      "format": "png",
+      "bytes": 13740,
+      "sha256": "8b440c23a106c0234dff5c818d3131d04863387cd06e14a2ebbd97bbcbc506b2",
+      "width": 537,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/reads-universal-paper-small-light.svg\" alt=\"Reads Universal Paper\" width=\"179\" height=\"24\"></a>",
+     "markdown": "[![Reads Universal Paper](https://universalpaper.org/badges/reads-universal-paper-small-light.svg)](https://universalpaper.org/)"
+    }
+   ]
+  },
+  {
+   "claim": "writes",
+   "says": "Writes Universal Paper",
+   "true_when": "It produces Universal Paper agreements or signed events that others can check.",
+   "variants": [
+    {
+     "size": "large",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-dark.svg",
+      "format": "svg",
+      "bytes": 19757,
+      "sha256": "4aa7b41b45e0c49e701830d4631ab9ddf2e16073790cbedb364e956c4b17b19e",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-dark.png",
+      "format": "png",
+      "bytes": 20551,
+      "sha256": "77d9dd13d7e5c42a836d4a21b6e4bc21d44bc19f9cb5c20b888b984062f5a020",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/writes-universal-paper-dark.svg\" alt=\"Writes Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Writes Universal Paper](https://universalpaper.org/badges/writes-universal-paper-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "large",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-light.svg",
+      "format": "svg",
+      "bytes": 19758,
+      "sha256": "1f59b53aab1418e601872cfb50e4d20d84b305b250d81ee8be5f98c144aa5574",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-light.png",
+      "format": "png",
+      "bytes": 20736,
+      "sha256": "e7f1c1e5a6d1ed971b0040c13fcd9c6c97475a8e69117b78720380a11bad2e53",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/writes-universal-paper-light.svg\" alt=\"Writes Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Writes Universal Paper](https://universalpaper.org/badges/writes-universal-paper-light.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 180,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-small-dark.svg",
+      "format": "svg",
+      "bytes": 18087,
+      "sha256": "454f38d390a7e2f301110f78196628e840eee4e4de90ec5e28a876b255ec1fbe",
+      "width": 180,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-small-dark.png",
+      "format": "png",
+      "bytes": 14356,
+      "sha256": "ad6699b8e9ed75bf4254776e7d5cf2757a22d73b9dbfd9c91bb5fec4658a05d1",
+      "width": 540,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/writes-universal-paper-small-dark.svg\" alt=\"Writes Universal Paper\" width=\"180\" height=\"24\"></a>",
+     "markdown": "[![Writes Universal Paper](https://universalpaper.org/badges/writes-universal-paper-small-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 180,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-small-light.svg",
+      "format": "svg",
+      "bytes": 18088,
+      "sha256": "bf4fad55671925687cc3eaf652390afdaf5a72832cadea5f656e3ece8b0ca02b",
+      "width": 180,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/writes-universal-paper-small-light.png",
+      "format": "png",
+      "bytes": 14028,
+      "sha256": "62f201da43a3cfef43d3e3d5429e6425a6a4a5f4dbcce4fd4604961222498749",
+      "width": 540,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/writes-universal-paper-small-light.svg\" alt=\"Writes Universal Paper\" width=\"180\" height=\"24\"></a>",
+     "markdown": "[![Writes Universal Paper](https://universalpaper.org/badges/writes-universal-paper-small-light.svg)](https://universalpaper.org/)"
+    }
+   ]
+  },
+  {
+   "claim": "speaks",
+   "says": "Speaks Universal Paper",
+   "true_when": "It is its own implementation of the language, and it reproduces the published test vectors: the same verdict on every event and the same State hash at every step.",
+   "check": "https://universalpaper.org/developers/#conf",
+   "variants": [
+    {
+     "size": "large",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-dark.svg",
+      "format": "svg",
+      "bytes": 19669,
+      "sha256": "b1ae0bdc3ab684894ba9a9029ddc52eb56921970e79ed9d067d073a20da952b8",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-dark.png",
+      "format": "png",
+      "bytes": 20957,
+      "sha256": "5b956be1cccfc7878cc13c127c14f51c72df7fb43f926ab2695240a9b4529793",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/speaks-universal-paper-dark.svg\" alt=\"Speaks Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Speaks Universal Paper](https://universalpaper.org/badges/speaks-universal-paper-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "large",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 199,
+     "height": 48,
+     "svg": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-light.svg",
+      "format": "svg",
+      "bytes": 19670,
+      "sha256": "82b05bc6b707c8f39ef0c2b33bdc8522e202a8f43489eb98b474a443ce4157df",
+      "width": 199,
+      "height": 48
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-light.png",
+      "format": "png",
+      "bytes": 21028,
+      "sha256": "c5f8451256e3e1f2dce65fdae7d7252d6736c5d00c1900a3e37b83cde28a60c5",
+      "width": 597,
+      "height": 144
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/speaks-universal-paper-light.svg\" alt=\"Speaks Universal Paper\" width=\"199\" height=\"48\"></a>",
+     "markdown": "[![Speaks Universal Paper](https://universalpaper.org/badges/speaks-universal-paper-light.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "dark",
+     "on": "light backgrounds",
+     "width": 184,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-small-dark.svg",
+      "format": "svg",
+      "bytes": 18724,
+      "sha256": "abf921a1c7790a318fee7a0a88f66a98816b7b09bbaed8d0938eb65030e9acae",
+      "width": 184,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-small-dark.png",
+      "format": "png",
+      "bytes": 14927,
+      "sha256": "e4f60e3b158d120372e5f19b7759c1bf8dc6392f1893ea6879e2570ed8fa6adf",
+      "width": 552,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/speaks-universal-paper-small-dark.svg\" alt=\"Speaks Universal Paper\" width=\"184\" height=\"24\"></a>",
+     "markdown": "[![Speaks Universal Paper](https://universalpaper.org/badges/speaks-universal-paper-small-dark.svg)](https://universalpaper.org/)"
+    },
+    {
+     "size": "small",
+     "tone": "light",
+     "on": "dark backgrounds",
+     "width": 184,
+     "height": 24,
+     "svg": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-small-light.svg",
+      "format": "svg",
+      "bytes": 18725,
+      "sha256": "8867f681e7969aad433ac770f63c92f643581f093ad01ff2f63fa67e794d0901",
+      "width": 184,
+      "height": 24
+     },
+     "png": {
+      "url": "https://universalpaper.org/badges/speaks-universal-paper-small-light.png",
+      "format": "png",
+      "bytes": 14464,
+      "sha256": "032fe3c1f68166c592bceb3fd935218956f0ffa00457e358f528ea32276638ab",
+      "width": 552,
+      "height": 72
+     },
+     "html": "<a href=\"https://universalpaper.org/\"><img src=\"https://universalpaper.org/badges/speaks-universal-paper-small-light.svg\" alt=\"Speaks Universal Paper\" width=\"184\" height=\"24\"></a>",
+     "markdown": "[![Speaks Universal Paper](https://universalpaper.org/badges/speaks-universal-paper-small-light.svg)](https://universalpaper.org/)"
+    }
+   ]
+  }
+ ],
+ "logos": [
+  {
+   "kind": "mark",
+   "color": "navy",
+   "on": "light backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-mark-navy.svg",
+     "format": "svg",
+     "bytes": 3805,
+     "sha256": "46803cda438c597b57a612730d4cde7f4d28e3ed95130970d33291e97452249b",
+     "width": 512,
+     "height": 512
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-mark-navy.png",
+     "format": "png",
+     "bytes": 261273,
+     "sha256": "7550bd2e1c0ca553bfc45514b206a6321415f693ef1f7b0c058e18c374d3ba1f",
+     "width": 2048,
+     "height": 2048
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-mark-navy.pdf",
+     "format": "pdf",
+     "bytes": 3633,
+     "sha256": "597afca1fd05817726ce6e50b9a097c2fe7fe2684320ac337122dba4471c9ba8"
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "color": "white",
+   "on": "dark backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-mark-white.svg",
+     "format": "svg",
+     "bytes": 3805,
+     "sha256": "f65dcc325732592d88ad533eda8431cdd9c07a477db183deddc4c5b8219682ea",
+     "width": 512,
+     "height": 512
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-mark-white.png",
+     "format": "png",
+     "bytes": 259609,
+     "sha256": "ab47504d39ac3a87ada9592939b584a9f9504d0a1696909479aba0b6a6cb6371",
+     "width": 2048,
+     "height": 2048
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "color": "black",
+   "on": "light backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-mark-black.svg",
+     "format": "svg",
+     "bytes": 3805,
+     "sha256": "aa5e87530590817bcf7a80d1ae9b7626f4e8c85364855da805917080cdd38cfd",
+     "width": 512,
+     "height": 512
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-mark-black.png",
+     "format": "png",
+     "bytes": 248435,
+     "sha256": "ba733843df6780623c715e6e3848c4e25f0697fce9e2532f7cbdcef66b2d64b8",
+     "width": 2048,
+     "height": 2048
+    }
+   ]
+  },
+  {
+   "kind": "logo",
+   "color": "navy",
+   "on": "light backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-navy.svg",
+     "format": "svg",
+     "bytes": 15670,
+     "sha256": "05a21881bbf6c8d1e01f9db2818f7ab17c81476a272c5285143586c4c03128cc",
+     "width": 870.91,
+     "height": 144
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-navy.png",
+     "format": "png",
+     "bytes": 84798,
+     "sha256": "894e347d340d7fa057c56d077cdf3b6b7814efc02272f4f40caf56258f3f563d",
+     "width": 2400,
+     "height": 397
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-navy.pdf",
+     "format": "pdf",
+     "bytes": 9271,
+     "sha256": "2ea645ca95cac3842c8302055d251b2b6278c2e2cad9d160e2e35d073ac1373c"
+    }
+   ]
+  },
+  {
+   "kind": "logo",
+   "color": "white",
+   "on": "dark backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-white.svg",
+     "format": "svg",
+     "bytes": 15670,
+     "sha256": "22de675491c53e7f0039b2c83f9bda19f763c099b297f83ddfeef437f2e9e044",
+     "width": 870.91,
+     "height": 144
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-white.png",
+     "format": "png",
+     "bytes": 63423,
+     "sha256": "0d2f8b26ae2f50519debd19c7958d4220e4359c97f1afce56025ec9a8c905220",
+     "width": 2400,
+     "height": 397
+    }
+   ]
+  },
+  {
+   "kind": "logo",
+   "color": "black",
+   "on": "light backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-black.svg",
+     "format": "svg",
+     "bytes": 15670,
+     "sha256": "65d8b6f8ee4466a701f5b49d6d5f6bbe716e7725c93e98066e3889da48456b9e",
+     "width": 870.91,
+     "height": 144
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-black.png",
+     "format": "png",
+     "bytes": 57249,
+     "sha256": "8209e6a30769398eab8255a87aecf229496291fdf9bfe5be161424de6a99a304",
+     "width": 2400,
+     "height": 397
+    }
+   ]
+  },
+  {
+   "kind": "logo-stacked",
+   "color": "navy",
+   "on": "light backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-stacked-navy.svg",
+     "format": "svg",
+     "bytes": 16513,
+     "sha256": "85d757d2eff5aba0ede7bf20e349c39992761c581cb04166702a6a2e66aadc6b",
+     "width": 727.35,
+     "height": 446.71
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-stacked-navy.png",
+     "format": "png",
+     "bytes": 101095,
+     "sha256": "e70709a5659dd3756d2be8718b88b990f85d67ef37e65ac7642d75b5c9792006",
+     "width": 1600,
+     "height": 983
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-stacked-navy.pdf",
+     "format": "pdf",
+     "bytes": 9324,
+     "sha256": "c89ed965f3ebbc66761f97e3e6fd276310cf2ad3e70e2f8785065f462cb23d0e"
+    }
+   ]
+  },
+  {
+   "kind": "logo-stacked",
+   "color": "white",
+   "on": "dark backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-stacked-white.svg",
+     "format": "svg",
+     "bytes": 16513,
+     "sha256": "ff96a20afb531afc3732419a30c314fa8be3cec404cd7e3e4c4f78b7522ddad5",
+     "width": 727.35,
+     "height": 446.71
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-stacked-white.png",
+     "format": "png",
+     "bytes": 75616,
+     "sha256": "20ad08bc460a0beacfdcf5f195679edf0905f9316c3000152058cf62ae71bf9c",
+     "width": 1600,
+     "height": 983
+    }
+   ]
+  },
+  {
+   "kind": "logo-stacked",
+   "color": "black",
+   "on": "light backgrounds",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-stacked-black.svg",
+     "format": "svg",
+     "bytes": 16513,
+     "sha256": "da2b64f3dc792b525ec45b367f140ee327d26ef510e43268ad2d7fe5572acd05",
+     "width": 727.35,
+     "height": 446.71
+    },
+    {
+     "url": "https://universalpaper.org/downloads/logos/universal-paper-logo-stacked-black.png",
+     "format": "png",
+     "bytes": 68525,
+     "sha256": "e8d2cdb206d9f39872200e403c617aef33987b70dab44a9c225162abbace3926",
+     "width": 1600,
+     "height": 983
+    }
+   ]
+  }
+ ],
+ "animated": [
+  {
+   "name": "draw",
+   "what": "The mark is drawn, rests, and starts again.",
+   "loops": true,
+   "seconds": 3.6,
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-draw-navy.svg",
+     "format": "svg",
+     "bytes": 4398,
+     "sha256": "69df2f90923bc4b401c52cc3eee17eda4417a05fa6272c4b72f4bf4dd7241d06",
+     "width": 512,
+     "height": 512,
+     "color": "navy"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-draw-white.svg",
+     "format": "svg",
+     "bytes": 4398,
+     "sha256": "5f290168c1670cdabe1e69d68e76e0ec6cb820bcb801aca92bf555f4a0581cd5",
+     "width": 512,
+     "height": 512,
+     "color": "white"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-draw-on-white.gif",
+     "format": "gif",
+     "bytes": 203752,
+     "sha256": "a1370009640f11453c8cd03b116a3fe9e4f5de58d44ba6ae48bf1fc55077f318",
+     "width": 320,
+     "height": 320,
+     "background": "white"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-draw-on-navy.gif",
+     "format": "gif",
+     "bytes": 203680,
+     "sha256": "1d0e0657a25d0efde8ab4600282a8153daf33f2afe0ed256c54b8cb59b941362",
+     "width": 320,
+     "height": 320,
+     "background": "navy"
+    }
+   ]
+  },
+  {
+   "name": "draw-once",
+   "what": "Drawn one time and left in place. For an intro.",
+   "loops": false,
+   "seconds": 1.8,
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-draw-once-navy.svg",
+     "format": "svg",
+     "bytes": 4362,
+     "sha256": "d105e58a43556bff2242c1653825e0bdf9036b038c33d1ab87267c4bb259c44b",
+     "width": 512,
+     "height": 512,
+     "color": "navy"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-draw-once-white.svg",
+     "format": "svg",
+     "bytes": 4362,
+     "sha256": "cb9aeab947e6eefde101b75bc2e210ff5b6bfc8f5992eff4d1413f476584dc8d",
+     "width": 512,
+     "height": 512,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "name": "weave",
+   "what": "The three pieces settle into place.",
+   "loops": true,
+   "seconds": 4.0,
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-weave-navy.svg",
+     "format": "svg",
+     "bytes": 4565,
+     "sha256": "bc442e2b47c46f61526933297877bb5d9d7a337e90b1625a5a5fdfdf8a37f9b5",
+     "width": 512,
+     "height": 512,
+     "color": "navy"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-weave-white.svg",
+     "format": "svg",
+     "bytes": 4565,
+     "sha256": "a9e8d52961a5f393e09d84687d719a91f6b01c4c70f8d48b0ee1d2d09509bf5f",
+     "width": 512,
+     "height": 512,
+     "color": "white"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-weave-on-white.gif",
+     "format": "gif",
+     "bytes": 364092,
+     "sha256": "c017118440863f165ba658a0dc93d16366e9b69d562be2d6576bfbc8bf529dab",
+     "width": 320,
+     "height": 320,
+     "background": "white"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-weave-on-navy.gif",
+     "format": "gif",
+     "bytes": 365978,
+     "sha256": "97c37b15974ec6562aaef63a485b0b5132e714d62a3d1a0a5f7dafbb5a3bcecb",
+     "width": 320,
+     "height": 320,
+     "background": "navy"
+    }
+   ]
+  },
+  {
+   "name": "pulse",
+   "what": "Each piece dims in turn. A quiet way to show that something is working.",
+   "loops": true,
+   "seconds": 2.4,
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-pulse-navy.svg",
+     "format": "svg",
+     "bytes": 4297,
+     "sha256": "d4eafef6283a3be25e9d1689b29e88188f86a13a23d5f31adb288e3f9a576c0d",
+     "width": 512,
+     "height": 512,
+     "color": "navy"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-pulse-white.svg",
+     "format": "svg",
+     "bytes": 4297,
+     "sha256": "9a65e7da688b9f64e997bb1c0c437a3b619744830d2f8512255452a58bbafdba",
+     "width": 512,
+     "height": 512,
+     "color": "white"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-pulse-on-white.gif",
+     "format": "gif",
+     "bytes": 340316,
+     "sha256": "84b459a0d0964f226da2213ee934b59218c0bf4c001db4553a91698719dfe700",
+     "width": 320,
+     "height": 320,
+     "background": "white"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/animated/universal-paper-pulse-on-navy.gif",
+     "format": "gif",
+     "bytes": 341021,
+     "sha256": "aea841c107e2cb1a6993281bafada8deb626e91e6704e8d4cec4631d177c8c42",
+     "width": 320,
+     "height": 320,
+     "background": "navy"
+    }
+   ]
+  }
+ ],
+ "icons": [
+  {
+   "url": "https://universalpaper.org/downloads/icons/favicon.ico",
+   "format": "ico",
+   "bytes": 50938,
+   "sha256": "1c67fcaf50d5e63560ba42ef950cb4eae3351869cd3d5c19860df15ab8609b18"
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-app-icon-navy-on-white.svg",
+   "format": "svg",
+   "bytes": 3882,
+   "sha256": "eb98c053fc8245417498fefbbc37a882a6ba63907bbca2055e7cdb96aea489c8",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-app-icon-white-on-navy.svg",
+   "format": "svg",
+   "bytes": 3882,
+   "sha256": "e747c0710f8af611f3855c0f7d589602d8dd9b4d77b633d577998e753ab6cf4a",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-avatar-512-navy-on-white.png",
+   "format": "png",
+   "bytes": 54341,
+   "sha256": "0975283b25aa772def8b8f636c5f3f2936308a560faee0a2e4aeec7007f5e8a3",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-avatar-512-white-on-navy.png",
+   "format": "png",
+   "bytes": 54511,
+   "sha256": "b6fbb952116514df70e7da91f5bd2ea1fbe0bb5d2c143cf4e626310e1f9a2413",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-avatar-navy-on-white.svg",
+   "format": "svg",
+   "bytes": 3852,
+   "sha256": "1c3c862bdd02b58117ac50d1bf8d5a062bd635044e17f41af0e6b475bc9105ab",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-avatar-white-on-navy.svg",
+   "format": "svg",
+   "bytes": 3852,
+   "sha256": "23ba36388c5f13ecc84fdd149521389a96bf455705255f38d1e71bf59b53d0a1",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-favicon-64-navy-transparent.png",
+   "format": "png",
+   "bytes": 3703,
+   "sha256": "09463d0225a24b258a14754ad99d92f30ccc6b4b205c060f36da96ce87d484ef",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-favicon-64-white-transparent.png",
+   "format": "png",
+   "bytes": 3309,
+   "sha256": "3a3d75fa0582d4c00b98173a20b1c4cc5cb75088bb783d3bb28a58aad44fc6c5",
+   "width": 64,
+   "height": 64
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-icon-512-navy-transparent.png",
+   "format": "png",
+   "bytes": 42429,
+   "sha256": "e8f45e4603c2e096dec0f93dd69d647fafe7c80487613b76512295c0c3eee992",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "url": "https://universalpaper.org/downloads/icons/universal-paper-icon-512-white-transparent.png",
+   "format": "png",
+   "bytes": 41971,
+   "sha256": "f4bddabeef3b03abd93b927bac029669a7a4af542eeb479b7dbbee4b52fe4179",
+   "width": 512,
+   "height": 512
+  }
+ ],
+ "print": [
+  {
+   "name": "Universal Paper on one sheet",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/print/universal-paper-guide-letter.pdf",
+     "format": "pdf",
+     "bytes": 363768,
+     "sha256": "e02a5f99c88110c884847af47fca7103ec2d93d5c64fbe1e561ff5b5b809ed68",
+     "paper": "letter"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/print/universal-paper-guide-a4.pdf",
+     "format": "pdf",
+     "bytes": 364466,
+     "sha256": "88a7870a6ebb90bd09df1a97f2773284707a128ad9385554228ed44f9e68bf8e",
+     "paper": "a4"
+    }
+   ]
+  },
+  {
+   "name": "Sticker sheet",
+   "files": [
+    {
+     "url": "https://universalpaper.org/downloads/print/universal-paper-stickers-letter.pdf",
+     "format": "pdf",
+     "bytes": 180856,
+     "sha256": "c8c6126ab71d08bd81bbd669b70c7df79fb42b41d96c6db6aff5add9cb1c031f",
+     "paper": "letter"
+    },
+    {
+     "url": "https://universalpaper.org/downloads/print/universal-paper-stickers-a4.pdf",
+     "format": "pdf",
+     "bytes": 109943,
+     "sha256": "8e29f6932a3ec5c7a9d792ff7bdffa0e5daa4dbced7023936141f31ebfbb291c",
+     "paper": "a4"
+    }
+   ]
+  }
+ ],
+ "colors": [
+  {
+   "name": "Navy",
+   "hex": "#19173F",
+   "use": "The logo, buttons and dark surfaces"
+  },
+  {
+   "name": "Ink",
+   "hex": "#16143A",
+   "use": "Text"
+  },
+  {
+   "name": "Canvas",
+   "hex": "#F5F2EC",
+   "use": "Page background"
+  },
+  {
+   "name": "Coral",
+   "hex": "#FF6A4A",
+   "use": "The one accent"
+  },
+  {
+   "name": "Lilac",
+   "hex": "#CDBEFF",
+   "use": "Cards and labels on navy"
+  },
+  {
+   "name": "Mint",
+   "hex": "#BDEFD6",
+   "use": "Cards, and \"done\""
+  },
+  {
+   "name": "Sun",
+   "hex": "#FFD873",
+   "use": "Cards and notes"
+  }
+ ],
+ "typefaces": [
+  {
+   "name": "Hedvig Letters Serif",
+   "use": "Headlines, and the name in the logo",
+   "license": "SIL Open Font License 1.1",
+   "source": "https://github.com/KanonFoundry/HedvigLetters"
+  },
+  {
+   "name": "Funnel Sans",
+   "use": "Text and buttons",
+   "license": "SIL Open Font License 1.1",
+   "source": "https://github.com/Dicotype/Funnel"
+  },
+  {
+   "name": "Recursive Mono",
+   "use": "Labels and code",
+   "license": "SIL Open Font License 1.1",
+   "source": "https://github.com/arrowtype/recursive"
+  }
+ ],
+ "about_universal_paper": {
+  "llms_txt": "https://universalpaper.org/llms.txt",
+  "for_ai_systems": "https://universalpaper.org/ai-disclosure/",
+  "agent_discovery": "https://universalpaper.org/.well-known/agent.json"
+ },
+ "archive": {
+  "url": "https://universalpaper.org/downloads/universal-paper-brand-kit.zip",
+  "format": "zip",
+  "bytes": 4222504,
+  "sha256": "979465abe5d42994893a951654514cec31bd14745318b5ab0b06e8400d276cf4"
+ }
+}
