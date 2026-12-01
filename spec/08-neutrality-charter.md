@@ -1,6 +1,15 @@
 # 08 — Neutrality charter
 
-**Status:** draft for the steward's review **[PROVISIONAL]**
+**Where each commitment stands.** Three of five commitments are in place, one is partly in place, and one is open.
+
+| Section | Status | Where it stands |
+|---|---|---|
+| [1. No one owns the language](#1-no-one-owns-the-language) | In place | Anyone may use, implement, extend, or fork it, without permission or payment. |
+| [2. The core carries no commercial interest](#2-the-core-carries-no-commercial-interest) | In place | The core sets no economic terms, favors no segment, and depends on no product or company. |
+| [3. The steward discloses its affiliations](#3-the-steward-discloses-its-affiliations) | In place | The steward's affiliation statement is published at /affiliations/statement.json. |
+| [4. Changes go through a public, versioned process](#4-changes-go-through-a-public-versioned-process) | Partly in place | Issues and the changelog are public today. The RFC process is planned. |
+| [5. A path to a neutral body](#5-a-path-to-a-neutral-body) | Open | The steward commits to hand stewardship to a neutral body. When, and to which body, is not yet defined. |
+| [6. What this charter does not cover](#6-what-this-charter-does-not-cover) | Scope | Products built on the language, including the steward's, are separate from it. |
 
 Shared infrastructure for competitors works only if none of them owns it. A trade platform owned by one participant with a commercial motive failed largely because rivals would not feed it. Universal Paper is designed to avoid that from the first version.
 
