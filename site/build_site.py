@@ -1046,24 +1046,31 @@ def doc_chips(site, h, text, raw, src_file):
     return chips + L.chip_links(links)
 
 
-# /spec/neutrality-charter/: where each commitment stands. A page-only panel above the charter text; the statuses are the
-# steward's reading of the charter, and each line says only what the text says. Kinds: in, part, open, scope.
-CHARTER_LEDGER = [
-    ("1-no-one-owns-the-language", "No one owns the language",
-     "Anyone may use, implement, extend, or fork it, without permission or payment.", "in"),
-    ("2-the-core-carries-no-commercial-interest", "The core carries no commercial interest",
-     "The core sets no economic terms, favors no segment, and depends on no product or company.", "in"),
-    ("3-the-steward-discloses-its-affiliations", "The steward discloses its affiliations",
-     "The steward\u2019s affiliation statement is published at /affiliations/statement.json.", "in"),
-    ("4-changes-go-through-a-public-versioned-process", "Changes go through a public, versioned process",
-     "Issues and the changelog are public today. The RFC process is planned.", "part"),
-    ("5-a-path-to-a-neutral-body", "A path to a neutral body",
-     "The steward commits to hand stewardship to a neutral body. When, and to which body, is not yet defined.", "open"),
-    ("6-what-this-charter-does-not-cover", "What this charter does not cover",
-     "Products built on the language, including the steward\u2019s, are separate from it.", "scope"),
-]
+# /spec/neutrality-charter/: where each commitment stands. The charter's own table (the steward's reading of each section)
+# becomes the panel above the text and the status line in the hero; the build stops if its summary sentence disagrees.
+CHARTER_ROW = re.compile(r"^\| \[(\d)\. (.+?)\]\(#([^)]+)\) \| (In place|Partly in place|Open|Scope) \| (.+?) \|$", re.M)
+CHARTER_BLOCK = re.compile(r"^\*\*Where each commitment stands\.\*\*.*?\n\n(?:\|.*\n)+\n", re.M)
 CHARTER_KINDS = {"in": "In place", "part": "Partly in place", "open": "Open", "scope": "Scope"}
 NUM_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"]
+
+
+def charter_status(f, text):
+    """(ledger rows, the text without the status block). Rows: (anchor, title, description, kind)."""
+    m = CHARTER_BLOCK.search(text)
+    if not m:
+        raise SystemExit(f"{f}: the 'Where each commitment stands' table is missing")
+    kinds = {v: k for k, v in CHARTER_KINDS.items()}
+    rows = [(a, t, d.replace("'", "\u2019"), kinds[st]) for n, t, a, st, d in CHARTER_ROW.findall(m.group(0))]
+    if len(rows) != len(re.findall(r"^## \d", text, re.M)):
+        raise SystemExit(f"{f}: the status table needs one row per section")
+    counted = [k for *_, k in rows if k != "scope"]
+    said = [f"{NUM_WORDS[counted.count('in')].lower()} of {NUM_WORDS[len(counted)].lower()} commitments are in place"]
+    said += [f"{NUM_WORDS[counted.count(k)].lower()} is {CHARTER_KINDS[k].lower()}" for k in ("part", "open") if counted.count(k)]
+    want = (", ".join(said[:-1]) + ", and " + said[-1] if len(said) > 2 else " and ".join(said)) + "."
+    want = want[:1].upper() + want[1:]
+    if f"**Where each commitment stands.** {want}" not in m.group(0):
+        raise SystemExit(f"{f}: the status summary must read: {want}")
+    return rows, text[:m.start()] + text[m.end():]
 
 
 # /affiliations/statement.json: the steward's affiliation statement (Neutrality charter, section 3). Served byte for byte
@@ -1092,28 +1099,28 @@ def affiliations_hash_html(site):
             f'<code>{site.affiliations_hash}</code><span>{AFFILIATIONS_RECOMPUTE}</span></p>')
 
 
-def charter_ledger(day):
-    count = lambda k: sum(1 for *_, x in CHARTER_LEDGER if x == k)
+def charter_ledger(ledger, day):
+    count = lambda k: sum(1 for *_, x in ledger if x == k)
     said = [f"{NUM_WORDS[n].lower()} {label}" for n, label in ((count("in"), "in place"), (count("part"), "partly in place"), (count("open"), "open")) if n]
     summary = (", ".join(said[:-1]) + ", " + said[-1] if len(said) > 2 else " and ".join(said)) + "."
     summary = summary[:1].upper() + summary[1:]
     when = f' <span>As of <time datetime="{day}">{day}</time>.</span>' if day else ""
     rows = "\n".join(f'<li><a href="#{a}"><span class="ch-n">{i:02d}</span><span class="ch-t"><b>{esc(t)}</b><span>{esc(d)}</span></span>'
                      f'<span class="ch-st ch-{k}"><i aria-hidden="true"></i>{CHARTER_KINDS[k]}</span></a></li>'
-                     for i, (a, t, d, k) in enumerate(CHARTER_LEDGER, 1))
+                     for i, (a, t, d, k) in enumerate(ledger, 1))
     return (f'<section class="ch-led" aria-labelledby="ch-led-h">\n<div class="ch-led-top"><h2 id="ch-led-h">Where each commitment stands</h2>'
             f'<p>{summary}{when}</p></div>\n<ol>\n{rows}\n</ol>\n<p class="ch-key"><span><b>In place</b> true today, and you can check it.</span>'
             '<span><b>Partly in place</b> some of it is true today.</span><span><b>Open</b> promised, not yet done.</span></p>\n</section>\n')
 
 
-def charter_page(site, f, desc, lede, body):
+def charter_page(site, f, desc, lede, body, ledger):
     """The neutrality charter's page additions: the status line under the page description, the panel above the text, and
     paragraphs that start with a label drawn as notes. The charter text itself is the source and nothing else."""
     day = site.modified(f)
     if lede:  # the charter has no status line of its own: its first paragraph stays at the top of the text
         body = f"<p>{lede}</p>\n" + body
     # the status line says where the commitments stand, from the same statuses as the panel below it
-    kinds = [k for *_, k in CHARTER_LEDGER if k != "scope"]
+    kinds = [k for *_, k in ledger if k != "scope"]
     rest = [f"{kinds.count(k)} {CHARTER_KINDS[k].lower()}" for k in ("part", "open") if kinds.count(k)]
     line = (f'<span class="badge ch-in" title="Commitments that are true today">{kinds.count("in")} of {len(kinds)} in place</span>'
             + (f"<span>{esc(', '.join(rest))}</span>" if rest else "")
@@ -1127,7 +1134,7 @@ def charter_page(site, f, desc, lede, body):
         raise SystemExit(f"{f}: section 3 must link {AFFILIATIONS_PATH} exactly once")
     at = body.index("</ul>", body.index(link)) + len("</ul>")
     body = body[:at] + "\n" + affiliations_hash_html(site) + body[at:]
-    return new_lede, body, charter_ledger(day)
+    return new_lede, body, charter_ledger(ledger, day)
 
 
 SPEC_FOOT = "Specification text by Uppercentile, licensed under <a href=\"/license/\">CC BY 4.0</a>. Working draft UP/0.1-draft."
@@ -1162,14 +1169,17 @@ def build_spec(site):
     def spec_page(f, slug, ttl, desc):
         path = f"/spec/{slug}/"
         text = (site.repo / f).read_text(encoding="utf-8")
-        h, _ = render_md(site, f, text, lmap)
         raw = path.rstrip("/") + ".md"
         site.write(raw, md_copy(site, f, text, lmap))
+        ledger = []
+        if slug == "neutrality-charter":  # its status table is drawn as the panel, not repeated in the text
+            ledger, text = charter_status(f, text)
+        h, _ = render_md(site, f, text, lmap)
         lede, body, toc = L.article(h)
         eyebrow = f'{esc(f.split("/")[-1] if slug != "terms" else "spec/06-terms/")} · UP/0.1-draft'
         extra, scripts, panel = "", "", ""
         if slug == "neutrality-charter":
-            lede, body, panel = charter_page(site, f, desc, lede, body)
+            lede, body, panel = charter_page(site, f, desc, lede, body, ledger)
             eyebrow = "Part 08 · UP/0.1-draft"
         if slug == "terms":  # the library index: a filterable card grid above the README
             extra, scripts = term_library(site.repo, terms, layers), TERM_LIBRARY_JS

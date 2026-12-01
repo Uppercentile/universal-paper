@@ -1142,3 +1142,16 @@ def test_affiliation_statement_is_served_unchanged_and_every_listing_shows_its_h
     assert f"Hash: {h}." in (dist / "llms.txt").read_text(encoding="utf-8")
     agent = json.loads((dist / ".well-known" / "agent.json").read_text(encoding="utf-8"))
     assert agent["resources"]["affiliations"] == {"url": "https://universalpaper.org/affiliations/statement.json", "hash": h}
+
+
+def test_charter_status_comes_from_the_charter_table(dist):
+    """The charter's own status table (what GitHub shows) drives the page's panel and hero line, so the two never differ."""
+    src = (ROOT / "spec" / "08-neutrality-charter.md").read_text(encoding="utf-8")
+    table = re.findall(r"^\| \[\d\. .+?\]\(#[^)]+\) \| (In place|Partly in place|Open|Scope) \|", src, re.M)
+    page = (dist / "spec" / "neutrality-charter" / "index.html").read_text(encoding="utf-8")
+    shown = re.findall(r'<span class="ch-st ch-\w+"><i aria-hidden="true"></i>([^<]+)</span>', page)
+    assert table == shown and len(table) == 6
+    counted = [s for s in table if s != "Scope"]
+    assert f">{counted.count('In place')} of {len(counted)} in place</span>" in page
+    assert "<table" not in page.split('<article class="prose">')[1].split("</article>")[0]
+    assert "Draft for the steward" not in page and "draft for the steward" not in src
