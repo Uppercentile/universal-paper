@@ -588,8 +588,9 @@ def build_downloads(site):
             "the rules for using the name and the logo.")
     require_links("downloads", main, ["/downloads/universal-paper-brand-kit.zip", "/downloads/index.json", "/downloads.md", "/terms/#names-and-logos"])
     url = site.url("/downloads/")
+    updated = json.loads((DOWNLOADS / "downloads/index.json").read_text(encoding="utf-8"))["updated"]  # the asset build's date, as index.json and downloads.md state it
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
-           "inLanguage": "en", **date_field(site.modified(*DOWNLOADS_SRC)),
+           "inLanguage": "en", "dateModified": updated,
            "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": site.url("/")},
            "publisher": {"@type": "Organization", "name": "Uppercentile LLC", "url": "https://uppercentile.com"}}]
     links = [("alternate", "application/json", "/downloads/index.json", "Every download as a JSON record"),
@@ -1731,6 +1732,7 @@ def build_agent_json(site):
             "support": u("/support/"),
             "accessibility": u("/accessibility/"),
             "aiDisclosure": u("/ai-disclosure/"),
+            "downloads": u("/downloads/index.json"),
             "contact": u("/partners.json"),
             "sitemap": u("/sitemap.xml"),
         },

@@ -1085,3 +1085,6 @@ def test_downloads_page_serves_every_file_it_lists_byte_for_byte(dist):
     assert 'href="/downloads/"' in (dist / "license/index.html").read_text(encoding="utf-8")
     assert 'href="/downloads/"' in (dist / "terms/index.html").read_text(encoding="utf-8")
     assert 'href="/downloads/#badges"' in (dist / "developers/index.html").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["downloads"] == "https://universalpaper.org/downloads/index.json"
+    assert f'"dateModified":"{data["updated"]}"' in page  # the page states the same date as index.json and downloads.md

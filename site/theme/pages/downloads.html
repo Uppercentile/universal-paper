@@ -118,6 +118,12 @@ section[id], #builder { scroll-margin-top: 148px; }
   .dl-build, .dl-agents { grid-template-columns: minmax(0, 1fr); }
   .dl-bout { border-left: 0; border-top: 1px solid var(--line); }
   .dl-bar { top: 64px; }
+  /* One column: the preview comes first and stays in view under the section bar while the choices below it change it. */
+  .dl-build { display: flex; flex-direction: column; overflow: visible; }
+  .dl-bout { display: contents; }
+  .dl-bview { order: -1; flex: none; position: sticky; top: 118px; z-index: 2; min-height: 120px; margin: 12px 12px 0; padding: 16px; box-shadow: 0 10px 24px -18px rgba(22,20,58,.45); }
+  .dl-bout > .dl-code { margin: 0 16px; }
+  .dl-bout > .dl-bget { margin: 12px 16px 16px; }
 }
 @media (max-width: 640px) {
   .dl-grid, .dl-grid.four, .dl-notes, .dl-types, .dl-foot, .dl-rules, .dl-grid.two { grid-template-columns: minmax(0, 1fr); }
