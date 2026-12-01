@@ -281,10 +281,17 @@ MAIN = """<main id="main">
     count.textContent = k === 'all' ? total + ' changes' : shown + ' of ' + total + ' changes';
     empty.hidden = shown > 0 || k === 'all';
   }
-  form.addEventListener('change', apply);
+  /* On a narrow screen the row of kinds scrolls sideways. Bring the ticked one to the middle of it. */
+  function reveal() {
+    var row = bar.querySelector('.wrap'), on = form.querySelector('input[name="t"]:checked');
+    if (!row || !on || row.scrollWidth <= row.clientWidth) return;
+    var lab = on.parentNode, a = lab.getBoundingClientRect(), b = row.getBoundingClientRect();
+    row.scrollLeft += a.left - b.left - (row.clientWidth - a.width) / 2;
+  }
+  form.addEventListener('change', function () { apply(); reveal(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   var only = document.getElementById('clOnly');
-  if (only) { only.hidden = false; only.addEventListener('click', function () { var r = form.querySelectorAll('input[name="t"]'), i = KINDS.indexOf('validity'); if (i > -1 && r[i]) { r[i].checked = true; apply(); document.getElementById('clBar').scrollIntoView({ block: 'start' }); } }); }
+  if (only) { only.hidden = false; only.addEventListener('click', function () { var r = form.querySelectorAll('input[name="t"]'), i = KINDS.indexOf('validity'); if (i > -1 && r[i]) { r[i].checked = true; apply(); reveal(); document.getElementById('clBar').scrollIntoView({ block: 'start' }); } }); }
 })();
 </script>
 </main>"""
