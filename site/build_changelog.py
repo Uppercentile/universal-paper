@@ -6,124 +6,211 @@ Writes OUT/changelog/index.html (the page), OUT/changelog/index.json and OUT/cha
 feed readers) and OUT/changelog.md (the source file, byte for byte). The page holds the same words as the source:
 nothing is added to an entry, removed from it or reordered. page-shell.html is any page of the live site; its
 header, footer and styles are kept and its title, description, styles and <main> are replaced."""
-import sys, os, re, json, html, hashlib, datetime
+
+import datetime
+import hashlib
+import html
+import json
+import os
+import re
+import sys
 
 SRC, SHELL, OUT = sys.argv[1:4]
 TODAY = sys.argv[4] if len(sys.argv) > 4 else datetime.date.today().isoformat()
-SITE = 'https://universalpaper.org'
-REPO = 'https://github.com/Uppercentile/universal-paper'
-PYPI = 'https://pypi.org/project/universal-paper'
+SITE = "https://universalpaper.org"
+REPO = "https://github.com/Uppercentile/universal-paper"
+PYPI = "https://pypi.org/project/universal-paper"
 esc = lambda s: html.escape(s, quote=True)
-raw = open(SRC, 'rb').read()
-text = raw.decode('utf-8')
+raw = open(SRC, "rb").read()
+text = raw.decode("utf-8")
+
 
 # ---------- read the source (Keep a Changelog layout)
 def parse(md):
     intro, releases, cur, sec, para = [], [], None, None, []
+
     def flush():
         nonlocal para
         if para:
-            p = ' '.join(para); para = []
-            if cur is None: intro.append(p)
-            elif sec is None: cur['notes'].append(p)
-            else: sec['after'].append(p)
-    for line in md.split('\n'):
-        m = re.match(r'^## \[(.+?)\](?: - (\d{4}-\d{2}-\d{2}))?\s*$', line)
+            p = " ".join(para)
+            para = []
+            if cur is None:
+                intro.append(p)
+            elif sec is None:
+                cur["notes"].append(p)
+            else:
+                sec["after"].append(p)
+
+    for line in md.split("\n"):
+        m = re.match(r"^## \[(.+?)\](?: - (\d{4}-\d{2}-\d{2}))?\s*$", line)
         if m:
-            flush(); cur = {'label': m.group(1), 'date': m.group(2), 'notes': [], 'sections': []}; sec = None; releases.append(cur); continue
-        m = re.match(r'^### (.+?)\s*$', line)
+            flush()
+            cur = {"label": m.group(1), "date": m.group(2), "notes": [], "sections": []}
+            sec = None
+            releases.append(cur)
+            continue
+        m = re.match(r"^### (.+?)\s*$", line)
         if m and cur is not None:
-            flush(); h = m.group(1)
-            sec = {'heading': h, 'type': h.split()[0].lower(), 'validity': 'validity' in h.lower(), 'entries': [], 'after': []}
-            cur['sections'].append(sec); continue
-        if line.startswith('# '): continue
-        m = re.match(r'^- (.*)$', line)
+            flush()
+            h = m.group(1)
+            sec = {"heading": h, "type": h.split()[0].lower(), "validity": "validity" in h.lower(), "entries": [], "after": []}
+            cur["sections"].append(sec)
+            continue
+        if line.startswith("# "):
+            continue
+        m = re.match(r"^- (.*)$", line)
         if m and sec is not None:
-            flush(); sec['entries'].append(m.group(1)); continue
-        if line.startswith('  ') and sec is not None and sec['entries'] and not para:
-            sec['entries'][-1] += ' ' + line.strip(); continue
-        if not line.strip(): flush()
-        else: para.append(line.strip())
+            flush()
+            sec["entries"].append(m.group(1))
+            continue
+        if line.startswith("  ") and sec is not None and sec["entries"] and not para:
+            sec["entries"][-1] += " " + line.strip()
+            continue
+        if not line.strip():
+            flush()
+        else:
+            para.append(line.strip())
     flush()
     return intro, releases
+
+
 INTRO, RELEASES = parse(text)
 for r in RELEASES:
-    r['released'] = bool(r['date']); r['final'] = bool(re.match(r'^\d+\.\d+\.\d+$', r['label']))
-    r['id'] = 'unreleased' if not r['released'] else 'v' + re.sub(r'[^0-9A-Za-z]+', '-', r['label'])
-    for s in r['sections']:
-        s['flags'] = [s['validity'] or '**Validity**' in e for e in s['entries']]
-ENTRIES = [(r, s, e, f) for r in RELEASES for s in r['sections'] for e, f in zip(s['entries'], s['flags'])]
-ORDER = ['added', 'changed', 'deprecated', 'removed', 'fixed', 'security']
-TYPES = sorted({s['type'] for _, s, _, _ in ENTRIES}, key=lambda t: (ORDER.index(t) if t in ORDER else len(ORDER), t))
-COUNT = {t: sum(1 for _, s, _, _ in ENTRIES if s['type'] == t) for t in TYPES}
+    r["released"] = bool(r["date"])
+    r["final"] = bool(re.match(r"^\d+\.\d+\.\d+$", r["label"]))
+    r["id"] = "unreleased" if not r["released"] else "v" + re.sub(r"[^0-9A-Za-z]+", "-", r["label"])
+    for s in r["sections"]:
+        s["flags"] = [s["validity"] or "**Validity**" in e for e in s["entries"]]
+ENTRIES = [(r, s, e, f) for r in RELEASES for s in r["sections"] for e, f in zip(s["entries"], s["flags"])]
+ORDER = ["added", "changed", "deprecated", "removed", "fixed", "security"]
+TYPES = sorted({s["type"] for _, s, _, _ in ENTRIES}, key=lambda t: (ORDER.index(t) if t in ORDER else len(ORDER), t))
+COUNT = {t: sum(1 for _, s, _, _ in ENTRIES if s["type"] == t) for t in TYPES}
 N_VALID = sum(1 for *_, f in ENTRIES if f)
-DATED = [r for r in RELEASES if r['released']]
-LATEST = next((r for r in DATED if r['final']), DATED[0] if DATED else None)
-UPDATED = TODAY if any(not r['released'] and r['sections'] for r in RELEASES) else (DATED[0]['date'] if DATED else TODAY)
+DATED = [r for r in RELEASES if r["released"]]
+LATEST = next((r for r in DATED if r["final"]), DATED[0] if DATED else None)
+UPDATED = TODAY if any(not r["released"] and r["sections"] for r in RELEASES) else (DATED[0]["date"] if DATED else TODAY)
+
 
 def long_date(d):
-    y, m, dd = map(int, d.split('-'))
-    return '%s %d, %d' % (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1], dd, y)
+    y, m, dd = map(int, d.split("-"))
+    return "%s %d, %d" % (
+        ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1],
+        dd,
+        y,
+    )
+
 
 # ---------- inline Markdown: code, bold, links. Nothing else is interpreted.
 def inline(s, lead=False):
     out = []
-    for i, part in enumerate(re.split(r'(`[^`]*`)', s)):
-        if part.startswith('`') and part.endswith('`') and len(part) >= 2:
-            out.append('<code>%s</code>' % esc(part[1:-1])); continue
+    for part in re.split(r"(`[^`]*`)", s):
+        if part.startswith("`") and part.endswith("`") and len(part) >= 2:
+            out.append("<code>%s</code>" % esc(part[1:-1]))
+            continue
         p = esc(part)
-        p = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', p)
+        p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
+
         def link(m):
             u = html.unescape(m.group(2))
-            if not re.match(r'^(https?:|/|#)', u): u = REPO + '/blob/main/' + u.lstrip('./')
-            ext = ' rel="noopener"' if u.startswith('http') and not u.startswith(SITE) else ''
+            if not re.match(r"^(https?:|/|#)", u):
+                u = REPO + "/blob/main/" + u.lstrip("./")
+            ext = ' rel="noopener"' if u.startswith("http") and not u.startswith(SITE) else ""
             return '<a href="%s"%s>%s</a>' % (esc(u), ext, m.group(1))
-        out.append(re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, p))
-    h = ''.join(out)
-    if lead:   # a short "Topic:" at the start of an entry is set in bold. The words are unchanged.
-        m = re.match(r'^([^<:]{3,44}): ', h)
-        if m: h = '<b class="cl-lead">%s:</b> %s' % (m.group(1), h[m.end():])
+
+        out.append(re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, p))
+    h = "".join(out)
+    if lead:  # a short "Topic:" at the start of an entry is set in bold. The words are unchanged.
+        m = re.match(r"^([^<:]{3,44}): ", h)
+        if m:
+            h = '<b class="cl-lead">%s:</b> %s' % (m.group(1), h[m.end() :])
     return h
 
-ICON = {'added': 'i-plus', 'changed': 'i-compare', 'fixed': 'i-check', 'removed': 'i-x', 'deprecated': 'i-pause', 'security': 'i-alert'}
+
+ICON = {"added": "i-plus", "changed": "i-compare", "fixed": "i-check", "removed": "i-x", "deprecated": "i-pause", "security": "i-alert"}
+
+
 def chip(kind, label, n=None):
-    return '<span class="cl-chip t-%s"><svg class="ico" aria-hidden="true"><use href="#%s"/></svg>%s%s</span>' % (kind, ICON.get(kind, 'i-i') if kind != 'validity' else 'i-alert', label, '<i>%d</i>' % n if n is not None else '')
+    return '<span class="cl-chip t-%s"><svg class="ico" aria-hidden="true"><use href="#%s"/></svg>%s%s</span>' % (
+        kind,
+        ICON.get(kind, "i-i") if kind != "validity" else "i-alert",
+        label,
+        "<i>%d</i>" % n if n is not None else "",
+    )
+
 
 def release_html(r, with_id=True):
     is_latest = r is LATEST
     links = []
-    if r['final']:
-        links.append('<a href="%s/releases/tag/v%s" rel="noopener">GitHub release<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>' % (REPO, esc(r['label'])))
-        links.append('<a href="%s/%s/" rel="noopener">PyPI<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>' % (PYPI, esc(r['label'])))
-    n = sum(len(s['entries']) for s in r['sections'])
-    head = '''<header class="cl-side">
+    if r["final"]:
+        links.append(
+            '<a href="%s/releases/tag/v%s" rel="noopener">GitHub release<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>'
+            % (REPO, esc(r["label"]))
+        )
+        links.append(
+            '<a href="%s/%s/" rel="noopener">PyPI<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>'
+            % (PYPI, esc(r["label"]))
+        )
+    n = sum(len(s["entries"]) for s in r["sections"])
+    head = """<header class="cl-side">
         <h2 class="cl-ver" id="%s-h">%s</h2>
         <p class="cl-date">%s</p>
         %s<p class="cl-n">%s</p>
         <p class="cl-links">%s<button class="cl-copy" type="button" data-copy="%s/changelog/#%s"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button></p>
-      </header>''' % (r['id'], esc(r['label']) if r['released'] else 'Unreleased',
-                      '<time datetime="%s">%s</time>' % (r['date'], long_date(r['date'])) if r['released'] else 'Merged, not yet in a numbered release',
-                      '<p class="cl-tags"><span class="cl-latest">Latest</span></p>' if is_latest else '',
-                      ('%d change%s' % (n, '' if n == 1 else 's')) if n else 'First working draft',
-                      ''.join(links), SITE, r['id'])
-    body = ''.join('<p class="cl-note">%s</p>' % inline(p) for p in r['notes'])
-    for s in r['sections']:
-        kind = 'validity' if s['validity'] else s['type']
-        items = ''.join('<li data-t="%s"%s>%s%s</li>' % (s['type'], ' data-v="1"' if f else '', inline(e, lead=True), (' ' + chip('validity', 'Validity')) if f and not s['validity'] else '') for e, f in zip(s['entries'], s['flags']))
+      </header>""" % (
+        r["id"],
+        esc(r["label"]) if r["released"] else "Unreleased",
+        '<time datetime="%s">%s</time>' % (r["date"], long_date(r["date"])) if r["released"] else "Merged, not yet in a numbered release",
+        '<p class="cl-tags"><span class="cl-latest">Latest</span></p>' if is_latest else "",
+        ("%d change%s" % (n, "" if n == 1 else "s")) if n else "First working draft",
+        "".join(links),
+        SITE,
+        r["id"],
+    )
+    body = "".join('<p class="cl-note">%s</p>' % inline(p) for p in r["notes"])
+    for s in r["sections"]:
+        kind = "validity" if s["validity"] else s["type"]
+        items = "".join(
+            '<li data-t="%s"%s>%s%s</li>'
+            % (
+                s["type"],
+                ' data-v="1"' if f else "",
+                inline(e, lead=True),
+                (" " + chip("validity", "Validity")) if f and not s["validity"] else "",
+            )
+            for e, f in zip(s["entries"], s["flags"])
+        )
         body += '<section class="cl-group%s" data-t="%s"><h3>%s<span class="sr"> in %s</span></h3><ul>%s</ul>%s</section>' % (
-            ' is-validity' if s['validity'] else '', s['type'], chip(kind, esc(s['heading']), len(s['entries'])), esc(r['label']), items,
-            ''.join('<p class="cl-note">%s</p>' % inline(p) for p in s['after']))
-    return '<article class="cl-rel%s" id="%s" aria-labelledby="%s-h">%s<div class="cl-body">%s</div></article>' % ('' if r['released'] else ' is-next', r['id'], r['id'], head, body)
+            " is-validity" if s["validity"] else "",
+            s["type"],
+            chip(kind, esc(s["heading"]), len(s["entries"])),
+            esc(r["label"]),
+            items,
+            "".join('<p class="cl-note">%s</p>' % inline(p) for p in s["after"]),
+        )
+    return '<article class="cl-rel%s" id="%s" aria-labelledby="%s-h">%s<div class="cl-body">%s</div></article>' % (
+        "" if r["released"] else " is-next",
+        r["id"],
+        r["id"],
+        head,
+        body,
+    )
+
 
 # ---------- the page
-VALID_NOTE = next((p for p in INTRO if 'Validity' in p), '')
-m = re.search(r'(Until 1\.0.*)$', VALID_NOTE)
+VALID_NOTE = next((p for p in INTRO if "Validity" in p), "")
+m = re.search(r"(Until 1\.0.*)$", VALID_NOTE)
 VALID_SENT = m.group(1) if m else VALID_NOTE
-seg = ''.join('<label><input type="radio" name="t" value="%s"%s><span>%s<i>%d</i></span></label>' % (v, ' checked' if i == 0 else '', lab, n) for i, (v, lab, n) in enumerate(
-    [('all', 'All', len(ENTRIES))] + [(t, t.capitalize(), COUNT[t]) for t in TYPES] + ([('validity', 'Validity', N_VALID)] if N_VALID else [])))
-FILTERS = ['all'] + TYPES + (['validity'] if N_VALID else [])
+seg = "".join(
+    '<label><input type="radio" name="t" value="%s"%s><span>%s<i>%d</i></span></label>' % (v, " checked" if i == 0 else "", lab, n)
+    for i, (v, lab, n) in enumerate(
+        [("all", "All", len(ENTRIES))]
+        + [(t, t.capitalize(), COUNT[t]) for t in TYPES]
+        + ([("validity", "Validity", N_VALID)] if N_VALID else [])
+    )
+)
+FILTERS = ["all"] + TYPES + (["validity"] if N_VALID else [])
 
-MAIN = '''<main id="main">
+MAIN = """<main id="main">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 20H3z"/><path d="M12 10.5v4M12 17.2v.01"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="5.5" cy="18.5" r="1.2"/></symbol></svg>
   <div class="wrap phero">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Universal Paper</a><span aria-hidden="true">/</span><span>Changelog</span></nav>
@@ -200,9 +287,9 @@ MAIN = '''<main id="main">
   if (only) { only.hidden = false; only.addEventListener('click', function () { var r = form.querySelectorAll('input[name="t"]'), i = KINDS.indexOf('validity'); if (i > -1 && r[i]) { r[i].checked = true; apply(); document.getElementById('clBar').scrollIntoView({ block: 'start' }); } }); }
 })();
 </script>
-</main>'''
+</main>"""
 
-STYLE = '''
+STYLE = """
 .phero .display { max-width: 13ch; }
 .phero .ctas .btn .ico { width: 17px; height: 17px; }
 .phero .ctas button.btn { font-family: var(--sans); }
@@ -300,75 +387,184 @@ STYLE = '''
   .cl-group.is-validity { padding: 16px 16px 4px; margin-inline: -8px; }
   .cl-seg span { padding: 0 13px; }
 }
-'''
+"""
 LINK = 'style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px"'
 stats = []
-if LATEST: stats.append('Latest %s' % esc(LATEST['label'])); stats.append(long_date(LATEST['date']))
-stats += ['%d releases' % len(DATED), '%d changes' % len(ENTRIES)]
-if N_VALID: stats.append('%d marked Validity' % N_VALID)
+if LATEST:
+    stats.append("Latest %s" % esc(LATEST["label"]))
+    stats.append(long_date(LATEST["date"]))
+stats += ["%d releases" % len(DATED), "%d changes" % len(ENTRIES)]
+if N_VALID:
+    stats.append("%d marked Validity" % N_VALID)
 main = MAIN
-for k, v in {'{{REPO}}': REPO, '{{SITE}}': SITE, '{{LINK}}': LINK, '{{STATS}}': ''.join('<span>%s</span>' % s for s in stats), '{{VALID}}': inline(VALID_SENT).replace('<strong>Validity</strong>', 'Validity'),
-             '{{VALIDBTN}}': '<button type="button" id="clOnly" hidden>Show only these</button>' if N_VALID else '', '{{SEG}}': seg, '{{TOTAL}}': str(len(ENTRIES)),
-             '{{RELEASES}}': '\n      '.join(release_html(r) for r in RELEASES), '{{KINDS}}': json.dumps(FILTERS).replace('"', "'")}.items():
+for k, v in {
+    "{{REPO}}": REPO,
+    "{{SITE}}": SITE,
+    "{{LINK}}": LINK,
+    "{{STATS}}": "".join("<span>%s</span>" % s for s in stats),
+    "{{VALID}}": inline(VALID_SENT).replace("<strong>Validity</strong>", "Validity"),
+    "{{VALIDBTN}}": '<button type="button" id="clOnly" hidden>Show only these</button>' if N_VALID else "",
+    "{{SEG}}": seg,
+    "{{TOTAL}}": str(len(ENTRIES)),
+    "{{RELEASES}}": "\n      ".join(release_html(r) for r in RELEASES),
+    "{{KINDS}}": json.dumps(FILTERS).replace('"', "'"),
+}.items():
     main = main.replace(k, v)
 
-TITLE = 'Changelog | Universal Paper'
-DESC = 'Every change to the Universal Paper specification, Term library and reference implementations, by release, with changes that affect validity marked.'
-URL = SITE + '/changelog/'
-ld = '\n'.join('<script type="application/ld+json">%s</script>' % j for j in [
-  json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Universal Paper", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Changelog", "item": URL}]}, separators=(',', ':')),
-  json.dumps({"@context": "https://schema.org", "@type": "WebPage", "@id": URL, "url": URL, "name": TITLE, "description": DESC, "inLanguage": "en", "dateModified": UPDATED, "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "Uppercentile LLC", "url": "https://uppercentile.com"}}, separators=(',', ':'))])
-h = open(SHELL, encoding='utf-8').read()
+TITLE = "Changelog | Universal Paper"
+DESC = "Every change to the Universal Paper specification, Term library and reference implementations, by release, with changes that affect validity marked."
+URL = SITE + "/changelog/"
+ld = "\n".join(
+    '<script type="application/ld+json">%s</script>' % j
+    for j in [
+        json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Universal Paper", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "Changelog", "item": URL},
+                ],
+            },
+            separators=(",", ":"),
+        ),
+        json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": URL,
+                "url": URL,
+                "name": TITLE,
+                "description": DESC,
+                "inLanguage": "en",
+                "dateModified": UPDATED,
+                "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": SITE + "/"},
+                "publisher": {"@type": "Organization", "name": "Uppercentile LLC", "url": "https://uppercentile.com"},
+            },
+            separators=(",", ":"),
+        ),
+    ]
+)
+h = open(SHELL, encoding="utf-8").read()
+
+
 def sub(pattern, rep, tag, flags=0):
     global h
     h, n = re.subn(pattern, lambda m: rep, h, count=1, flags=flags)
-    if n != 1: sys.exit('page shell: could not find ' + tag)
-sub(r'<title>.*?</title>', '<title>%s</title>' % esc(TITLE), 'title', re.S)
-sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(DESC), 'description')
-sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % URL, 'canonical')
-sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % esc(TITLE), 'og:title')
-sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % esc(DESC), 'og:description')
-sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % URL, 'og:url')
-sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % esc(TITLE), 'twitter:title')
-sub(r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % esc(DESC), 'twitter:description')
-sub(r'<script type="application/ld\+json">.*?</script>', ld, 'json-ld', re.S)
-sub(r'<link rel="sitemap"[^>]*>', '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n<link rel="alternate" type="application/atom+xml" href="/changelog/feed.xml" title="Universal Paper changelog">\n<link rel="alternate" type="application/json" href="/changelog/index.json" title="The changelog as a JSON record">\n<link rel="alternate" type="text/markdown" href="/changelog.md" title="Changelog (Markdown)">', 'sitemap link')
-sub(r'<style>.*?</style>', '<style>%s</style>' % STYLE, 'style', re.S)
-sub(r'<main id="main">.*?</main>', main, 'main', re.S)
-os.makedirs(OUT + '/changelog', exist_ok=True)
-open(OUT + '/changelog/index.html', 'w', encoding='utf-8').write(h)
+    if n != 1:
+        sys.exit("page shell: could not find " + tag)
+
+
+sub(r"<title>.*?</title>", "<title>%s</title>" % esc(TITLE), "title", re.S)
+sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(DESC), "description")
+sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % URL, "canonical")
+sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % esc(TITLE), "og:title")
+sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % esc(DESC), "og:description")
+sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % URL, "og:url")
+sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % esc(TITLE), "twitter:title")
+sub(
+    r'<meta name="twitter:description" content="[^"]*">',
+    '<meta name="twitter:description" content="%s">' % esc(DESC),
+    "twitter:description",
+)
+sub(r'<script type="application/ld\+json">.*?</script>', ld, "json-ld", re.S)
+sub(
+    r'<link rel="sitemap"[^>]*>',
+    '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n<link rel="alternate" type="application/atom+xml" href="/changelog/feed.xml" title="Universal Paper changelog">\n<link rel="alternate" type="application/json" href="/changelog/index.json" title="The changelog as a JSON record">\n<link rel="alternate" type="text/markdown" href="/changelog.md" title="Changelog (Markdown)">',
+    "sitemap link",
+)
+sub(r"<style>.*?</style>", "<style>%s</style>" % STYLE, "style", re.S)
+sub(r'<main id="main">.*?</main>', main, "main", re.S)
+os.makedirs(OUT + "/changelog", exist_ok=True)
+open(OUT + "/changelog/index.html", "w", encoding="utf-8").write(h)
+
 
 # ---------- for agents: the same content as data
 def rel_json(r):
-    d = {'version': r['label'] if r['released'] else None, 'label': r['label'], 'date': r['date'], 'url': '%s/changelog/#%s' % (SITE, r['id'])}
-    if r['final']: d['github'] = '%s/releases/tag/v%s' % (REPO, r['label']); d['pypi'] = '%s/%s/' % (PYPI, r['label'])
-    d['validity'] = any(f for s in r['sections'] for f in s['flags'])
-    if r['notes']: d['notes'] = r['notes']
-    d['sections'] = [dict({'type': s['type'], 'heading': s['heading'], 'validity': s['validity'], 'entries': [{'text': e, 'validity': f} for e, f in zip(s['entries'], s['flags'])]}, **({'notes': s['after']} if s['after'] else {})) for s in r['sections']]
+    d = {
+        "version": r["label"] if r["released"] else None,
+        "label": r["label"],
+        "date": r["date"],
+        "url": "%s/changelog/#%s" % (SITE, r["id"]),
+    }
+    if r["final"]:
+        d["github"] = "%s/releases/tag/v%s" % (REPO, r["label"])
+        d["pypi"] = "%s/%s/" % (PYPI, r["label"])
+    d["validity"] = any(f for s in r["sections"] for f in s["flags"])
+    if r["notes"]:
+        d["notes"] = r["notes"]
+    d["sections"] = [
+        dict(
+            {
+                "type": s["type"],
+                "heading": s["heading"],
+                "validity": s["validity"],
+                "entries": [{"text": e, "validity": f} for e, f in zip(s["entries"], s["flags"])],
+            },
+            **({"notes": s["after"]} if s["after"] else {}),
+        )
+        for s in r["sections"]
+    ]
     return d
-J = {'$comment': 'The Universal Paper changelog as data, made from CHANGELOG.md. Entry text is Markdown, word for word. validity is true where the source marks a change as one that may change what is valid or the hashes of Term definitions.',
-     'name': 'Universal Paper changelog', 'url': URL, 'markdown': SITE + '/changelog.md', 'feed': SITE + '/changelog/feed.xml',
-     'source': REPO + '/blob/main/CHANGELOG.md', 'source_sha256': hashlib.sha256(raw).hexdigest(), 'updated': UPDATED,
-     'about': INTRO, 'latest': {'version': LATEST['label'], 'date': LATEST['date']} if LATEST else None,
-     'counts': dict({'releases': len(DATED), 'changes': len(ENTRIES), 'validity': N_VALID}, **COUNT),
-     'releases': [rel_json(r) for r in RELEASES]}
-open(OUT + '/changelog/index.json', 'w', encoding='utf-8').write(json.dumps(J, indent=1, ensure_ascii=False) + '\n')
-open(OUT + '/changelog.md', 'wb').write(raw)
+
+
+J = {
+    "$comment": "The Universal Paper changelog as data, made from CHANGELOG.md. Entry text is Markdown, word for word. validity is true where the source marks a change as one that may change what is valid or the hashes of Term definitions.",
+    "name": "Universal Paper changelog",
+    "url": URL,
+    "markdown": SITE + "/changelog.md",
+    "feed": SITE + "/changelog/feed.xml",
+    "source": REPO + "/blob/main/CHANGELOG.md",
+    "source_sha256": hashlib.sha256(raw).hexdigest(),
+    "updated": UPDATED,
+    "about": INTRO,
+    "latest": {"version": LATEST["label"], "date": LATEST["date"]} if LATEST else None,
+    "counts": dict({"releases": len(DATED), "changes": len(ENTRIES), "validity": N_VALID}, **COUNT),
+    "releases": [rel_json(r) for r in RELEASES],
+}
+open(OUT + "/changelog/index.json", "w", encoding="utf-8").write(json.dumps(J, indent=1, ensure_ascii=False) + "\n")
+open(OUT + "/changelog.md", "wb").write(raw)
+
 
 # ---------- an Atom feed, one entry per dated release
 def feed_body(r):
-    b = ''.join('<p>%s</p>' % inline(p) for p in r['notes'])
-    for s in r['sections']:
-        b += '<h3>%s</h3><ul>%s</ul>%s' % (esc(s['heading']), ''.join('<li>%s</li>' % inline(e) for e in s['entries']), ''.join('<p>%s</p>' % inline(p) for p in s['after']))
+    b = "".join("<p>%s</p>" % inline(p) for p in r["notes"])
+    for s in r["sections"]:
+        b += "<h3>%s</h3><ul>%s</ul>%s" % (
+            esc(s["heading"]),
+            "".join("<li>%s</li>" % inline(e) for e in s["entries"]),
+            "".join("<p>%s</p>" % inline(p) for p in s["after"]),
+        )
     return b
-F = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">', '  <title>Universal Paper changelog</title>',
-     '  <subtitle>Changes to the specification, the Term library and the reference implementations.</subtitle>', '  <id>%s</id>' % URL, '  <link href="%s"/>' % URL,
-     '  <link rel="self" type="application/atom+xml" href="%s/changelog/feed.xml"/>' % SITE, '  <updated>%sT00:00:00Z</updated>' % (DATED[0]['date'] if DATED else UPDATED), '  <author><name>Uppercentile</name></author>']
+
+
+F = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom">',
+    "  <title>Universal Paper changelog</title>",
+    "  <subtitle>Changes to the specification, the Term library and the reference implementations.</subtitle>",
+    "  <id>%s</id>" % URL,
+    '  <link href="%s"/>' % URL,
+    '  <link rel="self" type="application/atom+xml" href="%s/changelog/feed.xml"/>' % SITE,
+    "  <updated>%sT00:00:00Z</updated>" % (DATED[0]["date"] if DATED else UPDATED),
+    "  <author><name>Uppercentile</name></author>",
+]
 for r in DATED:
-    u = '%s/changelog/#%s' % (SITE, r['id']); n = sum(len(s['entries']) for s in r['sections']); v = sum(1 for s in r['sections'] for f in s['flags'] if f)
-    summary = ('%d change%s' % (n, '' if n == 1 else 's') + (', %d marked Validity' % v if v else '') + '.') if n else (r['notes'][0] if r['notes'] else '')
-    F.append('  <entry><title>Universal Paper %s</title><id>%s</id><link href="%s"/><published>%sT00:00:00Z</published><updated>%sT00:00:00Z</updated>%s<summary>%s</summary><content type="html">%s</content></entry>'
-             % (esc(r['label']), u, u, r['date'], r['date'], '<category term="validity"/>' if v else '', esc(summary), esc(feed_body(r))))
-F.append('</feed>')
-open(OUT + '/changelog/feed.xml', 'w', encoding='utf-8').write('\n'.join(F) + '\n')
-print('changelog: %d releases (%d dated), %d changes %s, %d marked Validity, latest %s, page %d bytes, updated %s' % (len(RELEASES), len(DATED), len(ENTRIES), COUNT, N_VALID, LATEST['label'] if LATEST else None, len(h.encode()), UPDATED))
+    u = "%s/changelog/#%s" % (SITE, r["id"])
+    n = sum(len(s["entries"]) for s in r["sections"])
+    v = sum(1 for s in r["sections"] for f in s["flags"] if f)
+    summary = (
+        ("%d change%s" % (n, "" if n == 1 else "s") + (", %d marked Validity" % v if v else "") + ".")
+        if n
+        else (r["notes"][0] if r["notes"] else "")
+    )
+    F.append(
+        '  <entry><title>Universal Paper %s</title><id>%s</id><link href="%s"/><published>%sT00:00:00Z</published><updated>%sT00:00:00Z</updated>%s<summary>%s</summary><content type="html">%s</content></entry>'
+        % (esc(r["label"]), u, u, r["date"], r["date"], '<category term="validity"/>' if v else "", esc(summary), esc(feed_body(r)))
+    )
+F.append("</feed>")
+open(OUT + "/changelog/feed.xml", "w", encoding="utf-8").write("\n".join(F) + "\n")
+print(
+    "changelog: %d releases (%d dated), %d changes %s, %d marked Validity, latest %s, page %d bytes, updated %s"
+    % (len(RELEASES), len(DATED), len(ENTRIES), COUNT, N_VALID, LATEST["label"] if LATEST else None, len(h.encode()), UPDATED)
+)
