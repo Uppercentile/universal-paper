@@ -9,6 +9,7 @@ By contributing you agree that your contributions to `spec/` and other documenta
 - **The specification is the authority.** The Python interpreter is the reference implementation of it, and the JavaScript engine in `explorer/src/` is a second implementation. If code and spec disagree, the spec wins, or the spec gets fixed first.
 - **Value neutrality (A6).** No Term, example, test, or default may suggest a price, fee, rate, threshold, or period. Examples use clearly hypothetical values.
 - **No real data.** Never commit real party names, identifiers, prices, agreements, or keys. Example keys come from public seeds.
+- **Disclose affiliations.** Anyone who proposes or reviews a change states any commercial affiliation with a GPO, supplier, member, distributor, or technology vendor that is relevant to it, or says "None". The issue and pull request templates ask for it. A proposal or review without a disclosure is not considered ([Neutrality charter, section 3](spec/08-neutrality-charter.md#3-the-steward-discloses-its-affiliations)).
 - **Determinism (A4).** Nothing may depend on the clock, locale, floating point, hash-map order, or platform. Both engines must agree byte for byte.
 
 ## Setting up

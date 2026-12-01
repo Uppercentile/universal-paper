@@ -2,6 +2,10 @@
 
 <!-- One or two sentences. Link the issue if there is one. -->
 
+## Affiliations
+
+<!-- Required (Neutrality charter, section 3: https://universalpaper.org/spec/neutrality-charter/#3-the-steward-discloses-its-affiliations). Any commercial affiliation you have with a GPO, supplier, member, distributor, or technology vendor that is relevant to this change, or "None". A proposal without a disclosure is not considered. -->
+
 ## Kind of change
 
 - [ ] Specification (`spec/`): wording only, no change in meaning
