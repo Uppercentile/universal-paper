@@ -6,36 +6,44 @@ Shared infrastructure for competitors works only if none of them owns it. A trad
 
 ## 1. No one owns the language
 
-Universal Paper is a language, like a unit of measure or a bookkeeping method. No party owns it. Uppercentile created it and offers it to everyone for free. The specification is published under CC BY 4.0, the reference code under Apache-2.0, and the example agreements under CC0 1.0. Anyone may use, implement, extend, or fork either, for any purpose, without permission or payment.
+Universal Paper is a language, like a unit of measure or a bookkeeping method. No party owns it. Uppercentile created it and offers it to everyone for free. The specification is published under CC BY 4.0, the reference code under Apache-2.0, and the example agreements under CC0 1.0. Anyone may use, implement, extend, or fork any of them, for any purpose, without permission or payment.
 
 ## 2. The core carries no commercial interest
 
-- The core defines no prices, fees, rates, thresholds, or other economic terms, and recommends none ([A6](03-axioms.md)).
-- The core does not favor any segment. Rules are written in terms of Roles, never parties ([A7](03-axioms.md)), and Term renderings read the same whichever party reads them.
-- The core depends on no product, service, network, ledger, or company. An agreement can be verified with this document and standard cryptography alone.
+- The core defines no prices, fees, rates, thresholds, or other economic terms, and recommends none ([A6](03-axioms.md#a6-value-neutrality)).
+- The core does not favor any segment. Rules are written in terms of Roles, never parties ([A7](03-axioms.md#a7-role-symmetry)), and Term renderings read the same whichever party reads them.
+- The core depends on no product, service, network, ledger, or company. An agreement can be verified with the specification and standard cryptography alone.
 - No part of the core may require payment, an account, or a license key, or route data to any particular party.
 
 ## 3. The steward discloses its affiliations
 
-The steward maintains the specification on behalf of everyone who uses it. The steward is a steward, not an owner.
+The steward maintains the specification on behalf of everyone who uses it. It does not own it.
 
 - The steward publishes, and keeps current, a statement of its commercial affiliations with any GPO, supplier, member, distributor, or technology vendor, and of any product it offers that builds on Universal Paper.
-- Anyone who proposes or reviews a change discloses affiliations relevant to that change.
-- Current steward: **Uppercentile**, which created Universal Paper and publishes the specification. Affiliation statement: *to be published by the steward.*
+- Anyone who proposes or reviews a change discloses affiliations relevant to that change. A proposal or review without a disclosure is not considered.
+- Current steward: **Uppercentile**, which created Universal Paper and publishes the specification.
+
+**Open.** The steward's affiliation statement is not yet published.
 
 ## 4. Changes go through a public, versioned process
 
-- Every published version of the spec is immutable and identified by its version string. Agreements pin one version ([A1](03-axioms.md)), so a later change never alters an existing agreement's meaning.
-- Changes are proposed in public. Today a change starts as a GitHub issue using the specification template; a wording fix can go straight to a pull request that follows the contributing guide ([CONTRIBUTING.md](../CONTRIBUTING.md)).
-- The charter plans public, numbered requests for comment (RFCs), open to anyone. Each RFC would state the problem, the change, its effect on existing agreements, and the proposer's affiliations, and would have a public comment period before a decision. Decisions and their reasons are recorded. That process is provisional and no RFC has been opened.
+- Every published version of the specification is immutable and identified by its version string. Agreements pin one version ([A1](03-axioms.md#a1-composition)), so a later change never alters the meaning of an existing agreement.
+- Changes are proposed in public. Today a change starts as a GitHub issue using the specification template. A wording fix can go straight to a pull request that follows the [contributing guide](../CONTRIBUTING.md).
 - A [public changelog](https://universalpaper.org/changelog/) lists every change in every version.
-- Term definitions record their drafters, reviewers by segment, and version history ([01-domain §6.1](01-domain.md#61-term-definition)). A Term should be reviewed by counsel from more than one segment (aggregator, supplier, member) before it is marked stable.
+- Term definitions record their drafters, reviewers by segment, and version history ([Domain, section 6.1](01-domain.md#61-term-definition)). A Term should be reviewed by counsel from more than one segment (aggregator, supplier, member) before it is marked stable.
+- Planned: public, numbered requests for comment (RFCs), open to anyone. Each RFC will state the problem, the change, its effect on existing agreements, and the proposer's affiliations, and will have a public comment period before a decision. Decisions and their reasons will be recorded. No RFC has been opened yet.
 
-**[PROVISIONAL]** The RFC process is a provisional assumption ([Design notes](../DESIGN_NOTES.md#6-open-questions-for-the-steward), open question 3). Comment periods, decision rules, and who decides are not yet defined.
+**[PROVISIONAL]** The RFC process is an assumption made so drafting could continue (open question 3 in the [Design notes](../DESIGN_NOTES.md#6-open-questions-for-the-steward)). Comment periods, decision rules, and who decides are not yet defined.
 
 ## 5. A path to a neutral body
 
-Stewardship by a single company is a starting point, not an end state. The steward commits to transfer stewardship of the specification, its version history, and its RFC record to a neutral body (for example, a foundation or standards organization with members from more than one segment) when the language has users across segments. The steward will not hold rights that would prevent that transfer. **[PROVISIONAL: trigger conditions and candidate bodies to be defined]**
+Stewardship by a single company is a starting point, not an end state.
+
+- The steward commits to transfer stewardship of the specification, its version history, and its RFC record to a neutral body when the language has users across segments.
+- A neutral body is, for example, a foundation or standards organization with members from more than one segment.
+- The steward will not hold rights that would prevent that transfer.
+
+**[PROVISIONAL]** The trigger conditions and the candidate bodies are not yet defined.
 
 ## 6. What this charter does not cover
 

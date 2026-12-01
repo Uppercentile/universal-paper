@@ -12,6 +12,7 @@ All notable changes to the specification, the Term library, and the reference im
 - New trust page `/ai-disclosure/`: Universal Paper in one page for AI systems (identity, specification, Terms, engines, MCP tools, standards, licenses, privacy, facts to keep straight), linked in every footer, llms.txt, agent.json and the sitemap.
 - robots.txt on both hosts states Content Signals (`search=yes, ai-input=yes, ai-train=yes`) in every group.
 - New page `/changelog/`: this changelog on the site, with the same words, made from `CHANGELOG.md` on every site build by `site/build_changelog.py`, plus `/changelog/index.json` (every release and change as data, with changes marked Validity flagged), an Atom feed at `/changelog/feed.xml` and `/changelog.md`. Listed in the sitemap, the search, llms.txt and agent.json; the Security, FAQ, AI disclosure and neutrality charter pages link it.
+- Neutrality charter: wording fixes, and a proposal or review without an affiliation disclosure is no longer considered.
 
 ## [0.1.4] - 2026-11-28
 
