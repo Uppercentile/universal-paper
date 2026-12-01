@@ -1155,3 +1155,6 @@ def test_charter_status_comes_from_the_charter_table(dist):
     assert f">{counted.count('In place')} of {len(counted)} in place</span>" in page
     assert "<table" not in page.split('<article class="prose">')[1].split("</article>")[0]
     assert "Draft for the steward" not in page and "draft for the steward" not in src
+    # the hero's status line gives the counts; the panel does not repeat them in words
+    top = re.search(r'<div class="ch-led-top">(.*?)</div>', page, re.S).group(1)
+    assert " in place" not in top and "As of" in top
