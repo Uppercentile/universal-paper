@@ -2,7 +2,7 @@
  "run": "2026-12-01",
  "pytest": {
   "passed": 305,
-  "failed": 0
+  "failed": 1
  },
  "js": {
   "passed": 136,

@@ -387,3 +387,57 @@ a.rs-topic:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rg
 .rs-pic .rs-chips .cg-who { display: block; margin-bottom: 5px; }
 .rs-src p { font-size: 16px; line-height: 1.45; }
 @media (max-width: 420px) { .rs-chips { grid-template-columns: minmax(0, 1fr); } }
+
+/* Question 024: the scoring layer, drawn (content/_behavior-layer.html, placed by question_body when an entry has figure). */
+.rs-layer { margin: 28px 0 8px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; overflow: hidden; font-size: 15px; line-height: 1.45; }
+.rs-layer-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rs-layer-sim { padding: 5px 9px 4px; border-radius: 999px; background: var(--sun); color: var(--sun-ink); letter-spacing: .06em; }
+.rs-layer-flow { display: grid; gap: 0; padding: 16px; }
+.rs-ly { padding: 18px 20px 20px; border-radius: var(--r-md); }
+.rs-ly-k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 14px; font-weight: 650; font-size: 16.5px; }
+.rs-ly-k b { font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .06em; }
+.rs-ly-k em { margin-left: auto; font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+.rs-ly-n { margin-top: 14px; font-size: 13.5px; }
+.rs-ly-arrow { display: grid; place-items: center; height: 40px; color: var(--ink-3); }
+
+.rs-ly-in { background: var(--canvas); color: var(--ink); }
+.rs-ly-in .rs-ly-k b { color: var(--coral-ink); }
+.rs-ly-in .rs-ly-n { color: var(--ink-2); }
+.rs-ly-sig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rs-ly-sig > div { padding: 12px 14px; border-radius: var(--r-sm); background: #fff; border: 1px solid var(--line); }
+.rs-ly-sig > div:last-child { border-style: dashed; }
+.rs-ly-sig b { display: block; font-weight: 650; font-size: 14.5px; }
+.rs-ly-sig span { display: block; margin-top: 3px; font-size: 13px; color: var(--ink-2); }
+
+.rs-ly-score { background: var(--lilac); color: var(--lilac-ink); }
+.rs-ly-q { margin-bottom: 14px; font: 400 20px/1.25 var(--serif); letter-spacing: -.012em; }
+.rs-ly-bars { display: grid; gap: 7px; }
+.rs-ly-bars > div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3em; gap: 12px; align-items: center; padding: 7px 12px; border-radius: var(--r-sm); background: rgba(255,255,255,.5); }
+.rs-ly-bars .c { font-size: 14px; font-weight: 600; }
+.rs-ly-bars .v { font: 500 13px/1 var(--mono); font-variation-settings: "MONO" 1; text-align: right; }
+.rs-ly-bars .bar { position: relative; height: 10px; border-radius: 5px; background: rgba(47,34,117,.14); }
+.rs-ly-bars .bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 5px; background: var(--lilac-ink); }
+.rs-ly-bars .bar::after { content: ""; position: absolute; left: 60%; top: -7px; bottom: -7px; border-left: 2px dashed var(--ink); }
+.rs-ly-bars .hit { background: #fff; box-shadow: inset 0 0 0 2px var(--coral); color: var(--ink); }
+.rs-ly-bars .hit .bar i { background: var(--coral); }
+.rs-ly-line { display: inline-block; height: 14px; margin-right: 8px; border-left: 2px dashed var(--ink); vertical-align: -2px; }
+
+.rs-ly-up { background: var(--navy); color: #fff; }
+.rs-ly-up .rs-ly-k b { color: var(--lilac); }
+.rs-ly-up .rs-ly-k em { color: var(--lilac); }
+.rs-ly-up .rs-ly-n { color: rgba(255,255,255,.78); }
+.rs-ly-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rs-ly-res > div { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px; border-radius: var(--r-sm); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); }
+.rs-ly-res b { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.rs-layer .rs-ly-res code { align-self: flex-start; padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.14); color: #fff; font: 500 12px/1.3 var(--mono); font-variation-settings: "MONO" 1; overflow-wrap: anywhere; }
+
+.rs-layer-cap { padding: 18px 20px 20px; border-top: 1px solid var(--line); font: 400 clamp(19px, 2vw, 22px)/1.3 var(--serif); letter-spacing: -.012em; color: var(--ink); }
+
+@media (max-width: 640px) {
+  .rs-layer-flow { padding: 10px; }
+  .rs-ly { padding: 16px 14px 18px; }
+  .rs-ly-sig, .rs-ly-res { grid-template-columns: minmax(0, 1fr); }
+  .rs-ly-k em { margin-left: 0; flex-basis: 100%; }
+  .rs-ly-bars > div { grid-template-columns: minmax(0, 1fr) 3em; }
+  .rs-ly-bars .bar { grid-column: 1 / -1; grid-row: 2; }
+}

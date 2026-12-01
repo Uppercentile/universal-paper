@@ -47,6 +47,7 @@ DAY = "2026-11-27"
 DAY2 = "2026-11-28"
 DAY3 = "2026-11-29"
 DAY4 = "2026-11-30"
+DAY5 = "2026-12-01"
 
 ENTRIES: list[dict] = [
     dict(n=1, kind="note", slug="query-surfaces", title="Agreements as query surfaces",
@@ -635,6 +636,41 @@ ENTRIES: list[dict] = [
                  "The list of engine calls at the end of each reply is the agent's own account. The original logged every call from outside the agent.",
                  "One reader ran at a higher setting than the rest. Three readers were cut off by a usage limit and run again.",
                  "Every chat with the skill was told to read it. Whether an agent picks it up unprompted was not tested."])
+,
+    dict(n=24,
+         kind="question",
+         slug="behavior-and-predicted-terms",
+         title="Can a counterparty's behavior predict the terms it will sign?",
+         short="Can behavior predict the terms a party signs?",
+         summary="A model can now read frustration from how a person uses a screen. Whether a signal like that, or the record of proposals on a chain, can predict the terms a party will sign is untested, and some uses of it work against what the language is for.",
+         topics=["mandates", "lifecycle", "pricing"],
+         status="open",
+         impact="none",
+         date=DAY5,
+         built_on=["A4", "A6", "A9", "simulate_amendment", "validate_bundle"],
+         why="If negotiating agents start to adapt to each other, two things follow. The fixed, signed record matters more, because it is the one part that does not shift. And the places where proposals stall could show which Terms are hard to agree on. But a reading of one party's state, held by the other side, is also a way to press an advantage, and pooled signals about prices are what the language was built to stay out of.",
+         known=["On-device models now read frustration, confusion or being lost from how a person moves the pointer, presses, scrolls and types. The one we looked at is a beta, was tested on sessions from about ten people, and keeps its reading on the person's own device.",
+                "Such a model reads a person at a screen. An agent has no pointer, so nothing like it reads an agent.",
+                "The language has three Event kinds: `propose`, `accept` and `attest`. None of them records a refusal.",
+                "An executed chain does record every amendment proposal, including one that was replaced or that expired. Counting them per clause needs no new field.",
+                "Negotiation before the first signature is not on a chain. An unsigned Agreement is a draft, and drafts are just data.",
+                "A Mandate bounds what an agent may sign (A9). An agent that changes its offers as it goes still cannot sign outside those bounds. Such an Event is invalid, not disputed.",
+                "The core recommends no price, fee, rate or period (A6), and the Overview puts prices and economic terms outside what the language standardizes. An engine that suggests a value is a product on top of the language, not part of it.",
+                "Clause names and Terms cannot be sealed. Prices and rates can. A count of proposals per clause reads structure and no sealed value.",
+                "Every engine verdict is yes or no, and two engines given the same events reach the same one (A4). A likelihood or a degree cannot be part of validity. It can only decide when to ask the engine something.",
+                "Every clause has a name that cannot be sealed, so a score can point at one clause and both sides mean the same place.",
+                "Every Event carries a signed time. Anyone who holds a chain can read how long a proposal waited before it was accepted.",
+                "Uppercentile receives no agreements. Any pooled count would need parties to send something they do not send today.",
+                "Not tested: whether a count of proposals per clause says anything about how a party regards a Term, how many negotiations it takes before a likelihood for one counterparty means anything, and how easily a party that knows it is being read can act the part.",
+                "Not reviewed: the competition-law side of pooling signals about prices across parties."],
+         options=[("Leave mood out", "Reading a person's state at a screen stays a matter for the application's own help. It is not recorded, not sent to the other party, and not used to set a term."),
+                  ("Count friction per Term", "From chains a party already holds, count the amendment proposals for each clause: made, replaced and expired. The counts show where agreement was slow. They carry no price."),
+                  ("Adapt inside the Mandate", "An agent changes its offers as the other side responds, and its Mandate keeps every offer in bounds. The language does nothing new. The test is whether its checks hold."),
+                  ("Score the hesitation, answer from the agreement", "A layer outside the language estimates, by degree, how likely a party is to stall on each clause. When a score passes a line, the layer asks the engine for one of three responses at that clause: the clause in words, a simulated outcome, or an offer inside the Mandate. The score is a guess. The response is exact, and anyone can recompute it."),
+                  ("Pool signals across parties", "Parties send counts, or reactions to a value, to a common place. This is the only option that could show a mood toward a price, and the one that needs legal review before anything is built.")],
+         figure="_behavior-layer.html",
+         options_note="These are candidates. None of them is a decision. More than one could hold.",
+         settle="Two simulated runs, with no real party and no real price. In the first, agents that adapt their offers negotiate amendments under Mandates on the example agreements, and every offer outside a Mandate is checked for rejection. In the second, the amendment proposals on those chains are counted and timed per clause, turned into a score, and compared with the clauses each agent was told to resist. Pooling across parties waits for review by counsel.")
 ]
 
 # Sample entries for checking the layout at scale (build_site.py --research-sample N). Never published: that build is

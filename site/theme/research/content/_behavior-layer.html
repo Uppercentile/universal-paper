@@ -1,0 +1,38 @@
+<figure class="rs-layer" aria-label="How a scoring layer would work. An illustration with made-up scores.">
+  <div class="rs-layer-h"><span>Option D, drawn</span><span class="rs-layer-sim">Illustration. The scores are made up.</span></div>
+  <div class="rs-layer-flow">
+    <section class="rs-ly rs-ly-in">
+      <div class="rs-ly-k"><b>01</b><span>Signals</span></div>
+      <div class="rs-ly-sig" role="list">
+        <div role="listitem"><b>Signed times</b><span>How long each proposal waited</span></div>
+        <div role="listitem"><b>Proposal counts</b><span>Made, replaced and expired, per clause</span></div>
+        <div role="listitem"><b>A person at a screen</b><span>Read on their own device</span></div>
+      </div>
+      <div class="rs-ly-n">The first two are on the chain. Anyone who holds it can recompute them.</div>
+    </section>
+    <div class="rs-ly-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m6 14 6 6 6-6"/></svg></div>
+    <section class="rs-ly rs-ly-score">
+      <div class="rs-ly-k"><b>02</b><span>The scoring layer</span><em>Outside the language. A guess.</em></div>
+      <div class="rs-ly-q">How likely is this party to stall, clause by clause?</div>
+      <div class="rs-ly-bars" role="list">
+        <div role="listitem"><span class="c">Term and renewal</span><span class="bar"><i style="--v:.12"></i></span><span class="v">0.12</span></div>
+        <div role="listitem"><span class="c">Administrative fee</span><span class="bar"><i style="--v:.41"></i></span><span class="v">0.41</span></div>
+        <div role="listitem"><span class="c">Tiers</span><span class="bar"><i style="--v:.27"></i></span><span class="v">0.27</span></div>
+        <div class="hit" role="listitem"><span class="c">Termination</span><span class="bar"><i style="--v:.68"></i></span><span class="v">0.68</span></div>
+        <div role="listitem"><span class="c">Audit</span><span class="bar"><i style="--v:.08"></i></span><span class="v">0.08</span></div>
+      </div>
+      <div class="rs-ly-n"><span class="rs-ly-line" aria-hidden="true"></span>The line is at 0.60. Termination is over it.</div>
+    </section>
+    <div class="rs-ly-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m6 14 6 6 6-6"/></svg></div>
+    <section class="rs-ly rs-ly-up">
+      <div class="rs-ly-k"><b>03</b><span>The engine answers at that clause</span><em>Universal Paper. Exact.</em></div>
+      <div class="rs-ly-res" role="list">
+        <div role="listitem"><b>The clause in words</b><code>render_text</code></div>
+        <div role="listitem"><b>A simulated outcome</b><code>simulate_termination</code></div>
+        <div role="listitem"><b>An offer inside the Mandate</b><code>A9</code></div>
+      </div>
+      <div class="rs-ly-n">Every engine gives the same answer. Anyone can recompute it.</div>
+    </section>
+  </div>
+  <div class="rs-layer-cap">The score decides when and where. The agreement decides what is said.</div>
+</figure>
