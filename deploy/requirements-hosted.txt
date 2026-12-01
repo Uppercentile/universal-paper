@@ -5,4 +5,4 @@ starlette==1.7.0
 cryptography==50.0.1
 pydantic==2.13.5
 anyio==4.15.1
-sse-starlette==3.4.11
+sse-starlette==3.7.1
