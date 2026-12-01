@@ -1100,16 +1100,13 @@ def affiliations_hash_html(site):
 
 
 def charter_ledger(ledger, day):
-    count = lambda k: sum(1 for *_, x in ledger if x == k)
-    said = [f"{NUM_WORDS[n].lower()} {label}" for n, label in ((count("in"), "in place"), (count("part"), "partly in place"), (count("open"), "open")) if n]
-    summary = (", ".join(said[:-1]) + ", " + said[-1] if len(said) > 2 else " and ".join(said)) + "."
-    summary = summary[:1].upper() + summary[1:]
-    when = f' <span>As of <time datetime="{day}">{day}</time>.</span>' if day else ""
+    # the hero's status line already gives the counts, so the panel shows only its label, the date and the rows
+    when = f'<p class="ch-asof">As of <time datetime="{day}">{day}</time>.</p>' if day else ""
     rows = "\n".join(f'<li><a href="#{a}"><span class="ch-n">{i:02d}</span><span class="ch-t"><b>{esc(t)}</b><span>{esc(d)}</span></span>'
                      f'<span class="ch-st ch-{k}"><i aria-hidden="true"></i>{CHARTER_KINDS[k]}</span></a></li>'
                      for i, (a, t, d, k) in enumerate(ledger, 1))
     return (f'<section class="ch-led" aria-labelledby="ch-led-h">\n<div class="ch-led-top"><h2 id="ch-led-h">Where each commitment stands</h2>'
-            f'<p>{summary}{when}</p></div>\n<ol>\n{rows}\n</ol>\n<p class="ch-key"><span><b>In place</b> true today, and you can check it.</span>'
+            f'{when}</div>\n<ol>\n{rows}\n</ol>\n<p class="ch-key"><span><b>In place</b> true today, and you can check it.</span>'
             '<span><b>Partly in place</b> some of it is true today.</span><span><b>Open</b> promised, not yet done.</span></p>\n</section>\n')
 
 
