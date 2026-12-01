@@ -1,0 +1,16 @@
+{
+  "statement": "steward-affiliations",
+  "spec": "UP/0.1-draft",
+  "steward": "Uppercentile LLC",
+  "as_of": "2026-11-30",
+  "under": "https://universalpaper.org/spec/neutrality-charter/#3-the-steward-discloses-its-affiliations",
+  "text": [
+    "Uppercentile LLC is the steward of Universal Paper. It created the language and publishes the specification.",
+    "Uppercentile LLC has no commercial affiliation with any GPO, supplier, member, distributor, or technology vendor. It has no active engagement with any of them.",
+    "Uppercentile LLC worked in this industry for many years, on the supplier side and on the GPO side. Its last engagement ended in early 2026. It receives no continuing payment, equity, or fee from that work.",
+    "One or more of the people who own or run Uppercentile LLC hold other employment with organizations of these kinds. That employment is separate from Uppercentile LLC. Those organizations do not fund, sponsor, or direct Universal Paper.",
+    "Uppercentile LLC sells no product or service built on Universal Paper today. It may do so in the future, once the language is mature enough, where that furthers the language, widens its adoption, or reaches segments that are closed to open-source technology. It has made no commitment to do so. If it does, this statement will be replaced with one that names the product or service.",
+    "Uppercentile LLC pays all costs of Universal Paper. No one else funds it. The cost is low, and Uppercentile LLC expects to keep paying it. If another source of funding is added, this statement will be replaced with one that names it.",
+    "Uppercentile LLC replaces this statement when any part of it changes. Each new statement names the hash of the one it replaces."
+  ]
+}

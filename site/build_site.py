@@ -627,7 +627,7 @@ def build_changelog(site):
 # ----------------------------------------------------------------------------- trust pages (site/theme/trust/)
 TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
 PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
-LEGAL_DATE, LEGAL_ISO = "29 November 2026", "2026-11-29"
+LEGAL_DATE, LEGAL_ISO = "1 December 2026", "2026-12-01"  # the steward's affiliation statement is published
 UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
 TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
@@ -714,6 +714,7 @@ def build_trust(site):
     for path, nav, title, desc, lede, meta, prio, freq, sub in TRUST_PAGES:
         slug = path.strip("/")
         src = (L.THEME / "trust" / f"{slug}.html").read_text(encoding="utf-8")
+        src = src.replace("{{AFFILIATIONS_HASH}}", site.affiliations_hash).replace("{{AFFILIATIONS_RECOMPUTE}}", AFFILIATIONS_RECOMPUTE)
         top, sep, body = src.partition("<!-- body -->\n")
         if not sep:
             top, body = "", src
@@ -1053,7 +1054,7 @@ CHARTER_LEDGER = [
     ("2-the-core-carries-no-commercial-interest", "The core carries no commercial interest",
      "The core sets no economic terms, favors no segment, and depends on no product or company.", "in"),
     ("3-the-steward-discloses-its-affiliations", "The steward discloses its affiliations",
-     "The steward\u2019s affiliation statement is not yet published.", "open"),
+     "The steward\u2019s affiliation statement is published at /affiliations/statement.json.", "in"),
     ("4-changes-go-through-a-public-versioned-process", "Changes go through a public, versioned process",
      "Issues and the changelog are public today. The RFC process is planned.", "part"),
     ("5-a-path-to-a-neutral-body", "A path to a neutral body",
@@ -1063,6 +1064,32 @@ CHARTER_LEDGER = [
 ]
 CHARTER_KINDS = {"in": "In place", "part": "Partly in place", "open": "Open", "scope": "Scope"}
 NUM_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"]
+
+
+# /affiliations/statement.json: the steward's affiliation statement (Neutrality charter, section 3). Served byte for byte
+# from the repository; every page that lists it shows its content hash, computed here with the reference canonicalizer.
+AFFILIATIONS_SRC = "affiliations/statement.json"
+AFFILIATIONS_PATH = "/" + AFFILIATIONS_SRC
+AFFILIATIONS_RECOMPUTE = "Anyone can recompute this hash with <code>up hash</code> or the MCP server\u2019s <code>hash_object</code> tool."
+
+
+def affiliations_hash(site):
+    return content_hash(json.loads((site.repo / AFFILIATIONS_SRC).read_text(encoding="utf-8")))
+
+
+def build_affiliations(site):
+    """Copy the statement unchanged (no reformatting, no newline changes) and keep its hash for the pages that list it."""
+    dst = site.out / AFFILIATIONS_SRC
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(site.repo / AFFILIATIONS_SRC, dst)
+    if dst.read_bytes() != (site.repo / AFFILIATIONS_SRC).read_bytes():
+        raise SystemExit(f"{AFFILIATIONS_SRC}: the served copy differs from the source")
+    site.affiliations_hash = affiliations_hash(site)
+
+
+def affiliations_hash_html(site):
+    return (f'<p class="ch-hash"><span>Hash of <a href="{AFFILIATIONS_PATH}">{AFFILIATIONS_PATH}</a></span>'
+            f'<code>{site.affiliations_hash}</code><span>{AFFILIATIONS_RECOMPUTE}</span></p>')
 
 
 def charter_ledger(day):
@@ -1091,6 +1118,12 @@ def charter_page(site, f, desc, lede, body):
     new_lede = f'{esc(desc)}</p>\n      <p class="ch-status">{line}'
     body = body.replace('<p><strong><span class="badge"', '<p class="ch-note"><strong><span class="badge"')
     body = body.replace("<p><strong>Open.</strong>", '<p class="ch-note"><strong><span class="badge ch-open">Open</span></strong>')
+    # the hash sits beside the statement's link on the page only; the charter text names the file, never its hash
+    link = f'<a href="{AFFILIATIONS_PATH}">'
+    if body.count(link) != 1:
+        raise SystemExit(f"{f}: section 3 must link {AFFILIATIONS_PATH} exactly once")
+    at = body.index("</ul>", body.index(link)) + len("</ul>")
+    body = body[:at] + "\n" + affiliations_hash_html(site) + body[at:]
     return new_lede, body, charter_ledger(day)
 
 
@@ -1821,6 +1854,7 @@ def build_agent_json(site):
             "aiDisclosure": u("/ai-disclosure/"),
             "downloads": u("/downloads/index.json"),
             "changelog": u("/changelog/index.json"),
+            "affiliations": {"url": u(AFFILIATIONS_PATH), "hash": site.affiliations_hash},
             "contact": u("/partners.json"),
             "sitemap": u("/sitemap.xml"),
         },
@@ -1961,6 +1995,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [Licenses]({site.url('/license/')}): what is licensed how, and how to credit it
 - [Downloads]({site.url('/downloads/')}): the logo, the "Built with", "Speaks", "Reads" and "Writes" Universal Paper badges, animated marks and print sheets, with the rules for using the name and the logo. As Markdown: {site.url('/downloads.md')}. As data, with a SHA-256 for every file: {site.url('/downloads/index.json')}
 - [Changelog]({site.url('/changelog/')}): every change to the specification, Term library and reference implementations by release, with changes that affect validity marked. As Markdown: {site.url('/changelog.md')}. As data: {site.url('/changelog/index.json')}. Feed: {site.url('/changelog/feed.xml')}
+- [Steward's affiliation statement]({site.url(AFFILIATIONS_PATH)}): Uppercentile's statement of affiliations, as the neutrality charter (section 3) requires, served unchanged. Hash: {site.affiliations_hash}. Anyone can recompute it with `up hash` or the MCP server's hash_object tool.
 - [Privacy policy]({site.url('/privacy/')}): what the site and hosted MCP server process and keep (almost nothing)
 - [Terms of use]({site.url('/terms/')}): terms for the site, Playground and hosted MCP server
 - [Legal and compliance]({site.url('/legal/')}): for counsel: data held (none), safe harbors, ownership and licenses, E-SIGN/UETA, UP:Overlay, antitrust and axiom A6
@@ -2150,6 +2185,7 @@ def main():
     build_license(site)
     build_downloads(site)
     build_changelog(site)
+    build_affiliations(site)
     build_trust(site)
     build_guide(site, CLAUDE_GUIDE)
     build_guide(site, CHATGPT_GUIDE)

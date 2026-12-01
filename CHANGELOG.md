@@ -13,6 +13,7 @@ All notable changes to the specification, the Term library, and the reference im
 - robots.txt on both hosts states Content Signals (`search=yes, ai-input=yes, ai-train=yes`) in every group.
 - New page `/changelog/`: this changelog on the site, with the same words, made from `CHANGELOG.md` on every site build by `site/build_changelog.py`, plus `/changelog/index.json` (every release and change as data, with changes marked Validity flagged), an Atom feed at `/changelog/feed.xml` and `/changelog.md`. Listed in the sitemap, the search, llms.txt and agent.json; the Security, FAQ, AI disclosure and neutrality charter pages link it.
 - Neutrality charter: wording fixes, and a proposal or review without an affiliation disclosure is no longer considered.
+- Steward's affiliation statement (neutrality charter, section 3) published unchanged at `/affiliations/statement.json`, as of 2026-11-30, with the hash `sha256:3f8d88c84cd2d899114721c2ed3cd54092614d611580f71a4ccf2215ff878ff8`. The charter links it in place of "to be published by the steward"; the charter page, the Legal page, llms.txt and agent.json show the hash beside the link, and anyone can recompute it with `up hash` or the `hash_object` tool. A test keeps the served file byte for byte equal to the source and every listed hash equal to the file's.
 
 ## [0.1.4] - 2026-11-28
 

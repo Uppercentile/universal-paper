@@ -1122,3 +1122,23 @@ def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):
         assert re.search(r'href="(?:https://universalpaper\.org)?/changelog/"', html_text), path
         assert "blob/main/CHANGELOG.md" not in html_text, path
     assert 'href="/changelog/"' not in page[page.rindex("<footer"):]  # no footer link, by decision
+
+
+def test_affiliation_statement_is_served_unchanged_and_every_listing_shows_its_hash(dist):
+    """Neutrality charter, section 3: the steward's statement is served byte for byte, the charter text links it but never
+    states its hash, and every page that lists it shows the hash the reference canonicalizer gives (what `up hash` prints)."""
+    src = ROOT / "affiliations" / "statement.json"
+    served = dist / "affiliations" / "statement.json"
+    assert served.read_bytes() == src.read_bytes()
+    h = content_hash(json.loads(served.read_text(encoding="utf-8")))
+    charter = (ROOT / "spec" / "08-neutrality-charter.md").read_text(encoding="utf-8")
+    assert "](/affiliations/statement.json)" in charter and "sha256:" not in charter
+    assert "sha256:" not in (dist / "spec" / "neutrality-charter.md").read_text(encoding="utf-8")
+    page = (dist / "spec" / "neutrality-charter" / "index.html").read_text(encoding="utf-8")
+    hashes = re.findall(r'<p class="ch-hash">.*?<code>(sha256:[0-9a-f]{64})</code>.*?up hash.*?hash_object.*?</p>', page, re.S)
+    assert hashes == [h]
+    legal = (dist / "legal" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/affiliations/statement.json"' in legal and f"<code>{h}</code>" in legal and "hash_object" in legal
+    assert f"Hash: {h}." in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known" / "agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["affiliations"] == {"url": "https://universalpaper.org/affiliations/statement.json", "hash": h}

@@ -678,3 +678,8 @@ a.ccard:hover .go { opacity: 1; transform: none; }
   .ch-st { grid-column: 2; justify-self: start; margin-top: 6px; }
   .ch-key { flex-direction: column; }
 }
+
+/* Charter page: the affiliation statement's hash, beside its link (page only). */
+.prose p.ch-hash { display: grid; gap: 6px; margin: 18px 0 0; padding: 14px 18px; border-radius: var(--r-md); background: var(--canvas-2); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.prose p.ch-hash > span:first-child { font: 500 11.5px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.prose p.ch-hash code { overflow-wrap: anywhere; word-break: break-all; font-size: 13px; color: var(--ink); background: none; padding: 0; }
