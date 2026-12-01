@@ -262,14 +262,22 @@ section[id], #builder { scroll-margin-top: 148px; }
     imgs.forEach(function (im) { im.src = paused ? im.dataset.still : im.dataset.anim; });
   });
   var form = document.getElementById('bForm'), D = JSON.parse(document.getElementById('bData').textContent);
+  /* The file name is put together from these fixed lists, never from text read out of the page.
+     A choice only says which position in a list is ticked. */
+  var CLAIMS = ['built-with', 'reads', 'writes', 'speaks'], SIZES = ['', 'small-'], TONES = ['dark', 'light'], KINDS = ['html', 'md', 'url'];
+  function pick(name, list) {
+    var r = form.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < list.length && i < r.length; i++) if (r[i].checked) return list[i];
+    return list[0];
+  }
   function build() {
-    var f = form.elements, claim = f.claim.value, file = claim + '-universal-paper-' + f.size.value + f.tone.value, sz = D.sizes[file], words = D.words[claim] + ' Universal Paper';
-    var url = 'https://universalpaper.org/badges/' + file + '.svg', kind = f.code.value;
-    var img = document.getElementById('bImg'); img.src = '/badges/' + file + '.svg'; img.width = sz[0]; img.height = sz[1]; img.alt = words + ' badge';
-    document.getElementById('bView').className = 'dl-bview ' + (f.tone.value === 'dark' ? 'on-canvas' : 'on-navy');
+    var claim = pick('claim', CLAIMS), tone = pick('tone', TONES), file = claim + '-universal-paper-' + pick('size', SIZES) + tone, sz = D.sizes[file], words = D.words[claim] + ' Universal Paper';
+    var path = '/badges/' + encodeURIComponent(file), url = 'https://universalpaper.org' + path + '.svg', kind = pick('code', KINDS);
+    var img = document.getElementById('bImg'); img.src = path + '.svg'; img.width = sz[0]; img.height = sz[1]; img.alt = words + ' badge';
+    document.getElementById('bView').className = 'dl-bview ' + (tone === 'dark' ? 'on-canvas' : 'on-navy');
     document.getElementById('bWhen').textContent = D.when[claim];
     document.getElementById('bDim').textContent = sz[0] + ' × ' + sz[1] + ' px';
-    document.getElementById('bSvg').href = '/badges/' + file + '.svg'; document.getElementById('bPng').href = '/badges/' + file + '.png';
+    document.getElementById('bSvg').href = path + '.svg'; document.getElementById('bPng').href = path + '.png';
     document.getElementById('bLang').textContent = { html: 'HTML', md: 'Markdown', url: 'Image address' }[kind];
     document.getElementById('bCode').textContent = kind === 'html' ? '<a href="https://universalpaper.org/"><img src="' + url + '" alt="' + words + '" width="' + sz[0] + '" height="' + sz[1] + '"></a>' : kind === 'md' ? '[![' + words + '](' + url + ')](https://universalpaper.org/)' : url;
   }
