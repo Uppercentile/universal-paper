@@ -538,6 +538,8 @@ class Research:
 <ol class="rs-qs rs-opts">{items}</ol>
 <p class="fine">{esc(e.get("options_note") or "These are candidates. None of them is a decision.")}</p>
 """
+        if e.get("figure"):
+            opts += read(f"content/{e['figure']}").rstrip("\n") + "\n"
         known = "".join(f"<li>{rich(k)}</li>" for k in e["known"])
         ans = self.by.get(e.get("answered_by"))
         answer = (f'<aside class="rs-result" data-outcome="held" aria-label="Answer"><p class="rs-brief-h">Answer</p><p class="rs-result-v">Answered</p><p>{rich(e["summary"])}</p></aside>\n'

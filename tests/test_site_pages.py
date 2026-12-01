@@ -777,15 +777,30 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-three entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-four entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 24)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 25)) and by[2]["outcome"] == "held_in_part"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
     assert by[15]["known"][1].startswith("`simulate_amendment` does not.")
     assert len(by[2]["limits"]) == 4 and by[2]["limits"][0] == "One engine derived the verdicts. The repository's JavaScript engine was not run for this experiment."
     assert "`no base reported yet`" in by[6]["known"][2]
+
+
+def test_research_question_with_a_figure_and_no_parent(dist):
+    """Question 024 is the first question with a figure and the first with no parent note. The figure goes on the
+    page after the possible answers, and only there: the record and the Markdown match Joe's package."""
+    e = next(x for x in research_library.ENTRIES if x["n"] == 24)
+    assert e["figure"] == "_behavior-layer.html" and "parent" not in e and e["status"] == "open"
+    page = (dist / "research/behavior-and-predicted-terms/index.html").read_text(encoding="utf-8")
+    main = page.split('<main id="main"', 1)[1].split("</main>", 1)[0]
+    assert main.count('<figure class="rs-layer"') == 1 and "Illustration. The scores are made up." in main
+    assert main.index('<ol class="rs-qs rs-opts">') < main.index('<figure class="rs-layer"') < main.index('id="what-would-settle-it"')
+    assert "From Note" not in main and "Other questions from" not in main and "Raised by" not in main
+    for f in ["research/behavior-and-predicted-terms/entry.json", "research/behavior-and-predicted-terms.md"]:
+        text = (dist / f).read_text(encoding="utf-8")
+        assert "rs-layer" not in text and "scores are made up" not in text and "figure" not in text, f
 
 
 def test_research_discovery_files(dist):
@@ -834,8 +849,8 @@ def test_research_answered_question_links_its_answer(dist):
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
     assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
-    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-11-30"
-    assert "<updated>2026-11-30T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-01"
+    assert "<updated>2026-12-01T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
     assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
