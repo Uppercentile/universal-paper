@@ -599,6 +599,31 @@ def build_downloads(site):
     site.add_page("/downloads/", "0.5", "monthly", src=DOWNLOADS_SRC)
     site.add_search("/downloads/", "Downloads", "Logos, badges, animated marks and print sheets", "page", rank=8)
 
+CHANGELOG_SRC = ("CHANGELOG.md", "site/build_changelog.py")
+
+
+def build_changelog(site):
+    """/changelog/: CHANGELOG.md as a page, with the same words, plus /changelog/index.json (every release and change as
+    data, Validity flags), /changelog/feed.xml (Atom, one entry per dated release) and /changelog.md (the file, byte for
+    byte). Made on every build by site/build_changelog.py (Python 3, standard library only), so the page never falls
+    behind CHANGELOG.md. The script fills a shell page made here: header, footer and head come from the site."""
+    title = "Changelog | Universal Paper"
+    desc = ("Every change to the Universal Paper specification, Term library and reference implementations, by release, "
+            "with changes that affect validity marked.")
+    shell = site.out / "changelog/index.html"
+    site.write("changelog/index.html", site.page("/changelog/", title, desc, '<main id="main"></main>', style="<style></style>"))
+    # The page's "updated" date: the last commit to CHANGELOG.md, or without git history the latest release's date.
+    # Never the build date.
+    text = (site.repo / "CHANGELOG.md").read_text(encoding="utf-8")
+    dated = re.search(r"^## \[[^\]]+\] - (\d{4}-\d{2}-\d{2})", text, re.M)
+    date = site.modified("CHANGELOG.md") or (dated and dated.group(1))
+    subprocess.run([sys.executable, str(HERE / "build_changelog.py"), str(site.repo / "CHANGELOG.md"), str(shell), str(site.out)]
+                   + ([date] if date else []), check=True)
+    require_links("changelog", shell.read_text(encoding="utf-8"), ["/changelog/index.json", "/changelog.md", "/changelog/feed.xml"])
+    site.add_page("/changelog/", "0.6", "weekly", src=CHANGELOG_SRC)
+    site.add_search("/changelog/", "Changelog", "What changed in each release", "page", rank=8)
+
+
 # ----------------------------------------------------------------------------- trust pages (site/theme/trust/)
 TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
 PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
@@ -1733,6 +1758,7 @@ def build_agent_json(site):
             "accessibility": u("/accessibility/"),
             "aiDisclosure": u("/ai-disclosure/"),
             "downloads": u("/downloads/index.json"),
+            "changelog": u("/changelog/index.json"),
             "contact": u("/partners.json"),
             "sitemap": u("/sitemap.xml"),
         },
@@ -1872,6 +1898,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [FAQ]({site.url('/faq/')}): plain-language answers for GPOs, suppliers, members and developers
 - [Licenses]({site.url('/license/')}): what is licensed how, and how to credit it
 - [Downloads]({site.url('/downloads/')}): the logo, the "Built with", "Speaks", "Reads" and "Writes" Universal Paper badges, animated marks and print sheets, with the rules for using the name and the logo. As Markdown: {site.url('/downloads.md')}. As data, with a SHA-256 for every file: {site.url('/downloads/index.json')}
+- [Changelog]({site.url('/changelog/')}): every change to the specification, Term library and reference implementations by release, with changes that affect validity marked. As Markdown: {site.url('/changelog.md')}. As data: {site.url('/changelog/index.json')}. Feed: {site.url('/changelog/feed.xml')}
 - [Privacy policy]({site.url('/privacy/')}): what the site and hosted MCP server process and keep (almost nothing)
 - [Terms of use]({site.url('/terms/')}): terms for the site, Playground and hosted MCP server
 - [Legal and compliance]({site.url('/legal/')}): for counsel: data held (none), safe harbors, ownership and licenses, E-SIGN/UETA, UP:Overlay, antitrust and axiom A6
@@ -2060,6 +2087,7 @@ def main():
     build_faq(site)
     build_license(site)
     build_downloads(site)
+    build_changelog(site)
     build_trust(site)
     build_guide(site, CLAUDE_GUIDE)
     build_guide(site, CHATGPT_GUIDE)

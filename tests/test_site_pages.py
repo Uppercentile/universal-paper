@@ -6,6 +6,7 @@ facts the hand-designed pages state (test counts, hashes, MCP tools) match the r
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -1088,3 +1089,36 @@ def test_downloads_page_serves_every_file_it_lists_byte_for_byte(dist):
     agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
     assert agent["resources"]["downloads"] == "https://universalpaper.org/downloads/index.json"
     assert f'"dateModified":"{data["updated"]}"' in page  # the page states the same date as index.json and downloads.md
+
+
+def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):
+    """/changelog/ is made from CHANGELOG.md by site/build_changelog.py in this build, so it cannot fall behind the file:
+    every entry appears word for word and in order in index.json, changelog.md is the file byte for byte, and the pages
+    that mention the changelog link the page."""
+    src = (ROOT / "CHANGELOG.md").read_bytes()
+    assert (dist / "changelog.md").read_bytes() == src
+    data = json.loads((dist / "changelog/index.json").read_text(encoding="utf-8"))
+    assert data["source_sha256"] == hashlib.sha256(src).hexdigest()
+    bullets = [line[2:] for line in src.decode("utf-8").splitlines() if line.startswith("- ")]
+    entries = [e["text"] for r in data["releases"] for s in r["sections"] for e in s["entries"]]
+    assert entries == bullets and data["counts"]["changes"] == len(bullets)
+    labels = re.findall(r"^## \[([^\]]+)\]", src.decode("utf-8"), re.M)
+    assert [r["label"] for r in data["releases"]] == labels and labels[0] == "Unreleased"  # Unreleased is kept, by decision
+    validity = sum(len(s["entries"]) for r in data["releases"] for s in r["sections"] if "Validity" in s["heading"])
+    assert data["counts"]["validity"] == validity > 0
+    page = (dist / "changelog/index.html").read_text(encoding="utf-8")
+    assert page.count('class="cl-rel') == len(labels) and 'id="unreleased"' in page
+    assert f'"dateModified":"{data["updated"]}"' in page
+    for rel, typ in (("/changelog/feed.xml", "application/atom+xml"), ("/changelog/index.json", "application/json"), ("/changelog.md", "text/markdown")):
+        assert f'<link rel="alternate" type="{typ}" href="{rel}"' in page
+    feed = (dist / "changelog/feed.xml").read_text(encoding="utf-8")
+    assert feed.count("<entry>") == len([r for r in data["releases"] if r["date"]])
+    assert "/changelog/" in sitemap_paths(dist)
+    assert "https://universalpaper.org/changelog/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["changelog"] == "https://universalpaper.org/changelog/index.json"
+    for path in ("security/", "faq/", "ai-disclosure/"):
+        html_text = (dist / path / "index.html").read_text(encoding="utf-8")
+        assert re.search(r'href="(?:https://universalpaper\.org)?/changelog/"', html_text), path
+        assert "blob/main/CHANGELOG.md" not in html_text, path
+    assert 'href="/changelog/"' not in page[page.rindex("<footer"):]  # no footer link, by decision
