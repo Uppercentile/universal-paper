@@ -1040,3 +1040,48 @@ def test_research_experiment_023_serves_the_replication_files(dist):
     assert 'href="/research/cited-answers-second-model/"' in (dist / "research/cited-answers/index.html").read_text(encoding="utf-8")
     note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
     assert 'href="/research/cited-answers-second-model/"' in note
+
+
+def test_downloads_page_serves_every_file_it_lists_byte_for_byte(dist):
+    """/downloads/ serves the files as made, with the size and SHA-256 that index.json states for each; every file on the
+    page exists; badge pictures live at /badges/; the page announces its Markdown and JSON copies and is linked from the
+    Licenses page, the Terms of use (names and logos) and the developer page's Conformance section."""
+    import hashlib
+
+    src = ROOT / "site/downloads"
+    for sub in ("downloads", "badges"):
+        for p in (src / sub).rglob("*"):
+            if p.is_file():
+                assert (dist / p.relative_to(src)).read_bytes() == p.read_bytes(), p
+    assert (dist / "downloads.md").read_bytes() == (src / "downloads.md").read_bytes()
+    data = json.loads((dist / "downloads/index.json").read_text(encoding="utf-8"))
+
+    def records(o):
+        if isinstance(o, dict):
+            if "sha256" in o:
+                yield o
+            for v in o.values():
+                yield from records(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from records(v)
+
+    listed = set()
+    for r in records(data):
+        assert r["url"].startswith("https://universalpaper.org/"), r["url"]
+        rel = r["url"].removeprefix("https://universalpaper.org/")
+        body = (dist / rel).read_bytes()
+        assert len(body) == r["bytes"] and hashlib.sha256(body).hexdigest() == r["sha256"], rel
+        listed.add(rel)
+    assert len(listed) == 83 and all(rel.startswith(("downloads/", "badges/")) for rel in listed)
+    assert len(data["badges"]) == 4
+    page = (dist / "downloads/index.html").read_text(encoding="utf-8")
+    for href in set(re.findall(r'(?:href|src)="(/(?:downloads|badges)/[^"#?]+)"', page)):
+        assert (dist / href.lstrip("/")).is_file(), href
+    assert '<link rel="alternate" type="application/json" href="/downloads/index.json"' in page
+    assert '<link rel="alternate" type="text/markdown" href="/downloads.md"' in page
+    assert "/downloads/" in sitemap_paths(dist)
+    assert "https://universalpaper.org/downloads.md" in (dist / "llms.txt").read_text(encoding="utf-8")
+    assert 'href="/downloads/"' in (dist / "license/index.html").read_text(encoding="utf-8")
+    assert 'href="/downloads/"' in (dist / "terms/index.html").read_text(encoding="utf-8")
+    assert 'href="/downloads/#badges"' in (dist / "developers/index.html").read_text(encoding="utf-8")

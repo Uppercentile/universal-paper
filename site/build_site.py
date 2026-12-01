@@ -569,6 +569,35 @@ def build_license(site):
     site.add_search("/license/", "Licenses", "Free and open: CC BY 4.0, Apache-2.0, CC0", "page", main, rank=7)
 
 
+
+DOWNLOADS = HERE / "downloads"  # served byte for byte: downloads/ and badges/ at the site root, plus downloads.md
+DOWNLOADS_SRC = ("site/theme/pages/downloads.html", "site/downloads")
+
+
+def build_downloads(site):
+    """/downloads/: logos, badges, animated marks, icons and print sheets, with the same content as Markdown
+    (/downloads.md) and as data (/downloads/index.json, a SHA-256 for every file). Badge pictures live at /badges/ so
+    pasted badge code keeps working if the page ever moves. The files are made by a separate asset build; this build only
+    copies them. tests/test_site_pages.py checks every stated size and SHA-256 against the served bytes."""
+    for sub in ("downloads", "badges"):
+        shutil.copytree(DOWNLOADS / sub, site.out / sub, dirs_exist_ok=True)
+    shutil.copyfile(DOWNLOADS / "downloads.md", site.out / "downloads.md")
+    style, main, scripts = L.fragment("downloads")
+    title = "Downloads | Universal Paper logos, badges and marks"
+    desc = ("Download the Universal Paper logo, badges and animated marks as SVG, PNG, PDF and GIF, with embed code and "
+            "the rules for using the name and the logo.")
+    require_links("downloads", main, ["/downloads/universal-paper-brand-kit.zip", "/downloads/index.json", "/downloads.md", "/terms/#names-and-logos"])
+    url = site.url("/downloads/")
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
+           "inLanguage": "en", **date_field(site.modified(*DOWNLOADS_SRC)),
+           "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": site.url("/")},
+           "publisher": {"@type": "Organization", "name": "Uppercentile LLC", "url": "https://uppercentile.com"}}]
+    links = [("alternate", "application/json", "/downloads/index.json", "Every download as a JSON record"),
+             ("alternate", "text/markdown", "/downloads.md", "Downloads (Markdown)")]
+    site.write("downloads/index.html", site.page("/downloads/", title, desc, main, style=style, scripts=scripts, ld=ld, links=links))
+    site.add_page("/downloads/", "0.5", "monthly", src=DOWNLOADS_SRC)
+    site.add_search("/downloads/", "Downloads", "Logos, badges, animated marks and print sheets", "page", rank=8)
+
 # ----------------------------------------------------------------------------- trust pages (site/theme/trust/)
 TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
 PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
@@ -1840,6 +1869,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [ChatGPT plugin guide]({site.url('/docs/chatgpt/')}): add Universal Paper to ChatGPT, with the same worked prompts and building an app on it
 - [FAQ]({site.url('/faq/')}): plain-language answers for GPOs, suppliers, members and developers
 - [Licenses]({site.url('/license/')}): what is licensed how, and how to credit it
+- [Downloads]({site.url('/downloads/')}): the logo, the "Built with", "Speaks", "Reads" and "Writes" Universal Paper badges, animated marks and print sheets, with the rules for using the name and the logo. As Markdown: {site.url('/downloads.md')}. As data, with a SHA-256 for every file: {site.url('/downloads/index.json')}
 - [Privacy policy]({site.url('/privacy/')}): what the site and hosted MCP server process and keep (almost nothing)
 - [Terms of use]({site.url('/terms/')}): terms for the site, Playground and hosted MCP server
 - [Legal and compliance]({site.url('/legal/')}): for counsel: data held (none), safe harbors, ownership and licenses, E-SIGN/UETA, UP:Overlay, antitrust and axiom A6
@@ -2027,6 +2057,7 @@ def main():
     build_playground(site)
     build_faq(site)
     build_license(site)
+    build_downloads(site)
     build_trust(site)
     build_guide(site, CLAUDE_GUIDE)
     build_guide(site, CHATGPT_GUIDE)

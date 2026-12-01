@@ -1,0 +1,299 @@
+<style>
+.phero .display { max-width: 14ch; }
+.dl-zs { font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .04em; opacity: .7; }
+.dl-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin: 30px 0 0; font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.dl-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dl-idx[href="#print"] { grid-column: span 2; }
+.dl-paper { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.dl-ipic img.dl-thumb { width: 150px; box-shadow: 0 1px 0 rgba(22,20,58,.08), 0 10px 24px -14px rgba(22,20,58,.5); }
+.dl-idx.ccard { min-height: 230px; padding: 24px; border-radius: var(--r-lg); }
+.dl-idx .fn { font-size: 13px; }
+.dl-idx h3 { font-size: 30px; }
+.dl-idx p { margin-top: 8px; font-size: 14.5px; }
+.dl-ipic { position: absolute; right: 22px; top: 22px; display: grid; place-items: center; }
+.dl-ipic img { display: block; max-width: 170px; height: auto; }
+.dl-dots { display: flex; }
+.dl-dots i { width: 42px; height: 42px; border-radius: 50%; margin-left: -12px; border: 3px solid var(--sun); }
+.dl-yn { display: flex; gap: 8px; }
+.dl-yn i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.7); color: #0B2E4D; }
+.dl-bar { position: sticky; top: 76px; z-index: 40; background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-block: 1px solid var(--line); }
+.dl-bar .wrap { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.dl-bar .wrap::-webkit-scrollbar { display: none; }
+.dl-bar a { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 12px; font: 500 14.5px/1 var(--sans); color: var(--ink-2); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.dl-bar a b { font: 500 11.5px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .06em; color: var(--ink-3); }
+.dl-bar a:hover { color: var(--ink); }
+.dl-bar a[aria-current] { color: var(--ink); border-bottom-color: var(--coral); }
+.dl-bar a[aria-current] b { color: var(--coral-ink); }
+.dl-bar .dl-all { margin-left: auto; color: var(--ink); font-weight: 600; }
+.dl-bar .dl-all .ico { width: 16px; height: 16px; }
+.dl-bar + section.band.tight { padding-top: clamp(56px, 7vw, 96px); }
+.dl-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.dl-notes > div { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); min-width: 0; }
+.dl-notes p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.dl-notes b, .dl-foot b { color: var(--ink); font-weight: 650; }
+.b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--mint); color: var(--mint-ink); display: grid; place-items: center; }
+.b .ico { width: 15px; height: 15px; }
+.dl-rule.no .b { background: #FFD9CF; color: var(--coral-ink); }
+section[id], #builder { scroll-margin-top: 148px; }
+.dl-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dl-stage.sheet { height: auto; padding: 28px; background: var(--canvas-2); }
+.dl-stage.sheet img { width: auto; max-width: 100%; max-height: 380px; height: auto; background: #fff; box-shadow: 0 1px 0 rgba(22,20,58,.06), 0 18px 40px -22px rgba(22,20,58,.45); }
+.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dl-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dl-tile { display: flex; flex-direction: column; min-width: 0; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.dl-stage { position: relative; display: grid; place-items: center; height: 220px; padding: 28px; border-bottom: 1px solid var(--line); }
+.dl-stage.on-white { background: #fff; } .dl-stage.on-canvas { background: var(--canvas-2); } .dl-stage.on-navy { background: var(--navy); border-bottom-color: transparent; }
+.dl-stage img { display: block; max-width: 100%; width: min(78%, 330px); height: auto; }
+.dl-stage img.dl-sq { width: auto; height: 100%; max-height: 164px; aspect-ratio: 1; }
+.dl-stage img.dl-sq.sm { max-height: 120px; }
+.dl-stage img.dl-tall { width: auto; height: 100%; max-height: 150px; }
+.dl-stage img.dl-fav { width: 64px; height: 64px; }
+.dl-stage img.dl-edge { outline: 1px solid var(--line-2); }
+.dl-info { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
+.dl-info > b { font: 600 17px/1.25 var(--sans); color: var(--ink); }
+.dl-info > span { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.dl-dur { display: block; margin-top: 6px; font: 500 11.5px/1.3 var(--mono); font-variation-settings: "MONO" 1; font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.dl-fmt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
+.dl-fmt a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font: 600 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--ink); white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.dl-fmt a .ico { width: 14px; height: 14px; opacity: .6; }
+.dl-fmt a:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.dl-fmt a:hover .ico { opacity: 1; transform: translateY(1px); }
+.dl-replay { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font: 500 13px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.dl-replay:hover { border-color: var(--ink); }
+.dl-ctl { margin: 0 0 20px; }
+.dl-ctl .btn { height: 44px; padding: 0 18px; font-size: 14.5px; }
+.dl-build { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 0; border-radius: var(--r-xl); background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.dl-bctl { display: flex; flex-direction: column; gap: 22px; padding: 30px; margin: 0; }
+.dl-bctl fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.dl-bctl legend, .dl-k { display: block; padding: 0; margin: 0 0 10px; font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.dl-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 26px; background: var(--canvas-2); max-width: 100%; }
+.dl-seg label { position: relative; display: inline-flex; cursor: pointer; }
+.dl-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dl-seg span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 500 14.5px/1 var(--sans); color: var(--ink-2); white-space: nowrap; transition: background .2s, color .2s; }
+.dl-seg input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(22,20,58,.14); }
+.dl-seg input:focus-visible + span { outline: 2px solid var(--coral); outline-offset: 2px; }
+.dl-when { margin: auto 0 0; padding-top: 6px; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); max-width: 44ch; }
+.dl-bout { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--canvas); border-left: 1px solid var(--line); min-width: 0; }
+.dl-bview { flex: 1; display: grid; place-items: center; min-height: 200px; padding: 24px; border-radius: var(--r-lg); transition: background .25s; }
+.dl-bview.on-canvas { background: #fff; border: 1px solid var(--line); } .dl-bview.on-navy { background: var(--navy); border: 1px solid var(--navy); }
+.dl-bview img { display: block; max-width: 100%; height: auto; transform: scale(1.5); transform-origin: center; }
+.dl-bget { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 0 4px 0 8px; }
+.dl-bget > span { font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .06em; color: var(--ink-3); }
+.dl-bget .dl-fmt { margin: 0; padding: 0; }
+.dl-code { position: relative; min-width: 0; padding: 60px 18px 18px; border-radius: var(--r-md); background: var(--navy); color: #E5E2FF; }
+.dl-code code { display: block; background: none; padding: 0; color: inherit; font: 400 13px/1.6 var(--mono); font-variation-settings: "MONO" 1; overflow-wrap: anywhere; }
+.dl-lang { position: absolute; left: 18px; top: 24px; font: 500 11.5px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: rgba(229,226,255,.6); }
+.dl-code .cbtn { position: absolute; right: 8px; top: 8px; min-height: 44px; padding: 0 16px; }
+.dl-fine { margin: 24px 0 0; max-width: 78ch; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.dl-sws { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.dl-sw { display: flex; flex-direction: column; gap: 4px; min-height: 190px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line); min-width: 0; }
+.dl-sw b { font: 600 17px/1.2 var(--sans); }
+.dl-sw span { font-size: 13.5px; line-height: 1.35; opacity: .86; }
+.dl-sw div { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.dl-sw code { background: none; padding: 0; color: inherit; font: 500 13px/1 var(--mono); font-variation-settings: "MONO" 1; }
+.dl-sw .cbtn { min-height: 44px; padding: 0 16px; }
+.dl-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.dl-type { display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); min-width: 0; }
+.dl-spec { margin: 0 0 18px; min-height: 64px; display: flex; align-items: flex-end; color: var(--navy); overflow-wrap: anywhere; }
+.dl-type b { font: 600 17px/1.25 var(--sans); }
+.dl-type span { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.dl-type a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-weight: 600; font-size: 14.5px; color: var(--ink); text-decoration-color: var(--coral); text-underline-offset: 4px; }
+.dl-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dl-rule { padding: 28px; border-radius: var(--r-xl); background: #fff; border: 1px solid var(--line); }
+.dl-rule .h3 { margin: 0 0 18px; }
+.dl-rule ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.dl-rule li { display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+.dl-agents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; padding: clamp(24px, 3.4vw, 44px); border-radius: var(--r-xl); background: var(--navy); color: #EEEDF8; }
+.dl-agents .eyebrow { color: rgba(238,237,248,.6); margin-bottom: 14px; }
+.dl-agents .h3 { margin: 0 0 12px; color: #fff; }
+.dl-agents p { margin: 0; font-size: 16.5px; line-height: 1.5; color: rgba(238,237,248,.8); max-width: 54ch; }
+.dl-agents .cmd { background: rgba(255,255,255,.08); font-size: 12.5px; }
+.dl-alinks { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px !important; }
+.dl-alinks a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; font-size: 14.5px; text-decoration-color: var(--coral); text-underline-offset: 4px; }
+.dl-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin-top: 28px; }
+.dl-foot p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 1180px) { .dl-sws { grid-template-columns: repeat(4, minmax(0, 1fr)); } .dl-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 980px) {
+  .dl-grid, .dl-notes, .dl-types, .dl-foot, .dl-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dl-build, .dl-agents { grid-template-columns: minmax(0, 1fr); }
+  .dl-bout { border-left: 0; border-top: 1px solid var(--line); }
+  .dl-bar { top: 64px; }
+}
+@media (max-width: 640px) {
+  .dl-grid, .dl-grid.four, .dl-notes, .dl-types, .dl-foot, .dl-rules, .dl-grid.two { grid-template-columns: minmax(0, 1fr); }
+  .dl-index { gap: 12px; }
+  .dl-idx.ccard { min-height: 168px; padding: 18px; }
+  .dl-idx h3 { font-size: 23px; }
+  .dl-idx p { font-size: 13px; }
+  .dl-ipic { right: 14px; top: 14px; transform: scale(.6); transform-origin: top right; }
+  .dl-bctl { padding: 20px; }
+  .dl-seg span { padding: 0 14px; }
+  .dl-bctl fieldset:first-child .dl-seg { display: grid; grid-template-columns: 1fr 1fr; }
+  .dl-bctl fieldset:first-child .dl-seg span { width: 100%; justify-content: center; }
+  .dl-bview img { transform: none; }
+  .dl-bar .dl-all { margin-left: 8px; }
+  .dl-sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dl-rule { padding: 20px; border-radius: var(--r-lg); }
+  .dl-build { border-radius: var(--r-lg); }
+  .dl-stage { height: 190px; }
+  .dl-sw { min-height: 150px; }
+}
+</style>
+<main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M6.5 10l5.5 5.5 5.5-5.5M5 20h14"/></symbol></svg>
+  <div class="wrap phero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Universal Paper</a><span aria-hidden="true">/</span><span>Downloads</span></nav>
+    <h1 class="display">Logos, badges and marks.</h1>
+    <p class="lede">Free files for anyone who wants to show that an app, tool or service works with Universal Paper. There is no account, and nobody to ask.</p>
+    <div class="ctas"><a class="btn dark" href="/downloads/universal-paper-brand-kit.zip" download>Download everything<span class="dl-zs">.zip, 4.0 MB</span></a><a class="btn ghost" href="#rules">Read the rules</a></div>
+    <p class="dl-stats"><span>82 files</span><span>4 badges</span><span>4 animations</span><span>2 print sheets</span><span>SVG · PNG · PDF · GIF</span></p>
+  </div>
+
+  <section class="band tight" aria-label="What is on this page">
+    <div class="wrap dl-index"><a class="ccard c-lilac dl-idx" href="#logos"><span class="fn">01</span><span class="dl-ipic"><img src="/downloads/logos/universal-paper-mark-navy.svg" alt="" width="84" height="84"></span><h3>Logos</h3><p>21 files. SVG, PNG, PDF</p></a><a class="ccard c-navy dl-idx" href="#badges"><span class="fn">02</span><span class="dl-ipic"><img src="/badges/built-with-universal-paper-light.svg" alt="" width="199" height="48"></span><h3>Badges</h3><p>32 files. SVG, PNG, and code to paste</p></a><a class="ccard c-coral dl-idx" href="#animated"><span class="fn">03</span><span class="dl-ipic"><img class="dl-anim" src="/downloads/animated/universal-paper-pulse-navy.svg" data-anim="/downloads/animated/universal-paper-pulse-navy.svg" data-still="/downloads/logos/universal-paper-mark-navy.svg" alt="" width="84" height="84"></span><h3>Animated</h3><p>14 files. SVG, GIF</p></a><a class="ccard c-mint dl-idx" href="#icons"><span class="fn">04</span><span class="dl-ipic"><img src="/downloads/icons/universal-paper-app-icon-white-on-navy.svg" alt="" width="76" height="76"></span><h3>Icons</h3><p>11 files. SVG, PNG, ICO</p></a><a class="ccard dl-paper dl-idx" href="#print"><span class="fn">05</span><span class="dl-ipic"><img class="dl-thumb" src="/downloads/print/preview-guide.png" alt="" width="150" height="116"></span><h3>Print</h3><p>4 files. PDF for US Letter and A4</p></a><a class="ccard c-sun dl-idx" href="#colors"><span class="fn">06</span><span class="dl-ipic"><span class="dl-dots" aria-hidden="true"><i style="background:#19173F"></i><i style="background:#FF6A4A"></i><i style="background:#CDBEFF"></i><i style="background:#BDEFD6"></i></span></span><h3>Colors and type</h3><p>Seven colors, three typefaces</p></a><a class="ccard c-sky dl-idx" href="#rules"><span class="fn">07</span><span class="dl-ipic"><span class="dl-yn" aria-hidden="true"><i><svg class="ico"><use href="#i-check"/></svg></i><i><svg class="ico"><use href="#i-x"/></svg></i></span></span><h3>Rules</h3><p>What the name and the logo may say</p></a></div>
+    <div class="wrap dl-notes" role="group" aria-label="Before you download">
+      <div><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><p><b>Take the files from this page.</b> Copies from other places may be out of date or redrawn.</p></div>
+      <div><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><p><b>SVG and PDF are for print and large sizes.</b> They stay sharp at any size and need no font installed.</p></div>
+      <div><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><p><b>PNG is for screens.</b> Every PNG has a transparent background unless its name says otherwise.</p></div>
+    </div>
+  </section>
+
+  <nav class="dl-bar" id="dlBar" aria-label="Sections"><div class="wrap"><a href="#logos"><b>01</b>Logos</a><a href="#badges"><b>02</b>Badges</a><a href="#animated"><b>03</b>Animated</a><a href="#icons"><b>04</b>Icons</a><a href="#print"><b>05</b>Print</a><a href="#colors"><b>06</b>Colors and type</a><a href="#rules"><b>07</b>Rules</a><a class="dl-all" href="/downloads/universal-paper-brand-kit.zip" download><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>All files</a></div></nav>
+
+  <section class="band tight" id="logos" aria-labelledby="logos-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">01 · Logos</p><h2 class="h2" id="logos-h">The mark and the name.</h2></div><p class="lede">The mark can stand alone. The logo sets it beside the name in Hedvig Letters Serif, as in the header of this site. Each comes in navy, white and black.</p></div>
+      <div class="dl-grid"><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-sq" src="/downloads/logos/universal-paper-mark-navy.svg" alt="Universal Paper mark in navy" loading="lazy"></div><div class="dl-info"><b>Mark, navy</b><span>The symbol on its own.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-mark-navy.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-mark-navy.png" download title="PNG, 255 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a><a href="/downloads/logos/universal-paper-mark-navy.pdf" download title="PDF, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PDF</a></div></div></div><div class="dl-tile"><div class="dl-stage on-navy"><img class="dl-sq" src="/downloads/logos/universal-paper-mark-white.svg" alt="Universal Paper mark in white" loading="lazy"></div><div class="dl-info"><b>Mark, white</b><span>For dark backgrounds.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-mark-white.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-mark-white.png" download title="PNG, 254 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-sq" src="/downloads/logos/universal-paper-mark-black.svg" alt="Universal Paper mark in black" loading="lazy"></div><div class="dl-info"><b>Mark, black</b><span>For one-color printing.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-mark-black.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-mark-black.png" download title="PNG, 243 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="" src="/downloads/logos/universal-paper-logo-navy.svg" alt="Universal Paper logo in navy" loading="lazy"></div><div class="dl-info"><b>Logo, navy</b><span>The mark beside the name.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-logo-navy.svg" download title="SVG, 15 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-logo-navy.png" download title="PNG, 83 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a><a href="/downloads/logos/universal-paper-logo-navy.pdf" download title="PDF, 9 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PDF</a></div></div></div><div class="dl-tile"><div class="dl-stage on-navy"><img class="" src="/downloads/logos/universal-paper-logo-white.svg" alt="Universal Paper logo in white" loading="lazy"></div><div class="dl-info"><b>Logo, white</b><span>For dark backgrounds.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-logo-white.svg" download title="SVG, 15 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-logo-white.png" download title="PNG, 62 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="" src="/downloads/logos/universal-paper-logo-black.svg" alt="Universal Paper logo in black" loading="lazy"></div><div class="dl-info"><b>Logo, black</b><span>For one-color printing.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-logo-black.svg" download title="SVG, 15 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-logo-black.png" download title="PNG, 56 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-tall" src="/downloads/logos/universal-paper-logo-stacked-navy.svg" alt="Universal Paper logo, stacked in navy" loading="lazy"></div><div class="dl-info"><b>Logo, stacked, navy</b><span>The mark above the name.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-logo-stacked-navy.svg" download title="SVG, 16 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-logo-stacked-navy.png" download title="PNG, 99 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a><a href="/downloads/logos/universal-paper-logo-stacked-navy.pdf" download title="PDF, 9 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PDF</a></div></div></div><div class="dl-tile"><div class="dl-stage on-navy"><img class="dl-tall" src="/downloads/logos/universal-paper-logo-stacked-white.svg" alt="Universal Paper logo, stacked in white" loading="lazy"></div><div class="dl-info"><b>Logo, stacked, white</b><span>For dark backgrounds.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-logo-stacked-white.svg" download title="SVG, 16 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-logo-stacked-white.png" download title="PNG, 74 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-tall" src="/downloads/logos/universal-paper-logo-stacked-black.svg" alt="Universal Paper logo, stacked in black" loading="lazy"></div><div class="dl-info"><b>Logo, stacked, black</b><span>For one-color printing.</span><div class="dl-fmt"><a href="/downloads/logos/universal-paper-logo-stacked-black.svg" download title="SVG, 16 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/logos/universal-paper-logo-stacked-black.png" download title="PNG, 67 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="band tight" id="badges" aria-labelledby="badges-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">02 · Badges</p><h2 class="h2" id="badges-h">Say what your project does.</h2></div><p class="lede">Each badge makes one plain claim, in words the <a href="/terms/#names-and-logos" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">Terms of use</a> already allow. Use any that are true. There is no certification program, so a badge is your own statement and not ours.</p></div>
+      <div class="dl-build" id="builder">
+        <form class="dl-bctl" id="bForm" aria-label="Choose a badge">
+          <fieldset><legend>It says</legend><div class="dl-seg"><label><input type="radio" name="claim" value="built-with" checked><span>Built with</span></label><label><input type="radio" name="claim" value="reads"><span>Reads</span></label><label><input type="radio" name="claim" value="writes"><span>Writes</span></label><label><input type="radio" name="claim" value="speaks"><span>Speaks</span></label></div></fieldset>
+          <fieldset><legend>Size</legend><div class="dl-seg"><label><input type="radio" name="size" value="" checked><span>Large</span></label><label><input type="radio" name="size" value="small-"><span>Small</span></label></div></fieldset>
+          <fieldset><legend>Color</legend><div class="dl-seg"><label><input type="radio" name="tone" value="dark" checked><span>Dark</span></label><label><input type="radio" name="tone" value="light"><span>Light</span></label></div></fieldset>
+          <fieldset><legend>Code</legend><div class="dl-seg"><label><input type="radio" name="code" value="html" checked><span>HTML</span></label><label><input type="radio" name="code" value="md"><span>Markdown</span></label><label><input type="radio" name="code" value="url"><span>Image address</span></label></div></fieldset>
+          <p class="dl-when"><span class="dl-k">Use it when</span><span id="bWhen">Your product, service or agent uses Universal Paper somewhere in how it works. This is the general one.</span></p>
+        </form>
+        <div class="dl-bout">
+          <div class="dl-bview on-canvas" id="bView"><img id="bImg" src="/badges/built-with-universal-paper-dark.svg" width="199" height="48" alt="Built with Universal Paper badge"></div>
+          <div class="dl-code"><span class="dl-lang" id="bLang">HTML</span><code id="bCode">&lt;a href=&quot;https://universalpaper.org/&quot;&gt;&lt;img src=&quot;https://universalpaper.org/badges/built-with-universal-paper-dark.svg&quot; alt=&quot;Built with Universal Paper&quot; width=&quot;199&quot; height=&quot;48&quot;&gt;&lt;/a&gt;</code><button class="cbtn" type="button" data-copy="#bCode"><svg class="ico" style="width:14px;height:14px" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+          <div class="dl-bget"><span id="bDim">199 × 48 px</span><div class="dl-fmt"><a id="bSvg" href="/badges/built-with-universal-paper-dark.svg" download><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a id="bPng" href="/badges/built-with-universal-paper-dark.png" download><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div>
+        </div>
+        <script type="application/json" id="bData">{"sizes":{"built-with-universal-paper-dark":[199,48],"built-with-universal-paper-small-dark":[196,24],"built-with-universal-paper-light":[199,48],"built-with-universal-paper-small-light":[196,24],"speaks-universal-paper-dark":[199,48],"speaks-universal-paper-small-dark":[184,24],"speaks-universal-paper-light":[199,48],"speaks-universal-paper-small-light":[184,24],"reads-universal-paper-dark":[199,48],"reads-universal-paper-small-dark":[179,24],"reads-universal-paper-light":[199,48],"reads-universal-paper-small-light":[179,24],"writes-universal-paper-dark":[199,48],"writes-universal-paper-small-dark":[180,24],"writes-universal-paper-light":[199,48],"writes-universal-paper-small-light":[180,24]},"words":{"built-with":"Built with","reads":"Reads","writes":"Writes","speaks":"Speaks"},"when":{"built-with":"Your product, service or agent uses Universal Paper somewhere in how it works. This is the general one.","reads":"It takes in Universal Paper agreements and checks them, shows them or acts on them.","writes":"It produces Universal Paper agreements or signed events that others can check.","speaks":"It is its own implementation of the language, and it reproduces the published test vectors: the same hashes and the same verdicts."}}</script>
+      </div>
+      <p class="dl-fine">A click on the badge goes to universalpaper.org. The picture itself is loaded from universalpaper.org/badges/, or you can download the file and keep it in your own project. PNG copies are three times the size shown, for sharp screens.</p>
+    </div>
+  </section>
+
+  <section class="band tight" id="animated" aria-labelledby="animated-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">03 · Animated</p><h2 class="h2" id="animated-h">The mark in motion.</h2></div><p class="lede">For loading screens, intros and demos. The SVG files are small, sharp at any size, and stand still for people who ask their device for less motion. The GIFs are for places that cannot show an animated SVG.</p></div>
+      <p class="dl-ctl"><button class="btn ghost" type="button" id="dlPause" aria-pressed="false"><svg class="ico" aria-hidden="true" style="width:16px;height:16px"><use href="#i-pause"/></svg><span>Pause animations</span></button></p>
+      <div class="dl-grid four"><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-sq dl-anim" src="/downloads/animated/universal-paper-draw-navy.svg" data-anim="/downloads/animated/universal-paper-draw-navy.svg" data-still="/downloads/logos/universal-paper-mark-navy.svg" alt="The Universal Paper mark, animated: draw" width="512" height="512"></div><div class="dl-info"><b>Draw</b><span>The mark is drawn, rests, and starts again. <i class="dl-dur">3.6 s loop</i></span><div class="dl-fmt"><a href="/downloads/animated/universal-paper-draw-navy.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG navy</a><a href="/downloads/animated/universal-paper-draw-white.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG white</a><a href="/downloads/animated/universal-paper-draw-on-white.gif" download title="GIF, 199 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>GIF on white</a><a href="/downloads/animated/universal-paper-draw-on-navy.gif" download title="GIF, 199 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>GIF on navy</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-sq dl-anim" src="/downloads/animated/universal-paper-draw-once-navy.svg" data-anim="/downloads/animated/universal-paper-draw-once-navy.svg" data-still="/downloads/logos/universal-paper-mark-navy.svg" alt="The Universal Paper mark, animated: draw once" width="512" height="512"><button class="dl-replay" type="button" data-replay>Replay</button></div><div class="dl-info"><b>Draw once</b><span>Drawn one time and left in place. For an intro. <i class="dl-dur">1.8 s, plays once</i></span><div class="dl-fmt"><a href="/downloads/animated/universal-paper-draw-once-navy.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG navy</a><a href="/downloads/animated/universal-paper-draw-once-white.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG white</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-sq dl-anim" src="/downloads/animated/universal-paper-weave-navy.svg" data-anim="/downloads/animated/universal-paper-weave-navy.svg" data-still="/downloads/logos/universal-paper-mark-navy.svg" alt="The Universal Paper mark, animated: weave" width="512" height="512"></div><div class="dl-info"><b>Weave</b><span>The three pieces settle into place. <i class="dl-dur">4 s loop</i></span><div class="dl-fmt"><a href="/downloads/animated/universal-paper-weave-navy.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG navy</a><a href="/downloads/animated/universal-paper-weave-white.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG white</a><a href="/downloads/animated/universal-paper-weave-on-white.gif" download title="GIF, 356 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>GIF on white</a><a href="/downloads/animated/universal-paper-weave-on-navy.gif" download title="GIF, 357 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>GIF on navy</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-sq dl-anim" src="/downloads/animated/universal-paper-pulse-navy.svg" data-anim="/downloads/animated/universal-paper-pulse-navy.svg" data-still="/downloads/logos/universal-paper-mark-navy.svg" alt="The Universal Paper mark, animated: pulse" width="512" height="512"></div><div class="dl-info"><b>Pulse</b><span>Each piece dims in turn. A quiet way to show that something is working. <i class="dl-dur">2.4 s loop</i></span><div class="dl-fmt"><a href="/downloads/animated/universal-paper-pulse-navy.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG navy</a><a href="/downloads/animated/universal-paper-pulse-white.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG white</a><a href="/downloads/animated/universal-paper-pulse-on-white.gif" download title="GIF, 332 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>GIF on white</a><a href="/downloads/animated/universal-paper-pulse-on-navy.gif" download title="GIF, 333 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>GIF on navy</a></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="band tight" id="icons" aria-labelledby="icons-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">04 · Icons</p><h2 class="h2" id="icons-h">For app stores, profiles and tabs.</h2></div><p class="lede">Square versions of the mark, with the padding each place expects.</p></div>
+      <div class="dl-grid"><div class="dl-tile"><div class="dl-stage on-canvas"><img class="dl-sq sm" src="/downloads/icons/universal-paper-app-icon-white-on-navy.svg" alt="Universal Paper app icon, white on navy" loading="lazy"></div><div class="dl-info"><b>App icon, navy</b><span>Rounded square for app stores and launchers.</span><div class="dl-fmt"><a href="/downloads/icons/universal-paper-app-icon-white-on-navy.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-canvas"><img class="dl-sq sm" src="/downloads/icons/universal-paper-app-icon-navy-on-white.svg" alt="Universal Paper app icon, navy on white" loading="lazy"></div><div class="dl-info"><b>App icon, white</b><span>The same, for dark surfaces.</span><div class="dl-fmt"><a href="/downloads/icons/universal-paper-app-icon-navy-on-white.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-canvas"><img class="dl-sq sm" src="/downloads/icons/universal-paper-avatar-white-on-navy.svg" alt="Universal Paper avatar, white on navy" loading="lazy"></div><div class="dl-info"><b>Avatar, navy</b><span>Full square for profile pictures that get cropped to a circle.</span><div class="dl-fmt"><a href="/downloads/icons/universal-paper-avatar-white-on-navy.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/icons/universal-paper-avatar-512-white-on-navy.png" download title="PNG, 53 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-canvas"><img class="dl-sq sm dl-edge" src="/downloads/icons/universal-paper-avatar-navy-on-white.svg" alt="Universal Paper avatar, navy on white" loading="lazy"></div><div class="dl-info"><b>Avatar, white</b><span>The same, on white.</span><div class="dl-fmt"><a href="/downloads/icons/universal-paper-avatar-navy-on-white.svg" download title="SVG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>SVG</a><a href="/downloads/icons/universal-paper-avatar-512-navy-on-white.png" download title="PNG, 53 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-sq sm" src="/downloads/icons/universal-paper-icon-512-navy-transparent.png" alt="Universal Paper icon, navy" loading="lazy"></div><div class="dl-info"><b>Icon, 512 px</b><span>Transparent PNG in navy or white.</span><div class="dl-fmt"><a href="/downloads/icons/universal-paper-icon-512-navy-transparent.png" download title="PNG, 41 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG navy</a><a href="/downloads/icons/universal-paper-icon-512-white-transparent.png" download title="PNG, 41 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG white</a></div></div></div><div class="dl-tile"><div class="dl-stage on-white"><img class="dl-fav" src="/downloads/icons/universal-paper-favicon-64-navy-transparent.png" width="64" height="64" alt="Universal Paper favicon" loading="lazy"></div><div class="dl-info"><b>Favicon</b><span>For browser tabs: ICO, and 64 px PNG.</span><div class="dl-fmt"><a href="/downloads/icons/favicon.ico" download title="ICO, 50 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>ICO</a><a href="/downloads/icons/universal-paper-favicon-64-navy-transparent.png" download title="PNG, 4 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG navy</a><a href="/downloads/icons/universal-paper-favicon-64-white-transparent.png" download title="PNG, 3 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PNG white</a></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="band tight" id="print" aria-labelledby="print-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">05 · Print</p><h2 class="h2" id="print-h">Sheets to print.</h2></div><p class="lede">Two sheets to print: a one-page guide for a desk, a meeting or a conference table, and stickers. Each comes in US Letter and A4. The text in them is real text, so they stay sharp and can be searched.</p></div>
+      <div class="dl-grid two"><div class="dl-tile"><div class="dl-stage sheet"><img src="/downloads/print/preview-guide.png" width="1056" height="816" alt="Preview of the universal paper on one sheet" loading="lazy"></div><div class="dl-info"><b>Universal Paper on one sheet</b><span>What it is, what an agreement is made of, and how to check one. Six panels on one landscape page, for handing out or pinning up.</span><div class="dl-fmt"><a href="/downloads/print/universal-paper-guide-letter.pdf" download title="PDF, 355 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PDF US Letter</a><a href="/downloads/print/universal-paper-guide-a4.pdf" download title="PDF, 356 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PDF A4</a></div></div></div><div class="dl-tile"><div class="dl-stage sheet"><img src="/downloads/print/preview-stickers.png" width="816" height="1056" alt="Preview of the sticker sheet" loading="lazy"></div><div class="dl-info"><b>Sticker sheet</b><span>The four badges in both sizes, and the mark. Print at full size on full-sheet label paper and cut them out.</span><div class="dl-fmt"><a href="/downloads/print/universal-paper-stickers-letter.pdf" download title="PDF, 177 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PDF US Letter</a><a href="/downloads/print/universal-paper-stickers-a4.pdf" download title="PDF, 107 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>PDF A4</a></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="band tight" id="colors" aria-labelledby="colors-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">06 · Colors and type</p><h2 class="h2" id="colors-h">What sits beside the logo.</h2></div><p class="lede">If you are making a page, slide or screenshot that shows Universal Paper, these are the colors and typefaces this site uses. All three typefaces are free to use.</p></div>
+      <div class="dl-sws"><div class="dl-sw" style="background:#19173F;color:#fff"><b>Navy</b><span>The logo, buttons and dark surfaces</span><div><code id="c-navy">#19173F</code><button class="cbtn light" type="button" data-copy="#c-navy" aria-label="Copy Navy, #19173F">Copy</button></div></div><div class="dl-sw" style="background:#16143A;color:#fff"><b>Ink</b><span>Text</span><div><code id="c-ink">#16143A</code><button class="cbtn light" type="button" data-copy="#c-ink" aria-label="Copy Ink, #16143A">Copy</button></div></div><div class="dl-sw" style="background:#F5F2EC;color:#16143A"><b>Canvas</b><span>Page background</span><div><code id="c-canvas">#F5F2EC</code><button class="cbtn light" type="button" data-copy="#c-canvas" aria-label="Copy Canvas, #F5F2EC">Copy</button></div></div><div class="dl-sw" style="background:#FF6A4A;color:#2A0A02"><b>Coral</b><span>The one accent</span><div><code id="c-coral">#FF6A4A</code><button class="cbtn light" type="button" data-copy="#c-coral" aria-label="Copy Coral, #FF6A4A">Copy</button></div></div><div class="dl-sw" style="background:#CDBEFF;color:#2F2275"><b>Lilac</b><span>Cards and labels on navy</span><div><code id="c-lilac">#CDBEFF</code><button class="cbtn light" type="button" data-copy="#c-lilac" aria-label="Copy Lilac, #CDBEFF">Copy</button></div></div><div class="dl-sw" style="background:#BDEFD6;color:#0F4D33"><b>Mint</b><span>Cards, and "done"</span><div><code id="c-mint">#BDEFD6</code><button class="cbtn light" type="button" data-copy="#c-mint" aria-label="Copy Mint, #BDEFD6">Copy</button></div></div><div class="dl-sw" style="background:#FFD873;color:#5C3D00"><b>Sun</b><span>Cards and notes</span><div><code id="c-sun">#FFD873</code><button class="cbtn light" type="button" data-copy="#c-sun" aria-label="Copy Sun, #FFD873">Copy</button></div></div></div>
+      <div class="dl-types"><div class="dl-type"><p class="dl-spec" style="font-family:var(--serif);font-size:44px;letter-spacing:-.03em;line-height:1">Universal Paper</p><b>Hedvig Letters Serif</b><span>Headlines, and the name in the logo. SIL Open Font License 1.1.</span><a href="https://github.com/KanonFoundry/HedvigLetters" rel="noopener">Get the font ↗</a></div><div class="dl-type"><p class="dl-spec" style="font-family:var(--sans);font-size:26px;line-height:1.2;font-weight:500">Agreements anyone can check.</p><b>Funnel Sans</b><span>Text and buttons. SIL Open Font License 1.1.</span><a href="https://github.com/Dicotype/Funnel" rel="noopener">Get the font ↗</a></div><div class="dl-type"><p class="dl-spec" style="font-family:var(--mono);font-size:17px;letter-spacing:.06em;font-variation-settings:&quot;MONO&quot; 1;line-height:1.4">BUILT WITH · sha256:dcedbfca</p><b>Recursive Mono</b><span>Labels and code. SIL Open Font License 1.1.</span><a href="https://github.com/arrowtype/recursive" rel="noopener">Get the font ↗</a></div></div>
+    </div>
+  </section>
+
+  <section class="band tight" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">07 · Rules</p><h2 class="h2" id="rules-h">Using the name and the logo.</h2></div><p class="lede">Section 07 of the <a href="/terms/#names-and-logos" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">Terms of use</a> says how the name and the logo may be used. This is that section, with a few notes on keeping the logo looking right.</p></div>
+      <div class="dl-rules">
+        <div class="dl-rule yes"><h3 class="h3">Go ahead</h3><ul>
+          <li><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Say truthfully that something reads, writes, implements or is built on Universal Paper.</li>
+          <li><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Link a badge or the logo to universalpaper.org.</li>
+          <li><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Resize the files, and pick navy, white or black to suit your background.</li>
+        </ul></div>
+        <div class="dl-rule no"><h3 class="h3">Please don’t</h3><ul>
+          <li><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span>Suggest that Uppercentile made, endorses or certifies your product.</li>
+          <li><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span>Present your own version of the language as the official one.</li>
+          <li><span class="b"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span>Redraw, recolor or stretch the logo, or use it as the logo of your own product.</li>
+        </ul></div>
+      </div>
+      <div class="dl-foot">
+        <p><b>Space and size.</b> Leave clear space around the logo of about half the height of the mark. The mark stays readable down to 16 pixels.</p>
+        <p><b>Licenses.</b> The name and the logo are not covered by the open licenses that cover the language. See <a href="/legal/" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">Legal and compliance</a> and <a href="/license/" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">Licenses</a>.</p>
+        <p><b>Want to be listed?</b> Uppercentile can list your project under “Built with Universal Paper” if you ask. It is opt-in and not an endorsement. <a href="/faq/#how-do-i-contact-uppercentile" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">How to ask</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band tight" aria-labelledby="agents-h">
+    <div class="wrap">
+      <div class="dl-agents">
+        <div><p class="eyebrow">For agents and tools</p><h2 class="h3" id="agents-h">Read it without the page.</h2>
+          <p>Every file on this page as data: its address, size, pixel size and SHA-256, with the rules and the code for all 16 badges. An agent adding a badge for someone should add only the ones that person says are true.</p></div>
+        <div><div class="cmd url"><code>https://universalpaper.org/downloads/index.json</code><button class="cbtn" type="button" data-copy="https://universalpaper.org/downloads/index.json"><svg class="ico" style="width:14px;height:14px" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+          <p class="dl-alinks"><a href="/downloads/index.json">Open the data</a><a href="/downloads.md">Markdown</a><a href="/llms.txt">llms.txt</a><a href="/ai-disclosure/">AI disclosure</a></p></div>
+      </div>
+    </div>
+  </section>
+<script>
+(function () {
+  var imgs = [].slice.call(document.querySelectorAll('img.dl-anim')), btn = document.getElementById('dlPause');
+  if (btn) btn.addEventListener('click', function () {
+    var paused = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', paused);
+    btn.querySelector('span').textContent = paused ? 'Play animations' : 'Pause animations';
+    btn.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+    imgs.forEach(function (im) { im.src = paused ? im.dataset.still : im.dataset.anim; });
+  });
+  var form = document.getElementById('bForm'), D = JSON.parse(document.getElementById('bData').textContent);
+  /* The file name is put together from these fixed lists, never from text read out of the page.
+     A choice only says which position in a list is ticked. */
+  var CLAIMS = ['built-with', 'reads', 'writes', 'speaks'], SIZES = ['', 'small-'], TONES = ['dark', 'light'], KINDS = ['html', 'md', 'url'];
+  function pick(name, list) {
+    var r = form.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < list.length && i < r.length; i++) if (r[i].checked) return list[i];
+    return list[0];
+  }
+  function build() {
+    var claim = pick('claim', CLAIMS), tone = pick('tone', TONES), file = claim + '-universal-paper-' + pick('size', SIZES) + tone, sz = D.sizes[file], words = D.words[claim] + ' Universal Paper';
+    var path = '/badges/' + encodeURIComponent(file), url = 'https://universalpaper.org' + path + '.svg', kind = pick('code', KINDS);
+    var img = document.getElementById('bImg'); img.src = path + '.svg'; img.width = sz[0]; img.height = sz[1]; img.alt = words + ' badge';
+    document.getElementById('bView').className = 'dl-bview ' + (tone === 'dark' ? 'on-canvas' : 'on-navy');
+    document.getElementById('bWhen').textContent = D.when[claim];
+    document.getElementById('bDim').textContent = sz[0] + ' × ' + sz[1] + ' px';
+    document.getElementById('bSvg').href = path + '.svg'; document.getElementById('bPng').href = path + '.png';
+    document.getElementById('bLang').textContent = { html: 'HTML', md: 'Markdown', url: 'Image address' }[kind];
+    document.getElementById('bCode').textContent = kind === 'html' ? '<a href="https://universalpaper.org/"><img src="' + url + '" alt="' + words + '" width="' + sz[0] + '" height="' + sz[1] + '"></a>' : kind === 'md' ? '[![' + words + '](' + url + ')](https://universalpaper.org/)' : url;
+  }
+  if (form) { form.addEventListener('change', build); form.addEventListener('submit', function (e) { e.preventDefault(); }); }
+  var bar = document.getElementById('dlBar'), links = bar ? [].slice.call(bar.querySelectorAll('a[href^="#"]')) : [];
+  if (links.length && 'IntersectionObserver' in window) {
+    var seen = {}, io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      var cur = null; links.forEach(function (a) { if (seen[a.hash.slice(1)]) cur = a; });
+      links.forEach(function (a) { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
+  }
+  [].forEach.call(document.querySelectorAll('[data-replay]'), function (b) {
+    b.addEventListener('click', function () { var im = b.parentNode.querySelector('img'); var s = im.dataset.anim; im.src = ''; im.src = s + '?' + Date.now(); });
+  });
+})();
+</script>
+</main>
