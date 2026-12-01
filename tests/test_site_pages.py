@@ -1117,7 +1117,7 @@ def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):
     assert "https://universalpaper.org/changelog/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
     agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
     assert agent["resources"]["changelog"] == "https://universalpaper.org/changelog/index.json"
-    for path in ("security/", "faq/", "ai-disclosure/"):
+    for path in ("security/", "faq/", "ai-disclosure/", "spec/neutrality-charter/"):
         html_text = (dist / path / "index.html").read_text(encoding="utf-8")
         assert re.search(r'href="(?:https://universalpaper\.org)?/changelog/"', html_text), path
         assert "blob/main/CHANGELOG.md" not in html_text, path
