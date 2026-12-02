@@ -408,6 +408,16 @@
         "aggregator",
         "master-agreement",
         "administrative-fee"
+      ],
+      "court": [
+        {
+          "decision": "f3d-952-832",
+          "quote": "Healthcare providers often do not purchase medical devices directly from the manufacturer; instead, they join a group purchasing organization, known in the trade as a GPO."
+        },
+        {
+          "decision": "fsupp3d-113-1",
+          "quote": "Group purchasing organizations, or GPOs, are entities that, through the collective buying power of their members, obtain lower prices for foodservice products."
+        }
       ]
     },
     {
@@ -436,6 +446,12 @@
       ],
       "see": [
         "participation"
+      ],
+      "court": [
+        {
+          "decision": "f3d-642-608",
+          "quote": "GPOs negotiate standard contracts with suppliers on behalf of member hospitals."
+        }
       ]
     },
     {
@@ -462,6 +478,12 @@
       "see": [
         "master-agreement",
         "eligibility"
+      ],
+      "court": [
+        {
+          "decision": "f2d-919-49",
+          "quote": "What is terminable in the group contract is not the contract itself, but individual member hospitals' \"participation\" in the contract."
+        }
       ]
     },
     {
@@ -539,6 +561,12 @@
         "role",
         "chargeback",
         "tracing"
+      ],
+      "court": [
+        {
+          "decision": "f3d-952-832",
+          "quote": "The distribution contracts with the providers incorporate the price and other terms of the agreements that the GPO negotiated, plus a markup for the chosen distributor."
+        }
       ]
     },
     {
@@ -1160,6 +1188,12 @@
       ],
       "see": [
         "automatic-renewal"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-502-1170",
+          "quote": "From the five-year term provision alone, the Court cannot ascertain whether the parties intended to allow termination without cause in the initial five-year term or only in subsequent renewal periods."
+        }
       ]
     },
     {
@@ -1185,6 +1219,13 @@
       "see": [
         "contract-term",
         "notice"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-502-1170",
+          "quote": "The term of this Agreement shall be for a period of five (5) years with an effective date of February 15, 2005 and shall automatically renew in one-year increments unless terminated by either party without cause with a 90 day written notice to the other party.",
+          "said_by": "The agreement's own clause, as quoted in the decision."
+        }
       ]
     },
     {
@@ -1209,6 +1250,12 @@
       "see": [
         "termination-for-cause",
         "notice"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-502-1170",
+          "quote": "As explained above, based on the entire Distribution Agreement, the Court finds that the 90-day \"without cause\" termination clause applies to both the initial five-year term and any subsequent renewal periods."
+        }
       ]
     },
     {
@@ -1234,6 +1281,12 @@
       "see": [
         "termination-for-convenience",
         "notice"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-502-1170",
+          "quote": "A natural and reasonable interpretation of paragraph 10, together with the term clause on page 1 of the Distribution Agreement, suggests that either party had the right to terminate the agreement at any time without cause on 90 days notice and to terminate the agreement for cause on 30 days notice."
+        }
       ]
     },
     {
@@ -1254,6 +1307,12 @@
       ],
       "see": [
         "attestation"
+      ],
+      "court": [
+        {
+          "decision": "f2d-919-49",
+          "quote": "Like the group contract, this individual contract provided for termination as of any anniversary date, subject to a requirement for sixty days' advance written notice."
+        }
       ]
     },
     {
@@ -1279,6 +1338,13 @@
       ],
       "see": [
         "electronic-signature"
+      ],
+      "court": [
+        {
+          "decision": "sw3d-310-880",
+          "quote": "This agreement will be governed by the laws of the State of California.",
+          "said_by": "The agreement's own clause, as quoted in the decision."
+        }
       ]
     },
     {
@@ -1325,6 +1391,12 @@
       "see": [
         "contract-price",
         "purchase-commitment"
+      ],
+      "court": [
+        {
+          "decision": "f3d-642-608",
+          "quote": "Several of [the supplier]'s GPO contracts include tiered pricing: hospitals get share-based discounts for purchasing higher percentages of supplies from [the supplier]."
+        }
       ]
     },
     {
@@ -1351,6 +1423,12 @@
         "tier",
         "seal",
         "eligibility"
+      ],
+      "court": [
+        {
+          "decision": "fsupp3d-113-1",
+          "quote": "When a member purchases a GPO-contracted good, the member pays the broadliner on a \"cost-plus\" basis: it pays for the \"cost\" of the product based on the GPO's contract with the manufacturer, \"plus\" the distributor's markup, which is negotiated between the GPO and distributor."
+        }
       ]
     },
     {
@@ -1400,6 +1478,12 @@
       "see": [
         "amendment",
         "contract-price"
+      ],
+      "court": [
+        {
+          "decision": "f2d-919-49",
+          "quote": "The prices established under the contract were to be held firm for 12-month periods, with the parties agreeing to meet with each other by February 1 of each year, at the latest, to discuss pricing for the upcoming contract year."
+        }
       ]
     },
     {
@@ -1427,6 +1511,12 @@
         "fee-disclosure",
         "sales-report",
         "gpo-safe-harbor"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-812-39",
+          "quote": "Consistent with the safe harbor provisions of the Anti-Kickback Statute, a GPO may receive administrative fees from vendors, including pharmaceutical manufacturers."
+        }
       ]
     },
     {
@@ -1448,6 +1538,12 @@
       "see": [
         "administrative-fee",
         "gpo-safe-harbor"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-812-39",
+          "quote": "[The GPO] was aware of its disclosure requirement under the Anti-Kickback Statute to inform each of its members at least annually of the amount of administrative fees it received from each vendor with respect to purchases made on the provider's behalf."
+        }
       ]
     },
     {
@@ -1473,6 +1569,12 @@
       "see": [
         "administrative-fee",
         "fee-disclosure"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-812-39",
+          "quote": "A number of statutory and regulatory safe harbors protect certain business arrangements that might otherwise violate the Anti-Kickback Statute."
+        }
       ]
     },
     {
@@ -1553,6 +1655,13 @@
         "distributor",
         "x12-844",
         "x12-849"
+      ],
+      "court": [
+        {
+          "decision": "fsupp2d-472-385",
+          "quote": "The difference between the contract price agreed upon between [the manufacturer] and the HMO and the wholesaler's normal purchase price from [the manufacturer] (i.e., the wholesale acquisition cost) multiplied by the quantity purchased is the amount of the chargeback.",
+          "said_by": "A manufacturer's memorandum, as quoted in the decision."
+        }
       ]
     },
     {
@@ -1600,6 +1709,12 @@
       ],
       "see": [
         "tier"
+      ],
+      "court": [
+        {
+          "decision": "f3d-642-608",
+          "quote": "Once a GPO contracts with a supplier, its member hospitals may sign letters of commitment, accepting the terms of the GPO contracts."
+        }
       ]
     },
     {
@@ -1672,6 +1787,12 @@
       ],
       "see": [
         "master-agreement"
+      ],
+      "court": [
+        {
+          "decision": "f3d-642-608",
+          "quote": "In sole-source contracts, [the supplier] is the only supplier of catheters on the GPO's price list provided to member hospitals, and thus the only seller under the terms in the GPO contract."
+        }
       ]
     },
     {
@@ -1922,5 +2043,109 @@
       ]
     }
   ],
-  "primitives_note": "The nine things that exist in the language: seven primitives and two value primitives."
+  "primitives_note": "The nine things that exist in the language: seven primitives and two value primitives.",
+  "court_note": "These sentences are quoted from public United States court decisions to show how the words are used in practice. They are not definitions and they are not legal advice. A court describes the contract in front of it, so a description in one case may not hold in another. Company names are left out. A description in square brackets stands in for each one, and a decision is cited by its reporter citation. Universal Paper took no part in these cases.",
+  "court_checked": "2026-12-01",
+  "decisions": [
+    {
+      "id": "f3d-642-608",
+      "title": "A catheter maker's contracts with GPOs",
+      "cite": "642 F.3d 608",
+      "court": "8th Cir.",
+      "court_name": "United States Court of Appeals for the Eighth Circuit",
+      "year": 2011,
+      "about": "A hospital challenged a catheter maker's contracts with GPOs.",
+      "url": "https://www.courtlistener.com/c/f3d/642/608/",
+      "ldh": {
+        "source": "US/CaselawAccessProject",
+        "source_id": "f3d_642/html/0608-01.html"
+      }
+    },
+    {
+      "id": "f3d-952-832",
+      "title": "Devices bought through GPOs and distributors",
+      "cite": "952 F.3d 832",
+      "court": "7th Cir.",
+      "court_name": "United States Court of Appeals for the Seventh Circuit",
+      "year": 2020,
+      "about": "Healthcare providers sued a device maker over contracts made through GPOs and distributors.",
+      "url": "https://www.courtlistener.com/c/f3d/952/832/",
+      "ldh": {
+        "source": "US/CourtListenerBulk",
+        "source_id": "cl-opinion-4513392"
+      }
+    },
+    {
+      "id": "f2d-919-49",
+      "title": "A hospital purchasing group's supply contract",
+      "cite": "919 F.2d 49",
+      "court": "6th Cir.",
+      "court_name": "United States Court of Appeals for the Sixth Circuit",
+      "year": 1990,
+      "about": "A supplier sued a hospital after the hospital's purchasing group gave notice to end a group contract on its members' behalf.",
+      "url": "https://www.courtlistener.com/c/f2d/919/49/"
+    },
+    {
+      "id": "fsupp3d-113-1",
+      "title": "A merger of two foodservice distributors",
+      "cite": "113 F. Supp. 3d 1",
+      "court": "D.D.C.",
+      "court_name": "United States District Court for the District of Columbia",
+      "year": 2015,
+      "about": "The Federal Trade Commission challenged a merger of two foodservice distributors. The decision describes how GPOs work outside healthcare.",
+      "url": "https://www.courtlistener.com/c/f-supp-3d/113/1/",
+      "ldh": {
+        "source": "US/CaselawAccessProject",
+        "source_id": "f-supp-3d_113/html/0001-01.html"
+      }
+    },
+    {
+      "id": "fsupp2d-812-39",
+      "title": "A GPO's administrative fees",
+      "cite": "812 F. Supp. 2d 39",
+      "court": "D. Mass.",
+      "court_name": "United States District Court for the District of Massachusetts",
+      "year": 2011,
+      "about": "A dispute over a GPO's administrative fees and the safe harbor.",
+      "url": "https://www.courtlistener.com/c/f-supp-2d/812/39/",
+      "ldh": {
+        "source": "US/CaselawAccessProject",
+        "source_id": "f-supp-2d_812/html/0039-01.html"
+      }
+    },
+    {
+      "id": "fsupp2d-472-385",
+      "title": "Drug prices through wholesalers",
+      "cite": "472 F. Supp. 2d 385",
+      "court": "E.D.N.Y.",
+      "court_name": "United States District Court for the Eastern District of New York",
+      "year": 2007,
+      "about": "Pharmacies challenged the prices that drug makers gave to other buyers through wholesalers.",
+      "url": "https://www.courtlistener.com/c/f-supp-2d/472/385/",
+      "ldh": {
+        "source": "US/CaselawAccessProject",
+        "source_id": "f-supp-2d_472/html/0385-01.html"
+      }
+    },
+    {
+      "id": "fsupp2d-502-1170",
+      "title": "A surgical instrument distribution agreement",
+      "cite": "502 F. Supp. 2d 1170",
+      "court": "D. Kan.",
+      "court_name": "United States District Court for the District of Kansas",
+      "year": 2007,
+      "about": "A surgical instrument maker and a healthcare distributor disputed how long their distribution agreement ran and how it could be ended.",
+      "url": "https://www.courtlistener.com/c/f-supp-2d/502/1170/"
+    },
+    {
+      "id": "sw3d-310-880",
+      "title": "A medical laser distribution agreement",
+      "cite": "310 S.W.3d 880",
+      "court": "Tex.",
+      "court_name": "Supreme Court of Texas",
+      "year": 2010,
+      "about": "A medical laser maker and its distributor disputed where a lawsuit over their distribution agreement had to be heard.",
+      "url": "https://www.courtlistener.com/c/sw3d/310/880/"
+    }
+  ]
 }

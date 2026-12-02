@@ -71,8 +71,10 @@ def load(path):
             other = ns.get("id")
             if other in by_id and not any(x.get("id") == w["id"] for x in by_id[other].get("not_same", [])):
                 pairs[other].append({"id": w["id"], "why": ns["why"]})
+    decs = {x["id"]: x for x in data.get("decisions", [])}
     for w in words:
         w["_ns"] = pairs[w["id"]]
+        w["_court"] = [dict(c, d=decs.get(c["decision"])) for c in w.get("court", [])]
     return data, words, by_id
 
 
@@ -139,7 +141,24 @@ def check(data, words, by_id, pages_dir):
                 errs.append(f"{i}: not the same as -> unknown id {ns['id']}")
             if "id" not in ns and "word" not in ns:
                 errs.append(f"{i}: not the same as needs id or word")
-        text = json.dumps(w, ensure_ascii=False)
+        for c in w["_court"]:
+            dec = c["d"]
+            if not dec:
+                errs.append(f"{i}: court example -> unknown decision {c['decision']}")
+                continue
+            if w["standing"] == "language":
+                errs.append(f"{i}: a language word is defined by the specification, so it carries no court example")
+            if not c.get("quote") or len(c["quote"].split()) > 60:
+                errs.append(f"{i}: court quote is missing or over 60 words")
+            for k in ("title", "cite", "court", "court_name", "year", "about", "url"):
+                if not dec.get(k):
+                    errs.append(f"{i}: decision {dec['id']} has no {k}")
+            if dec.get("name"):
+                errs.append(f"{i}: decision {dec['id']} carries a case name; decisions are cited by citation only")
+            if not str(dec.get("url", "")).startswith("https://"):
+                errs.append(f"{i}: decision {dec['id']} needs an https link")
+        # A quotation is kept as the court wrote it, so the copy rules below skip it.
+        text = json.dumps({k: v for k, v in w.items() if k not in ("court", "_court")}, ensure_ascii=False)
         if "—" in text or "–" in text:
             errs.append(f"{i}: dash in copy")
         if re.search(r"\b(colour|organisation|whilst|afterwards)\b", text):
@@ -161,6 +180,21 @@ def check(data, words, by_id, pages_dir):
 
 
 # ---------------------------------------------------------------- HTML
+
+
+def cite_of(dec):
+    """Reads "642 F.3d 608 (8th Cir. 2011)". Where no reporter citation is known, cite holds the docket number."""
+    return f"{dec['cite']} ({dec['court']} {dec['year']})"
+
+
+def court_html(c):
+    dec = c["d"]
+    said = f'<div class="gl-said">{esc(c["said_by"])}</div>' if c.get("said_by") else ""
+    return (
+        f'<blockquote cite="{esc(dec["url"])}">{esc(c["quote"])}</blockquote>{said}'
+        f'<div class="gl-cite"><cite>{esc(cite_of(dec))}</cite>. {esc(dec["about"])} '
+        f'<a href="{esc(dec["url"])}" rel="noopener external">Read the decision</a></div>'
+    )
 
 
 def entry_html(w, data, by_id):
@@ -194,6 +228,11 @@ def entry_html(w, data, by_id):
         o.append(
             f'<details class="gl-ns"><summary>Not the same as <b>{esc(name)}</b></summary><div>{inline(ns["why"])}{go}</div></details>'
         )
+    for c in w["_court"]:
+        o.append(
+            f'<details class="gl-ns gl-ct"><summary>In court <b>{esc(c["d"]["court"])} {c["d"]["year"]}</b></summary>'
+            f"<div>{court_html(c)}</div></details>"
+        )
     o.append(f'<div class="gl-meta"><span>{REF_LABEL[w["standing"]]}</span>')
     o.append(" ".join(f'<a href="{esc(r["href"])}">{esc(r["label"])}</a>' for r in w["refs"]))
     # A word already named under "Not the same as" is not repeated as a neighbor.
@@ -209,9 +248,9 @@ SCRIPT = r"""
 (() => {
   const $ = id => document.getElementById(id);
   const q = $('glq'), st = $('glStatus'), clr = $('glClear');
-  const list = $('glList'), az = $('glAZ'), found = $('glHits');
+  const list = $('glList'), az = $('glAZ'), found = $('glHits'), court = $('glCourt');
   const top = document.querySelector('.gl-top'), jump = document.querySelector('.gl-jump'), seg = document.querySelector('.gl-bar .seg');
-  const navG = $('glNavG'), navL = $('glNavL');
+  const navG = $('glNavG'), navL = $('glNavL'), navC = $('glNavC'), kinds = document.querySelector('.gl-bar .fchips');
   const items = [...list.querySelectorAll('.gl-e')];
   const chips = [...document.querySelectorAll('[data-gl-s]')], views = [...document.querySelectorAll('[data-gl-v]')];
   const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -296,11 +335,13 @@ SCRIPT = r"""
     items.forEach(e => { e._home.append(e); e.querySelectorAll('details').forEach(d => { if (d._auto) { d.open = false; d._auto = false; } }); });
     found.textContent = ''; az.textContent = ''; st.textContent = '';
     list.hidden = mode !== 'group'; az.hidden = mode !== 'az'; found.hidden = mode !== 'find';
-    top.hidden = jump.hidden = seg.hidden = mode === 'find';
+    top.hidden = jump.hidden = mode === 'find' || mode === 'court'; seg.hidden = mode === 'find';
     navG.hidden = mode !== 'group'; navL.hidden = mode !== 'az';
+    if (court) { court.hidden = mode !== 'court'; navC.hidden = mode !== 'court'; kinds.hidden = mode === 'court'; }
     views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.glV === view)));
     remember(raw);
 
+    if (mode === 'court') { paint('', []); return; }
     if (mode !== 'find') {
       let n = 0;
       items.forEach(e => { e.hidden = !!standing && e.dataset.s !== standing; if (!e.hidden) n++; });
@@ -361,8 +402,10 @@ SCRIPT = r"""
   // A link to a word that a search or a filter is hiding clears both first.
   const reveal = () => {
     const id = decodeURIComponent(location.hash.slice(1)), e = id && $(id);
+    if (e && court && court.contains(e) && court.hidden) { q.value = ''; view = 'court'; render(); e.scrollIntoView(); return; }
     if (!e || !e.classList.contains('gl-e')) return;
-    if (e.hidden) { q.value = ''; setKind(''); render(); e.scrollIntoView(); }
+    // offsetParent is null when the word is filtered out, or when the court list is showing instead.
+    if (!e.offsetParent) { q.value = ''; setKind(''); if (view === 'court') view = 'group'; render(); e.scrollIntoView(); }
     e.querySelectorAll('details').forEach(d => { d.open = true; d._auto = false; });
   };
   const first = new URLSearchParams(location.search).get('q');
@@ -414,11 +457,11 @@ def page_parts(data, words, by_id):
         '<div class="seg" role="group" aria-label="Order">',
         '<button type="button" aria-pressed="true" data-gl-v="group">By subject</button>',
         '<button type="button" aria-pressed="false" data-gl-v="az">A to Z</button>',
-        "</div>",
-        "</div>",
-        '<p class="gl-status" id="glStatus" role="status"></p>',
-        "</div>",
     ]
+    quoted = [(w, c) for w in words for c in w["_court"]]
+    if quoted:
+        m.append('<button type="button" aria-pressed="false" data-gl-v="court">In court</button>')
+    m += ["</div>", "</div>", '<p class="gl-status" id="glStatus" role="status"></p>', "</div>"]
 
     m.append('<div class="wrap docs gl-docs">')
     m.append('<nav class="side" aria-label="Glossary sections">')
@@ -431,6 +474,11 @@ def page_parts(data, words, by_id):
     for c in letters:
         m.append(f'<a href="#l-{c}">{c}</a>')
     m.append("</div>")
+    if quoted:
+        m.append('<div id="glNavC" hidden><b>Decisions</b>')
+        for dec in data["decisions"]:
+            m.append(f'<a href="#d-{dec["id"]}">{esc(dec["title"])}</a>')
+        m.append("</div>")
     m.append(
         '<b>As data</b><a href="/glossary.md">Markdown</a><a href="/glossary/index.json">JSON</a>'
         '<b>The source</b><a href="/spec/">Specification</a><a href="/spec/terms/">Term library</a></nav>'
@@ -473,9 +521,35 @@ def page_parts(data, words, by_id):
     m.append("</div>")
     m.append('<div id="glAZ" hidden></div>')
     m.append('<div id="glHits" hidden></div>')
+    if quoted:
+        nw = len({w["id"] for w, _ in quoted})
+        m.append('<div id="glCourt" hidden>')
+        m.append(
+            f'<div class="gl-top gl-cnote"><span class="gl-l">How courts describe {nw} of these words</span>'
+            f"<div>{esc(data['court_note'])}</div></div>"
+        )
+        for dec in data["decisions"]:
+            mine = [(w, c) for w, c in quoted if c["decision"] == dec["id"]]
+            if not mine:
+                continue
+            m.append(
+                f'<section class="gl-case" aria-labelledby="d-{dec["id"]}">'
+                f'<h2 class="gl-cname" id="d-{dec["id"]}">{esc(dec["title"])}</h2>'
+                f'<div class="gl-cmeta"><cite>{esc(cite_of(dec))}</cite>. {esc(dec["court_name"])}. '
+                f'<a href="{esc(dec["url"])}" rel="noopener external">Read the decision</a></div>'
+                f'<div class="gl-cabout">{esc(dec["about"])}</div>'
+            )
+            for w, c in mine:
+                said = f'<div class="gl-said">{esc(c["said_by"])}</div>' if c.get("said_by") else ""
+                m.append(
+                    f'<div class="gl-cq"><a class="gl-cw gl-st gl-{w["standing"]}" href="#{w["id"]}">{esc(w["word"])}</a>'
+                    f'<blockquote cite="{esc(dec["url"])}">{esc(c["quote"])}</blockquote>{said}</div>'
+                )
+            m.append("</section>")
+        m.append("</div>")
     m.append(
         f'<div class="gl-foot">Updated {esc(data["updated"])}, against {esc(data["spec"])}. {esc(data["notice"])} '
-        "Industry descriptions are general and are not legal advice. A word is missing or wrong? "
+        "Industry descriptions are general and are not legal advice. Court quotations show usage and define nothing. A word is missing or wrong? "
         '<a href="/support/">Tell us</a>. This page is also available as <a href="/glossary.md">Markdown</a> and as '
         '<a href="/glossary/index.json">JSON</a>, under <a href="/license/">CC BY 4.0</a>.</div>'
     )
@@ -542,7 +616,16 @@ def index_json(data, words, by_id):
             "use.relation": RELATION,
             "not_the_same_as": "Pairs of words that are easy to confuse, with the difference in one or two sentences.",
             "primitive": data.get("primitives_note", ""),
+            "in_court": data.get("court_note", ""),
         },
+        "decisions": [
+            dict(
+                {k: x[k] for k in ("id", "title", "cite", "court", "court_name", "year", "about", "url")},
+                **({"legal_data_hunter": x["ldh"]} if x.get("ldh") else {}),
+            )
+            for x in data.get("decisions", [])
+        ],
+        "court_quotes_checked": data.get("court_checked", ""),
         "groups": data["groups"],
         "count": {"all": len(words), **{s["id"]: sum(1 for w in words if w["standing"] == s["id"]) for s in data["standings"]}},
         "words": [],
@@ -569,6 +652,17 @@ def index_json(data, words, by_id):
             ]
         if w.get("see"):
             e["see_also"] = w["see"]
+        if w["_court"]:
+            e["in_court"] = [
+                dict(
+                    {"quote": c["quote"]},
+                    **({"said_by": c["said_by"]} if c.get("said_by") else {}),
+                    decision=c["d"]["id"],
+                    citation=cite_of(c["d"]),
+                    url=c["d"]["url"],
+                )
+                for c in w["_court"]
+            ]
         out["words"].append(e)
     return json.dumps(out, ensure_ascii=False, indent=2) + "\n"
 
@@ -587,6 +681,8 @@ def markdown(data, words, by_id):
     for s in data["standings"]:
         o.append(f"- **{s['label']}.** {s['about']}")
     o.append("")
+    if data.get("court_note"):
+        o += [f"**In court.** {data['court_note']}", ""]
     for g in data["groups"]:
         o += [f"## {g['label']}", ""]
         for w in [w for w in words if w["group"] == g["id"]]:
@@ -608,6 +704,11 @@ def markdown(data, words, by_id):
             for ns in w["_ns"]:
                 name = by_id[ns["id"]]["word"] if "id" in ns else ns["word"]
                 o += [f"- **Not the same as {name}.** {ns['why']}"]
+            for c in w["_court"]:
+                o += [
+                    f'- **In court.** "{c["quote"]}" [{cite_of(c["d"])}]({c["d"]["url"]})'
+                    + (f" {c['said_by']}" if c.get("said_by") else "")
+                ]
             refs = ", ".join(f"[{r['label']}]({abs_url(r['href'])})" for r in w["refs"])
             o += [f"- **{REF_LABEL[w['standing']]}:** {refs}"]
             if w.get("see"):
