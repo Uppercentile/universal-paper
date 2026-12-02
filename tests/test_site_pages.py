@@ -1193,6 +1193,14 @@ def test_glossary_is_made_from_its_data_on_every_build(dist):
     assert [w["id"] for w in js["words"]] == ids and js["count"]["all"] == len(ids)
     md = (dist / "glossary.md").read_text(encoding="utf-8")
     assert all(f"https://universalpaper.org/glossary/#{i}" in md for i in ids)
+    # Court examples: industry words and standards only, cited by citation (no case name), folded until opened.
+    decs = {d["id"] for d in data.get("decisions", [])}
+    quoted = [(w, c) for w in data["words"] for c in w.get("court", [])]
+    assert all(w["standing"] != "language" and c["decision"] in decs for w, c in quoted)
+    assert all("name" not in d for d in data.get("decisions", []))
+    if quoted:
+        assert 'data-gl-v="court"' in main and main.count('<details class="gl-ns gl-ct">') == len(quoted)
+        assert [d["id"] for d in js["decisions"]] == [d["id"] for d in data["decisions"]]
     assert not re.search(r"\b(?:third|second) version\b", page + md + json.dumps(js), re.I)
     header = page[page.index('<header class="nav"'):page.index("</header>")]
     assert '<a class="nx-link" href="/glossary/" aria-current="page"><b>Glossary</b>' in header
