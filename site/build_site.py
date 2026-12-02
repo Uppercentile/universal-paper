@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "content"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "src"))  # the reference canonicalizer (standard library only), for hashes the pages show
+import build_glossary as G  # noqa: E402
 import layout as L  # noqa: E402
 import research  # noqa: E402
 from faq import SECTIONS as FAQ  # noqa: E402
@@ -622,6 +623,32 @@ def build_changelog(site):
     require_links("changelog", shell.read_text(encoding="utf-8"), ["/changelog/index.json", "/changelog.md", "/changelog/feed.xml"])
     site.add_page("/changelog/", "0.6", "weekly", src=CHANGELOG_SRC)
     site.add_search("/changelog/", "Changelog", "What changed in each release", "page", rank=8)
+
+
+GLOSSARY_DATA = HERE / "content/glossary.json"  # the word list: the only file to edit
+GLOSSARY_SRC = ("site/content/glossary.json", "site/build_glossary.py")
+
+
+def build_glossary(site):
+    """/glossary/: the words used in Universal Paper and around it, one plain description each, with /glossary/index.json
+    (every word as data) and /glossary.md. Made on every build from site/content/glossary.json by site/build_glossary.py,
+    which stops the build on a bad id, cross-reference or missing field. It explains words and defines nothing: every
+    language word links to the specification section that defines it. Its styles are in site.css (the gl- rules)."""
+    data, words, by_id = G.load(GLOSSARY_DATA)
+    errs = G.check(data, words, by_id, None)
+    if errs:
+        raise SystemExit("glossary: " + "; ".join(errs))
+    title, desc, main, notice, termset = G.page_parts(data, words, by_id)
+    require_links("glossary", main, ["/glossary/index.json", "/glossary.md", "/spec/"])
+    links = [("alternate", "application/json", "/glossary/index.json", "Every word as data"),
+             ("alternate", "text/markdown", "/glossary.md", "Glossary (Markdown)")]
+    site.write("glossary/index.html", site.page("/glossary/", title, desc, main, scripts="<script>" + G.SCRIPT + "</script>",
+                                                 ld=[termset], links=links, announce=notice))
+    site.write("glossary/index.json", G.index_json(data, words, by_id))
+    site.write("glossary.md", G.markdown(data, words, by_id))
+    site.add_page("/glossary/", "0.7", "monthly", src=GLOSSARY_SRC)
+    site.search.append({"t": "Glossary", "s": "The words, explained plainly", "u": "/glossary/", "k": "page", "rank": 6,
+                        "h": [(w["id"], w["word"]) for w in words]})
 
 
 # ----------------------------------------------------------------------------- trust pages (site/theme/trust/)
@@ -1864,6 +1891,7 @@ def build_agent_json(site):
             "aiDisclosure": u("/ai-disclosure/"),
             "downloads": u("/downloads/index.json"),
             "changelog": u("/changelog/index.json"),
+            "glossary": u("/glossary/index.json"),
             "affiliations": {"url": u(AFFILIATIONS_PATH), "hash": site.affiliations_hash},
             "contact": u("/partners.json"),
             "sitemap": u("/sitemap.xml"),
@@ -2004,6 +2032,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [FAQ]({site.url('/faq/')}): plain-language answers for GPOs, suppliers, members and developers
 - [Licenses]({site.url('/license/')}): what is licensed how, and how to credit it
 - [Downloads]({site.url('/downloads/')}): the logo, the "Built with", "Speaks", "Reads" and "Writes" Universal Paper badges, animated marks and print sheets, with the rules for using the name and the logo. As Markdown: {site.url('/downloads.md')}. As data, with a SHA-256 for every file: {site.url('/downloads/index.json')}
+- [Glossary]({site.url('/glossary/')}): the words used in Universal Paper and around it, one plain description each: what the language defines (each linked to the section that defines it), the standards it uses, and the GPO and supply-chain words it does or does not express. It explains words and defines nothing; where it and the specification differ, the specification is right. As Markdown: {site.url('/glossary.md')}. As data: {site.url('/glossary/index.json')}
 - [Changelog]({site.url('/changelog/')}): every change to the specification, Term library and reference implementations by release, with changes that affect validity marked. As Markdown: {site.url('/changelog.md')}. As data: {site.url('/changelog/index.json')}. Feed: {site.url('/changelog/feed.xml')}
 - [Steward's affiliation statement]({site.url(AFFILIATIONS_PATH)}): Uppercentile's statement of affiliations, as the neutrality charter (section 3) requires, served unchanged. Hash: {site.affiliations_hash}. Anyone can recompute it with `up hash` or the MCP server's hash_object tool.
 - [Privacy policy]({site.url('/privacy/')}): what the site and hosted MCP server process and keep (almost nothing)
@@ -2195,6 +2224,7 @@ def main():
     build_license(site)
     build_downloads(site)
     build_changelog(site)
+    build_glossary(site)
     build_affiliations(site)
     build_trust(site)
     build_guide(site, CLAUDE_GUIDE)

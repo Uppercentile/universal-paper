@@ -1,0 +1,1926 @@
+{
+  "title": "Glossary",
+  "updated": "2026-12-01",
+  "spec": "UP/0.1-draft",
+  "notice": "This glossary explains words. It defines nothing. Where it and the specification differ, the specification is right.",
+  "standings": [
+    {
+      "id": "language",
+      "label": "The language",
+      "short": "Language",
+      "about": "Defined by the specification. The entry describes the word. The linked section defines it."
+    },
+    {
+      "id": "standard",
+      "label": "Other standards",
+      "short": "Standard",
+      "about": "Defined by someone else. The entry says how the language uses it."
+    },
+    {
+      "id": "industry",
+      "label": "Industry words",
+      "short": "Industry",
+      "about": "Used in GPO and supply-chain contracts. The entry says whether the language expresses it."
+    }
+  ],
+  "groups": [
+    {
+      "id": "parts",
+      "label": "The agreement and its parts"
+    },
+    {
+      "id": "parties",
+      "label": "Parties and roles"
+    },
+    {
+      "id": "record",
+      "label": "Signing and proof"
+    },
+    {
+      "id": "agents",
+      "label": "Agents and authority"
+    },
+    {
+      "id": "time",
+      "label": "Time and status"
+    },
+    {
+      "id": "money",
+      "label": "Prices, tiers and fees"
+    },
+    {
+      "id": "ids",
+      "label": "Identifiers and data exchange"
+    }
+  ],
+  "words": [
+    {
+      "id": "agreement",
+      "word": "Agreement",
+      "standing": "language",
+      "group": "parts",
+      "plain": "A set of Clauses that binds Parties in Roles. It is the cover page: who the parties are and the values they chose. The standard wording comes from the Terms it uses.",
+      "refs": [
+        {
+          "label": "Domain §7",
+          "href": "/spec/domain/#7-agreement"
+        },
+        {
+          "label": "Overview §7.2",
+          "href": "/spec/overview/#72-legal-enforceability"
+        }
+      ],
+      "not_same": [
+        {
+          "word": "Contract",
+          "why": "An Agreement is a signed record. Whether it is a binding contract depends on the law that applies."
+        },
+        {
+          "word": "Smart contract",
+          "why": "A smart contract is a program that carries out steps. An Agreement runs nothing and moves no money. It is a record anyone can check."
+        }
+      ],
+      "see": [
+        "clause",
+        "term",
+        "party"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "term",
+      "word": "Term",
+      "standing": "language",
+      "group": "parts",
+      "plain": "A reusable clause with a fixed meaning and a stable ID, such as `UP:Admin-Fee`. Terms live in the Term library, and an Agreement uses them by reference.",
+      "refs": [
+        {
+          "label": "Domain §6",
+          "href": "/spec/domain/#6-term"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "contract-term",
+          "why": "A Term is a reusable clause. The term of an agreement is how long it runs."
+        }
+      ],
+      "see": [
+        "term-library",
+        "clause"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "term-library",
+      "word": "Term library",
+      "standing": "language",
+      "group": "parts",
+      "plain": "The published set of Terms. It holds sixteen today, covering term and renewal, termination, participation, tiers, pricing, reporting, fees, audit, purchase commitments, notices, governing law and overlays.",
+      "refs": [
+        {
+          "label": "Term library",
+          "href": "/spec/terms/"
+        }
+      ],
+      "see": [
+        "term",
+        "clause"
+      ]
+    },
+    {
+      "id": "clause",
+      "word": "Clause",
+      "standing": "language",
+      "group": "parts",
+      "plain": "A Term used inside one Agreement, with the parties' values filled in. A Clause pins the Term's definition by its hash, so a later edit to the library never changes an existing Agreement.",
+      "refs": [
+        {
+          "label": "Domain §6.2",
+          "href": "/spec/domain/#62-clause"
+        }
+      ],
+      "see": [
+        "term",
+        "clause-form"
+      ]
+    },
+    {
+      "id": "clause-form",
+      "word": "Clause form",
+      "standing": "language",
+      "group": "parts",
+      "plain": "One of six building blocks that give a Term its machine meaning. Window says when an Agreement is in force. Exit lets a Role end it. Selection records a choice, such as a tier. Valuation prices an Item. Duty produces Commitments. Link ties an Agreement to a parent.",
+      "refs": [
+        {
+          "label": "Inference §3",
+          "href": "/spec/inference/#3-clause-forms"
+        }
+      ],
+      "see": [
+        "term",
+        "commitment"
+      ],
+      "also": [
+        "Window",
+        "Exit",
+        "Selection",
+        "Valuation",
+        "Duty",
+        "Link"
+      ]
+    },
+    {
+      "id": "rendering",
+      "word": "Rendering",
+      "standing": "language",
+      "group": "parts",
+      "plain": "The human-readable text of an Agreement, produced the same way every time from its machine form. Both are covered by one hash, so there is never a legal version and a data version that disagree.",
+      "refs": [
+        {
+          "label": "Inference §7",
+          "href": "/spec/inference/#7-rendering"
+        },
+        {
+          "label": "Axiom A8",
+          "href": "/spec/axioms/#a8-rendering-binding-ricardian"
+        }
+      ],
+      "see": [
+        "agreement",
+        "content-hash"
+      ]
+    },
+    {
+      "id": "commitment",
+      "word": "Commitment",
+      "standing": "language",
+      "group": "parts",
+      "plain": "An obligation of one Party to another that arises under an Agreement: who must do what, by when, and for how much. Commitments are computed from the chain, never written by hand.",
+      "refs": [
+        {
+          "label": "Domain §11",
+          "href": "/spec/domain/#11-commitment-derived"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "purchase-commitment",
+          "why": "A purchase commitment is a member's promise to buy on contract. A Commitment is any obligation an engine computes, such as a fee that is due."
+        }
+      ],
+      "see": [
+        "clause-form"
+      ]
+    },
+    {
+      "id": "bundle",
+      "word": "Bundle",
+      "standing": "language",
+      "group": "parts",
+      "plain": "A self-contained package for checking agreements offline: the chains, the Term definitions they pin, the Mandates used, and any Disclosures the holder has received.",
+      "refs": [
+        {
+          "label": "Domain §12",
+          "href": "/spec/domain/#12-bundle"
+        }
+      ],
+      "see": [
+        "chain",
+        "evaluator",
+        "disclosure"
+      ]
+    },
+    {
+      "id": "overlay",
+      "word": "Overlay",
+      "standing": "language",
+      "group": "parts",
+      "plain": "An Agreement that describes a contract the parties already have on paper, without amending or replacing it. The paper contract is identified by the hash of its document.",
+      "refs": [
+        {
+          "label": "UP:Overlay",
+          "href": "/spec/terms/UP-Overlay/"
+        },
+        {
+          "label": "Mapping guide §2",
+          "href": "/spec/mapping-guide/#2-agreements-on-existing-paper-overlay"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "amendment",
+          "why": "An overlay describes an existing paper contract and changes nothing in it. An amendment replaces the current Agreement on its chain."
+        }
+      ],
+      "see": [
+        "agreement"
+      ]
+    },
+    {
+      "id": "party",
+      "word": "Party",
+      "standing": "language",
+      "group": "parties",
+      "plain": "Anyone who can sign: a person, an organization, or software acting for either. In the language a Party is its public key. The name and identifiers are labels.",
+      "refs": [
+        {
+          "label": "Domain §4",
+          "href": "/spec/domain/#4-party"
+        }
+      ],
+      "see": [
+        "role",
+        "signature",
+        "identifier"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "role",
+      "word": "Role",
+      "standing": "language",
+      "group": "parties",
+      "plain": "The function a Party performs within one Agreement. There are three: aggregator, supplier and member. The specification marks this set as provisional.",
+      "refs": [
+        {
+          "label": "Domain §5",
+          "href": "/spec/domain/#5-role"
+        }
+      ],
+      "see": [
+        "aggregator",
+        "supplier",
+        "member",
+        "distributor"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "aggregator",
+      "word": "Aggregator",
+      "standing": "language",
+      "group": "parties",
+      "plain": "The Role that aggregates demand and contracts on behalf of members. This is the GPO function.",
+      "refs": [
+        {
+          "label": "Domain §5",
+          "href": "/spec/domain/#5-role"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "gpo",
+          "why": "Aggregator is a Role held in one Agreement. A GPO is an organization, and the same organization may hold a different Role in another Agreement."
+        }
+      ],
+      "see": [
+        "role",
+        "supplier",
+        "member"
+      ]
+    },
+    {
+      "id": "supplier",
+      "word": "Supplier",
+      "standing": "language",
+      "group": "parties",
+      "also": [
+        "vendor",
+        "manufacturer"
+      ],
+      "plain": "The Role that provides Items.",
+      "refs": [
+        {
+          "label": "Domain §5",
+          "href": "/spec/domain/#5-role"
+        }
+      ],
+      "see": [
+        "role",
+        "item"
+      ]
+    },
+    {
+      "id": "member",
+      "word": "Member",
+      "standing": "language",
+      "group": "parties",
+      "also": [
+        "participant",
+        "facility"
+      ],
+      "plain": "The Role that buys Items under an aggregator's agreement.",
+      "refs": [
+        {
+          "label": "Domain §5",
+          "href": "/spec/domain/#5-role"
+        }
+      ],
+      "see": [
+        "role",
+        "participation",
+        "roster"
+      ]
+    },
+    {
+      "id": "required-signer",
+      "word": "Required signer",
+      "standing": "language",
+      "group": "parties",
+      "plain": "A Party listed in an Agreement. Every required signer must sign the same Agreement hash before it is executed, and again for any amendment.",
+      "refs": [
+        {
+          "label": "Domain §7",
+          "href": "/spec/domain/#7-agreement"
+        },
+        {
+          "label": "Axiom A2",
+          "href": "/spec/axioms/#a2-unanimity"
+        }
+      ],
+      "see": [
+        "executed",
+        "amendment"
+      ]
+    },
+    {
+      "id": "gpo",
+      "word": "GPO",
+      "standing": "industry",
+      "group": "parties",
+      "also": [
+        "group purchasing organization",
+        "buying group"
+      ],
+      "plain": "An organization that negotiates agreements with suppliers on behalf of its members, who then buy under those agreements.",
+      "in_up": {
+        "status": "expressed",
+        "text": "A GPO holds the aggregator Role."
+      },
+      "refs": [
+        {
+          "label": "Domain §5",
+          "href": "/spec/domain/#5-role"
+        }
+      ],
+      "see": [
+        "aggregator",
+        "master-agreement",
+        "administrative-fee"
+      ]
+    },
+    {
+      "id": "master-agreement",
+      "word": "Master agreement",
+      "standing": "industry",
+      "group": "parties",
+      "also": [
+        "supplier agreement",
+        "GPO contract"
+      ],
+      "plain": "The agreement between a GPO and a supplier that sets the terms members can buy under.",
+      "in_up": {
+        "status": "expressed",
+        "text": "An Agreement between an aggregator and a supplier. Each member's participation links to it."
+      },
+      "refs": [
+        {
+          "label": "Term library",
+          "href": "/spec/terms/"
+        },
+        {
+          "label": "Lifecycle §4",
+          "href": "/spec/lifecycle/#4-composition-participation"
+        }
+      ],
+      "see": [
+        "participation"
+      ]
+    },
+    {
+      "id": "participation",
+      "word": "Participation",
+      "standing": "industry",
+      "group": "parties",
+      "also": [
+        "letter of participation",
+        "LOP",
+        "participation agreement"
+      ],
+      "plain": "A member's sign-on to a specific supplier agreement, so that it can buy at that agreement's prices.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Participation` makes a member's Agreement a participation under the master, with the master's aggregator and supplier as signers."
+      },
+      "refs": [
+        {
+          "label": "UP:Participation",
+          "href": "/spec/terms/UP-Participation/"
+        }
+      ],
+      "see": [
+        "master-agreement",
+        "eligibility"
+      ]
+    },
+    {
+      "id": "roster",
+      "word": "Roster",
+      "standing": "industry",
+      "group": "parties",
+      "also": [
+        "membership file",
+        "member list"
+      ],
+      "plain": "A GPO's list of the facilities that belong to it and may buy on its agreements.",
+      "in_up": {
+        "status": "computed",
+        "text": "A projection: the participations linked to a master agreement that are active on a given date. A member can prove its own participation without the whole list."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §3",
+          "href": "/spec/mapping-guide/#3-gpo-rosters-and-membership-files"
+        }
+      ],
+      "see": [
+        "projection",
+        "participation",
+        "eligibility"
+      ]
+    },
+    {
+      "id": "eligibility",
+      "word": "Eligibility",
+      "standing": "industry",
+      "group": "parties",
+      "plain": "Whether a given facility may buy at a given contract price on a given date.",
+      "in_up": {
+        "status": "computed",
+        "text": "`Eligible(m, A, t)` is true when the member has an active participation under the agreement at that time. Two parties that hold the same chains cannot disagree about it."
+      },
+      "refs": [
+        {
+          "label": "Predicates §3",
+          "href": "/spec/predicates-functions/#3-predicates-and-functions-defined"
+        },
+        {
+          "label": "Mapping guide §4",
+          "href": "/spec/mapping-guide/#4-eligibility-and-membership-verification-files"
+        }
+      ],
+      "see": [
+        "roster",
+        "active",
+        "contract-price"
+      ]
+    },
+    {
+      "id": "distributor",
+      "word": "Distributor",
+      "standing": "industry",
+      "group": "parties",
+      "also": [
+        "wholesaler"
+      ],
+      "plain": "A company that buys from suppliers and resells and delivers to members, often at the contract price.",
+      "in_up": {
+        "status": "none",
+        "text": "Not a Role in this version. A distributor can receive a projection but cannot be a party. The Mapping guide records this as the main gap."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §6",
+          "href": "/spec/mapping-guide/#6-summary-of-gaps"
+        }
+      ],
+      "see": [
+        "role",
+        "chargeback",
+        "tracing"
+      ]
+    },
+    {
+      "id": "corporate-family",
+      "word": "Corporate family",
+      "standing": "industry",
+      "group": "parties",
+      "also": [
+        "IDN",
+        "integrated delivery network",
+        "affiliates",
+        "parent and child facilities"
+      ],
+      "plain": "A group of facilities under common ownership or control that often contracts as one.",
+      "in_up": {
+        "status": "none",
+        "text": "Not part of the language. Each Party is one key, and the language never infers that two Parties or two identifiers belong to the same organization."
+      },
+      "refs": [
+        {
+          "label": "Domain §2, Identifier",
+          "href": "/spec/domain/#identifier"
+        }
+      ],
+      "see": [
+        "party",
+        "identifier"
+      ]
+    },
+    {
+      "id": "class-of-trade",
+      "word": "Class of trade",
+      "standing": "industry",
+      "group": "parties",
+      "plain": "A grouping of buyers by type, such as hospital, clinic or long-term care, often used to decide which prices a buyer may get.",
+      "in_up": {
+        "status": "none",
+        "text": "Not part of the language. A tier's conditions are descriptive text that the parties write."
+      },
+      "refs": [
+        {
+          "label": "Inference §3.3",
+          "href": "/spec/inference/#33-selection"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "tier",
+          "why": "A class of trade groups buyers by what kind of organization they are. A tier is a price level a buyer qualifies for under one agreement."
+        }
+      ],
+      "see": [
+        "tier"
+      ]
+    },
+    {
+      "id": "event",
+      "word": "Event",
+      "standing": "language",
+      "group": "record",
+      "plain": "Something that happens to an Agreement, recorded as a signed, timestamped entry linked to the State before it. There are exactly three kinds. propose offers an Agreement or a replacement. accept signs onto a proposal or acknowledges an attestation. attest states a fact or gives notice.",
+      "refs": [
+        {
+          "label": "Domain §8",
+          "href": "/spec/domain/#8-event"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "x12",
+          "why": "An EDI transaction is a message between two systems. An Event is a signed entry on one agreement's chain."
+        }
+      ],
+      "see": [
+        "attestation",
+        "chain",
+        "state"
+      ],
+      "also": [
+        "propose",
+        "accept",
+        "attest"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "attestation",
+      "word": "Attestation",
+      "standing": "language",
+      "group": "record",
+      "also": [
+        "attest",
+        "claim"
+      ],
+      "plain": "An Event that states something is true, or gives notice, signed for the party that states it. Purchases, sales reports, tier qualification, payments and termination notices are all attestations.",
+      "refs": [
+        {
+          "label": "Domain §8.1",
+          "href": "/spec/domain/#81-event-kinds"
+        }
+      ],
+      "see": [
+        "event",
+        "notice",
+        "sales-report"
+      ]
+    },
+    {
+      "id": "chain",
+      "word": "Chain",
+      "standing": "language",
+      "group": "record",
+      "plain": "The ordered sequence of Events for one Agreement, held by its parties.",
+      "refs": [
+        {
+          "label": "Domain §8.3",
+          "href": "/spec/domain/#83-chains"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq/#does-universal-paper-use-a-blockchain"
+        }
+      ],
+      "not_same": [
+        {
+          "word": "Blockchain",
+          "why": "A chain is one agreement's list of signed Events, kept by its parties. A blockchain is a ledger shared across a network. The language needs none."
+        }
+      ],
+      "see": [
+        "chain-id",
+        "state"
+      ]
+    },
+    {
+      "id": "chain-id",
+      "word": "ChainId",
+      "standing": "language",
+      "group": "record",
+      "plain": "The hash of a chain's first Event, the original proposal. It stays the same across amendments, so it is the stable identity of an agreement.",
+      "refs": [
+        {
+          "label": "Domain §8.3",
+          "href": "/spec/domain/#83-chains"
+        }
+      ],
+      "see": [
+        "chain",
+        "content-hash"
+      ]
+    },
+    {
+      "id": "state",
+      "word": "State",
+      "standing": "language",
+      "group": "record",
+      "plain": "The full condition of an Agreement after some of its Events have been applied. State is computed from the chain, never written by hand, so everyone who holds the chain gets the same one.",
+      "refs": [
+        {
+          "label": "Domain §9",
+          "href": "/spec/domain/#9-state"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "status",
+          "why": "State is the whole computed record. Status is one word that says where the agreement stands at a time, such as active or expired."
+        }
+      ],
+      "see": [
+        "chain",
+        "evaluator"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "content-hash",
+      "word": "Content hash",
+      "standing": "language",
+      "group": "record",
+      "also": [
+        "hash",
+        "fingerprint",
+        "SHA-256"
+      ],
+      "plain": "The SHA-256 hash of an object's canonical form, written `sha256:` and 64 hex characters. It identifies every Agreement, Event, State and Term definition. Signatures are left out before hashing, so signing never changes it.",
+      "refs": [
+        {
+          "label": "Domain §1.2",
+          "href": "/spec/domain/#12-content-hash"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "signature",
+          "why": "A content hash identifies a record. A signature shows who agreed to it."
+        }
+      ],
+      "see": [
+        "canonical-form"
+      ]
+    },
+    {
+      "id": "canonical-form",
+      "word": "Canonical form",
+      "standing": "language",
+      "group": "record",
+      "plain": "The one exact way an object is written before it is hashed, so the same content gives the same hash in any programming language. It follows RFC 8785, with a few added limits such as no fractional numbers and no null.",
+      "refs": [
+        {
+          "label": "Domain §1.1",
+          "href": "/spec/domain/#11-canonical-json"
+        }
+      ],
+      "see": [
+        "content-hash"
+      ],
+      "also": [
+        "canonical JSON",
+        "JCS",
+        "RFC 8785"
+      ]
+    },
+    {
+      "id": "signature",
+      "word": "Signature",
+      "standing": "language",
+      "group": "record",
+      "plain": "An Ed25519 signature over an object's content hash, made with a Party's key or an agent's. It shows that the holder of the key agreed to exactly that object.",
+      "refs": [
+        {
+          "label": "Domain §1.3",
+          "href": "/spec/domain/#13-keys-and-signatures"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "electronic-signature",
+          "why": "A Signature is a specific cryptographic check. Electronic signature is a legal category, and whether a Signature falls in it is a question of law."
+        }
+      ],
+      "see": [
+        "party",
+        "mandate"
+      ],
+      "also": [
+        "Ed25519"
+      ]
+    },
+    {
+      "id": "seal",
+      "word": "Seal",
+      "standing": "language",
+      "group": "record",
+      "also": [
+        "sealed value"
+      ],
+      "plain": "A salted hash that stands in place of a confidential value, such as a price. It proves the value exists and has not changed, while keeping it hidden from anyone who has not been given it.",
+      "refs": [
+        {
+          "label": "Domain §3",
+          "href": "/spec/domain/#3-seal"
+        },
+        {
+          "label": "Axiom A10",
+          "href": "/spec/axioms/#a10-verifiable-confidentiality"
+        }
+      ],
+      "not_same": [
+        {
+          "word": "Encryption",
+          "why": "An encrypted value can be opened with a key. A Seal cannot be opened. The value is revealed only by a Disclosure, sent separately."
+        }
+      ],
+      "see": [
+        "disclosure",
+        "contract-price"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "disclosure",
+      "word": "Disclosure",
+      "standing": "language",
+      "group": "record",
+      "plain": "The record that reveals one sealed value to whoever receives it. It travels separately from the Agreement and is never part of a hash.",
+      "refs": [
+        {
+          "label": "Domain §3.2",
+          "href": "/spec/domain/#32-disclosure"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "fee-disclosure",
+          "why": "A Disclosure reveals one sealed value. A fee disclosure is a GPO's report to a member of the fees it received."
+        }
+      ],
+      "see": [
+        "seal",
+        "bundle"
+      ]
+    },
+    {
+      "id": "evaluator",
+      "word": "Evaluator",
+      "standing": "language",
+      "group": "record",
+      "also": [
+        "engine",
+        "interpreter",
+        "implementation"
+      ],
+      "plain": "Software that reads a Bundle and computes validity, State and obligations. Two evaluators given the same Events and the same time reach the same answer.",
+      "refs": [
+        {
+          "label": "Axiom A4",
+          "href": "/spec/axioms/#a4-determinism"
+        },
+        {
+          "label": "Overview §4",
+          "href": "/spec/overview/#4-validity-is-computed-not-granted"
+        }
+      ],
+      "see": [
+        "bundle",
+        "axiom",
+        "simulation"
+      ]
+    },
+    {
+      "id": "axiom",
+      "word": "Axiom",
+      "standing": "language",
+      "group": "record",
+      "plain": "One of thirteen rules, A1 to A13, that every valid Agreement and Event satisfies.",
+      "refs": [
+        {
+          "label": "Axioms",
+          "href": "/spec/axioms/"
+        }
+      ],
+      "see": [
+        "value-neutrality",
+        "evaluator"
+      ]
+    },
+    {
+      "id": "value-neutrality",
+      "word": "Value neutrality",
+      "standing": "language",
+      "group": "record",
+      "plain": "The rule that the language defines no default, suggested or typical price, fee, rate, threshold, volume or period. The parties supply every number.",
+      "refs": [
+        {
+          "label": "Axiom A6",
+          "href": "/spec/axioms/#a6-value-neutrality"
+        },
+        {
+          "label": "Overview §7.1",
+          "href": "/spec/overview/#71-antitrust"
+        }
+      ],
+      "see": [
+        "axiom",
+        "rate"
+      ]
+    },
+    {
+      "id": "projection",
+      "word": "Projection",
+      "standing": "language",
+      "group": "record",
+      "plain": "A view computed from a chain at a point in time, such as a roster, an eligibility answer or a price. Anyone who holds the chain can recompute it and compare.",
+      "refs": [
+        {
+          "label": "Mapping guide §1",
+          "href": "/spec/mapping-guide/#1-the-mapping-principle"
+        }
+      ],
+      "see": [
+        "roster",
+        "eligibility",
+        "contract-price"
+      ]
+    },
+    {
+      "id": "simulation",
+      "word": "Simulation",
+      "standing": "language",
+      "group": "record",
+      "plain": "Working out what the State and obligations would be if hypothetical Events were added. Results are always labeled hypothetical, and nothing is signed or recorded.",
+      "refs": [
+        {
+          "label": "Inference §8",
+          "href": "/spec/inference/#8-simulation"
+        }
+      ],
+      "see": [
+        "evaluator",
+        "mandate"
+      ]
+    },
+    {
+      "id": "electronic-signature",
+      "word": "Electronic signature",
+      "standing": "industry",
+      "group": "record",
+      "also": [
+        "e-signature",
+        "E-SIGN",
+        "UETA"
+      ],
+      "plain": "A signature made electronically. In the United States, the E-SIGN Act and UETA set out when one has the same effect as a signature on paper.",
+      "in_up": {
+        "status": "partly",
+        "text": "Every Signature is a digital signature over a content hash. Whether it meets a given law is a question for counsel. The Legal page sets out the points."
+      },
+      "refs": [
+        {
+          "label": "Legal §04",
+          "href": "/legal/#electronic-signatures-e-sign-and-ueta"
+        }
+      ],
+      "see": [
+        "governing-law"
+      ]
+    },
+    {
+      "id": "mandate",
+      "word": "Mandate",
+      "standing": "language",
+      "group": "agents",
+      "plain": "A signed, bounded grant of authority from a Party to an agent, which may be a person or software. It lists the kinds of Event the agent may sign, a limit on each value, and the dates it holds. A signature outside those limits is invalid, so the action never enters the chain.",
+      "refs": [
+        {
+          "label": "Domain §10",
+          "href": "/spec/domain/#10-mandate"
+        },
+        {
+          "label": "Axiom A9",
+          "href": "/spec/axioms/#a9-bounded-delegation"
+        }
+      ],
+      "not_same": [
+        {
+          "word": "Power of attorney",
+          "why": "A power of attorney is a legal instrument. A Mandate is a record an engine checks on every signature. What legal effect a Mandate has is a question of law."
+        }
+      ],
+      "see": [
+        "principal",
+        "agent",
+        "bound"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "principal",
+      "word": "Principal",
+      "standing": "language",
+      "group": "agents",
+      "plain": "The Party that grants a Mandate.",
+      "refs": [
+        {
+          "label": "Domain §10",
+          "href": "/spec/domain/#10-mandate"
+        }
+      ],
+      "see": [
+        "mandate",
+        "agent"
+      ]
+    },
+    {
+      "id": "agent",
+      "word": "Agent",
+      "standing": "language",
+      "group": "agents",
+      "plain": "The person or software that signs for a principal under a Mandate. An agent has its own key.",
+      "refs": [
+        {
+          "label": "Domain §10",
+          "href": "/spec/domain/#10-mandate"
+        }
+      ],
+      "not_same": [
+        {
+          "word": "AI agent",
+          "why": "In the language an agent is any holder of a Mandate. It may be an AI system, other software or a person."
+        }
+      ],
+      "see": [
+        "mandate",
+        "principal"
+      ]
+    },
+    {
+      "id": "bound",
+      "word": "Bound",
+      "standing": "language",
+      "group": "agents",
+      "plain": "A limit in a Mandate on one value the agent may set: any value, a list of allowed values, a minimum and maximum, or a longest period. The principal chooses every Bound.",
+      "refs": [
+        {
+          "label": "Domain §10",
+          "href": "/spec/domain/#10-mandate"
+        }
+      ],
+      "see": [
+        "mandate"
+      ],
+      "also": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "status",
+      "word": "Status",
+      "standing": "language",
+      "group": "time",
+      "plain": "Where an agreement stands at a given time: proposed, lapsed, executed, active, suspended, terminated or expired. Only proposed and executed are stored. The rest follow from the date.",
+      "refs": [
+        {
+          "label": "Lifecycle §1",
+          "href": "/spec/lifecycle/#1-status-model"
+        }
+      ],
+      "see": [
+        "state",
+        "executed",
+        "active"
+      ]
+    },
+    {
+      "id": "executed",
+      "word": "Executed",
+      "standing": "language",
+      "group": "time",
+      "plain": "Every required signer has signed.",
+      "refs": [
+        {
+          "label": "Lifecycle §1",
+          "href": "/spec/lifecycle/#1-status-model"
+        },
+        {
+          "label": "Axiom A2",
+          "href": "/spec/axioms/#a2-unanimity"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "active",
+          "why": "Executed means everyone has signed. Active means it is also in force today. An executed agreement with a start date in the future is not yet active."
+        }
+      ],
+      "see": [
+        "required-signer",
+        "status"
+      ]
+    },
+    {
+      "id": "active",
+      "word": "Active",
+      "standing": "language",
+      "group": "time",
+      "plain": "Executed, inside its window, and with every parent agreement also active.",
+      "refs": [
+        {
+          "label": "Predicates §3",
+          "href": "/spec/predicates-functions/#3-predicates-and-functions-defined"
+        }
+      ],
+      "see": [
+        "status"
+      ]
+    },
+    {
+      "id": "amendment",
+      "word": "Amendment",
+      "standing": "language",
+      "group": "time",
+      "plain": "A proposal that replaces the current Agreement on the same chain. It takes effect when every required signer has signed, and the earlier versions stay on the chain.",
+      "refs": [
+        {
+          "label": "Lifecycle §2.2",
+          "href": "/spec/lifecycle/#22-propose-amendment"
+        }
+      ],
+      "see": [
+        "required-signer",
+        "chain-id"
+      ]
+    },
+    {
+      "id": "contract-term",
+      "word": "Term of an agreement",
+      "standing": "industry",
+      "group": "time",
+      "also": [
+        "contract term",
+        "initial term",
+        "duration"
+      ],
+      "plain": "How long an agreement runs.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Fixed-Term` sets a period with no renewal. `UP:Renewing-Term` sets one that renews."
+      },
+      "refs": [
+        {
+          "label": "UP:Fixed-Term",
+          "href": "/spec/terms/UP-Fixed-Term/"
+        },
+        {
+          "label": "UP:Renewing-Term",
+          "href": "/spec/terms/UP-Renewing-Term/"
+        }
+      ],
+      "see": [
+        "automatic-renewal"
+      ]
+    },
+    {
+      "id": "automatic-renewal",
+      "word": "Automatic renewal",
+      "standing": "industry",
+      "group": "time",
+      "also": [
+        "evergreen",
+        "auto-renewal"
+      ],
+      "plain": "An agreement that renews by itself unless a party opts out in time.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Renewing-Term` renews the term unless a named Role opts out by notice."
+      },
+      "refs": [
+        {
+          "label": "UP:Renewing-Term",
+          "href": "/spec/terms/UP-Renewing-Term/"
+        }
+      ],
+      "see": [
+        "contract-term",
+        "notice"
+      ]
+    },
+    {
+      "id": "termination-for-convenience",
+      "word": "Termination for convenience",
+      "standing": "industry",
+      "group": "time",
+      "also": [
+        "termination without cause"
+      ],
+      "plain": "The right to end an agreement without giving a reason, by notice.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Termination-Convenience` lets a named Role end the Agreement by notice."
+      },
+      "refs": [
+        {
+          "label": "UP:Termination-Convenience",
+          "href": "/spec/terms/UP-Termination-Convenience/"
+        }
+      ],
+      "see": [
+        "termination-for-cause",
+        "notice"
+      ]
+    },
+    {
+      "id": "termination-for-cause",
+      "word": "Termination for cause",
+      "standing": "industry",
+      "group": "time",
+      "also": [
+        "termination for breach",
+        "cure period"
+      ],
+      "plain": "The right to end an agreement after a serious breach that is not fixed in time.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Termination-Cause` lets a Role end the Agreement after notice of a material breach that is not cured in time. Whether a breach happened is a fact outside the chain."
+      },
+      "refs": [
+        {
+          "label": "UP:Termination-Cause",
+          "href": "/spec/terms/UP-Termination-Cause/"
+        }
+      ],
+      "see": [
+        "termination-for-convenience",
+        "notice"
+      ]
+    },
+    {
+      "id": "notice",
+      "word": "Notice",
+      "standing": "industry",
+      "group": "time",
+      "plain": "A formal message one party must give another, for example to end an agreement or to stop a renewal.",
+      "in_up": {
+        "status": "expressed",
+        "text": "With `UP:Notices`, a signed attestation on the agreement's chain is the binding way to give notice."
+      },
+      "refs": [
+        {
+          "label": "UP:Notices",
+          "href": "/spec/terms/UP-Notices/"
+        }
+      ],
+      "see": [
+        "attestation"
+      ]
+    },
+    {
+      "id": "governing-law",
+      "word": "Governing law",
+      "standing": "industry",
+      "group": "time",
+      "also": [
+        "choice of law",
+        "venue",
+        "forum"
+      ],
+      "plain": "The law that governs an agreement and the place where disputes are heard.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Governing-Law` names both. It has legal meaning only and changes nothing an engine computes."
+      },
+      "refs": [
+        {
+          "label": "UP:Governing-Law",
+          "href": "/spec/terms/UP-Governing-Law/"
+        }
+      ],
+      "see": [
+        "electronic-signature"
+      ]
+    },
+    {
+      "id": "rate",
+      "word": "Rate",
+      "standing": "language",
+      "group": "money",
+      "plain": "A fraction written as a decimal, so `0.025` is two and a half percent. Every rate, like every price and period, is chosen by the parties.",
+      "refs": [
+        {
+          "label": "Domain §2",
+          "href": "/spec/domain/#2-value-types"
+        }
+      ],
+      "see": [
+        "administrative-fee",
+        "value-neutrality"
+      ]
+    },
+    {
+      "id": "tier",
+      "word": "Tier",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "pricing tier",
+        "price level"
+      ],
+      "plain": "A named price level in an agreement. A buyer qualifies for a tier by meeting stated conditions, such as volume or commitment.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Tiers` lists the tiers and a price for each Item in each. `UP:Tier-Selection` lets a member attest that it qualifies, which takes effect when the supplier acknowledges it. Tier is not a primitive. It is built on the Selection form."
+      },
+      "refs": [
+        {
+          "label": "UP:Tiers",
+          "href": "/spec/terms/UP-Tiers/"
+        },
+        {
+          "label": "UP:Tier-Selection",
+          "href": "/spec/terms/UP-Tier-Selection/"
+        }
+      ],
+      "see": [
+        "contract-price",
+        "purchase-commitment"
+      ]
+    },
+    {
+      "id": "contract-price",
+      "word": "Contract price",
+      "standing": "industry",
+      "group": "money",
+      "plain": "The price a member pays for an item under an agreement.",
+      "in_up": {
+        "status": "computed",
+        "text": "`price(item, P, t)` is computed from the master agreement's prices and the member's tier at that time. A price may be sealed, and then only those given its Disclosure can compute it."
+      },
+      "refs": [
+        {
+          "label": "Predicates §3",
+          "href": "/spec/predicates-functions/#3-predicates-and-functions-defined"
+        },
+        {
+          "label": "UP:Tiers",
+          "href": "/spec/terms/UP-Tiers/"
+        }
+      ],
+      "see": [
+        "tier",
+        "seal",
+        "eligibility"
+      ]
+    },
+    {
+      "id": "price-list",
+      "word": "Price list",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "list price",
+        "catalog price"
+      ],
+      "plain": "A supplier's published prices, which a contract may price against, for example as a share of list.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Price-Reference` prices Items as a stated factor of a price list that a named Role attests."
+      },
+      "refs": [
+        {
+          "label": "UP:Price-Reference",
+          "href": "/spec/terms/UP-Price-Reference/"
+        }
+      ],
+      "see": [
+        "contract-price"
+      ]
+    },
+    {
+      "id": "price-protection",
+      "word": "Price protection",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "firm pricing",
+        "price escalator"
+      ],
+      "plain": "A promise about whether and how prices may change during an agreement.",
+      "in_up": {
+        "status": "none",
+        "text": "No Term in the library covers it. A price changes only by an amendment that every required signer signs."
+      },
+      "refs": [
+        {
+          "label": "Term library",
+          "href": "/spec/terms/"
+        }
+      ],
+      "see": [
+        "amendment",
+        "contract-price"
+      ]
+    },
+    {
+      "id": "administrative-fee",
+      "word": "Administrative fee",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "admin fee",
+        "CAF",
+        "contract administration fee"
+      ],
+      "plain": "A fee a supplier pays a GPO, usually figured as a share of members' purchases under the agreement.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Admin-Fee` requires a payer Role to pay a payee Role a stated rate of reported net sales each period. The parties choose the rate. The language suggests none."
+      },
+      "refs": [
+        {
+          "label": "UP:Admin-Fee",
+          "href": "/spec/terms/UP-Admin-Fee/"
+        }
+      ],
+      "see": [
+        "fee-disclosure",
+        "sales-report",
+        "gpo-safe-harbor"
+      ]
+    },
+    {
+      "id": "fee-disclosure",
+      "word": "Fee disclosure",
+      "standing": "industry",
+      "group": "money",
+      "plain": "A GPO's periodic report to a member of the administrative fees it received from suppliers.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Fee-Disclosure` requires the aggregator to disclose to the member, each period, the fees it received from the supplier under the parent Agreement."
+      },
+      "refs": [
+        {
+          "label": "UP:Fee-Disclosure",
+          "href": "/spec/terms/UP-Fee-Disclosure/"
+        }
+      ],
+      "see": [
+        "administrative-fee",
+        "gpo-safe-harbor"
+      ]
+    },
+    {
+      "id": "gpo-safe-harbor",
+      "word": "GPO safe harbor",
+      "standing": "industry",
+      "group": "money",
+      "plain": "A United States healthcare rule, under the federal Anti-Kickback Statute, that protects certain fees suppliers pay to GPOs when stated conditions are met.",
+      "in_up": {
+        "status": "partly",
+        "text": "It concerns the parties, not the language. `UP:Admin-Fee` and `UP:Fee-Disclosure` can express the written-agreement and disclosure elements. The language supplies no fee and encodes no legal conclusion."
+      },
+      "refs": [
+        {
+          "label": "Legal §02",
+          "href": "/legal/#does-a-safe-harbor-apply"
+        },
+        {
+          "label": "Overview §7.3",
+          "href": "/spec/overview/#73-regulatory-awareness"
+        }
+      ],
+      "see": [
+        "administrative-fee",
+        "fee-disclosure"
+      ]
+    },
+    {
+      "id": "sales-report",
+      "word": "Sales report",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "volume report",
+        "sales reporting"
+      ],
+      "plain": "A supplier's periodic report to a GPO of sales made under the agreement. Fees are usually figured from it.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Sales-Reporting` requires a Role to report sales each period by a deadline. The report is the base for the administrative fee."
+      },
+      "refs": [
+        {
+          "label": "UP:Sales-Reporting",
+          "href": "/spec/terms/UP-Sales-Reporting/"
+        }
+      ],
+      "see": [
+        "administrative-fee",
+        "tracing",
+        "attestation"
+      ]
+    },
+    {
+      "id": "tracing",
+      "word": "Tracing",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "sales tracings",
+        "resale report"
+      ],
+      "plain": "A distributor's report to a supplier of what it sold and to whom.",
+      "in_up": {
+        "status": "partly",
+        "text": "The sales lines map to a `UP:Sales-Reporting` report, but in this version the supplier is the reporting Role. A distributor reporting directly needs a distributor Role."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §5",
+          "href": "/spec/mapping-guide/#5-x12-edi-sets-used-in-contract-pricing-and-chargebacks"
+        }
+      ],
+      "see": [
+        "distributor",
+        "x12-867",
+        "sales-report"
+      ]
+    },
+    {
+      "id": "chargeback",
+      "word": "Chargeback",
+      "standing": "industry",
+      "group": "money",
+      "plain": "A distributor's claim on a supplier for the difference between what it paid for an item and the lower contract price it sold at.",
+      "in_up": {
+        "status": "none",
+        "text": "Not expressed in this version. It needs a distributor Role and a computed difference that no clause form provides. Eligibility and contract price, which most chargeback disputes turn on, are computed."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §5",
+          "href": "/spec/mapping-guide/#5-x12-edi-sets-used-in-contract-pricing-and-chargebacks"
+        }
+      ],
+      "not_same": [
+        {
+          "id": "rebate",
+          "why": "A chargeback is claimed by a distributor that sold at the contract price. A rebate is paid back to a buyer after it has bought."
+        }
+      ],
+      "see": [
+        "distributor",
+        "x12-844",
+        "x12-849"
+      ]
+    },
+    {
+      "id": "rebate",
+      "word": "Rebate",
+      "standing": "industry",
+      "group": "money",
+      "plain": "Money a supplier pays back after purchase, usually when a volume or share target is met.",
+      "in_up": {
+        "status": "none",
+        "text": "No Term in the library covers it today."
+      },
+      "refs": [
+        {
+          "label": "Term library",
+          "href": "/spec/terms/"
+        }
+      ],
+      "see": [
+        "tier",
+        "administrative-fee"
+      ]
+    },
+    {
+      "id": "purchase-commitment",
+      "word": "Purchase commitment",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "letter of commitment",
+        "LOC",
+        "committed volume",
+        "compliance"
+      ],
+      "plain": "A member's promise to buy a stated share of its purchases in a category under the agreement, often in return for a better tier.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Purchase-Commitment` records the commitment and requires the member to attest to it each period. The language does not measure purchases."
+      },
+      "refs": [
+        {
+          "label": "UP:Purchase-Commitment",
+          "href": "/spec/terms/UP-Purchase-Commitment/"
+        }
+      ],
+      "see": [
+        "tier"
+      ]
+    },
+    {
+      "id": "price-activation",
+      "word": "Price activation",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "contract activation",
+        "tier activation"
+      ],
+      "plain": "The step where a supplier or distributor loads a member's contract price so that orders are billed at it.",
+      "in_up": {
+        "status": "partly",
+        "text": "A tier selection takes effect when the supplier acknowledges it, and eligibility is computed. Loading prices into a distributor's system is outside the language."
+      },
+      "refs": [
+        {
+          "label": "UP:Tier-Selection",
+          "href": "/spec/terms/UP-Tier-Selection/"
+        }
+      ],
+      "see": [
+        "tier",
+        "eligibility",
+        "distributor"
+      ]
+    },
+    {
+      "id": "audit-right",
+      "word": "Audit right",
+      "standing": "industry",
+      "group": "money",
+      "plain": "A party's right to inspect another's records, to check fees, sales or prices.",
+      "in_up": {
+        "status": "expressed",
+        "text": "`UP:Audit` lets a Role request an audit of another Role's records, a limited number of times per period."
+      },
+      "refs": [
+        {
+          "label": "UP:Audit",
+          "href": "/spec/terms/UP-Audit/"
+        }
+      ],
+      "see": [
+        "sales-report",
+        "administrative-fee"
+      ]
+    },
+    {
+      "id": "award-type",
+      "word": "Award type",
+      "standing": "industry",
+      "group": "money",
+      "also": [
+        "sole source",
+        "dual source",
+        "multi-source"
+      ],
+      "plain": "How many suppliers a GPO contracts with in one product category.",
+      "in_up": {
+        "status": "none",
+        "text": "Not part of the language. Each master agreement stands alone, and nothing relates one supplier's agreement to another's."
+      },
+      "refs": [
+        {
+          "label": "Term library",
+          "href": "/spec/terms/"
+        }
+      ],
+      "see": [
+        "master-agreement"
+      ]
+    },
+    {
+      "id": "identifier",
+      "word": "Identifier",
+      "standing": "language",
+      "group": "ids",
+      "plain": "A reference to a Party, location or Item in a numbering scheme that already exists, such as GTIN, GLN or HIN. The language never creates a competing scheme. The specification also names DEA, NPI, 340B, NDC and DUNS as examples.",
+      "refs": [
+        {
+          "label": "Domain §2, Identifier",
+          "href": "/spec/domain/#identifier"
+        }
+      ],
+      "see": [
+        "item",
+        "gtin",
+        "gln",
+        "hin"
+      ],
+      "primitive": true
+    },
+    {
+      "id": "item",
+      "word": "Item",
+      "standing": "language",
+      "group": "ids",
+      "plain": "A product or service, named by an Identifier.",
+      "refs": [
+        {
+          "label": "Domain §2, Identifier",
+          "href": "/spec/domain/#identifier"
+        }
+      ],
+      "see": [
+        "identifier",
+        "gtin"
+      ]
+    },
+    {
+      "id": "gtin",
+      "word": "GTIN",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "Global Trade Item Number"
+      ],
+      "from": "GS1",
+      "plain": "The number that identifies a product, usually the one printed under its barcode.",
+      "use": {
+        "relation": "used",
+        "text": "An Identifier scheme, most often for Items."
+      },
+      "refs": [
+        {
+          "label": "Domain §2, Identifier",
+          "href": "/spec/domain/#identifier"
+        }
+      ],
+      "see": [
+        "identifier",
+        "item",
+        "gln"
+      ]
+    },
+    {
+      "id": "gln",
+      "word": "GLN",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "Global Location Number"
+      ],
+      "from": "GS1",
+      "plain": "The number that identifies an organization or a physical location.",
+      "use": {
+        "relation": "used",
+        "text": "An Identifier scheme for Parties and locations. The language never infers that a GLN and another identifier name the same place."
+      },
+      "refs": [
+        {
+          "label": "Domain §2, Identifier",
+          "href": "/spec/domain/#identifier"
+        }
+      ],
+      "see": [
+        "identifier",
+        "hin",
+        "party"
+      ]
+    },
+    {
+      "id": "hin",
+      "word": "HIN",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "Health Industry Number"
+      ],
+      "from": "HIBCC",
+      "plain": "A number that identifies a healthcare facility or location.",
+      "use": {
+        "relation": "used",
+        "text": "An Identifier scheme for Parties and locations."
+      },
+      "refs": [
+        {
+          "label": "Domain §2, Identifier",
+          "href": "/spec/domain/#identifier"
+        }
+      ],
+      "see": [
+        "identifier",
+        "gln",
+        "roster"
+      ]
+    },
+    {
+      "id": "x12",
+      "word": "ASC X12 EDI",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "EDI",
+        "X12",
+        "electronic data interchange"
+      ],
+      "from": "ASC X12",
+      "plain": "The United States standard for electronic business documents sent between trading partners.",
+      "use": {
+        "relation": "beside",
+        "text": "It sits beside the language. The Mapping guide shows how the 845, 844, 849 and 867 sets correspond to Events and projections. That mapping is a draft and has not been reviewed by EDI practitioners."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §5",
+          "href": "/spec/mapping-guide/#5-x12-edi-sets-used-in-contract-pricing-and-chargebacks"
+        }
+      ],
+      "see": [
+        "x12-845",
+        "x12-844",
+        "x12-849",
+        "x12-867"
+      ]
+    },
+    {
+      "id": "x12-845",
+      "word": "845",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "Price Authorization Acknowledgment/Status"
+      ],
+      "from": "ASC X12",
+      "plain": "The EDI set a supplier uses to tell trading partners about a contract: its dates, items, prices and eligible customers.",
+      "use": {
+        "relation": "beside",
+        "text": "It corresponds to a projection of the master agreement and its participations at a point in time. The usual recipient is a distributor, which has no Role in this version."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §5",
+          "href": "/spec/mapping-guide/#5-x12-edi-sets-used-in-contract-pricing-and-chargebacks"
+        }
+      ],
+      "see": [
+        "x12",
+        "projection"
+      ]
+    },
+    {
+      "id": "x12-844",
+      "word": "844",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "Product Transfer Account Adjustment"
+      ],
+      "from": "ASC X12",
+      "plain": "The EDI set a distributor uses to claim a chargeback from a supplier.",
+      "use": {
+        "relation": "beside",
+        "text": "Each claim line corresponds to an attestation of a sale. Eligibility and contract price are computed, not asserted. The chargeback amount cannot be expressed in this version."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §5",
+          "href": "/spec/mapping-guide/#5-x12-edi-sets-used-in-contract-pricing-and-chargebacks"
+        }
+      ],
+      "see": [
+        "x12",
+        "chargeback",
+        "x12-849"
+      ]
+    },
+    {
+      "id": "x12-849",
+      "word": "849",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "Response to Product Transfer Account Adjustment"
+      ],
+      "from": "ASC X12",
+      "plain": "The EDI set a supplier uses to accept, reject or adjust each chargeback line.",
+      "use": {
+        "relation": "beside",
+        "text": "Accepting a line corresponds to an accept. Rejecting one corresponds to an attestation that refers to it."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §5",
+          "href": "/spec/mapping-guide/#5-x12-edi-sets-used-in-contract-pricing-and-chargebacks"
+        }
+      ],
+      "see": [
+        "x12",
+        "chargeback",
+        "x12-844"
+      ]
+    },
+    {
+      "id": "x12-867",
+      "word": "867",
+      "standing": "standard",
+      "group": "ids",
+      "also": [
+        "Product Transfer and Resale Report"
+      ],
+      "from": "ASC X12",
+      "plain": "The EDI set a distributor uses to report its sales of a supplier's products to end customers.",
+      "use": {
+        "relation": "beside",
+        "text": "Its sales lines correspond to a `UP:Sales-Reporting` report. In this version the supplier is the reporting Role."
+      },
+      "refs": [
+        {
+          "label": "Mapping guide §5",
+          "href": "/spec/mapping-guide/#5-x12-edi-sets-used-in-contract-pricing-and-chargebacks"
+        }
+      ],
+      "see": [
+        "x12",
+        "tracing",
+        "sales-report"
+      ]
+    }
+  ],
+  "primitives_note": "The nine things that exist in the language: seven primitives and two value primitives."
+}

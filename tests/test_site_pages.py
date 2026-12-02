@@ -1173,3 +1173,38 @@ def test_charter_status_comes_from_the_charter_table(dist):
     # the hero's status line gives the counts; the panel does not repeat them in words
     top = re.search(r'<div class="ch-led-top">(.*?)</div>', page, re.S).group(1)
     assert " in place" not in top and "As of" in top
+
+
+def test_glossary_is_made_from_its_data_on_every_build(dist):
+    """/glossary/ is made from site/content/glossary.json by site/build_glossary.py in this build: every word is on the
+    page, in index.json and in glossary.md, it sits in the Language menu (desktop and phone) under Understand, the pages
+    that point to it link it, it never calls its entries terms, and it has no footer link."""
+    data = json.loads((ROOT / "site/content/glossary.json").read_text(encoding="utf-8"))
+    ids = [w["id"] for w in data["words"]]
+    assert len(ids) == len(set(ids))
+    page = (dist / "glossary/index.html").read_text(encoding="utf-8")
+    main = page[page.index('<main id="main">'):page.index("</main>")]
+    assert all(f'<article class="gl-e" id="{i}"' in main for i in ids) and main.count('class="gl-e"') == len(ids)
+    assert 'class="announce gl-notice"' in page and data["notice"] in page
+    assert '"@type":"DefinedTermSet"' in page and f'"dateModified":"{data["updated"]}"' in page
+    for rel, typ in (("/glossary/index.json", "application/json"), ("/glossary.md", "text/markdown")):
+        assert f'<link rel="alternate" type="{typ}" href="{rel}"' in page
+    js = json.loads((dist / "glossary/index.json").read_text(encoding="utf-8"))
+    assert [w["id"] for w in js["words"]] == ids and js["count"]["all"] == len(ids)
+    md = (dist / "glossary.md").read_text(encoding="utf-8")
+    assert all(f"https://universalpaper.org/glossary/#{i}" in md for i in ids)
+    assert not re.search(r"\b(?:third|second) version\b", page + md + json.dumps(js), re.I)
+    header = page[page.index('<header class="nav"'):page.index("</header>")]
+    assert '<a class="nx-link" href="/glossary/" aria-current="page"><b>Glossary</b>' in header
+    assert '<a href="/glossary/">Glossary</a><a href="/spec/neutrality-charter/">' in header  # phone menu, Language
+    assert "/glossary/" in sitemap_paths(dist)
+    assert "https://universalpaper.org/glossary/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["glossary"] == "https://universalpaper.org/glossary/index.json"
+    search = (dist / "assets/search-index.js").read_text(encoding="utf-8")
+    assert '"/glossary/"' in search
+    for path in ("spec/", "faq/", "ai-disclosure/"):
+        other = (dist / path / "index.html").read_text(encoding="utf-8")
+        body = other[other.index('<main id="main">'):other.index("</main>")]
+        assert 'href="/glossary/"' in body, path
+    assert 'href="/glossary/"' not in page[page.rindex("<footer"):page.rindex("</footer>")]  # no footer link, by decision

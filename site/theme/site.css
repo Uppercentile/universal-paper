@@ -682,3 +682,121 @@ a.ccard:hover .go { opacity: 1; transform: none; }
 .prose p.ch-hash { display: grid; gap: 6px; margin: 18px 0 0; padding: 14px 18px; border-radius: var(--r-md); background: var(--canvas-2); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 .prose p.ch-hash > span:first-child { font: 500 11.5px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .prose p.ch-hash code { overflow-wrap: anywhere; word-break: break-all; font-size: 13px; color: var(--ink); background: none; padding: 0; }
+
+/* Glossary (/glossary/, made by site/build_glossary.py).
+   Reuses the site's own .phero, .searchbar, .fchip, .seg, .docs and .side. */
+
+/* The notice above the header, in the same place as the Research notice. */
+.gl-notice { background: var(--navy); color: #fff; font-size: 14px; line-height: 1.4; }
+.gl-notice .wrap { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 44px; padding-block: 8px; text-align: center; flex-wrap: wrap; }
+.gl-notice .pill { padding: 5px 9px 4px; border-radius: 999px; background: var(--lilac); color: var(--lilac-ink); font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+
+/* Hero controls */
+.gl-hero .searchbar { margin-top: 30px; }
+.gl-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.gl-bar .fchips { justify-content: center; }
+.gl-status { min-height: 20px; margin: 14px 0 0; font-size: 14px; color: var(--ink-3); }
+.gl-status button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gl-hero .searchbar { padding-right: 10px; }
+.gl-hero .searchbar input::-webkit-search-cancel-button { display: none; }
+.gl-clear { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--canvas-2); color: var(--ink-2); cursor: pointer; }
+.gl-clear:hover { color: var(--ink); background: var(--line); }
+.gl-clear[hidden], .gl-bar .seg[hidden], .gl-jump[hidden], .gl-top[hidden] { display: none; }
+
+/* Search results: one list, best match first, with the matched letters marked */
+#glHits { scroll-margin-top: 96px; }
+#glHits .gl-e { scroll-margin-top: 150px; }
+::highlight(gl-hit) { background-color: #FFE7A3; color: #16143A; }
+
+/* Layout */
+.docs.gl-docs { grid-template-columns: 232px minmax(0, 1fr); padding-top: clamp(8px, 2vw, 28px); }
+.gl-list { min-width: 0; max-width: 900px; }
+.gl-jump { display: none; }
+
+/* Above the list: where to start, and what the three kinds mean */
+.gl-top { margin: 0 0 clamp(32px, 4vw, 52px); padding: 18px 20px 20px; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); }
+.gl-l { font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.gl-start { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gl-start .gl-l { flex-basis: 100%; margin-bottom: 4px; }
+.gl-start a { padding: 7px 12px; border-radius: 999px; background: #EEE9FF; color: var(--lilac-ink); font-size: 14.5px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.gl-start a:hover { background: var(--lilac); }
+.gl-legend { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.gl-legend b { margin-right: 6px; font-weight: 650; color: var(--ink); }
+
+/* The kind of word: a colored dot and a label, never color alone */
+.gl-st { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; line-height: 1.2; color: var(--ink-3); white-space: nowrap; }
+.gl-st::before, .gl-legend span::before { content: ""; flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+.gl-legend span::before { margin-right: 8px; }
+.gl-language::before { background: #8C7CF0; }
+.gl-standard::before { background: #5BBF8C; }
+.gl-industry::before { background: #E9B93A; }
+
+/* Subject headings */
+.gl-g { padding: 0; }
+.gl-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 60px 0 4px; scroll-margin-top: 100px; }
+.gl-g:first-child .gl-gh { margin-top: 0; }
+.gl-gh span { font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* One word. Shown: the word, its kind, one description, one line on the language.
+   Folded away until asked for: what it is easily confused with. */
+.gl-e { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 36px; padding: 22px 0; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
+.gl-e[hidden], .gl-g[hidden] { display: none; }
+.gl-e:target { margin-inline: -20px; padding-inline: 20px; border-top-color: transparent; border-radius: var(--r-md); background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -34px rgba(25,23,63,.4); }
+.gl-e:target + .gl-e { border-top-color: transparent; }
+.gl-word { margin: 0 0 8px; font: 400 24px/1.15 var(--serif); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.gl-word a { color: var(--ink); text-decoration: none; }
+.gl-word a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gl-word dfn { font-style: normal; }
+.gl-also { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
+.gl-b { min-width: 0; max-width: 62ch; }
+.gl-plain { font-size: 17px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.gl-e code { font: 450 .86em var(--mono); font-variation-settings: "MONO" 1; background: #EEE9FF; color: var(--lilac-ink); padding: .1em .35em; border-radius: 5px; white-space: nowrap; }
+
+/* One line on how the language relates to the word */
+.gl-in { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.gl-in b { font-weight: 650; color: var(--ink); }
+.gl-in b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ink); background: var(--ink); }
+.gl-in-partly b::before { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.gl-in-none b::before, .gl-in-beside b::before, .gl-in-optional b::before { background: transparent; }
+
+/* Not the same as: closed until opened */
+.gl-ns { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.gl-ns + .gl-ns { margin-top: 4px; }
+.gl-ns summary { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--canvas-2); cursor: pointer; list-style: none; font-size: 14px; color: var(--ink-2); }
+.gl-ns summary::-webkit-details-marker { display: none; }
+.gl-ns summary::before { content: "\2260"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; font: 500 13px/1 var(--mono); font-variation-settings: "MONO" 1; color: var(--coral-ink); }
+.gl-ns summary::after { content: ""; width: 6px; height: 6px; margin: -3px 2px 0 2px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(45deg); }
+.gl-ns[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.gl-ns summary:hover { color: var(--ink); }
+.gl-ns summary b { font-weight: 650; color: var(--ink); }
+.gl-ns > div { margin: 8px 0 6px; padding: 12px 16px 13px; border-radius: var(--r-sm); background: var(--canvas-2); }
+.gl-ns > div a { margin-left: 6px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+/* Sources and neighbors, on one quiet line */
+.gl-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
+.gl-meta span:not(:first-child) { margin-left: 10px; }
+.gl-meta a { color: var(--ink-2); text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.gl-meta a:hover, .gl-ns > div a:hover { color: var(--coral-ink); text-decoration-color: currentColor; }
+
+.gl-foot { margin-top: 64px; padding: 18px 20px; border-radius: var(--r-md); background: var(--canvas-2); font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.gl-foot a { color: var(--ink); }
+
+@media (max-width: 1180px) { .docs.gl-docs { grid-template-columns: 220px minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .docs.gl-docs { grid-template-columns: minmax(0, 1fr); }
+  .gl-jump { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 28px; }
+  .gl-jump a { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font-size: 13.5px; line-height: 1.2; color: var(--ink-2); text-decoration: none; }
+}
+@media (max-width: 700px) {
+  .gl-e { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 0; }
+  .gl-e:target { margin-inline: -12px; padding-inline: 12px; }
+  .gl-w { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .gl-word { margin: 0; }
+  .gl-also { flex-basis: 100%; margin-top: 2px; }
+  .gl-bar, .gl-bar .fchips { justify-content: flex-start; }
+  .gl-ns summary { min-height: 36px; }
+}
+@media print {
+  .gl-hero .searchbar, .gl-bar, .gl-jump, .docs.gl-docs > .side { display: none; }
+  .gl-e { break-inside: avoid; }
+}

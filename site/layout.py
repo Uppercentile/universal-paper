@@ -26,13 +26,14 @@ LISTINGS = ((CLAUDE_DIRECTORY, "Claude"), (CHATGPT_DIRECTORY, "ChatGPT"))  # one
 # of (href, label, one-line description) and a navy card. Below 1100 pixels the panels are off and the phone menu shows
 # the same groups as collapsible sections.
 GROUPS = [
-    {"id": "language", "label": "Language", "paths": ["/spec/"],
+    {"id": "language", "label": "Language", "paths": ["/spec/", "/glossary/"],
      "cols": [("Read", [("/spec/", "Specification", "The UP/0.1 draft, start to finish"),
                         ("/spec/overview/", "Overview", "What the language is for"),
                         ("/spec/axioms/", "Axioms", "The rules every engine checks"),
                         ("/spec/terms/", "Term library", "The standard clauses and their parameters")]),
               ("Understand", [("/spec/mapping-guide/", "Mapping guide", "From a paper contract to Terms"),
                               ("/spec/design-notes/", "Design notes", "Why it is built this way"),
+                              ("/glossary/", "Glossary", "The words, one line each"),
                               ("/spec/neutrality-charter/", "Neutrality charter", "Who the language answers to")])],
      "feat": {"eyebrow": "UP/0.1 draft", "title": "The draft is open for review.", "text": "Read it, run the examples, and tell us what is wrong.",
               "href": "/spec/", "cta": "Read the spec"}},
