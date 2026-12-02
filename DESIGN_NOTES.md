@@ -130,7 +130,7 @@ Raised while drafting. Each open one has a provisional assumption so drafting co
 |---|---|---|
 | 1 | Which layer should the Term library emphasize: aggregator–supplier, member participation and price activation, or both? | Both about equally. The library has Terms for each layer, and several (term, termination, notices) serve both. |
 | 2 | Who publishes the specification, and under what name? | **Resolved:** Uppercentile publishes it as steward (not owner), under the project name "Universal Paper". Term definitions drafted before this was settled still say "publisher name pending open question 2" in their hashed `provenance.drafted_by` field; that wording changes only in a new version of each Term. |
-| 3 | How are spec changes proposed and versioned? | Public changelog plus a planned RFC process, written into the Neutrality Charter. Until it is set up, a change starts as a GitHub issue using the specification template, and a wording fix can go straight to a pull request. Comment periods and decision rules not yet set. |
+| 3 | How are spec changes proposed and versioned? | Public changelog plus a planned RFC process, written into the Neutrality Charter. Until it is set up, a change starts as a GitHub issue using the specification template, and a wording fix can go straight to a pull request. The steward decides today. See [How a change is made](https://universalpaper.org/change-process/). Comment periods not yet set. |
 | 4 | Should Role stay fixed at three or be extensible from the start? | Fixed at three in v0, extensible only by spec version. The mapping guide suggests distributor will be needed soon. |
 
 Design choices made in drafting that the steward may want to confirm:

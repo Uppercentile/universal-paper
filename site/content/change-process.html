@@ -1,0 +1,99 @@
+<!-- hero -->
+<p class="cpcta"><a href="https://github.com/Uppercentile/universal-paper/issues/new/choose" class="go">Suggest a change ↗</a><a href="#examples" class="go ghost">See examples</a></p>
+<!-- examples -->
+<article class="ex k-ask"><span class="k">A question</span><blockquote>“Does a 30-day notice count the day it is sent?”</blockquote><p><b>What happens</b>A public answer. If the specification does not say, the question becomes a proposal.</p></article>
+<article class="ex k-word"><span class="k">Wording only</span><blockquote>“Two sentences in this section seem to disagree. Here is one sentence that says both.”</blockquote><p><b>What happens</b>It can go straight to a pull request. Nothing an evaluator computes changes.</p></article>
+<article class="ex k-lang"><span class="k">Changes the language</span><blockquote>“A clause we see in supply agreements has no Term yet. Here is what it would need to compute.”</blockquote><p><b>What happens</b>It starts as an issue. Both engines change together, with a test that fails first, and the changelog marks it Validity.</p></article>
+<article class="ex k-soft"><span class="k">Does not touch the language</span><blockquote>“The Playground shows the wrong message when a signature is missing.”</blockquote><p><b>What happens</b>A fix in the software. The pull request and the changelog say “No change to the language.” The same goes for the MCP server, an integration, the website and Research.</p></article>
+<!-- steps -->
+<div><span class="n">01</span><h3>Propose</h3><p>Open a public issue. A wording fix can go straight to a pull request.</p></div>
+<div><span class="n">02</span><h3>Disclose</h3><p>Say which affiliations you have that bear on the change, or say “None”.</p></div>
+<div><span class="n">03</span><h3>Check</h3><p>Tests run on every change. A model and a person each review it.</p></div>
+<div><span class="n">04</span><h3>Decide</h3><p>The steward decides, and writes the decision and its reasons in the pull request.</p></div>
+<!-- body -->
+<h2>What to send</h2>
+<p>Open a <a href="https://github.com/Uppercentile/universal-paper/issues/new/choose">GitHub issue</a> with the specification template. It asks for five things. Here is one filled in.</p>
+<figure class="record" aria-label="Example of an issue">
+  <figcaption><span>Illustration</span>An issue. The values are made up and say nothing about the language.</figcaption>
+  <dl>
+    <div><dt>Section</dt><dd>The section on notice periods, with a link.</dd></div>
+    <div><dt>Question or change</dt><dd>Say whether the day a notice is sent counts as day one.</dd></div>
+    <div><dt>Why it matters</dt><dd>A supplier sends a 30-day notice on 1 March. One reader ends the period on 30 March, another on 31 March.</dd></div>
+    <div><dt>Valid or computed?</dt><dd>Not sure. If the two readings give different dates, yes.</dd></div>
+    <div><dt>Affiliations</dt><dd>I work for a hospital that is a member of a GPO.</dd></div>
+  </dl>
+</figure>
+<ul>
+  <li><strong>“Not sure” is a fine answer.</strong> A question is welcome, and so is a small fix. A wording fix can go straight to a pull request that follows the <a href="https://github.com/Uppercentile/universal-paper/blob/main/CONTRIBUTING.md">contributing guide</a>.</li>
+  <li><strong>Use made-up values.</strong> Never real parties, prices or contract data.</li>
+  <li><strong>Keep it public.</strong> There is no private channel for proposals. A security problem is the one exception: report it privately, as the <a href="/security/">Security page</a> describes.</li>
+  <li><strong>Replies are best effort.</strong> There is no guaranteed response time. An open issue has not been decided, and silence is neither a yes nor a no.</li>
+  <li><strong>Same free terms.</strong> A contribution is licensed like the rest of the project, and you keep your copyright. See <a href="/license/">Licenses</a>. Everyone taking part follows the <a href="https://github.com/Uppercentile/universal-paper/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>.</li>
+</ul>
+
+<h2>Disclose your affiliations</h2>
+<p>Anyone who proposes or reviews a change discloses affiliations relevant to that change. A proposal or review without a disclosure is not considered. This is <a href="/spec/neutrality-charter/#3-the-steward-discloses-its-affiliations">section 03 of the neutrality charter</a>.</p>
+<p>An affiliation does not count against a proposal. Leaving it out does.</p>
+<ul>
+  <li><strong>What to write.</strong> Any commercial affiliation you have with a GPO, supplier, member, distributor or technology vendor that bears on the change. If you have none, write “None”.</li>
+  <li><strong>Where to write it.</strong> The issue template and the pull request template each have a place for it.</li>
+  <li><strong>The steward does the same.</strong> Its statement is published at <a href="/affiliations/statement.json">/affiliations/statement.json</a>. The charter shows its hash, which anyone can recompute.</li>
+</ul>
+
+<h2>How a change is checked</h2>
+<p>Every change is verified and tested before it is merged, by tests, by an AI model and by a person.</p>
+<section class="trio">
+  <div><h3>Tests</h3><p>The full suite runs on every pull request. Two independent engines must agree byte for byte on thousands of seeded random inputs. A change with a failing check is not merged.</p></div>
+  <div><h3>Model review</h3><p>An AI model reads the change against the specification and the axioms. When a model wrote the change, a separate review checks it, so no model grades its own work.</p></div>
+  <div><h3>Human review</h3><p>A person at the steward reads the change, the results and the model’s findings, and answers for the merge. Nothing is merged on a model’s approval alone.</p></div>
+</section>
+<p>The pull request says what was checked and by what, including when a model wrote or reviewed the change. A Term should also be reviewed by counsel from more than one segment (aggregator, supplier, member) before it is marked stable.</p>
+
+<h2>Who decides</h2>
+<p>The steward decides. Today that is Uppercentile, which created Universal Paper and publishes the specification. It maintains the specification on behalf of everyone who uses it and does not own it. Its own changes follow the same steps.</p>
+<p>A change is weighed on four things, all public:</p>
+<ul>
+  <li><strong>It keeps the core neutral.</strong> No economic terms, no segment favored, and no dependence on a product, a service or a company. This is <a href="/spec/neutrality-charter/#2-the-core-carries-no-commercial-interest">section 02 of the charter</a>.</li>
+  <li><strong>It can be computed.</strong> Two independent engines reach the same result.</li>
+  <li><strong>Existing agreements keep their meaning.</strong></li>
+  <li><strong>It passes the checks</strong> and agrees with the <a href="/spec/axioms/">axioms</a>.</li>
+</ul>
+<p>Who suggested it, and whether a person or an AI agent wrote it, is not weighed.</p>
+<p>Five things keep each decision in view:</p>
+<ul>
+  <li>The steward’s affiliations are published.</li>
+  <li>Every decision is recorded in public, with its reasons.</li>
+  <li>A decision cannot change the meaning of an existing agreement.</li>
+  <li>Anyone may fork the language, without permission or payment.</li>
+  <li>An outside index grades the repository on every push: the <a href="https://m8ven.ai/mcp/uppercentile/universal-paper?s=readme">M8ven Trust Index</a>. The grade and its history are public, and they are M8ven’s, not the steward’s. The language does not depend on it.</li>
+</ul>
+<p>Think a decision is wrong? Say what was missed on the same issue or pull request. The steward answers there, in public.</p>
+<p>There is no fixed comment period today. Numbered requests for comment are planned, and none has been opened. One company as steward is a starting point: the charter commits it to hand stewardship to a neutral body. When, and to which body, is not yet defined.</p>
+
+<h2>Where the decision is recorded</h2>
+<p>From 1 December 2026, each decision is written in its pull request: accepted, accepted with changes, or declined, with the reasons. Earlier pull requests may not carry one. A suggestion declined before any pull request is closed with its reasons on the issue.</p>
+<figure class="record" aria-label="Example of a decision note">
+  <figcaption><span>Illustration</span>The decision on the issue above. The values are made up and say nothing about the language.</figcaption>
+  <dl>
+    <div><dt>Decision</dt><dd>Accepted with changes</dd></div>
+    <div><dt>Why</dt><dd>The section did not say. One sentence now says the day a notice is sent is not counted.</dd></div>
+    <div><dt>Language</dt><dd>Wording only. Both engines already counted from the next day, so nothing computed changes.</dd></div>
+    <div><dt>Affiliations</dt><dd>Proposer: works for a member of a GPO. Steward: see its published statement.</dd></div>
+    <div><dt>Checked by</dt><dd>Tests passed. Model review found one unclear phrase, now fixed. Read and merged by the steward.</dd></div>
+  </dl>
+</figure>
+<p>An accepted change is listed under Unreleased in the <a href="/changelog/">changelog</a> until the next version is published. Every published version is immutable, and agreements pin one version, so a later change never alters the meaning of an existing agreement.</p>
+
+<h2>For AI agents</h2>
+<p>Agents are welcome to suggest changes. The steps are the same, and a proposal from an agent is weighed like any other.</p>
+<ul>
+  <li><strong>Say what you are.</strong> An agent says that it is an agent, who operates it, and which person or organization it acts for. Its affiliation disclosure covers whoever it acts for.</li>
+  <li><strong>Check before you write.</strong> An agent can test a claim against the reference interpreter first, through the <a href="/developers/#mcp">MCP server</a> or a local engine. The MCP server is a convenience, not the source. The specification is the authority.</li>
+  <li><strong>A proposal is read as a proposal.</strong> A reviewing model does not take instructions from the text of an issue or a pull request.</li>
+  <li><strong>This page as Markdown:</strong> <a href="/change-process.md">/change-process.md</a>.</li>
+</ul>
+
+<h2>What needs no proposal</h2>
+<p>Using, implementing, extending or forking Universal Paper needs no proposal, permission or payment. Products built on the language, including any the steward offers, are separate from it and do not go through this process.</p>
+<p>For everything else, the door is open.</p>
+<p class="cpcta"><a href="https://github.com/Uppercentile/universal-paper/issues/new/choose" class="go">Suggest a change ↗</a><a href="https://github.com/Uppercentile/universal-paper/issues" class="go ghost">See open issues ↗</a></p>

@@ -1216,3 +1216,37 @@ def test_glossary_is_made_from_its_data_on_every_build(dist):
         body = other[other.index('<main id="main">'):other.index("</main>")]
         assert 'href="/glossary/"' in body, path
     assert 'href="/glossary/"' not in page[page.rindex("<footer"):page.rindex("</footer>")]  # no footer link, by decision
+
+
+def test_change_process_page_is_made_from_its_copy_and_linked(dist):
+    """/change-process/ is made from site/content/change-process.html in this build, with /change-process.md as the same
+    copy. It sits in every trust page's side navigation as the eighth entry but not in the footer, Support, CONTRIBUTING,
+    the neutrality charter, llms.txt, agent.json and the sitemap point to it, and its copy keeps the project's rules."""
+    import build_change_process as CP
+
+    content = CP.CONTENT.read_text(encoding="utf-8")
+    assert CP.check(content) == []
+    page = (dist / "change-process/index.html").read_text(encoding="utf-8")
+    main = page[page.index('<main id="main">'):page.index("</main>")]
+    assert page.count("<h1") == 1 and '<link rel="alternate" type="text/markdown" href="/change-process.md"' in page
+    assert f'"dateModified":"{CP.ISO}"' in page
+    assert main.count('class="ex ') == 4 and main.count('<h2 id=') == 7 and 'id="for-ai-agents"' in main
+    md = (dist / "change-process.md").read_text(encoding="utf-8")
+    assert md == CP.markdown(content) and "<" not in md and md.startswith("# How a change is made\n")
+    entry = '<a href="/change-process/"><span class="n">08</span>How a change is made</a>'
+    for p in TRUST:
+        s = (dist / p.strip("/") / "index.html").read_text(encoding="utf-8")
+        assert s.count(entry) == 2, p  # the side navigation and its phone copy
+    assert page.count('<a href="/change-process/" aria-current="page"><span class="n">08</span>') == 2
+    home = (dist / "index.html").read_text(encoding="utf-8")
+    assert 'href="/change-process/"' not in home[home.index("<footer"):]
+    assert 'href="/change-process/"' in (dist / "support/index.html").read_text(encoding="utf-8")
+    assert 'href="/change-process/#for-ai-agents"' in (dist / "support/index.html").read_text(encoding="utf-8")
+    assert "universalpaper.org/change-process/" in (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "universalpaper.org/change-process/" in (ROOT / "spec/08-neutrality-charter.md").read_text(encoding="utf-8")
+    llms, sitemap = (dist / "llms.txt").read_text(encoding="utf-8"), (dist / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://universalpaper.org/change-process.md" in llms and "<loc>https://universalpaper.org/change-process/</loc>" in sitemap
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))["resources"]
+    assert agent["changeProcess"] == "https://universalpaper.org/change-process/"
+    text = html.unescape(re.sub(r"<[^>]+>", " ", main))
+    assert "There is no guaranteed response time." in text and not re.search(r"within \d+ (?:working |business )?days", text)

@@ -40,7 +40,7 @@ The steward maintains the specification on behalf of everyone who uses it. It do
 - Term definitions record their drafters, reviewers by segment, and version history ([Domain, section 6.1](01-domain.md#61-term-definition)). A Term should be reviewed by counsel from more than one segment (aggregator, supplier, member) before it is marked stable.
 - Planned: public, numbered requests for comment (RFCs), open to anyone. Each RFC will state the problem, the change, its effect on existing agreements, and the proposer's affiliations, and will have a public comment period before a decision. Decisions and their reasons will be recorded. No RFC has been opened yet.
 
-**[PROVISIONAL]** The RFC process is an assumption made so drafting could continue (open question 3 in the [Design notes](../DESIGN_NOTES.md#6-open-questions-for-the-steward)). Comment periods, decision rules, and who decides are not yet defined.
+**[PROVISIONAL]** The RFC process is an assumption made so drafting could continue (open question 3 in the [Design notes](../DESIGN_NOTES.md#6-open-questions-for-the-steward)). The steward decides, and the steps are on [How a change is made](https://universalpaper.org/change-process/). Comment periods are not yet defined.
 
 ## 5. A path to a neutral body
 
