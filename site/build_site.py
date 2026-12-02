@@ -36,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "content"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "src"))  # the reference canonicalizer (standard library only), for hashes the pages show
+import build_change_process as CP  # noqa: E402
 import build_glossary as G  # noqa: E402
 import layout as L  # noqa: E402
 import research  # noqa: E402
@@ -694,6 +695,7 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
      f"Updated {UPDATED_DATE} · UP/0.1-draft", "0.6", "monthly", "Universal Paper in one page, for AI systems"),
 ]
 TRUST_RELATED = [("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/faq/", "FAQ")]
+TRUST_SIDE_EXTRA = [(CP.PATH, CP.NAV)]  # in the trust pages' side navigation (numbered after them), not in the footer
 TRUST_STYLE = """<style>
 .phero .display { max-width: 16ch; }
 .tmeta { margin: 22px 0 0; font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
@@ -729,14 +731,21 @@ TRUST_STYLE = """<style>
 </style>"""
 
 
+TRUST_SUMMARY = '<details class="side-mobile"><summary>Trust pages <svg class="ico"><use href="#i-down"/></svg></summary>'
+
+
+def trust_side(cur):
+    """The trust pages' side navigation, with `cur` marked as the current page."""
+    links = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == cur else "") + f'><span class="n">{i:02d}</span>{t}</a>'
+                    for i, (u, t, *_) in enumerate(TRUST_PAGES + TRUST_SIDE_EXTRA, 1))
+    rel = "".join(f'<a href="{u}"><span class="n">↗</span>{t}</a>' for u, t in TRUST_RELATED)
+    return f'<nav class="side" aria-label="Trust pages"><b>Trust</b>{links}<b>Related</b>{rel}</nav>'
+
+
 def build_trust(site):
     """Privacy, terms, security, support and accessibility. The text lives in site/theme/trust/<slug>.html: an optional
     band above the article, then "<!-- body -->", then the article. Sections are numbered and listed in the page's table of contents."""
-    def side(cur):
-        links = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == cur else "") + f'><span class="n">{i:02d}</span>{t}</a>'
-                        for i, (u, t, *_) in enumerate(TRUST_PAGES, 1))
-        rel = "".join(f'<a href="{u}"><span class="n">↗</span>{t}</a>' for u, t in TRUST_RELATED)
-        return f'<nav class="side" aria-label="Trust pages"><b>Trust</b>{links}<b>Related</b>{rel}</nav>'
+    side = trust_side
 
     for path, nav, title, desc, lede, meta, prio, freq, sub in TRUST_PAGES:
         slug = path.strip("/")
@@ -774,7 +783,7 @@ def build_trust(site):
   <div class="wrap docs trust">
     {side(path)}
     <div style="min-width:0">
-      <details class="side-mobile"><summary>Trust pages <svg class="ico"><use href="#i-down"/></svg></summary>{side(path)}</details>
+      {TRUST_SUMMARY}{side(path)}</details>
       <article class="prose">
 {body.strip()}
       </article>
@@ -791,6 +800,31 @@ def build_trust(site):
         site.write(path.lstrip("/") + "index.html", site.page(path, title, desc, main, style=TRUST_STYLE, ld=ld))
         site.add_page(path, prio, freq, src=(f"site/theme/trust/{slug}.html",))
         site.add_search(path, nav, sub, "page", main, rank=8)
+
+
+def build_change_process(site):
+    """/change-process/: how a change is suggested, checked and decided, with /change-process.md. The copy is
+    site/content/change-process.html and its styles site/content/change-process.css; site/build_change_process.py turns
+    them into the page's <main> and the Markdown copy. It sits with the trust pages (their side navigation and styles)
+    but not in the footer."""
+    content = CP.CONTENT.read_text(encoding="utf-8")
+    errs = CP.check(content)
+    if errs:
+        raise SystemExit("change-process: " + "; ".join(errs))
+    main = CP.main_html(content, trust_side(CP.PATH), TRUST_SUMMARY)
+    require_links("change-process", main, ["/change-process.md", "/spec/neutrality-charter/", "/changelog/", "/security/"])
+    style = TRUST_STYLE.replace("</style>", CP.CSS.read_text(encoding="utf-8") + "</style>", 1)
+    url = site.url(CP.PATH)
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Universal Paper", "item": site.url("/")},
+              {"@type": "ListItem", "position": 2, "name": CP.NAV, "item": url}]},
+          {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": CP.TITLE, "description": CP.DESC,
+           "inLanguage": "en", "dateModified": CP.ISO, "isPartOf": {"@id": site.url("/#website")}, "publisher": CREATOR}]
+    links = [("alternate", "text/markdown", f"/{CP.SLUG}.md", f"{CP.NAV} (Markdown)")]
+    site.write(CP.PATH.lstrip("/") + "index.html", site.page(CP.PATH, CP.TITLE, CP.DESC, main, style=style, ld=ld, links=links))
+    site.write(f"{CP.SLUG}.md", CP.markdown(content))
+    site.add_page(CP.PATH, "0.5", "monthly", src=CP.SRC)
+    site.add_search(CP.PATH, CP.NAV, CP.SEARCH_SUB, "page", main, rank=8)
 
 
 # ----------------------------------------------------------------------------- docs: Claude and ChatGPT guides
@@ -1892,6 +1926,8 @@ def build_agent_json(site):
             "downloads": u("/downloads/index.json"),
             "changelog": u("/changelog/index.json"),
             "glossary": u("/glossary/index.json"),
+            "changeProcess": u("/change-process/"),
+            "changeProcessMarkdown": u("/change-process.md"),
             "affiliations": {"url": u(AFFILIATIONS_PATH), "hash": site.affiliations_hash},
             "contact": u("/partners.json"),
             "sitemap": u("/sitemap.xml"),
@@ -2034,6 +2070,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [Downloads]({site.url('/downloads/')}): the logo, the "Built with", "Speaks", "Reads" and "Writes" Universal Paper badges, animated marks and print sheets, with the rules for using the name and the logo. As Markdown: {site.url('/downloads.md')}. As data, with a SHA-256 for every file: {site.url('/downloads/index.json')}
 - [Glossary]({site.url('/glossary/')}): the words used in Universal Paper and around it, one plain description each: what the language defines (each linked to the section that defines it), the standards it uses, and the GPO and supply-chain words it does or does not express. It explains words and defines nothing; where it and the specification differ, the specification is right. As Markdown: {site.url('/glossary.md')}. As data: {site.url('/glossary/index.json')}
 - [Changelog]({site.url('/changelog/')}): every change to the specification, Term library and reference implementations by release, with changes that affect validity marked. As Markdown: {site.url('/changelog.md')}. As data: {site.url('/changelog/index.json')}. Feed: {site.url('/changelog/feed.xml')}
+- [How a change is made]({site.url('/change-process/')}): how to suggest a change, with examples, and how it is checked and decided. The steward decides and records each decision in its pull request. Agents may propose changes. As Markdown: {site.url('/change-process.md')}
 - [Steward's affiliation statement]({site.url(AFFILIATIONS_PATH)}): Uppercentile's statement of affiliations, as the neutrality charter (section 3) requires, served unchanged. Hash: {site.affiliations_hash}. Anyone can recompute it with `up hash` or the MCP server's hash_object tool.
 - [Privacy policy]({site.url('/privacy/')}): what the site and hosted MCP server process and keep (almost nothing)
 - [Terms of use]({site.url('/terms/')}): terms for the site, Playground and hosted MCP server
@@ -2227,6 +2264,7 @@ def main():
     build_glossary(site)
     build_affiliations(site)
     build_trust(site)
+    build_change_process(site)
     build_guide(site, CLAUDE_GUIDE)
     build_guide(site, CHATGPT_GUIDE)
     build_research(site, a.research_sample)

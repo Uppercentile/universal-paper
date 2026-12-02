@@ -4,6 +4,8 @@ Thank you for helping. Universal Paper is a language first and software second, 
 
 By contributing you agree that your contributions to `spec/` and other documentation are licensed under [CC BY 4.0](spec/LICENSE), new example agreements and traces in `examples/` are dedicated to the public domain under [CC0 1.0](examples/LICENSE), and everything else is licensed under [Apache-2.0](LICENSE). You keep your copyright; everyone gets the same free terms. Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+How a proposal is checked and decided, and where the decision is recorded: https://universalpaper.org/change-process/
+
 ## Ground rules
 
 - **The specification is the authority.** The Python interpreter is the reference implementation of it, and the JavaScript engine in `explorer/src/` is a second implementation. If code and spec disagree, the spec wins, or the spec gets fixed first.
