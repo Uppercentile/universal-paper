@@ -48,6 +48,7 @@ DAY2 = "2026-11-28"
 DAY3 = "2026-11-29"
 DAY4 = "2026-11-30"
 DAY5 = "2026-12-01"
+DAY6 = "2026-12-02"
 
 ENTRIES: list[dict] = [
     dict(n=1, kind="note", slug="query-surfaces", title="Agreements as query surfaces",
@@ -670,7 +671,46 @@ ENTRIES: list[dict] = [
                   ("Pool signals across parties", "Parties send counts, or reactions to a value, to a common place. This is the only option that could show a mood toward a price, and the one that needs legal review before anything is built.")],
          figure="_behavior-layer.html",
          options_note="These are candidates. None of them is a decision. More than one could hold.",
-         settle="Two simulated runs, with no real party and no real price. In the first, agents that adapt their offers negotiate amendments under Mandates on the example agreements, and every offer outside a Mandate is checked for rejection. In the second, the amendment proposals on those chains are counted and timed per clause, turned into a score, and compared with the clauses each agent was told to resist. Pooling across parties waits for review by counsel.")
+         settle="Two simulated runs, with no real party and no real price. In the first, agents that adapt their offers negotiate amendments under Mandates on the example agreements, and every offer outside a Mandate is checked for rejection. In the second, the amendment proposals on those chains are counted and timed per clause, turned into a score, and compared with the clauses each agent was told to resist. Pooling across parties waits for review by counsel."),
+    dict(n=25,
+         kind="question",
+         slug="scope-beyond-contracting",
+         title="Is the language scoped too tightly to contracting?",
+         short="Is it scoped too tightly to contracting?",
+         summary="A purchasing group does more than buy. Its members find suppliers and each other, compare notes and form groups that commit together. The language records agreements and nothing before them. Whether that scope is right, and whether an integration should carry the rest, is open.",
+         topics=["membership", "queries", "mandates"],
+         status="open",
+         impact="none",
+         date=DAY6,
+         built_on=["A1", "A2", "A6", "A9", "A11", "list_terms", "simulate_events", "simulate_eligibility"],
+         why="A group purchasing organization holds contracts, and it is also a community. Much of what it does for members happens before any contract and around it: finding the right supplier, forming a cohort that commits volume together, learning what peers do. As agents take over that work, they will do it somewhere. Universal Paper can stay the place where the result is signed, connect to the places where it is found, or widen. A narrow language is easier to verify and to keep neutral. A language that sees only the signature may miss much of what a group is for.",
+         known=["The Overview defines Universal Paper as a first-order language for agreements between group purchasing organizations, suppliers and members: a vocabulary, a grammar and a set of validity rules. It says the language is not an application.",
+                "All sixteen Terms in the library describe what is inside an agreement: its term and renewal, prices and tiers, fees, reporting, commitment, audit, participation, termination, notices, governing law, and an overlay of an existing agreement. None is about finding a counterparty, meeting one, or sharing what was learned.",
+                "The language has no discovery. It says nothing about how parties find each other, and negotiation before the first signature is not on a chain. An unsigned Agreement is a draft, and drafts are just data.",
+                "Purchasing groups also convene. Members sit on councils and committees, meet suppliers, compare practice with peers and join cohorts that commit volume together. How much of a group's work this is was not measured here.",
+                "Some of that convening ends in a signature and some never does. A cohort that commits volume ends in an agreement. A conversation between two supply chain directors may end in nothing a contract would record.",
+                "The language already holds three things a community rests on: who is a member (a Participation), who may act for whom (a Mandate), and whether a member is covered at a given time (eligibility).",
+                "Three optional integrations exist today: one publishes a bundle at a known address, one wraps a fingerprint in a verifiable credential, and one shares fingerprints under explicit rules. The Integrations page says the language depends on none of them and that nothing there changes it.",
+                "The charter says the core depends on no product, service or company. Anything that links the language to a network where parties meet would be a fourth integration, outside the language.",
+                "Protocols for the finding part now exist. The one read for this entry is [Index Network](https://index.network/), an open-source protocol in which personal agents hold a person's wants, look for a fit inside networks the person belongs to, and negotiate an introduction. Its documentation was read on December 2, 2026. Nothing was run on it, and its authors have not reviewed this entry.",
+                "Uppercentile has no affiliation with Index Network.",
+                "There an agent's `accept` is a recommendation: it puts an introduction in front of two people and commits nobody. In Universal Paper a signed `accept` inside a Mandate is valid for the agent's principal, and outside the Mandate the Event is invalid (A9). The verbs match. The weight does not.",
+                "There a person's limits stay private and shape what the agent accepts. A Mandate is the reverse: signed, carried in the bundle, and checkable by anyone who holds it.",
+                "To find where the language stops, eight things that happen around a signature were put to the reference engine on December 2, 2026, as unsigned, hypothetical Events on `example:what-if`. Every party and value in that example is made up.",
+                "Four were rejected, each with the rule named. A reply of a kind the language lacks, `decline`, is not an Event at all: there are three kinds (A1). A note of interest recorded under an agreement in force is not a claim its Term defines (A11). An agreement proposed by someone who is not a party to it has no valid signer (A9). An end date written as \"sometime next spring\" is not a Time (A1).",
+                "Three were accepted. A proposal between two parties that settles nothing but how to give notice was recorded as proposed, and it binds no one until the second party signs (A2). A proposal with one party and no counterparty was valid and counted as executed at once, yet no Term can say what that party wants. The last signature on a waiting participation made it active, with its prices computed.",
+                "One was a question. A hospital whose participation the supplier had not yet signed was not eligible. Until the last signature the engine gives one answer: it binds no one yet.",
+                "Every rejection came from a rule, not from a missing Term: composition (A1), bounded delegation (A9) and closed evidence (A11). A want, a maybe, a no and an introduction have no form in the language, and adding Terms would not give them one.",
+                "The language never standardizes prices or economic terms (A6). A network that matches buyers and suppliers on price limits each side keeps private is a marketplace, and outside the language.",
+                "Not tested: any exchange between the language and a network of this kind, the same eight things on a second engine, and which outcomes of a group's convening the sixteen Terms cannot express. Not reviewed: the competition-law side of members of a purchasing group, or its suppliers, finding each other through agents."],
+         options=[("Stay inside contracting", "The language is for agreements. What happens before the first signature, and what never becomes an agreement, stays outside. The narrow scope is what lets every party verify the same thing."),
+                  ("Connect at the edges", "The finding and the meeting happen in other protocols. An integration hands over to the language when something is to be signed, and reads from it when a fact is needed: that a member is eligible, or that an agent's offer is inside its Mandate. The language does not change."),
+                  ("The group as a network", "A purchasing group runs a network whose members are its roster. Members and suppliers find each other inside it through their agents. This is the widest integration, the closest to a marketplace, and the one that needs legal review before anything is built."),
+                  ("Map what convening produces", "List what a group's members do with each other and with suppliers apart from buying, and mark which of it ends in a signature. Check each of those against the Term library. A gap found this way is a proposal for the change process. Research adds nothing to the language."),
+                  ("A companion beside the language", "If the list shows that most of a group's work never reaches a signature, that work may deserve its own open description, separate from the language and with its own rules. The language would stay narrow, and the project would be wider than contracting.")],
+         figure="_before-and-after-the-signature.html",
+         options_note="These are candidates. None of them is a decision. More than one could hold.",
+         settle="Three steps, with no real party and no real price. First, a list made with people who run or belong to purchasing groups: what members do together apart from buying, and whether each thing ends in a signature. Second, a paper trace of one item on that list, from a made-up negotiation between two agents to the unsigned Agreement it would produce, noting every value the free text left open. Third, each signed outcome on the list checked against the sixteen Terms. If the list is short, the scope is right. If it is long and little of it reaches a signature, the answer is beside the language, not inside it.")
 ]
 
 # Sample entries for checking the layout at scale (build_site.py --research-sample N). Never published: that build is
@@ -739,11 +779,13 @@ def esc(s):
 
 def rich(s):
     import re
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(s))
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(s))
+    return re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
 
 
 def bare(s):
-    return str(s).replace("`", "")
+    import re
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(s)).replace("`", "")
 
 
 def ico(n):

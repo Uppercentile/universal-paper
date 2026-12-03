@@ -708,7 +708,7 @@ class Research:
         related = [self.by[n] for n in e.get("related") or []]
         if related:
             rel += f'<div class="rs-rel"><p class="rs-rel-h">Read with this</p>{self.entry_list(related)}</div>'
-        if k == "question":
+        if k == "question" and parent:
             others = [q for q in self.real if q["kind"] == "question" and q.get("parent") == e.get("parent") and q["n"] != e["n"]]
             if others:
                 rel += f'<div class="rs-rel"><p class="rs-rel-h">Other questions from {L.label(parent)}</p>{self.entry_list(others)}</div>'
