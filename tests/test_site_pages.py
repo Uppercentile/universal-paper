@@ -812,6 +812,7 @@ def test_research_question_025_link_and_two_figures(dist):
     page = (dist / "research/scope-beyond-contracting/index.html").read_text(encoding="utf-8")
     main = page.split('<main id="main"', 1)[1].split("</main>", 1)[0]
     assert main.count('<a href="https://index.network/">Index Network</a>') == 1 and "](https://" not in main
+    assert "<li>Uppercentile has no affiliation with Index Network.</li>" in main
     assert main.index('<ol class="rs-qs rs-opts">') < main.index('<figure class="rs-twin"') < main.index('<figure class="rs-edge"') < main.index('id="what-would-settle-it"')
     assert "Other questions from" not in main and "Raised by" not in main and "sha256:" not in main
     for slug in ["scope-beyond-contracting", "behavior-and-predicted-terms"]:
