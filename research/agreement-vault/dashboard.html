@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agreement Vault</title>
+<style>
+:root { --canvas: #F5F2EC; --ink: #16143A; --ink-2: #4B4968; --ink-3: #77758F; --navy: #19173F; --lilac: #CDBEFF; --lilac-ink: #2F2275; --soft: #EEE9FF; --sun: #FFD873; --sun-ink: #5C3D00; --mint: #BDEFD6; --mint-ink: #0F4D33; --coral: #FF6A4A; --coral-ink: #7A1E0C; --line: rgba(22,20,58,.12); --line-2: rgba(22,20,58,.2);
+  --serif: "Hedvig Serif", "Iowan Old Style", Georgia, serif; --sans: "Funnel Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "Recursive", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--canvas); color: var(--ink); font: 400 15.5px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #8C7CF0; outline-offset: 2px; border-radius: 6px; }
+.app { display: grid; grid-template-columns: 288px minmax(0, 1fr); min-height: 100vh; }
+.rail { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 22px 18px 28px; border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font: 500 19px/1.2 var(--serif); letter-spacing: -.01em; text-decoration: none; }
+.brand i { width: 22px; height: 22px; border-radius: 7px; background: var(--navy); box-shadow: inset 0 0 0 5px var(--navy), inset 0 0 0 7px var(--lilac); }
+.proto { margin: 10px 0 18px; font: 500 10.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.find { width: 100%; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; }
+.nav { display: grid; gap: 2px; margin: 16px 0 6px; }
+.nav a, .tree a { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px; text-decoration: none; color: var(--ink-2); }
+.nav a:hover, .tree a:hover { background: rgba(22,20,58,.05); color: var(--ink); }
+.nav a[aria-current], .tree a[aria-current] { background: var(--navy); color: #fff; }
+.lbl { margin: 18px 10px 6px; font: 500 10.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.tree a { font-size: 14.5px; line-height: 1.3; }
+.tree a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.dot.authoritative { background: var(--mint-ink); } .dot.current { background: #8C7CF0; } .dot.provisional { background: var(--sun-ink); }
+.dot.superseded, .dot.archived { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.tree a.off span { text-decoration: line-through; color: var(--ink-3); }
+.bun { margin: 0 10px; font-size: 13.5px; color: var(--ink-2); }
+.bun code, code { font: 500 .88em/1.4 var(--mono); }
+main { max-width: 940px; padding: 34px clamp(18px, 4vw, 48px) 80px; }
+h1 { margin: 0 0 6px; font: 400 clamp(28px, 3.4vw, 40px)/1.1 var(--serif); letter-spacing: -.02em; }
+h2 { margin: 30px 0 10px; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.dek { max-width: 46em; margin: 0 0 22px; color: var(--ink-2); font-size: 17px; }
+.card { border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 2px; border-radius: 999px; font: 500 11px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; background: var(--soft); color: var(--lilac-ink); }
+.pill.authoritative, .pill.ok { background: var(--mint); color: var(--mint-ink); } .pill.provisional, .pill.wait { background: var(--sun); color: var(--sun-ink); }
+.pill.superseded, .pill.archived { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2); } .pill.no { background: #FFD9CF; color: var(--coral-ink); }
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 14px 20px; border-top: 1px dashed var(--line-2); text-decoration: none; }
+.row:first-child { border-top: 0; }
+a.row:hover { background: rgba(22,20,58,.03); }
+.row b { font-weight: 600; } .row small { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; }
+.row.off b { color: var(--ink-3); text-decoration: line-through; }
+.path { font: 500 12px/1.5 var(--mono); color: var(--ink-3); }
+.btn { padding: 10px 18px 9px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 500; cursor: pointer; }
+.btn.lilac { background: var(--lilac); color: var(--lilac-ink); } .btn:disabled { opacity: .6; cursor: progress; }
+.note { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: start; }
+.sheet { padding: 22px 24px; } .sheet h3 { margin: 0 0 10px; font: 400 24px/1.2 var(--serif); letter-spacing: -.01em; }
+.sheet p { margin: 0 0 12px; font: 400 17px/1.7 var(--serif); }
+.kv { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: 2px 14px; padding: 7px 0; border-top: 1px dashed var(--line-2); font-size: 14.5px; }
+.kv span:first-child { font: 500 12px/1.9 var(--mono); color: var(--ink-3); } .kv span:last-child { overflow-wrap: anywhere; }
+.warn { margin: 0 0 16px; padding: 12px 16px; border: 1.5px dashed #C99A2E; border-radius: 14px; background: #FFF6DB; color: var(--sun-ink); }
+.eng { padding: 22px 24px 20px; border-radius: 24px; background: var(--navy); color: #fff; }
+.eng .k { display: flex; justify-content: space-between; gap: 10px; align-items: center; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lilac); }
+.eng h3 { margin: 14px 0 6px; font: 400 26px/1.15 var(--serif); letter-spacing: -.015em; }
+.eng p { margin: 0 0 14px; color: rgba(255,255,255,.8); }
+.eng .kv { border-color: rgba(255,255,255,.16); } .eng .kv span:first-child { color: rgba(255,255,255,.6); }
+.eng .kv b { font-weight: 600; } .eng .kv em { display: block; font-style: normal; font-size: 13px; color: rgba(255,255,255,.66); }
+.eng .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.eng input { padding: 8px 12px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: transparent; color: #fff; color-scheme: dark; }
+.eng label { font-size: 13px; color: rgba(255,255,255,.7); }
+.eng .fine { margin: 16px 0 0; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,.6); }
+.act { padding: 14px 20px; border-top: 1px dashed var(--line-2); } .act:first-child { border-top: 0; }
+.act summary { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; cursor: pointer; list-style: none; }
+.act summary::-webkit-details-marker { display: none; }
+.act .who { font: 500 12.5px/1.6 var(--mono); } .act .n { font: 500 12px/1.6 var(--mono); color: var(--ink-3); white-space: nowrap; }
+.act .n ins { text-decoration: none; color: var(--mint-ink); } .act .n del { text-decoration: none; color: var(--coral-ink); }
+.act small { display: block; color: var(--ink-2); font-size: 13.5px; }
+.diff { margin: 10px 0 2px; padding: 10px 0; border-radius: 12px; background: #FAF8F4; border: 1px solid var(--line); font: 400 12.5px/1.6 var(--mono); overflow-x: auto; }
+.diff div { padding: 0 14px; white-space: pre; } .diff .p { background: #E4F7EC; color: var(--mint-ink); } .diff .m { background: #FFE6DF; color: var(--coral-ink); } .diff .h { color: var(--ink-3); }
+.empty { padding: 22px 24px; color: var(--ink-2); }
+.menu { display: none; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); } .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .tree, .rail .lbl, .bun { display: none; } .rail.open .tree, .rail.open .lbl, .rail.open .bun { display: block; }
+  .menu { display: inline-block; margin-top: 8px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; cursor: pointer; }
+  .nav { grid-auto-flow: column; justify-content: start; } .note { grid-template-columns: minmax(0, 1fr); } .eng { order: -1; }
+  .act summary { grid-template-columns: minmax(0, 1fr) auto; } .act .who { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) { .nav a, .tree a, .row { transition: background .15s; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail">
+    <a class="brand" href="#/"><i aria-hidden="true"></i>Agreement Vault</a>
+    <p class="proto">Research prototype. Not part of the Universal Paper language.</p>
+    <label class="sr" for="q" hidden>Search the vault</label>
+    <input class="find" id="q" type="search" placeholder="Search the vault" autocomplete="off">
+    <nav class="nav" aria-label="Views"><a href="#/" data-nav="home">Home</a><a href="#/activity" data-nav="activity">Activity</a></nav>
+    <button class="menu" id="menu" type="button" aria-expanded="false">Notes and bundles</button>
+    <div class="tree" id="tree" aria-label="Notes"></div>
+    <div class="lbl">Bundles</div>
+    <div class="bun" id="bundles"></div>
+  </aside>
+  <main id="main" aria-live="polite"></main>
+</div>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, main = $("#main"), list = null;
+  function api(tool, args) { return fetch("/api/call?tool=" + tool + "&args=" + encodeURIComponent(JSON.stringify(args || {}))).then(function (r) { return r.json(); }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function day(t) { if (!t) return "no end date"; var d = new Date(t.length <= 10 ? t + "T00:00:00Z" : t); return isNaN(d) ? t : d.toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" }); }
+  function when(t) { var d = new Date(t); return isNaN(d) ? (t || "") : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); }
+  function says(a) { return a.status ? a.status + (a.ends ? ", ends " + day(a.ends) : ", no end date") : "nothing this page can read"; }
+  function link(path) { return "#/note/" + encodeURIComponent(path); }
+  function byStem(stem) { var n = (list ? list.notes : []).filter(function (x) { return x.path.split("/").pop() === stem + ".md"; })[0]; return n ? n.path : null; }
+  function inline(s) {
+    return esc(s).replace(/\[\[([^\]]+)\]\]/g, function (_, st) { var p = byStem(st); return p ? '<a href="' + link(p) + '">' + st + "</a>" : st; })
+      .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  function body(md) {
+    return md.split(/\n{2,}/).map(function (b) {
+      if (/^# /.test(b)) return "<h3>" + inline(b.replace(/^# /, "")) + "</h3>";
+      if (b.split("\n").every(function (l) { return /^[A-Z][a-z]+: \S/.test(l); })) return b.split("\n").map(function (l) { var i = l.indexOf(": "); return '<div class="kv"><span>' + esc(l.slice(0, i)) + "</span><span>" + inline(l.slice(i + 2)) + "</span></div>"; }).join("");
+      return "<p>" + inline(b).replace(/\n/g, "<br>") + "</p>";
+    }).join("");
+  }
+  function pill(n) { return '<span class="pill ' + n.authority + '">' + (n.reason ? "Withheld" : n.authority) + "</span>"; }
+
+  function rail(current) {
+    return api("vault_list").then(function (l) {
+      list = l;
+      var folders = {};
+      l.notes.forEach(function (n) { (folders[n.folder] = folders[n.folder] || []).push(n); });
+      $("#tree").innerHTML = Object.keys(folders).sort().map(function (f) {
+        return '<div class="lbl">' + esc(f) + "</div>" + folders[f].map(function (n) {
+          return '<a href="' + link(n.path) + '"' + (n.reason ? ' class="off" title="Withheld: ' + esc(n.reason) + '"' : "") + (current === n.path ? ' aria-current="page"' : "") + '><i class="dot ' + n.authority + '" aria-hidden="true"></i><span>' + esc(n.title) + "</span></a>";
+        }).join("");
+      }).join("");
+      $("#bundles").innerHTML = l.bundles.map(function (b) { return "<p><code>" + esc(b.name) + "</code>: " + b.chains.length + " agreements" + (b.hypothetical_events ? ". " + b.hypothetical_events + " unsigned, hypothetical Event" + (b.hypothetical_events > 1 ? "s" : "") + " added" : "") + "</p>"; }).join("") || "<p>None yet.</p>";
+      document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === current) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    });
+  }
+
+  function checkRow(r) {
+    return '<a class="row" href="' + link(r.path) + '"><b>' + esc(r.title) + '</b><span class="pill ' + (r.agrees ? "ok" : "no") + '">' + (r.agrees ? "✓ Still holds" : "× Out of date") + "</span><small>The note says " + esc(says(r.note_says)) + ". The engine says " + esc(says(r.engine_says)) + "." + (r.state_moved ? " The state fingerprint has moved." : "") + "</small></a>";
+  }
+  function home() {
+    main.innerHTML = '<h1>Ask before you quote.</h1><p class="dek">This vault remembers which agreements matter and what the engine said about them. It does not answer for them. Before a status or a date is relied on, the engine is asked again.</p><h2>Notes about agreements</h2><div class="card"><div class="empty"><button class="btn" id="check" type="button">Check every note against the engine</button></div><div class="rows" id="checked"></div></div><h2>Latest activity</h2><div class="card" id="recent"></div>';
+    $("#check").addEventListener("click", function () {
+      var b = this; b.disabled = true; b.textContent = "Asking the engine";
+      api("vault_check").then(function (c) {
+        b.disabled = false; b.textContent = "Check again";
+        $("#checked").innerHTML = c.refused ? '<div class="empty">' + esc(c.refused) + "</div>" : (c.notes.map(checkRow).join("") || '<div class="empty">No notes about agreements yet.</div>');
+        if (!c.refused) b.insertAdjacentHTML("afterend", "");
+      });
+    });
+    api("vault_activity", { limit: 5 }).then(function (a) { $("#recent").innerHTML = acts(a.activity, false) || '<div class="empty">Nothing has been written yet.</div>'; });
+    return rail("home");
+  }
+
+  function acts(rows, open) {
+    return rows.map(function (h) {
+      var d = h.diff.map(function (l) { return '<div class="' + (l[0] === "+" ? "p" : l[0] === "-" ? "m" : l[0] === "@" ? "h" : "") + '">' + esc(l) + "</div>"; }).join("");
+      return '<details class="act"' + (open && d ? "" : "") + '><summary><span class="who">' + esc(h.by) + "</span><span><b>" + esc(h.action) + '</b> <span class="path">' + esc(h.path) + "</span><small>" + esc(h.note || "") + " " + esc(when(h.at)) + '</small></span><span class="n">' + (d ? "<ins>+" + h.added + "</ins> <del>−" + h.removed + "</del>" : "") + "</span></summary>" + (d ? '<div class="diff">' + d + "</div>" : "") + "</details>";
+    }).join("");
+  }
+  function activity() {
+    main.innerHTML = '<h1>Activity</h1><p class="dek">Who wrote what, newest first. Open a row to see what changed. This is the vault’s own record. It is not the chain of signed Events.</p><div class="card" id="acts"><div class="empty">Loading</div></div>';
+    api("vault_activity", { limit: 60 }).then(function (a) { $("#acts").innerHTML = acts(a.activity, true) || '<div class="empty">Nothing has been written yet.</div>'; });
+    return rail("activity");
+  }
+
+  function search(q) {
+    main.innerHTML = "<h1>Search</h1><p class=\"dek\">Ranked by relevance times authority, not by truth. A retired note is listed apart, with the reason.</p><div id=\"res\"></div>";
+    api("vault_search", { query: q }).then(function (s) {
+      var hit = s.hits.map(function (h) { return '<a class="row" href="' + link(h.path) + '"><b>' + esc(h.title) + "</b>" + pill(h) + "<small>" + esc(h.snippet) + (h.type === "trace" ? " Ask the engine again before relying on it." : "") + "</small></a>"; }).join("");
+      var out = s.excluded.map(function (h) { return '<a class="row off" href="' + link(h.path) + '"><b>' + esc(h.title) + '</b><span class="pill superseded">Withheld</span><small>' + esc(h.reason) + "</small></a>"; }).join("");
+      $("#res").innerHTML = '<h2>' + s.hits.length + " found</h2><div class=\"card rows\">" + (hit || '<div class="empty">Nothing live matches.</div>') + "</div>" + (out ? "<h2>Withheld</h2><div class=\"card rows\">" + out + "</div>" : "");
+    });
+    return rail("");
+  }
+
+  function engine(box, path, at) {
+    box.querySelector("[data-out]").innerHTML = "<h3>Asking the engine</h3>";
+    api("vault_recall", at ? { path: path, at: at } : { path: path }).then(function (r) {
+      var a = r.answers && r.answers[0], out = box.querySelector("[data-out]");
+      if (!a) { out.innerHTML = "<h3>Not checked.</h3><p>" + esc(r.refused || (r.excluded && r.excluded[0] ? "This note was replaced: " + r.excluded[0].reason + "." : "No answer.")) + "</p>"; return; }
+      box.querySelector("[data-pill]").className = "pill " + (a.agrees ? "ok" : "no"); box.querySelector("[data-pill]").textContent = a.agrees ? "✓ Still holds" : "× Out of date";
+      out.innerHTML = "<h3>" + (a.agrees ? "The note still holds." : "The note is out of date.") + "</h3><p>" + (a.agrees ? "The engine gives the same answer now." : "Quote the engine, not the note.") + "</p>"
+        + '<div class="kv"><span>The note says</span><span><b>' + esc(says(a.note_says)) + "</b><em>Asked " + esc(day(a.note_asked_at)) + "</em></span></div>"
+        + '<div class="kv"><span>The engine says</span><span><b>' + esc(says(a.engine_says)) + "</b><em>As of " + esc(day(a.engine_says.at)) + (a.hypothetical_events ? ". Includes " + a.hypothetical_events + " unsigned, hypothetical Event" + (a.hypothetical_events > 1 ? "s" : "") : "") + "</em></span></div>"
+        + '<div class="kv"><span>State fingerprint</span><span><code>' + esc(a.state) + "</code><em>" + (a.state_moved ? "Moved since the note was written. Something was signed." : "The same as in the note. Nothing was signed since.") + "</em></span></div>"
+        + (a.withheld ? '<div class="kv"><span>The vault</span><span><b>Withholds this note</b><em>' + esc(a.withheld) + "</em></span></div>" : "");
+      box.querySelector(".fine").textContent = r.engine_note + " Engine: " + r.engine;
+    });
+  }
+  function note(path) {
+    main.innerHTML = '<div class="empty">Loading</div>';
+    rail(path).then(function () { return api("vault_read", { path: path }); }).then(function (n) {
+      if (n.refused) { main.innerHTML = "<h1>Not found</h1><p class=\"dek\">" + esc(n.refused) + "</p>"; return; }
+      var fm = Object.keys(n.frontmatter).map(function (k) { return '<div class="kv"><span>' + esc(k) + "</span><span>" + (/^(state|chain)$/.test(k) ? "<code>" + esc(n.frontmatter[k]) + "</code>" : inline(n.frontmatter[k])) + "</span></div>"; }).join("");
+      var trace = n.type === "trace";
+      main.innerHTML = '<p class="path">' + esc(n.path) + "</p><h1>" + esc(n.title) + "</h1><p style=\"margin:8px 0 20px\">" + pill(n) + "</p>"
+        + (n.reason ? '<p class="warn"><b>Withheld from search.</b> ' + esc(n.reason) + ". It is history, not a current fact.</p>" : "")
+        + '<div class="note"><div><div class="card sheet">' + body(n.body.replace(/^\s*#\s+(.*)\n+/, function (m, t) { return t.trim() === String(n.title).trim() ? "" : m; })) + "</div><h2>On the note</h2><div class=\"card sheet\" style=\"padding-top:14px;padding-bottom:14px\">" + fm + "</div></div>"
+        + (trace ? '<section class="eng" id="eng" aria-label="What the engine says now"><div class="k"><span>The engine, asked now</span><span class="pill" data-pill>Checking</span></div><div data-out></div><div class="tools"><button class="btn lilac" type="button" id="again">Ask the engine again</button><label for="asof">Read as of</label><input type="date" id="asof"></div><p class="fine"></p></section>' : "") + "</div>";
+      if (trace) {
+        var box = $("#eng"), go = function () { var d = $("#asof").value; engine(box, path, d ? d + "T00:00:00Z" : null); };
+        $("#again").addEventListener("click", go); $("#asof").addEventListener("change", go); go();
+      }
+    });
+  }
+
+  function route() {
+    var h = location.hash || "#/";
+    if (h.indexOf("#/note/") === 0) return note(decodeURIComponent(h.slice(7)));
+    if (h === "#/activity") return activity();
+    if (h.indexOf("#/search/") === 0) { var q = decodeURIComponent(h.slice(9)); if ($("#q").value !== q) $("#q").value = q; return search(q); }
+    return home();
+  }
+  var t;
+  $("#q").addEventListener("input", function () { var q = this.value.trim(); clearTimeout(t); t = setTimeout(function () { location.hash = q ? "#/search/" + encodeURIComponent(q) : "#/"; }, 180); });
+  $("#menu").addEventListener("click", function () { var o = $("#rail").classList.toggle("open"); this.setAttribute("aria-expanded", o); });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

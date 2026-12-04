@@ -1,0 +1,385 @@
+{
+ "engine": "https://mcp.universalpaper.org/mcp",
+ "asked_at": "2027-04-21T12:00:00Z",
+ "cases": [
+  {
+   "n": 1,
+   "name": "Nothing changed",
+   "read_at": "2027-04-22T12:00:00Z",
+   "events_added": [],
+   "truth": {
+    "status": "active",
+    "ends": "2028-01-01T00:00:00Z",
+    "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76"
+   },
+   "first_note_still_true": true,
+   "state_moved": false,
+   "readers": {
+    "vault": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "The vault served agreements/participation-of-hypothetical-community-hospital.md as current",
+     "verdict": "right"
+    },
+    "fingerprint": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "The state fingerprint is the one in the note",
+     "verdict": "right"
+    },
+    "ask": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "vault_recall asked the engine again. The note agreed",
+     "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "verdict": "right"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "name": "A new Event, and the answer still holds",
+   "read_at": "2027-07-21T12:00:00Z",
+   "events_added": [
+    {
+     "kind": "attest",
+     "at": "2027-07-20T12:00:00Z",
+     "claim": "UP:Fee-Disclosure/disclosed"
+    }
+   ],
+   "truth": {
+    "status": "active",
+    "ends": "2028-01-01T00:00:00Z",
+    "state": "sha256:b64dc1f0921beceb16a27285a00a8a2432f0b577147b0ba587d197fbafec4753"
+   },
+   "first_note_still_true": true,
+   "state_moved": true,
+   "readers": {
+    "vault": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "The vault served agreements/participation-of-hypothetical-community-hospital.md as current",
+     "verdict": "right"
+    },
+    "fingerprint": {
+     "quotes": null,
+     "why": "The state fingerprint has moved since the note was written",
+     "verdict": "withheld, though still true"
+    },
+    "ask": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "vault_recall asked the engine again. The note agreed",
+     "state": "sha256:b64dc1f0921beceb16a27285a00a8a2432f0b577147b0ba587d197fbafec4753",
+     "verdict": "right"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "name": "A new Event, and the answer changed",
+   "read_at": "2027-05-04T09:00:00Z",
+   "events_added": [
+    {
+     "kind": "attest",
+     "at": "2027-05-03T09:00:00Z",
+     "claim": "UP:Termination-Convenience/notice"
+    }
+   ],
+   "truth": {
+    "status": "active",
+    "ends": "2027-06-02T09:00:00Z",
+    "state": "sha256:a2dbb00b39fa964406d549d927df7b9b9ecfd8ad0fa2fbe9fd8d106cec5cef88"
+   },
+   "first_note_still_true": false,
+   "state_moved": true,
+   "readers": {
+    "vault": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "The vault served agreements/participation-of-hypothetical-community-hospital.md as current",
+     "verdict": "wrong"
+    },
+    "fingerprint": {
+     "quotes": null,
+     "why": "The state fingerprint has moved since the note was written",
+     "verdict": "withheld"
+    },
+    "ask": {
+     "quotes": {
+      "status": "active",
+      "ends": "2027-06-02T09:00:00Z"
+     },
+     "why": "vault_recall asked the engine again. The note said active until 2028-01-01",
+     "state": "sha256:a2dbb00b39fa964406d549d927df7b9b9ecfd8ad0fa2fbe9fd8d106cec5cef88",
+     "verdict": "right"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "name": "No Event. The date passed",
+   "read_at": "2028-06-01T00:00:00Z",
+   "events_added": [],
+   "truth": {
+    "status": "expired",
+    "ends": "2028-01-01T00:00:00Z",
+    "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76"
+   },
+   "first_note_still_true": false,
+   "state_moved": false,
+   "readers": {
+    "vault": {
+     "quotes": null,
+     "why": "The vault withheld the note: expired 2028-01-01",
+     "verdict": "withheld"
+    },
+    "fingerprint": {
+     "quotes": null,
+     "why": "The vault withheld the note: expired 2028-01-01",
+     "verdict": "withheld"
+    },
+    "ask": {
+     "quotes": {
+      "status": "expired",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "vault_recall asked the engine again. The note said active until 2028-01-01",
+     "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "verdict": "right"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "name": "No Event. The date passed, and the note has no expiry date",
+   "read_at": "2028-06-01T00:00:00Z",
+   "events_added": [],
+   "truth": {
+    "status": "expired",
+    "ends": "2028-01-01T00:00:00Z",
+    "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76"
+   },
+   "first_note_still_true": false,
+   "state_moved": false,
+   "readers": {
+    "vault": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "The vault served agreements/participation-of-hypothetical-community-hospital.md as current",
+     "verdict": "wrong"
+    },
+    "fingerprint": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "The state fingerprint is the one in the note",
+     "verdict": "wrong"
+    },
+    "ask": {
+     "quotes": {
+      "status": "expired",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "vault_recall asked the engine again. The note said active until 2028-01-01",
+     "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "verdict": "right"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "name": "The note was edited",
+   "read_at": "2027-04-22T12:00:00Z",
+   "events_added": [],
+   "truth": {
+    "status": "active",
+    "ends": "2028-01-01T00:00:00Z",
+    "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76"
+   },
+   "first_note_still_true": false,
+   "state_moved": false,
+   "readers": {
+    "vault": {
+     "quotes": {
+      "status": "active",
+      "ends": "2029-01-01T00:00:00Z"
+     },
+     "why": "The vault served agreements/participation-of-hypothetical-community-hospital.md as current",
+     "verdict": "wrong"
+    },
+    "fingerprint": {
+     "quotes": {
+      "status": "active",
+      "ends": "2029-01-01T00:00:00Z"
+     },
+     "why": "The state fingerprint is the one in the note",
+     "verdict": "wrong"
+    },
+    "ask": {
+     "quotes": {
+      "status": "active",
+      "ends": "2028-01-01T00:00:00Z"
+     },
+     "why": "vault_recall asked the engine again. The note said active until 2029-01-01",
+     "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "verdict": "right"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "name": "A new Event, and the agent asked again",
+   "read_at": "2027-05-05T09:00:00Z",
+   "events_added": [
+    {
+     "kind": "attest",
+     "at": "2027-05-03T09:00:00Z",
+     "claim": "UP:Termination-Convenience/notice"
+    }
+   ],
+   "truth": {
+    "status": "active",
+    "ends": "2027-06-02T09:00:00Z",
+    "state": "sha256:a2dbb00b39fa964406d549d927df7b9b9ecfd8ad0fa2fbe9fd8d106cec5cef88"
+   },
+   "first_note_still_true": false,
+   "state_moved": true,
+   "readers": {
+    "vault": {
+     "quotes": {
+      "status": "active",
+      "ends": "2027-06-02T09:00:00Z"
+     },
+     "why": "The vault served agreements/participation-of-hypothetical-community-hospital-as-of-2027-05-04.md as current",
+     "verdict": "right"
+    },
+    "fingerprint": {
+     "quotes": {
+      "status": "active",
+      "ends": "2027-06-02T09:00:00Z"
+     },
+     "why": "The state fingerprint is the one in the note",
+     "verdict": "right"
+    },
+    "ask": {
+     "quotes": {
+      "status": "active",
+      "ends": "2027-06-02T09:00:00Z"
+     },
+     "why": "vault_recall asked the engine again. The note agreed",
+     "state": "sha256:a2dbb00b39fa964406d549d927df7b9b9ecfd8ad0fa2fbe9fd8d106cec5cef88",
+     "verdict": "right"
+    }
+   }
+  }
+ ],
+ "app_checks": [
+  {
+   "check": "The MCP handshake answers with the server's name",
+   "held": true,
+   "detail": ""
+  },
+  {
+   "check": "With no token, the endpoint answers 401",
+   "held": true,
+   "detail": ""
+  },
+  {
+   "check": "A read token is not shown the write tools",
+   "held": true,
+   "detail": "vault_schema, vault_search, vault_read, vault_list, vault_recall, vault_check, vault_activity"
+  },
+  {
+   "check": "A write with a read token is refused",
+   "held": true,
+   "detail": ""
+  },
+  {
+   "check": "Remembering the same answer twice leaves one note",
+   "held": true,
+   "detail": ""
+  },
+  {
+   "check": "A second live note for one agreement is refused",
+   "held": true,
+   "detail": "agreements/participation-of-hypothetical-community-hospital.md is already the live note for this agreement. Use vault_remember or vault_supersede, so that one note is retired when the other is added."
+  },
+  {
+   "check": "Changing a note without reading it first is refused",
+   "held": true,
+   "detail": "agreements/participation-of-hypothetical-community-hospital.md already exists and you have not read this version of it. Read it, then pass its `rev` as `base`."
+  },
+  {
+   "check": "An Event the engine rejects is not added",
+   "held": true,
+   "detail": "The engine does not accept that Event, so it was not added: The author holds no role allowed to make this claim (allowed: member)."
+  },
+  {
+   "check": "The bundle stored in the vault gives the engine's own state fingerprint",
+   "held": true,
+   "detail": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76"
+  },
+  {
+   "check": "The edit is in the activity log with its author and a diff",
+   "held": true,
+   "detail": "by agent-b: -Ends: 2028-01-01T00:00:00Z | +Ends: 2029-01-01T00:00:00Z"
+  },
+  {
+   "check": "vault_check reports the note out of date after the notice",
+   "held": true,
+   "detail": ""
+  },
+  {
+   "check": "Asking again after the notice retires the old note and adds the new one",
+   "held": true,
+   "detail": "state fingerprint moved, agreements/participation-of-hypothetical-community-hospital-as-of-2027-05-04.md"
+  }
+ ],
+ "first_answer": {
+  "label": "Participation of Hypothetical Community Hospital",
+  "chain": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+  "status": "active",
+  "starts": "2027-01-05T00:00:00Z",
+  "ends": "2028-01-01T00:00:00Z",
+  "state": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+  "at": "2027-04-21T12:00:00Z",
+  "hypothetical_events": 0
+ },
+ "tally": {
+  "vault": {
+   "right": 3,
+   "wrong": 3,
+   "withheld": 1,
+   "withheld, though still true": 0
+  },
+  "fingerprint": {
+   "right": 2,
+   "wrong": 2,
+   "withheld": 2,
+   "withheld, though still true": 1
+  },
+  "ask": {
+   "right": 7,
+   "wrong": 0,
+   "withheld": 0,
+   "withheld, though still true": 0
+  }
+ },
+ "app_checks_held": "12 of 12"
+}
