@@ -1,0 +1,25 @@
+[
+ {
+  "chain": 1,
+  "kind": "attest",
+  "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+  "at": "2027-07-20T12:00:00Z",
+  "body": {
+   "claim": {
+    "clause": "disclosure",
+    "data": {
+     "basis": "Hypothetical: all administrative fees received under the master agreement for the period",
+     "period": {
+      "start": "2027-04-05T00:00:00Z",
+      "end": "2027-07-05T00:00:00Z"
+     },
+     "received": {
+      "currency": "USD",
+      "value": "130.40"
+     }
+    },
+    "type": "UP:Fee-Disclosure/disclosed"
+   }
+  }
+ }
+]

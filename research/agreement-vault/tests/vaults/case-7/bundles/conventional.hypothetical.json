@@ -1,0 +1,15 @@
+[
+ {
+  "chain": 1,
+  "kind": "attest",
+  "by": "ed25519:596b468a4eedba809e3411d6afddf28b7a706c70b118d3f93ad6885e946d3b07",
+  "at": "2027-05-03T09:00:00Z",
+  "body": {
+   "claim": {
+    "clause": "exit",
+    "type": "UP:Termination-Convenience/notice",
+    "data": {}
+   }
+  }
+ }
+]

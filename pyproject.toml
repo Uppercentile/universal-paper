@@ -68,6 +68,8 @@ ignore = ["E501", "E702", "E741", "E731", "B905", "UP031"]
 [tool.ruff.lint.isort]
 known-first-party = ["universal_paper"]
 known-local-folder = ["build_examples", "helpers", "oracle", "samples", "test_terms"]
+# site/research.py, not the research/ folder at the root (which holds the Research apps, such as research/agreement-vault/).
+known-third-party = ["research"]
 
 [tool.mypy]
 python_version = "3.11"

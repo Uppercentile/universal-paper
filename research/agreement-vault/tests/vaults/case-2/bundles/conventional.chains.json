@@ -1,0 +1,17 @@
+[
+ {
+  "position": 0,
+  "chain": "sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb",
+  "label": "Master agreement (hypothetical)"
+ },
+ {
+  "position": 1,
+  "chain": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+  "label": "Participation of Hypothetical Community Hospital"
+ },
+ {
+  "position": 2,
+  "chain": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+  "label": "Participation of Sample Regional Clinic"
+ }
+]

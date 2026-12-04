@@ -49,6 +49,7 @@ DAY3 = "2026-11-29"
 DAY4 = "2026-11-30"
 DAY5 = "2026-12-01"
 DAY6 = "2026-12-02"
+DAY7 = "2026-12-03"
 
 ENTRIES: list[dict] = [
     dict(n=1, kind="note", slug="query-surfaces", title="Agreements as query surfaces",
@@ -710,7 +711,49 @@ ENTRIES: list[dict] = [
                   ("A companion beside the language", "If the list shows that most of a group's work never reaches a signature, that work may deserve its own open description, separate from the language and with its own rules. The language would stay narrow, and the project would be wider than contracting.")],
          figure="_before-and-after-the-signature.html",
          options_note="These are candidates. None of them is a decision. More than one could hold.",
-         settle="Three steps, with no real party and no real price. First, a list made with people who run or belong to purchasing groups: what members do together apart from buying, and whether each thing ends in a signature. Second, a paper trace of one item on that list, from a made-up negotiation between two agents to the unsigned Agreement it would produce, noting every value the free text left open. Third, each signed outcome on the list checked against the sixteen Terms. If the list is short, the scope is right. If it is long and little of it reaches a signature, the answer is beside the language, not inside it.")
+         settle="Three steps, with no real party and no real price. First, a list made with people who run or belong to purchasing groups: what members do together apart from buying, and whether each thing ends in a signature. Second, a paper trace of one item on that list, from a made-up negotiation between two agents to the unsigned Agreement it would produce, noting every value the free text left open. Third, each signed outcome on the list checked against the sixteen Terms. If the list is short, the scope is right. If it is long and little of it reaches a signature, the answer is beside the language, not inside it."),
+    dict(n=26,
+         kind="question",
+         slug="what-an-agent-remembers",
+         title="What should an agent remember about an agreement?",
+         short="What should an agent remember?",
+         summary="The engine answers a question and keeps nothing. An agent that works across days needs a memory, and a remembered answer can be wrong by the time it is read. A memory vault withholds a note someone marked as retired. A state fingerprint shows that something was signed. In a first test, neither was enough alone.",
+         topics=["fingerprints", "engines", "queries"],
+         status="open",
+         impact="none",
+         date=DAY7,
+         built_on=["A3", "get_example", "validate_bundle", "derive_state", "simulate_events"],
+         why="The reference engine is handed a bundle and a time, answers, and forgets. Work is not like that. An agent checks on Monday whether a member is covered and acts on it on Friday, or hands the answer to another agent. Memory tools for agents now exist, and some of them treat \"is this still true\" as something written on the note. Universal Paper has its own way to tell: recompute. If the two fit, an agent gets a memory it can check. If they are confused, an agent quotes a remembered answer as if it were the agreement.",
+         known=["The reference engine keeps nothing between calls. Each call is handed a bundle and a time, and the answer comes from those bytes.",
+                "Experiment 020 found that a trace is dated, not stale. Its holder compares the trace's state fingerprint with the current one to see whether anything was signed since. It also found that the calendar alone can change an answer while the fingerprint stays the same.",
+                "That experiment left two things open. It handed each agent the current fingerprint, so it did not show whether a holder remembers to check. And a holder with no copy of the agreement cannot compare at all.",
+                "Memory vaults for agents exist. The one read for this entry is [Engram](https://github.com/rwnalds/engram), an open-source vault of Markdown notes that agents read and write through an MCP server. Its documentation was read and its public demo was searched on December 3, 2026. Nothing was written to it, and its author has not reviewed this entry.",
+                "In that vault, whether a note is still true is written on the note. `superseded_by` names its replacement and `valid_until` gives it an end date. Search withholds such a note and gives the reason. The documentation says a retired fact cannot be told from a live one when it is read, so the retirement has to be written down when it happens.",
+                "On the public demo this held. A search for a price returned the live note marked `authoritative`, and listed the retired note as withheld with the reason \"superseded by pricing-2026\".",
+                "For an agreement, nobody has to write the retirement down. An engine works the state out again from the bundle, at the moment of reading.",
+                "To see how the two fit, one remembered answer was read back in seven situations on December 3, 2026. The answer: the participation of a made-up hospital in `example:conventional` is active and runs to January 1, 2028. It was saved as a note carrying the state fingerprint, the time asked about, and an expiry date equal to the end of the term.",
+                "The test ran through [Agreement Vault](https://github.com/Uppercentile/universal-paper/tree/main/research/agreement-vault), a small open-source app built for this entry. It keeps Markdown notes under the same kind of rules, serves them to agents through an MCP server, and shows people who wrote what. It is not Engram and shares no code with it. The Events added were unsigned and hypothetical.",
+                "The app adds three tools for agreements. One files an engine answer as a note with its state fingerprint and an expiry date. One reads a note back and asks the engine again in the same step. One checks every note against the engine. It keeps a copy of the bundle, so the question is asked again from the vault's own bytes.",
+                "Each situation was read three ways. Trust the vault alone. Find the note, then compare its state fingerprint with the current one. Or use the note only to learn which agreement and which question, and ask the engine again.",
+                "The vault alone was right in 3 of 7 and wrong in 3. After the hospital gave notice it still served the old end date, because nobody had marked the note. It served a note that another agent had edited. Once the expiry date had passed it withheld the note, which was right.",
+                "Comparing fingerprints was right in 2 of 7 and wrong in 2. It caught the notice. It also set aside a note that was still true, after an unrelated fee disclosure moved the fingerprint. It missed the two things a fingerprint cannot see: a term that ended with no new Event, and an edit to the note.",
+                "Asking again was right in 7 of 7. The note told the agent where to ask. The engine said what was true.",
+                "Each rule caught what the other missed. The expiry date caught the calendar and the fingerprint caught the Event. Neither caught an edited note.",
+                "The app's activity log did record the edit, with its author and the changed line. A person reading the log could catch it. An agent reading only the note could not.",
+                "The participation's state fingerprint was `sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76` when the note was written, `sha256:b64dc1f0921beceb16a27285a00a8a2432f0b577147b0ba587d197fbafec4753` after the disclosure and `sha256:a2dbb00b39fa964406d549d927df7b9b9ecfd8ad0fa2fbe9fd8d106cec5cef88` after the notice. On June 1, 2028 it was the same as when the note was written, and the engine read the participation as expired.",
+                "On the hosted engine, learning the current state fingerprint takes the same call as asking the question again. Comparing saves work only when the current fingerprint comes from someone else.",
+                "When the agent did the careful thing, asked again after the notice and replaced its note, all three ways of reading were right.",
+                "Twelve checks on the app itself held. A read-only token was not shown the write tools. A second live note for one agreement was refused. An Event the engine rejected was not stored. The bundle kept in the vault gave the same state fingerprint as the engine's own copy.",
+                "The hosted engine is a convenience, not the source. A local engine given the same bundle and Events must give the same answers and the same fingerprints. That was not done here.",
+                "Not tested: Engram itself beyond searching and reading its demo, two agents writing at once, the app on more than one machine, and a second engine. The three readers were short scripts, not models, so whether an agent asks again without being told is still open."],
+         options=[("Remember nothing", "Ask the engine every time. Nothing can go out of date. The agent also loses which agreements and which questions mattered last week."),
+                  ("Remember the question, not the answer", "A note holds where the bundle is, the ChainId and the question. Reading the note means asking again. This is the way of reading that was right every time."),
+                  ("Remember a trace, and check it", "A note holds the answer as a trace, with its state fingerprint and the time asked about. Before quoting it, the agent compares the fingerprint and the date, and asks again if either has moved. An edited note still gets through."),
+                  ("Let the vault's dates carry the calendar", "When the engine gives an end date, the agent writes it on the note as its expiry. When an Event is accepted, the agent supersedes the note. The vault then withholds what the engine has already said is over. It works only when the agent does both."),
+                  ("Keep the bundle in the vault too", "A holder with no copy of the agreement cannot recompute. A vault that holds the bytes gives every agent that reads it the means to, and a local engine could answer with no hosted service. The vault's history would show who filed what, beside the chain that shows who signed what. The app built for this entry does this with the hosted engine.")],
+         figure="_one-answer-read-back.html",
+         options_note="These are candidates. None of them is a decision. More than one could hold.",
+         settle="Run the same seven situations with models in place of the scripts. One agent writes the note. A second reads it days later, with no instruction to check, and the count is how often it asks again before it acts. Then repeat with the bundle stored in the vault and a local engine, so nothing rests on a hosted service. If agents ask again unprompted, a line in a guide is enough. If they do not, the note itself has to tell them to.")
 ]
 
 # Sample entries for checking the layout at scale (build_site.py --research-sample N). Never published: that build is

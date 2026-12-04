@@ -777,9 +777,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-five entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-six entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 26)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 27)) and by[2]["outcome"] == "held_in_part"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -821,6 +821,26 @@ def test_research_question_025_link_and_two_figures(dist):
     assert "[Index Network](https://index.network/)" in md and "rs-twin" not in md and "rs-edge" not in md
     assert research_library.rich("[a](https://x.org/) `b`") == '<a href="https://x.org/">a</a> <code>b</code>'
     assert research_library.bare("[a](https://x.org/) `b`") == "a b"
+
+
+def test_research_question_026_figure_and_app(dist):
+    """Question 026 has no parent note, one figure and one Markdown-style link to Agreement Vault, the app built for it.
+    The app lives in this repository at the path the link names, with its license."""
+    e = next(x for x in research_library.ENTRIES if x["n"] == 26)
+    assert e["figure"] == "_one-answer-read-back.html" and "parent" not in e and e["status"] == "open" and e["date"] == "2026-12-03"
+    page = (dist / "research/what-an-agent-remembers/index.html").read_text(encoding="utf-8")
+    main = page.split('<main id="main"', 1)[1].split("</main>", 1)[0]
+    app = "https://github.com/Uppercentile/universal-paper/tree/main/research/agreement-vault"
+    assert main.count(f'<a href="{app}">Agreement Vault</a>') == 1 and main.count('<a href="https://github.com/rwnalds/engram">Engram</a>') == 1
+    assert "](https://" not in main and "Other questions from" not in main
+    assert main.index('<ol class="rs-qs rs-opts">') < main.index('<figure class="rs-mem"') < main.index('id="what-would-settle-it"')
+    md = (dist / "research/what-an-agent-remembers.md").read_text(encoding="utf-8")
+    assert f"[Agreement Vault]({app})" in md and "rs-mem" not in md
+    vault = ROOT / "research/agreement-vault"
+    assert all((vault / f).is_file() for f in ["server.py", "dashboard.html", "README.md", "LICENSE", "tests/run_tests.py", "tests/results.json"])
+    assert (vault / "LICENSE").read_text(encoding="utf-8") == (ROOT / "LICENSE").read_text(encoding="utf-8")
+    results = json.loads((vault / "tests/results.json").read_text(encoding="utf-8"))
+    assert results["app_checks_held"] == "12 of 12" and results["tally"]["ask"]["right"] == 7
 
 
 def test_research_discovery_files(dist):
@@ -869,8 +889,8 @@ def test_research_answered_question_links_its_answer(dist):
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
     assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
-    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-02"
-    assert "<updated>2026-12-02T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-03"
+    assert "<updated>2026-12-03T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
     assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
