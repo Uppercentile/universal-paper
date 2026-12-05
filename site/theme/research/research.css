@@ -546,3 +546,15 @@ a.rs-topic:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rg
   .rs-mem-sum > span { display: block; }
   .rs-mem-sum > span::before { display: inline; margin-right: 8px; }
 }
+
+/* Experiment 027 (a typeface for agreements): one figure. */
+.rs-tf { margin: 28px 0 8px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; overflow: hidden; font-size: 15px; line-height: 1.45; }
+.rs-tf-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 16px 20px; font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rs-tf-r { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 12px 20px; border-top: 1px dashed var(--line-2); }
+.rs-tf-h + .rs-tf-r { border-top: 1px solid var(--line); }
+.rs-tf-r b { display: block; font-weight: 650; color: var(--ink); }
+.rs-tf-r small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--ink-2); }
+.rs-tf-r svg { display: block; width: 100%; height: auto; fill: var(--ink); }
+.rs-tf-r.is-us { background: #F6F3FF; }
+.rs-tf figcaption { margin: 0; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--canvas); font-size: 14px; color: var(--ink-2); }
+@media (max-width: 640px) { .rs-tf-r { grid-template-columns: minmax(0, 1fr); } }

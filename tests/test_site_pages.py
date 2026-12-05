@@ -778,9 +778,10 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-six entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-seven entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 27)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 28)) and by[2]["outcome"] == "held_in_part"
+    assert by[27]["outcome"] == "held_in_part" and "parent" not in by[27] and by[27]["date"] == "2026-12-04"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -890,9 +891,9 @@ def test_research_answered_question_links_its_answer(dist):
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
     assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
-    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-03"
-    assert "<updated>2026-12-03T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part"}
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-04"
+    assert "<updated>2026-12-04T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
@@ -1190,6 +1191,10 @@ def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
     assert 'href="/paperf/"' in lic and 'href="/paperf/OFL.txt"' in lic and "OFL 1.1" in lic
     for trust in ("terms", "accessibility"):
         assert 'href="/paperf/"' in (dist / trust / "index.html").read_text(encoding="utf-8"), trust
+    exp = (dist / "research/a-typeface-for-agreements/index.html").read_text(encoding="utf-8")  # Experiment 027 and the page link each other
+    assert 'href="/paperf/' in exp and 'href="/research/a-typeface-for-agreements/"' in page
+    assert 'href="/paperf/"' in (dist / "faq/index.html").read_text(encoding="utf-8") and 'id="what-is-paperf"' in (dist / "faq/index.html").read_text(encoding="utf-8")
+    assert "/paperf/" in (dist / "changelog/index.html").read_text(encoding="utf-8")
 
 
 def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):

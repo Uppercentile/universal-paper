@@ -205,7 +205,8 @@ svg.pf-fig { display: block; width: 100%; height: auto; font-family: var(--pf); 
 .pf-res .pf-rbar i { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--ink-3); min-width: 2px; }
 .pf-res tr.pf-us .pf-rbar i { background: var(--lilac-ink); }
 .pf-res .pf-best { font-weight: 600; }
-.pf-res-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 54px; }
+.pf-res-grid { display: grid; gap: 54px; }
+.pf-res-grid > * { min-width: 0; }
 .pf-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
 .pf-limits > div, .pf-box, .pf-finding { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px 26px 18px; }
 .pf-limits h3, .pf-box h3 { font-size: 20px; font-weight: 500; margin: 0 0 10px; }
@@ -283,7 +284,12 @@ svg.pf-fig { display: block; width: 100%; height: auto; font-family: var(--pf); 
 }
 
 @media (max-width: 980px) { .pf-bar { top: 64px; } }
-@media (max-width: 480px) { .pf-dl .btn { flex-wrap: wrap; white-space: normal; height: auto; padding-block: 12px; row-gap: 4px; } }
+@media (max-width: 420px) {
+  .pf-axis { padding: 26px 22px 22px; }
+  .pf-axis .pf-ctl { flex-wrap: wrap; gap: 10px 16px; }
+  .pf-axis input { order: -1; flex: 1 1 100%; max-width: none; }
+  .pf-dl .btn { max-width: 100%; height: auto; flex-wrap: wrap; justify-content: center; row-gap: 6px; padding-top: 13px; padding-bottom: 13px; white-space: normal; }
+}
 </style>
 <main id="main" class="pf">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M6.5 10l5.5 5.5 5.5-5.5M5 20h14"/></symbol></svg>
@@ -474,6 +480,7 @@ svg.pf-fig { display: block; width: 100%; height: auto; font-family: var(--pf); 
     <div class="wrap">
       <div class="head"><div><p class="eyebrow">06 · Research</p><h2 class="h2" id="research-h">What is known about type that machines read.</h2></div><p class="lede">The tests above were chosen from what is already known. This is the short version, with the sources, and what Paperf took from each.</p></div>
       <div class="pf-research"><article class="pf-finding"><p class="pf-num">01</p><h3>Type was drawn for machines sixty years ago.</h3><p>OCR-A and OCR-B were made in the 1960s so that reading machines could tell every character apart, and both became international standards. OCR-B is still used for the machine-readable lines of passports and for the figures under barcodes.</p><p class="pf-took"><b>What Paperf takes from it.</b> OCR-B gives its capital I bars and its small l a foot, and keeps its zero narrower than its O. Paperf reached the same answers from its own tests. Unlike OCR-B it has letters of different widths and six weights, so a whole agreement can be set in it.</p><p class="pf-src">Source: <a href="https://en.wikipedia.org/wiki/OCR-B" rel="noopener">OCR-B, with the history of ISO 1073-2</a></p></article><article class="pf-finding"><p class="pf-num">02</p><h3>Type made for hard reading separates the same pairs.</h3><p>Atkinson Hyperlegible was drawn in 2019 for readers with low vision. Its makers name the characters they set apart first: B and 8, O and 0, and 1, I, i and l.</p><p class="pf-took"><b>What Paperf takes from it.</b> The pairs that trouble people are the pairs that trouble text recognizers. Paperf redraws those and leaves the rest of Funnel Sans alone.</p><p class="pf-src">Source: <a href="https://www.brailleinstitute.org/freefont/" rel="noopener">Atkinson Hyperlegible, design features</a></p></article><article class="pf-finding"><p class="pf-num">03</p><h3>A model reads a picture of text worse than the text.</h3><p>Benchmarks published in 2026 gave vision models the same content twice, once as characters and once as an image. The models did worse on the image, and the gap grew as the rendering got harder.</p><p class="pf-took"><b>What Paperf takes from it.</b> Give an agent the text whenever you can. A typeface matters only when a picture is all there is: a scan, a photo, a screenshot, or a PDF with no text layer.</p><p class="pf-src">Sources: <a href="https://arxiv.org/pdf/2602.04802" rel="noopener">VISTA-Bench</a>, <a href="https://arxiv.org/pdf/2603.08497v1" rel="noopener">Reading ≠ Seeing</a></p></article><article class="pf-finding"><p class="pf-num">04</p><h3>A model leans on the word it expects.</h3><p>Studies of vision models find that they use what a word should be, and can rewrite what is on the page instead of reading it.</p><p class="pf-took"><b>What Paperf takes from it.</b> A fingerprint or a lot number has no expected word to fall back on. Those are the characters Paperf redraws, and the pages its tests weigh most.</p><p class="pf-src">Sources: <a href="https://arxiv.org/pdf/2503.23768" rel="noopener">Texture or Semantics?</a>, <a href="https://arxiv.org/pdf/2607.21617" rel="noopener">Do VLMs Read or Rewrite?</a></p></article><article class="pf-finding pf-wide"><p class="pf-num">05</p><h3>No public benchmark compares typefaces for agents.</h3><p>We looked and found none. So Paperf was tested here: eight typefaces, five kinds of page, clean and roughened scans, two text recognizers and two sizes. The pages, the method and every number are in the package, and the test can be run again by anyone.</p><p class="pf-took"><b>What the tests do not show.</b> They use one maker's two recognizers on made-up scans, in English and codes only. No language model was tested. Treat a difference of a few characters as noise.</p><p class="pf-src">Sources: <a href="#tests">The results on this page</a>, <a href="/paperf/index.json">The results as data</a></p></article></div>
+      <p class="pf-note">How Paperf was made and tested is written up in full as Research Experiment 027, <a href="/research/a-typeface-for-agreements/">A typeface for agreements</a>. It adds the site's own typefaces, screen sizes and a study of look-alike characters.</p>
     </div>
   </section>
 

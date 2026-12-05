@@ -171,6 +171,8 @@ A second recognizer that trades accuracy for speed. Wrong characters per 1,000.
 
 What is known about type that machines read, and what Paperf took from each finding.
 
+How Paperf was made and tested is written up in full as Research Experiment 027, [A typeface for agreements](https://universalpaper.org/research/a-typeface-for-agreements/).
+
 ### Type was drawn for machines sixty years ago.
 
 OCR-A and OCR-B were made in the 1960s so that reading machines could tell every character apart, and both became international standards. OCR-B is still used for the machine-readable lines of passports and for the figures under barcodes.
@@ -230,7 +232,7 @@ Sources: [The results on this page](https://universalpaper.org/paperf/#tests), [
 | ExtraBold | 800 | truetype | 138600 | `108f11c5fbdfa8f9b9a6827ab5ad31cb14154931b5be3d855a1ebdc0ecb392ba` | https://universalpaper.org/paperf/fonts/Paperf-ExtraBold.ttf |
 | ExtraBold | 800 | woff2 | 27884 | `fe50b80ea519d207e688884b9e4113bcf9af8d5d8a05e6815f34a8c2ce894eee` | https://universalpaper.org/paperf/fonts/Paperf-ExtraBold.woff2 |
 
-The archive: https://universalpaper.org/paperf/Paperf-0.410.zip, 402143 bytes, SHA-256 `21e7baf8d31230981092d427d28c9d87a48cdd3ba50e907a12271d5d9009fef2`.
+The archive: https://universalpaper.org/paperf/Paperf-0.410.zip, 402143 bytes, SHA-256 `3cde22edd98d1efeef48126401015377e03ee9723e72ffa8399fca065e5af833`.
 
 Desktop files are TrueType. Web files are WOFF2. The license: https://universalpaper.org/paperf/OFL.txt
 

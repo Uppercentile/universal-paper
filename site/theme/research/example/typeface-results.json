@@ -1,0 +1,2500 @@
+{
+ "what": "The numbers behind Research Experiment 027, A typeface for agreements. Wrong characters are counted against the text that was set, spaces ignored.",
+ "entry": "https://universalpaper.org/research/a-typeface-for-agreements/",
+ "notice": "Research is not part of the Universal Paper language. It may grow, change, or be withdrawn. Agreements do not depend on it.",
+ "run": "2026-12-04",
+ "license": "CC0-1.0",
+ "typeface": {
+  "name": "Paperf",
+  "version": "0.410",
+  "page": "https://universalpaper.org/paperf/",
+  "file_tested": "Paperf-wght.ttf",
+  "sha256": "e8f0b9ffa61fde6f4fca64099cb96a4a3541f19a263d739ca7bd4e8f5aaf411d"
+ },
+ "method": {
+  "typefaces": [
+   "Paperf",
+   "Funnel Sans",
+   "Menlo",
+   "Courier",
+   "Helvetica",
+   "Arial",
+   "Times New Roman",
+   "Verdana",
+   "Hedvig Letters Serif",
+   "Recursive"
+  ],
+  "pixels_per_em": {
+   "44": "print at about 11 point and 300 dots per inch",
+   "32": "the usual web text size on a screen with twice the pixels",
+   "28": "print at about 7 point",
+   "16": "the usual web text size on a standard screen"
+  },
+  "pictures": {
+   "clean": "no blur, no noise, one reading",
+   "light scan": "blur 1 pixel, noise 20, three noise patterns",
+   "rough scan": "blur 2 pixels, noise 40, three noise patterns"
+  },
+  "recognizers": {
+   "accurate": "the accurate text recognizer, language correction off",
+   "fast": "the older, faster text recognizer, language correction off"
+  },
+  "characters_on_a_page": {
+   "agreement": 5720,
+   "values": 1343,
+   "identifiers": 1290,
+   "hyphenated": 962,
+   "mixed": 1267
+  },
+  "values_on_the_pages": 85
+ },
+ "wrong_characters": [
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 3,
+    "values": 2,
+    "identifiers": 107,
+    "hyphenated": 15,
+    "mixed": 165
+   },
+   "by_picture": {
+    "clean": 60,
+    "light scan": 115,
+    "rough scan": 117
+   },
+   "all": 292,
+   "values_exact": 593,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 255,
+    "rough scan": 253
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 8,
+    "values": 4,
+    "identifiers": 346,
+    "hyphenated": 31,
+    "mixed": 358
+   },
+   "by_picture": {
+    "clean": 122,
+    "light scan": 288,
+    "rough scan": 337
+   },
+   "all": 747,
+   "values_exact": 590,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 252,
+    "rough scan": 254
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 39,
+    "values": 50,
+    "identifiers": 518,
+    "hyphenated": 101,
+    "mixed": 294
+   },
+   "by_picture": {
+    "clean": 155,
+    "light scan": 365,
+    "rough scan": 482
+   },
+   "all": 1002,
+   "values_exact": 548,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 82,
+    "light scan": 243,
+    "rough scan": 223
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 106,
+    "values": 155,
+    "identifiers": 428,
+    "hyphenated": 40,
+    "mixed": 705
+   },
+   "by_picture": {
+    "clean": 182,
+    "light scan": 552,
+    "rough scan": 700
+   },
+   "all": 1434,
+   "values_exact": 457,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 74,
+    "light scan": 199,
+    "rough scan": 184
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 41,
+    "values": 25,
+    "identifiers": 280,
+    "hyphenated": 31,
+    "mixed": 496
+   },
+   "by_picture": {
+    "clean": 136,
+    "light scan": 325,
+    "rough scan": 412
+   },
+   "all": 873,
+   "values_exact": 555,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 83,
+    "light scan": 249,
+    "rough scan": 223
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 41,
+    "values": 6,
+    "identifiers": 277,
+    "hyphenated": 25,
+    "mixed": 320
+   },
+   "by_picture": {
+    "clean": 120,
+    "light scan": 271,
+    "rough scan": 278
+   },
+   "all": 669,
+   "values_exact": 582,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 247,
+    "rough scan": 251
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 210,
+    "values": 104,
+    "identifiers": 520,
+    "hyphenated": 33,
+    "mixed": 487
+   },
+   "by_picture": {
+    "clean": 112,
+    "light scan": 367,
+    "rough scan": 875
+   },
+   "all": 1354,
+   "values_exact": 495,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 82,
+    "light scan": 227,
+    "rough scan": 186
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 15,
+    "values": 6,
+    "identifiers": 345,
+    "hyphenated": 23,
+    "mixed": 290
+   },
+   "by_picture": {
+    "clean": 104,
+    "light scan": 249,
+    "rough scan": 326
+   },
+   "all": 679,
+   "values_exact": 579,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 83,
+    "light scan": 251,
+    "rough scan": 245
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 65,
+    "values": 65,
+    "identifiers": 463,
+    "hyphenated": 52,
+    "mixed": 411
+   },
+   "by_picture": {
+    "clean": 128,
+    "light scan": 331,
+    "rough scan": 597
+   },
+   "all": 1056,
+   "values_exact": 503,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 77,
+    "light scan": 219,
+    "rough scan": 207
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 44,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 16,
+    "values": 23,
+    "identifiers": 473,
+    "hyphenated": 76,
+    "mixed": 400
+   },
+   "by_picture": {
+    "clean": 139,
+    "light scan": 414,
+    "rough scan": 435
+   },
+   "all": 988,
+   "values_exact": 573,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 247,
+    "rough scan": 241
+   }
+  },
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 28,
+    "values": 10,
+    "identifiers": 138,
+    "hyphenated": 19,
+    "mixed": 217
+   },
+   "by_picture": {
+    "clean": 59,
+    "light scan": 112,
+    "rough scan": 241
+   },
+   "all": 412,
+   "values_exact": 579,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 255,
+    "rough scan": 239
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 131,
+    "values": 31,
+    "identifiers": 433,
+    "hyphenated": 59,
+    "mixed": 474
+   },
+   "by_picture": {
+    "clean": 134,
+    "light scan": 308,
+    "rough scan": 686
+   },
+   "all": 1128,
+   "values_exact": 554,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 252,
+    "rough scan": 218
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 155,
+    "values": 59,
+    "identifiers": 632,
+    "hyphenated": 125,
+    "mixed": 418
+   },
+   "by_picture": {
+    "clean": 144,
+    "light scan": 393,
+    "rough scan": 852
+   },
+   "all": 1389,
+   "values_exact": 521,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 83,
+    "light scan": 232,
+    "rough scan": 206
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 629,
+    "values": 163,
+    "identifiers": 651,
+    "hyphenated": 106,
+    "mixed": 933
+   },
+   "by_picture": {
+    "clean": 166,
+    "light scan": 543,
+    "rough scan": 1773
+   },
+   "all": 2482,
+   "values_exact": 437,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 77,
+    "light scan": 201,
+    "rough scan": 159
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 272,
+    "values": 86,
+    "identifiers": 379,
+    "hyphenated": 60,
+    "mixed": 618
+   },
+   "by_picture": {
+    "clean": 147,
+    "light scan": 325,
+    "rough scan": 943
+   },
+   "all": 1415,
+   "values_exact": 499,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 83,
+    "light scan": 248,
+    "rough scan": 168
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 171,
+    "values": 55,
+    "identifiers": 346,
+    "hyphenated": 46,
+    "mixed": 436
+   },
+   "by_picture": {
+    "clean": 120,
+    "light scan": 250,
+    "rough scan": 684
+   },
+   "all": 1054,
+   "values_exact": 524,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 252,
+    "rough scan": 187
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 802,
+    "values": 261,
+    "identifiers": 926,
+    "hyphenated": 73,
+    "mixed": 834
+   },
+   "by_picture": {
+    "clean": 125,
+    "light scan": 548,
+    "rough scan": 2223
+   },
+   "all": 2896,
+   "values_exact": 431,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 82,
+    "light scan": 219,
+    "rough scan": 130
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 138,
+    "values": 22,
+    "identifiers": 494,
+    "hyphenated": 45,
+    "mixed": 380
+   },
+   "by_picture": {
+    "clean": 104,
+    "light scan": 289,
+    "rough scan": 686
+   },
+   "all": 1079,
+   "values_exact": 559,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 247,
+    "rough scan": 227
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 310,
+    "values": 126,
+    "identifiers": 718,
+    "hyphenated": 89,
+    "mixed": 559
+   },
+   "by_picture": {
+    "clean": 124,
+    "light scan": 376,
+    "rough scan": 1302
+   },
+   "all": 1802,
+   "values_exact": 446,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 78,
+    "light scan": 214,
+    "rough scan": 154
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 32,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 95,
+    "values": 55,
+    "identifiers": 553,
+    "hyphenated": 95,
+    "mixed": 504
+   },
+   "by_picture": {
+    "clean": 141,
+    "light scan": 374,
+    "rough scan": 787
+   },
+   "all": 1302,
+   "values_exact": 546,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 83,
+    "light scan": 244,
+    "rough scan": 219
+   }
+  },
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 155,
+    "values": 23,
+    "identifiers": 240,
+    "hyphenated": 34,
+    "mixed": 297
+   },
+   "by_picture": {
+    "clean": 69,
+    "light scan": 121,
+    "rough scan": 559
+   },
+   "all": 749,
+   "values_exact": 565,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 83,
+    "light scan": 254,
+    "rough scan": 228
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 371,
+    "values": 81,
+    "identifiers": 552,
+    "hyphenated": 87,
+    "mixed": 556
+   },
+   "by_picture": {
+    "clean": 118,
+    "light scan": 317,
+    "rough scan": 1212
+   },
+   "all": 1647,
+   "values_exact": 498,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 254,
+    "rough scan": 159
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 369,
+    "values": 76,
+    "identifiers": 860,
+    "hyphenated": 174,
+    "mixed": 593
+   },
+   "by_picture": {
+    "clean": 137,
+    "light scan": 398,
+    "rough scan": 1537
+   },
+   "all": 2072,
+   "values_exact": 493,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 83,
+    "light scan": 230,
+    "rough scan": 180
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 958,
+    "values": 383,
+    "identifiers": 898,
+    "hyphenated": 163,
+    "mixed": 1306
+   },
+   "by_picture": {
+    "clean": 165,
+    "light scan": 562,
+    "rough scan": 2981
+   },
+   "all": 3708,
+   "values_exact": 372,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 75,
+    "light scan": 195,
+    "rough scan": 102
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 539,
+    "values": 155,
+    "identifiers": 490,
+    "hyphenated": 58,
+    "mixed": 714
+   },
+   "by_picture": {
+    "clean": 126,
+    "light scan": 348,
+    "rough scan": 1482
+   },
+   "all": 1956,
+   "values_exact": 454,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 240,
+    "rough scan": 130
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 430,
+    "values": 132,
+    "identifiers": 442,
+    "hyphenated": 51,
+    "mixed": 559
+   },
+   "by_picture": {
+    "clean": 104,
+    "light scan": 255,
+    "rough scan": 1255
+   },
+   "all": 1614,
+   "values_exact": 467,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 253,
+    "rough scan": 129
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 1752,
+    "values": 609,
+    "identifiers": 1096,
+    "hyphenated": 198,
+    "mixed": 1323
+   },
+   "by_picture": {
+    "clean": 145,
+    "light scan": 600,
+    "rough scan": 4233
+   },
+   "all": 4978,
+   "values_exact": 340,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 75,
+    "light scan": 205,
+    "rough scan": 60
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 251,
+    "values": 41,
+    "identifiers": 539,
+    "hyphenated": 62,
+    "mixed": 452
+   },
+   "by_picture": {
+    "clean": 96,
+    "light scan": 307,
+    "rough scan": 942
+   },
+   "all": 1345,
+   "values_exact": 536,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 249,
+    "rough scan": 202
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 557,
+    "values": 193,
+    "identifiers": 897,
+    "hyphenated": 122,
+    "mixed": 784
+   },
+   "by_picture": {
+    "clean": 125,
+    "light scan": 435,
+    "rough scan": 1993
+   },
+   "all": 2553,
+   "values_exact": 404,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 75,
+    "light scan": 216,
+    "rough scan": 113
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 28,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 197,
+    "values": 76,
+    "identifiers": 722,
+    "hyphenated": 159,
+    "mixed": 731
+   },
+   "by_picture": {
+    "clean": 155,
+    "light scan": 396,
+    "rough scan": 1334
+   },
+   "all": 1885,
+   "values_exact": 531,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 248,
+    "rough scan": 198
+   }
+  },
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 11533,
+    "values": 2869,
+    "identifiers": 3415,
+    "hyphenated": 1763,
+    "mixed": 3696
+   },
+   "by_picture": {
+    "clean": 55,
+    "light scan": 545,
+    "rough scan": 22676
+   },
+   "all": 23276,
+   "values_exact": 317,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 232,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 15457,
+    "values": 3821,
+    "identifiers": 3853,
+    "hyphenated": 2321,
+    "mixed": 3957
+   },
+   "by_picture": {
+    "clean": 124,
+    "light scan": 977,
+    "rough scan": 28308
+   },
+   "all": 29409,
+   "values_exact": 275,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 191,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 10476,
+    "values": 2964,
+    "identifiers": 3878,
+    "hyphenated": 2041,
+    "mixed": 3680
+   },
+   "by_picture": {
+    "clean": 133,
+    "light scan": 1633,
+    "rough scan": 21273
+   },
+   "all": 23039,
+   "values_exact": 252,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 166,
+    "rough scan": 2
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 13968,
+    "values": 3658,
+    "identifiers": 4299,
+    "hyphenated": 2377,
+    "mixed": 4545
+   },
+   "by_picture": {
+    "clean": 196,
+    "light scan": 2216,
+    "rough scan": 26435
+   },
+   "all": 28847,
+   "values_exact": 229,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 74,
+    "light scan": 155,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 13198,
+    "values": 3260,
+    "identifiers": 3419,
+    "hyphenated": 1967,
+    "mixed": 3832
+   },
+   "by_picture": {
+    "clean": 125,
+    "light scan": 1159,
+    "rough scan": 24392
+   },
+   "all": 25676,
+   "values_exact": 254,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 170,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 13241,
+    "values": 3223,
+    "identifiers": 3616,
+    "hyphenated": 2235,
+    "mixed": 3853
+   },
+   "by_picture": {
+    "clean": 99,
+    "light scan": 1026,
+    "rough scan": 25043
+   },
+   "all": 26168,
+   "values_exact": 257,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 172,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 16437,
+    "values": 4174,
+    "identifiers": 4386,
+    "hyphenated": 2790,
+    "mixed": 4603
+   },
+   "by_picture": {
+    "clean": 229,
+    "light scan": 2964,
+    "rough scan": 29197
+   },
+   "all": 32390,
+   "values_exact": 168,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 67,
+    "light scan": 101,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 10337,
+    "values": 2480,
+    "identifiers": 3158,
+    "hyphenated": 2037,
+    "mixed": 3554
+   },
+   "by_picture": {
+    "clean": 95,
+    "light scan": 905,
+    "rough scan": 20566
+   },
+   "all": 21566,
+   "values_exact": 303,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 85,
+    "light scan": 215,
+    "rough scan": 3
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 14355,
+    "values": 3888,
+    "identifiers": 4071,
+    "hyphenated": 2399,
+    "mixed": 4153
+   },
+   "by_picture": {
+    "clean": 151,
+    "light scan": 1528,
+    "rough scan": 27187
+   },
+   "all": 28866,
+   "values_exact": 199,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 73,
+    "light scan": 126,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 16,
+   "recognizer": "accurate",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 10919,
+    "values": 3752,
+    "identifiers": 4138,
+    "hyphenated": 1918,
+    "mixed": 3923
+   },
+   "by_picture": {
+    "clean": 130,
+    "light scan": 1296,
+    "rough scan": 23224
+   },
+   "all": 24650,
+   "values_exact": 267,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 82,
+    "light scan": 185,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 6195,
+    "values": 234,
+    "identifiers": 738,
+    "hyphenated": 208,
+    "mixed": 816
+   },
+   "by_picture": {
+    "clean": 181,
+    "light scan": 939,
+    "rough scan": 7071
+   },
+   "all": 8191,
+   "values_exact": 488,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 84,
+    "light scan": 251,
+    "rough scan": 153
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 7399,
+    "values": 729,
+    "identifiers": 1251,
+    "hyphenated": 398,
+    "mixed": 2614
+   },
+   "by_picture": {
+    "clean": 325,
+    "light scan": 2060,
+    "rough scan": 10006
+   },
+   "all": 12391,
+   "values_exact": 362,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 202,
+    "rough scan": 92
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 3296,
+    "values": 197,
+    "identifiers": 980,
+    "hyphenated": 229,
+    "mixed": 876
+   },
+   "by_picture": {
+    "clean": 279,
+    "light scan": 864,
+    "rough scan": 4435
+   },
+   "all": 5578,
+   "values_exact": 444,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 209,
+    "rough scan": 167
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 11158,
+    "values": 1969,
+    "identifiers": 1841,
+    "hyphenated": 746,
+    "mixed": 3141
+   },
+   "by_picture": {
+    "clean": 325,
+    "light scan": 3000,
+    "rough scan": 15530
+   },
+   "all": 18855,
+   "values_exact": 287,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 189,
+    "rough scan": 30
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 5627,
+    "values": 1679,
+    "identifiers": 893,
+    "hyphenated": 383,
+    "mixed": 1456
+   },
+   "by_picture": {
+    "clean": 245,
+    "light scan": 1206,
+    "rough scan": 8587
+   },
+   "all": 10038,
+   "values_exact": 392,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 76,
+    "light scan": 218,
+    "rough scan": 98
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 6132,
+    "values": 1534,
+    "identifiers": 827,
+    "hyphenated": 309,
+    "mixed": 1339
+   },
+   "by_picture": {
+    "clean": 229,
+    "light scan": 1709,
+    "rough scan": 8203
+   },
+   "all": 10141,
+   "values_exact": 405,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 76,
+    "light scan": 215,
+    "rough scan": 114
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 17455,
+    "values": 4037,
+    "identifiers": 3838,
+    "hyphenated": 2749,
+    "mixed": 4172
+   },
+   "by_picture": {
+    "clean": 425,
+    "light scan": 2669,
+    "rough scan": 29157
+   },
+   "all": 32251,
+   "values_exact": 194,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 52,
+    "light scan": 142,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 4255,
+    "values": 322,
+    "identifiers": 1021,
+    "hyphenated": 253,
+    "mixed": 923
+   },
+   "by_picture": {
+    "clean": 347,
+    "light scan": 1092,
+    "rough scan": 5335
+   },
+   "all": 6774,
+   "values_exact": 390,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 197,
+    "rough scan": 125
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 11586,
+    "values": 1693,
+    "identifiers": 1183,
+    "hyphenated": 327,
+    "mixed": 2394
+   },
+   "by_picture": {
+    "clean": 310,
+    "light scan": 2579,
+    "rough scan": 14294
+   },
+   "all": 17183,
+   "values_exact": 340,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 189,
+    "rough scan": 83
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 44,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 9702,
+    "values": 671,
+    "identifiers": 824,
+    "hyphenated": 172,
+    "mixed": 2308
+   },
+   "by_picture": {
+    "clean": 267,
+    "light scan": 1656,
+    "rough scan": 11754
+   },
+   "all": 13677,
+   "values_exact": 408,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 201,
+    "rough scan": 139
+   }
+  },
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 8399,
+    "values": 2632,
+    "identifiers": 1779,
+    "hyphenated": 908,
+    "mixed": 1796
+   },
+   "by_picture": {
+    "clean": 233,
+    "light scan": 915,
+    "rough scan": 14366
+   },
+   "all": 15514,
+   "values_exact": 317,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 77,
+    "light scan": 224,
+    "rough scan": 16
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 13016,
+    "values": 3385,
+    "identifiers": 4250,
+    "hyphenated": 2977,
+    "mixed": 4103
+   },
+   "by_picture": {
+    "clean": 324,
+    "light scan": 1327,
+    "rough scan": 26080
+   },
+   "all": 27731,
+   "values_exact": 254,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 184,
+    "rough scan": 2
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 7001,
+    "values": 1639,
+    "identifiers": 2583,
+    "hyphenated": 2963,
+    "mixed": 2312
+   },
+   "by_picture": {
+    "clean": 261,
+    "light scan": 1052,
+    "rough scan": 15185
+   },
+   "all": 16498,
+   "values_exact": 308,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 70,
+    "light scan": 205,
+    "rough scan": 33
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 15856,
+    "values": 1924,
+    "identifiers": 2959,
+    "hyphenated": 1570,
+    "mixed": 2934
+   },
+   "by_picture": {
+    "clean": 330,
+    "light scan": 1484,
+    "rough scan": 23429
+   },
+   "all": 25243,
+   "values_exact": 270,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 195,
+    "rough scan": 7
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 16084,
+    "values": 3696,
+    "identifiers": 4096,
+    "hyphenated": 2975,
+    "mixed": 2934
+   },
+   "by_picture": {
+    "clean": 247,
+    "light scan": 1005,
+    "rough scan": 28533
+   },
+   "all": 29785,
+   "values_exact": 288,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 76,
+    "light scan": 208,
+    "rough scan": 4
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 16120,
+    "values": 3786,
+    "identifiers": 4132,
+    "hyphenated": 2996,
+    "mixed": 2891
+   },
+   "by_picture": {
+    "clean": 246,
+    "light scan": 1180,
+    "rough scan": 28499
+   },
+   "all": 29925,
+   "values_exact": 278,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 75,
+    "light scan": 202,
+    "rough scan": 1
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 19124,
+    "values": 4477,
+    "identifiers": 4655,
+    "hyphenated": 2745,
+    "mixed": 4577
+   },
+   "by_picture": {
+    "clean": 427,
+    "light scan": 4528,
+    "rough scan": 30623
+   },
+   "all": 35578,
+   "values_exact": 122,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 55,
+    "light scan": 67,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 9259,
+    "values": 1569,
+    "identifiers": 4081,
+    "hyphenated": 1172,
+    "mixed": 2177
+   },
+   "by_picture": {
+    "clean": 341,
+    "light scan": 1199,
+    "rough scan": 16718
+   },
+   "all": 18258,
+   "values_exact": 305,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 202,
+    "rough scan": 35
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 16045,
+    "values": 4016,
+    "identifiers": 4444,
+    "hyphenated": 1912,
+    "mixed": 4290
+   },
+   "by_picture": {
+    "clean": 321,
+    "light scan": 1712,
+    "rough scan": 28674
+   },
+   "all": 30707,
+   "values_exact": 222,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 64,
+    "light scan": 158,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 32,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 12991,
+    "values": 1564,
+    "identifiers": 2441,
+    "hyphenated": 1465,
+    "mixed": 2468
+   },
+   "by_picture": {
+    "clean": 278,
+    "light scan": 1028,
+    "rough scan": 19623
+   },
+   "all": 20929,
+   "values_exact": 293,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 202,
+    "rough scan": 23
+   }
+  },
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 13332,
+    "values": 3589,
+    "identifiers": 4305,
+    "hyphenated": 2946,
+    "mixed": 2520
+   },
+   "by_picture": {
+    "clean": 201,
+    "light scan": 1069,
+    "rough scan": 25422
+   },
+   "all": 26692,
+   "values_exact": 286,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 76,
+    "light scan": 206,
+    "rough scan": 4
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 16442,
+    "values": 3280,
+    "identifiers": 4472,
+    "hyphenated": 3005,
+    "mixed": 3572
+   },
+   "by_picture": {
+    "clean": 376,
+    "light scan": 1503,
+    "rough scan": 28892
+   },
+   "all": 30771,
+   "values_exact": 231,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 62,
+    "light scan": 168,
+    "rough scan": 1
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 11081,
+    "values": 2410,
+    "identifiers": 4403,
+    "hyphenated": 2212,
+    "mixed": 3028
+   },
+   "by_picture": {
+    "clean": 284,
+    "light scan": 1393,
+    "rough scan": 21457
+   },
+   "all": 23134,
+   "values_exact": 271,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 72,
+    "light scan": 191,
+    "rough scan": 8
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 14667,
+    "values": 3963,
+    "identifiers": 3628,
+    "hyphenated": 2041,
+    "mixed": 4320
+   },
+   "by_picture": {
+    "clean": 423,
+    "light scan": 1614,
+    "rough scan": 26582
+   },
+   "all": 28619,
+   "values_exact": 251,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 67,
+    "light scan": 182,
+    "rough scan": 2
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 17565,
+    "values": 3767,
+    "identifiers": 4323,
+    "hyphenated": 2719,
+    "mixed": 3781
+   },
+   "by_picture": {
+    "clean": 267,
+    "light scan": 1659,
+    "rough scan": 30229
+   },
+   "all": 32155,
+   "values_exact": 233,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 72,
+    "light scan": 160,
+    "rough scan": 1
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 17573,
+    "values": 3633,
+    "identifiers": 4317,
+    "hyphenated": 2696,
+    "mixed": 3827
+   },
+   "by_picture": {
+    "clean": 258,
+    "light scan": 1575,
+    "rough scan": 30213
+   },
+   "all": 32046,
+   "values_exact": 251,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 76,
+    "light scan": 174,
+    "rough scan": 1
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 21135,
+    "values": 5179,
+    "identifiers": 4846,
+    "hyphenated": 3480,
+    "mixed": 5333
+   },
+   "by_picture": {
+    "clean": 500,
+    "light scan": 8276,
+    "rough scan": 31197
+   },
+   "all": 39973,
+   "values_exact": 83,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 46,
+    "light scan": 37,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 14661,
+    "values": 3837,
+    "identifiers": 3006,
+    "hyphenated": 1803,
+    "mixed": 2916
+   },
+   "by_picture": {
+    "clean": 335,
+    "light scan": 1421,
+    "rough scan": 24467
+   },
+   "all": 26223,
+   "values_exact": 243,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 175,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 14197,
+    "values": 3251,
+    "identifiers": 4473,
+    "hyphenated": 2343,
+    "mixed": 4353
+   },
+   "by_picture": {
+    "clean": 388,
+    "light scan": 1919,
+    "rough scan": 26310
+   },
+   "all": 28617,
+   "values_exact": 208,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 65,
+    "light scan": 143,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 28,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 10635,
+    "values": 3880,
+    "identifiers": 4327,
+    "hyphenated": 2983,
+    "mixed": 4241
+   },
+   "by_picture": {
+    "clean": 266,
+    "light scan": 1134,
+    "rough scan": 24666
+   },
+   "all": 26066,
+   "values_exact": 266,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 68,
+    "light scan": 193,
+    "rough scan": 5
+   }
+  },
+  {
+   "typeface": "Paperf",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 26711,
+    "values": 5295,
+    "identifiers": 4967,
+    "hyphenated": 3882,
+    "mixed": 5273
+   },
+   "by_picture": {
+    "clean": 475,
+    "light scan": 13970,
+    "rough scan": 31683
+   },
+   "all": 46128,
+   "values_exact": 67,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 47,
+    "light scan": 20,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Funnel Sans",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 31373,
+    "values": 6271,
+    "identifiers": 5858,
+    "hyphenated": 4813,
+    "mixed": 6573
+   },
+   "by_picture": {
+    "clean": 776,
+    "light scan": 22401,
+    "rough scan": 31711
+   },
+   "all": 54888,
+   "values_exact": 43,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 34,
+    "light scan": 9,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Menlo",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 21805,
+    "values": 4952,
+    "identifiers": 5602,
+    "hyphenated": 3594,
+    "mixed": 5428
+   },
+   "by_picture": {
+    "clean": 511,
+    "light scan": 9346,
+    "rough scan": 31524
+   },
+   "all": 41381,
+   "values_exact": 67,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 56,
+    "light scan": 11,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Courier",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 27125,
+    "values": 5824,
+    "identifiers": 5808,
+    "hyphenated": 3726,
+    "mixed": 6013
+   },
+   "by_picture": {
+    "clean": 821,
+    "light scan": 16156,
+    "rough scan": 31519
+   },
+   "all": 48496,
+   "values_exact": 48,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 44,
+    "light scan": 4,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Helvetica",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 34030,
+    "values": 7500,
+    "identifiers": 6545,
+    "hyphenated": 5156,
+    "mixed": 7090
+   },
+   "by_picture": {
+    "clean": 1029,
+    "light scan": 27565,
+    "rough scan": 31727
+   },
+   "all": 60321,
+   "values_exact": 29,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 19,
+    "light scan": 10,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Arial",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 33598,
+    "values": 7023,
+    "identifiers": 6167,
+    "hyphenated": 5100,
+    "mixed": 6834
+   },
+   "by_picture": {
+    "clean": 916,
+    "light scan": 26086,
+    "rough scan": 31720
+   },
+   "all": 58722,
+   "values_exact": 40,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 28,
+    "light scan": 12,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Times New Roman",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 34429,
+    "values": 7747,
+    "identifiers": 7506,
+    "hyphenated": 5478,
+    "mixed": 7386
+   },
+   "by_picture": {
+    "clean": 2170,
+    "light scan": 28695,
+    "rough scan": 31681
+   },
+   "all": 62546,
+   "values_exact": 24,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 24,
+    "light scan": 0,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Verdana",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 22270,
+    "values": 5022,
+    "identifiers": 4952,
+    "hyphenated": 3532,
+    "mixed": 4945
+   },
+   "by_picture": {
+    "clean": 643,
+    "light scan": 8392,
+    "rough scan": 31686
+   },
+   "all": 40721,
+   "values_exact": 52,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 27,
+    "light scan": 25,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Hedvig Letters Serif",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 25844,
+    "values": 5955,
+    "identifiers": 6361,
+    "hyphenated": 4146,
+    "mixed": 6221
+   },
+   "by_picture": {
+    "clean": 1074,
+    "light scan": 15741,
+    "rough scan": 31712
+   },
+   "all": 48527,
+   "values_exact": 42,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 33,
+    "light scan": 9,
+    "rough scan": 0
+   }
+  },
+  {
+   "typeface": "Recursive",
+   "pixels_per_em": 16,
+   "recognizer": "fast",
+   "characters_read": 74074,
+   "by_page": {
+    "agreement": 22034,
+    "values": 4987,
+    "identifiers": 5474,
+    "hyphenated": 3644,
+    "mixed": 5448
+   },
+   "by_picture": {
+    "clean": 481,
+    "light scan": 9590,
+    "rough scan": 31516
+   },
+   "all": 41587,
+   "values_exact": 88,
+   "values": 595,
+   "values_exact_by_picture": {
+    "clean": 58,
+    "light scan": 30,
+    "rough scan": 0
+   }
+  }
+ ],
+ "look_alikes": {
+  "what": "Characters that came back as another character, on the three pages of codes, accurate recognizer, seven readings of each page.",
+  "pixels_per_em": 44,
+  "groups": {
+   "O and 0": "O 0 o Q D",
+   "I, l, 1 and the bar": "I l 1 |",
+   "S and 5": "S 5",
+   "B and 8": "B 8",
+   "Z and 2": "Z 2",
+   "G and 6": "G 6"
+  },
+  "typefaces": {
+   "Paperf": {
+    "characters": 24633,
+    "wrong": 287,
+    "swapped": 287,
+    "pairs": {
+     "O read as 0": 130,
+     "l read as I": 40,
+     "I read as l": 28,
+     "I read as 1": 20,
+     "l read as 1": 10,
+     "l read as |": 10,
+     "0 read as O": 9,
+     "o read as 0": 9,
+     "0 read as Ø": 8,
+     "v read as V": 8,
+     "5 read as S": 2,
+     "J read as 1": 2
+    },
+    "groups": {
+     "O and 0": 149,
+     "I, l, 1 and the bar": 108,
+     "S and 5": 2,
+     "B and 8": 0,
+     "Z and 2": 0,
+     "G and 6": 0
+    },
+    "other": 28
+   },
+   "Funnel Sans": {
+    "characters": 24633,
+    "wrong": 735,
+    "swapped": 734,
+    "pairs": {
+     "O read as 0": 254,
+     "I read as l": 96,
+     "0 read as O": 91,
+     "I read as 1": 77,
+     "l read as I": 60,
+     "I read as |": 47,
+     "l read as |": 37,
+     "R read as A": 16,
+     "l read as 1": 14,
+     "o read as 0": 13,
+     "v read as V": 7,
+     "l read as i": 6
+    },
+    "groups": {
+     "O and 0": 361,
+     "I, l, 1 and the bar": 332,
+     "S and 5": 3,
+     "B and 8": 0,
+     "Z and 2": 1,
+     "G and 6": 0
+    },
+    "other": 37
+   },
+   "Menlo": {
+    "characters": 24633,
+    "wrong": 913,
+    "swapped": 912,
+    "pairs": {
+     "O read as 0": 583,
+     "0 read as Ø": 99,
+     "Q read as 0": 61,
+     "0 read as O": 30,
+     "o read as 0": 23,
+     "I read as 1": 20,
+     "1 read as l": 17,
+     "l read as 1": 12,
+     "l read as I": 11,
+     "l read as L": 10,
+     "I read as l": 8,
+     "J read as 3": 7
+    },
+    "groups": {
+     "O and 0": 701,
+     "I, l, 1 and the bar": 69,
+     "S and 5": 8,
+     "B and 8": 0,
+     "Z and 2": 1,
+     "G and 6": 0
+    },
+    "other": 133
+   },
+   "Courier": {
+    "characters": 24633,
+    "wrong": 1173,
+    "swapped": 1111,
+    "pairs": {
+     "O read as 0": 365,
+     "0 read as O": 149,
+     "l read as 1": 133,
+     "q read as g": 112,
+     "1 read as l": 55,
+     "Z read as 2": 50,
+     "Q read as 0": 42,
+     "o read as 0": 28,
+     "Z read as z": 23,
+     "W read as w": 18,
+     "o read as O": 16,
+     "I read as 1": 14
+    },
+    "groups": {
+     "O and 0": 617,
+     "I, l, 1 and the bar": 224,
+     "S and 5": 6,
+     "B and 8": 0,
+     "Z and 2": 50,
+     "G and 6": 0
+    },
+    "other": 214
+   },
+   "Helvetica": {
+    "characters": 24633,
+    "wrong": 807,
+    "swapped": 807,
+    "pairs": {
+     "O read as 0": 161,
+     "0 read as O": 107,
+     "I read as l": 104,
+     "| read as l": 94,
+     "l read as I": 61,
+     "I read as |": 60,
+     "| read as I": 59,
+     "I read as 1": 58,
+     "l read as |": 30,
+     "o read as 0": 24,
+     "l read as 1": 12,
+     "l read as i": 8
+    },
+    "groups": {
+     "O and 0": 293,
+     "I, l, 1 and the bar": 479,
+     "S and 5": 1,
+     "B and 8": 0,
+     "Z and 2": 2,
+     "G and 6": 0
+    },
+    "other": 32
+   },
+   "Arial": {
+    "characters": 24633,
+    "wrong": 622,
+    "swapped": 617,
+    "pairs": {
+     "O read as 0": 180,
+     "I read as l": 100,
+     "0 read as O": 83,
+     "I read as 1": 61,
+     "I read as |": 60,
+     "l read as I": 60,
+     "l read as |": 25,
+     "o read as 0": 18,
+     "l read as 1": 14,
+     "l read as /": 3,
+     "O read as o": 2,
+     "Z read as 2": 2
+    },
+    "groups": {
+     "O and 0": 283,
+     "I, l, 1 and the bar": 320,
+     "S and 5": 1,
+     "B and 8": 1,
+     "Z and 2": 2,
+     "G and 6": 0
+    },
+    "other": 10
+   },
+   "Times New Roman": {
+    "characters": 24633,
+    "wrong": 1040,
+    "swapped": 1009,
+    "pairs": {
+     "O read as 0": 196,
+     "0 read as O": 138,
+     "I read as 1": 123,
+     "5 read as S": 112,
+     "I read as l": 75,
+     "1 read as I": 63,
+     "l read as I": 61,
+     "1 read as l": 55,
+     "l read as 1": 30,
+     "c read as e": 22,
+     "o read as 0": 16,
+     "l read as |": 12
+    },
+    "groups": {
+     "O and 0": 364,
+     "I, l, 1 and the bar": 428,
+     "S and 5": 112,
+     "B and 8": 0,
+     "Z and 2": 2,
+     "G and 6": 0
+    },
+    "other": 103
+   },
+   "Verdana": {
+    "characters": 24633,
+    "wrong": 658,
+    "swapped": 657,
+    "pairs": {
+     "O read as 0": 267,
+     "0 read as O": 106,
+     "I read as 1": 74,
+     "l read as I": 68,
+     "I read as l": 43,
+     "l read as |": 41,
+     "o read as 0": 27,
+     "5 read as S": 11,
+     "1 read as l": 5,
+     "l read as 1": 4,
+     "J read as 3": 3,
+     "I read as ]": 2
+    },
+    "groups": {
+     "O and 0": 402,
+     "I, l, 1 and the bar": 235,
+     "S and 5": 11,
+     "B and 8": 0,
+     "Z and 2": 0,
+     "G and 6": 0
+    },
+    "other": 9
+   },
+   "Hedvig Letters Serif": {
+    "characters": 24633,
+    "wrong": 926,
+    "swapped": 922,
+    "pairs": {
+     "0 read as O": 226,
+     "O read as 0": 121,
+     "1 read as I": 98,
+     "1 read as l": 95,
+     "5 read as S": 90,
+     "I read as 1": 70,
+     "l read as I": 56,
+     "I read as l": 44,
+     "Q read as O": 24,
+     "l read as |": 21,
+     "o read as 0": 21,
+     "l read as 1": 11
+    },
+    "groups": {
+     "O and 0": 398,
+     "I, l, 1 and the bar": 395,
+     "S and 5": 90,
+     "B and 8": 0,
+     "Z and 2": 4,
+     "G and 6": 0
+    },
+    "other": 35
+   },
+   "Recursive": {
+    "characters": 24633,
+    "wrong": 949,
+    "swapped": 936,
+    "pairs": {
+     "O read as 0": 520,
+     "l read as 1": 112,
+     "0 read as Ø": 70,
+     "0 read as O": 43,
+     "U read as u": 28,
+     "Z read as 2": 24,
+     "o read as 0": 20,
+     "Q read as 0": 18,
+     "l read as I": 17,
+     "I read as 1": 15,
+     "5 read as S": 13,
+     "J read as 3": 9
+    },
+    "groups": {
+     "O and 0": 604,
+     "I, l, 1 and the bar": 150,
+     "S and 5": 13,
+     "B and 8": 0,
+     "Z and 2": 24,
+     "G and 6": 1
+    },
+    "other": 144
+   }
+  }
+ },
+ "measures": {
+  "what": "Shares of the type size, from the font files. Regular weight.",
+  "text_characters": 6543,
+  "fonts": {
+   "Paperf": {
+    "capital_height": 0.73,
+    "small_letter_height": 0.541,
+    "mean_character_width": 0.504,
+    "characters_per_line_11pt_6_5in": 84,
+    "width_of_O": 0.878,
+    "width_of_zero": 0.595,
+    "figures_one_width": true
+   },
+   "Funnel Sans": {
+    "capital_height": 0.675,
+    "small_letter_height": 0.5,
+    "mean_character_width": 0.462,
+    "characters_per_line_11pt_6_5in": 92,
+    "width_of_O": 0.725,
+    "width_of_zero": 0.55,
+    "figures_one_width": true
+   },
+   "Hedvig Letters Serif": {
+    "capital_height": 0.7,
+    "small_letter_height": 0.52,
+    "mean_character_width": 0.492,
+    "characters_per_line_11pt_6_5in": 87,
+    "width_of_O": 0.846,
+    "width_of_zero": 0.624,
+    "figures_one_width": false
+   },
+   "Recursive": {
+    "capital_height": 0.7,
+    "small_letter_height": 0.532,
+    "mean_character_width": 0.6,
+    "characters_per_line_11pt_6_5in": 71,
+    "width_of_O": 0.6,
+    "width_of_zero": 0.6,
+    "figures_one_width": true
+   }
+  }
+ },
+ "versions": [
+  {
+   "version": "0.1 (Field)",
+   "date": "2026-12-03",
+   "result": "Its own grid reader: 0 wrong of 244 on a clean page. A general recognizer: 15 wrong, where Menlo had 10. A shorter test of its own.",
+   "outcome": "dropped"
+  },
+  {
+   "version": "0.300",
+   "date": "2026-12-04",
+   "result": "591 of 595 values exact. 291 wrong in codes at print size, behind Arial (277) and Helvetica (280).",
+   "outcome": "redrawn"
+  },
+  {
+   "version": "0.400",
+   "date": "2026-12-04",
+   "result": "107 wrong in codes at print size. 594 of 595 values exact.",
+   "outcome": "two rules corrected"
+  },
+  {
+   "version": "0.410",
+   "date": "2026-12-04",
+   "result": "593 of 595 values exact. A stroke in the zeros of hyphenated codes was tried: 17 wrong against 15 at print size and 55 against 34 at the small size, so it is off.",
+   "outcome": "tested here"
+  }
+ ],
+ "checks": {
+  "main_test_run_twice_cells_equal": 480,
+  "font_built_twice_same_file": true,
+  "unchanged_typefaces_cells_equal": 336
+ }
+}

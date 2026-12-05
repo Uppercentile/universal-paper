@@ -293,7 +293,7 @@
   "url": "https://universalpaper.org/paperf/Paperf-0.410.zip",
   "format": "zip",
   "bytes": 402143,
-  "sha256": "21e7baf8d31230981092d427d28c9d87a48cdd3ba50e907a12271d5d9009fef2"
+  "sha256": "3cde22edd98d1efeef48126401015377e03ee9723e72ffa8399fca065e5af833"
  },
  "manifest_in_archive": "https://universalpaper.org/paperf/fonts/manifest.json",
  "tests": {
@@ -671,6 +671,10 @@
    ]
   }
  ],
+ "research_entry": {
+  "title": "Research Experiment 027: A typeface for agreements",
+  "url": "https://universalpaper.org/research/a-typeface-for-agreements/"
+ },
  "about_universal_paper": {
   "llms_txt": "https://universalpaper.org/llms.txt",
   "for_ai_systems": "https://universalpaper.org/ai-disclosure/",

@@ -751,7 +751,8 @@ class Research:
                 "experiment": f"Run {on(e)} · Result: {L.OUTCOME.get(e.get('outcome'), '').lower()} · {L.IMPACT[e['impact']]}",
                 "reusable": f"Published {on(e)} · {len(self.files_of(e)) if k == 'reusable' else 0} files · CC0 1.0 · Simulated",
                 "question": f"Asked {on(e)}{' · Answered ' + on(self.by[e['answered_by']]) if e.get('answered_by') else ''} · {L.IMPACT[e['impact']]}"}[k]
-        vec = self.vectors_for(e) if k != "question" else None
+        # an experiment that publishes its own files (attach) needs no reusable, so it may stand without a parent note
+        vec = self.vectors_for(e) if k != "question" and not (k == "experiment" and e.get("attach")) else None
         acts = [(md_of(e), "doc", "View as Markdown"), (f"{path}entry.json", "hash", "Record (JSON)")] + {
             "note": ([(f"{path}summary.json", "hash", "Summary (JSON)")] if e.get("summary_json") else [])
                     + [(f"{path_of(vec)}{vec['show']}" if vec else "", "link", e.get("example")), (BUNDLE_URL, "ext", "Source bundle")],
