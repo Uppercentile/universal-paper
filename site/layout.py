@@ -169,7 +169,7 @@ def footer(legal, tagline, repo_url, extra_build=()):
       </div>
       <div><h4>Protocol</h4><ul>{col([("/spec/", "Specification"), ("/spec/overview/", "Overview"), ("/spec/axioms/", "Axioms"), ("/spec/terms/", "Term library"), ("/spec/mapping-guide/", "Mapping guide")])}</ul></div>
       <div><h4>Build</h4><ul>{col(build)}</ul></div>
-      <div><h4>Project</h4><ul>{col([("/faq/", "FAQ"), ("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/spec/design-notes/", "Design notes"), ("/research/", "Research"), ("/paperf/", "Paperf")])}</ul></div>
+      <div><h4>Project</h4><ul>{col([("/faq/", "FAQ"), ("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/spec/design-notes/", "Design notes"), ("/research/", "Research"), ("/fonts/", "Fonts")])}</ul></div>
     </div>
     <div class="giant" aria-hidden="true"><span class="mark"></span>Universal Paper</div>
     {legal}

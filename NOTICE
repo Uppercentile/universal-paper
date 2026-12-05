@@ -10,12 +10,12 @@ free under open licenses:
     and the text of the website in site/): Creative Commons Attribution 4.0
     International (CC BY 4.0). See spec/LICENSE.
   - Code, JSON Schemas, tools, tests and test vectors (src/, explorer/,
-    schema/, tools/, tests/, site/*.py, research/agreement-vault/, and the
-    Paperf build and test scripts in research/paperf/):
+    schema/, tools/, tests/, site/*.py, research/agreement-vault/):
     Apache License, Version 2.0.
     See LICENSE.
-  - The Paperf typeface (the font files in research/paperf/fonts/ and
-    site/paperf/): SIL Open Font License 1.1. See research/paperf/OFL.txt.
+  - The Paperf typeface (the font files in site/paperf/): SIL Open Font
+    License 1.1. See site/paperf/paperf/OFL.txt. Its sources, build and
+    tests are at https://github.com/Uppercentile/paperf.
   - Example agreements, bundles and traces (examples/): CC0 1.0 Universal
     public domain dedication. See examples/LICENSE.
 
@@ -27,6 +27,6 @@ depends at runtime on the "cryptography" package (Apache-2.0 or BSD-3-Clause).
 Web pages load the Inter, Inter Tight, JetBrains Mono and Source Serif 4
 fonts from Google Fonts (SIL Open Font License 1.1).
 The Paperf typeface is a modified version of Funnel Sans, Copyright 2023 The
-Funnel Project Authors (SIL Open Font License 1.1). research/paperf/ also
-carries copies of Funnel Sans, Hedvig Letters Serif and Recursive for its
-tests, each under the SIL Open Font License 1.1.
+Funnel Project Authors (SIL Open Font License 1.1). site/paperf/ also
+carries a copy of Funnel Sans for the Paperf page's comparisons, under the
+same license.

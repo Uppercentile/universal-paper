@@ -181,7 +181,7 @@
 
 <h2>Run it yourself</h2>
 <p><strong>The MCP server is a convenience, not the source.</strong> The agreement text on the test pages is what <code>render_text</code> gives for the generative example. A local engine given the same bundle must give the same text, and the Agreement hash in the first lines of each page says which agreement it is.</p>
-<p>The font builds and the tests run on one machine, with no packages and no network. The sources and the tests are in <a href="https://github.com/Uppercentile/universal-paper/tree/main/research/paperf">the repository</a>, and the steps are in <a href="/research/a-typeface-for-agreements/replicate.md">replicate.md</a>.</p>
+<p>The font builds and the tests run on one machine, with no packages and no network. The sources and the tests are in <a href="https://github.com/Uppercentile/paperf">the Paperf repository</a>, and the steps are in <a href="/research/a-typeface-for-agreements/replicate.md">replicate.md</a>.</p>
 <div class="rs-ways">
   <div><span class="fn">Build the font</span><b>From its sources, to the same file each time</b><div class="cmd plain"><code>python3 -I source/build.py</code><button class="cbtn" type="button" data-copy="python3 -I source/build.py">Copy</button></div></div>
   <div><span class="fn">Run the tests</span><b>All ten typefaces at the two print sizes</b><div class="cmd plain"><code>python3 -I test/run_tests.py site out=test/results-rerun.json</code><button class="cbtn" type="button" data-copy="python3 -I test/run_tests.py site out=test/results-rerun.json">Copy</button></div></div>
