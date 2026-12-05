@@ -1,0 +1,304 @@
+<link rel="preload" href="/paperf/fonts/Paperf-wght.woff2?v=15419cdb8d" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonts page. Every class here starts with uf-. Everything else comes from /assets/site.css. */
+@font-face { font-family: "Paperf"; src: url("/paperf/fonts/Paperf-wght.woff2?v=15419cdb8d") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+.uf { text-rendering: optimizeLegibility; }
+.uf section[id] { scroll-margin-top: 96px; }
+.uf .lede a, .uf-agents a { color: inherit; text-decoration-color: var(--coral); text-underline-offset: 4px; }
+.phero .uf-lede { max-width: 60ch; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; }
+.uf-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin: 30px 0 0; font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.band.uf-first { padding-top: clamp(24px, 4vw, 56px); }
+
+/* ---- the panel: one typeface at a time, set large, with a sample that can be changed */
+.uf-stage { background: var(--navy); color: #fff; border-radius: var(--r-xl); overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: clamp(400px, 44vw, 580px); --uf-size: 64px; --uf-wght: 400; }
+.uf-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding: 22px clamp(20px, 3vw, 36px) 0; font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.uf-top p { margin: 0; }
+.uf-now b { font-weight: 500; color: var(--lilac); margin-right: 12px; }
+.uf-now span { color: #fff; }
+.uf-text { align-self: center; padding: clamp(18px, 3vw, 40px) clamp(20px, 3vw, 36px); font-size: var(--uf-size); font-weight: var(--uf-wght); line-height: 1.14; letter-spacing: -.01em; outline: none; overflow-wrap: anywhere; white-space: pre-wrap; caret-color: var(--coral); min-width: 0; }
+.uf-text:focus-visible { box-shadow: inset 3px 0 0 var(--lilac); }
+.uf-text::selection { background: var(--lilac); color: var(--navy); }
+.uf-text.uf-in { animation: uf-wipe .55s var(--ease) both; }
+@keyframes uf-wipe { from { clip-path: inset(0 100% 0 0); opacity: .4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.uf-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; padding: 16px clamp(20px, 3vw, 36px) 20px; border-top: 1px solid rgba(255,255,255,.16); }
+.uf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-right: auto; }
+.uf-chips button { border: 1px solid rgba(255,255,255,.28); background: transparent; color: #fff; border-radius: 999px; min-height: 36px; padding: 0 14px; font-size: 15px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.uf-chips button:hover { border-color: #fff; }
+.uf-chips button[aria-pressed=true] { background: #fff; color: var(--navy); border-color: #fff; }
+.uf-range { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: rgba(255,255,255,.72); }
+.uf-range[hidden] { display: none; }
+.uf-range input { width: 150px; accent-color: var(--lilac); }
+.uf-stage :focus-visible { outline-color: var(--lilac); }
+.uf-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.uf-pick button { border: 0; background: transparent; color: rgba(255,255,255,.62); font: inherit; letter-spacing: inherit; text-transform: inherit; min-height: 32px; padding: 0 10px; border-radius: 8px; cursor: pointer; }
+.uf-pick button[aria-pressed=true] { background: rgba(255,255,255,.14); color: #fff; }
+
+/* ---- the cards: one for each typeface. --uf-bg and --uf-ink are that typeface's own two colors, set on the card */
+.uf-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vw, 36px); }
+.uf-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-xl); overflow: hidden; }
+.uf-cover { position: relative; display: block; background: var(--uf-bg); color: var(--uf-ink); overflow: hidden; }
+.uf-art { display: block; width: 100%; height: auto; }
+.uf-gd { stroke: currentColor; stroke-width: 1; opacity: .3; vector-effect: non-scaling-stroke; }
+.uf-gl { fill: currentColor; opacity: .7; font: 500 30px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; }
+.uf-ink { fill: currentColor; }
+.uf-hd { fill: none; stroke: currentColor; stroke-width: 1; opacity: .55; vector-effect: non-scaling-stroke; }
+.uf-on rect { fill: #fff; stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.uf-off circle { fill: var(--uf-bg); stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.uf-hd, .uf-on, .uf-off { transition: opacity .45s var(--ease); }
+.uf-cmeta { position: absolute; left: clamp(16px, 2.4vw, 30px); right: clamp(16px, 2.4vw, 30px); bottom: clamp(12px, 1.6vw, 20px); display: flex; justify-content: space-between; gap: 16px; font: 500 11.5px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; }
+.uf-cmeta b { font-weight: 500; }
+.uf-cmeta span { text-align: right; opacity: .8; }
+.uf-body { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(28px, 4.4vw, 72px); padding: clamp(24px, 3.6vw, 48px); }
+.uf-kicker { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.uf-kicker b { font-weight: 500; color: var(--coral-ink); }
+.uf-name { margin: 0; font-size: clamp(40px, 4.2vw, 60px); line-height: 1; letter-spacing: -.03em; font-weight: 500; }
+.uf-name a { color: var(--ink); text-decoration: none; }
+.uf-name a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.uf-tag { margin: 14px 0 0; font: 400 clamp(22px, 2.1vw, 28px)/1.15 var(--serif); letter-spacing: -.015em; color: var(--ink); }
+.uf-pitch { margin: 14px 0 0; color: var(--ink-2); font-size: 17px; line-height: 1.5; max-width: 46ch; }
+.uf-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; }
+.uf-facts span { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; border-radius: 8px; background: var(--canvas-2); color: var(--ink-2); font: 500 11.5px/1.2 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .06em; text-transform: uppercase; }
+.uf-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+.uf-acts .btn small { font: 500 11.5px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .04em; color: var(--ink-3); }
+.uf-acts .btn.ghost .ico { width: 16px; height: 16px; }
+.uf-acts .btn.ghost:hover .ico { transform: translateY(2px); }
+
+/* the tests, in short: each measure is the typeface and the next best one on the same scale, from zero */
+.uf-proof h4, .uf-cmp h4 { margin: 0 0 12px; font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.uf-claim { margin: 0 0 6px; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.uf-measure { padding: 16px 0 14px; border-top: 1px solid var(--line); }
+.uf-measure:first-of-type { border-top: 0; }
+.uf-measure p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 10px; font-size: 15px; }
+.uf-measure p b { font-weight: 500; color: var(--ink); }
+.uf-measure p span { color: var(--ink-3); }
+.uf-bar { display: grid; grid-template-columns: minmax(0, 148px) minmax(0, 1fr) 44px; gap: 12px; align-items: center; min-height: 26px; font-size: 15px; color: var(--ink-2); }
+.uf-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uf-bar i { display: block; height: 10px; }
+.uf-bar i b { display: block; height: 100%; min-width: 3px; border-radius: 0 4px 4px 0; background: #A9A7BC; }
+.uf-bar em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.uf-bar.uf-own { color: var(--ink); font-weight: 500; }
+.uf-bar.uf-own i b { background: var(--navy); }
+.uf-not { margin: 6px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+.uf-not summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+.uf-not ul { margin: 10px 0 0; padding-left: 18px; }
+.uf-not li { margin-bottom: 6px; }
+.uf-more { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; font-size: 15px; }
+.uf-more a { color: var(--ink); text-decoration-color: var(--coral); text-underline-offset: 4px; }
+
+/* the same text in two typefaces. It is live text, so what you see is what each font does */
+.uf-cmp { padding: clamp(20px, 3vw, 36px) clamp(24px, 3.6vw, 48px) clamp(24px, 3.2vw, 40px); background: var(--canvas); border-top: 1px solid var(--line); }
+.uf-cmp dl { margin: 0; }
+.uf-cmp dl > div { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 4px 28px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+.uf-cmp dt { font-size: 15px; color: var(--ink-2); }
+.uf-cmp dt span { display: block; color: var(--ink-3); font-size: 13.5px; }
+.uf-cmp dd { margin: 0; font-size: clamp(30px, 4.6vw, 62px); line-height: 1.1; letter-spacing: 0; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; }
+.uf-cmp .uf-own dt { color: var(--ink); font-weight: 500; }
+.uf-cmp .uf-own dd { color: var(--ink); }
+
+.uf-next { display: grid; grid-template-columns: 44px minmax(0, .9fr) minmax(0, 1.4fr); gap: 8px clamp(18px, 3vw, 44px); align-items: center; padding: 26px clamp(24px, 3.6vw, 48px); border: 1px dashed var(--line-2); border-radius: var(--r-xl); color: var(--ink-2); }
+.uf-next .uf-plus { font: 500 20px/1 var(--mono); color: var(--ink-3); }
+.uf-next h3 { margin: 0; font: 400 clamp(28px, 3.2vw, 44px)/1.05 var(--serif); letter-spacing: -.02em; color: var(--ink-3); }
+.uf-next p { margin: 0; font-size: 17px; }
+
+/* ---- how they fit */
+.uf-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.uf-three > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 26px 28px 22px; }
+.uf-three b { display: block; font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .14em; color: var(--ink-3); margin-bottom: 16px; }
+.uf-three h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -.015em; line-height: 1.12; margin: 0 0 12px; }
+.uf-three p { color: var(--ink-2); margin: 0 0 6px; }
+.uf-agents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: start; margin-top: 56px; padding: clamp(24px, 3.4vw, 44px); border-radius: var(--r-xl); background: var(--navy); color: #EEEDF8; scroll-margin-top: 96px; }
+.uf-agents h3 { font-family: var(--serif); font-size: clamp(28px, 2.6vw, 38px); font-weight: 400; letter-spacing: -.02em; line-height: 1.08; color: #fff; margin: 0 0 12px; }
+.uf-agents ul { margin: 0; padding-left: 18px; color: rgba(238,237,248,.78); }
+.uf-agents li { margin-bottom: 8px; }
+.uf-paths { list-style: none; padding: 0 !important; }
+.uf-paths li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.16); margin: 0; }
+.uf-paths li:first-child { border-top: 0; padding-top: 0; }
+.uf-paths span { font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: rgba(238,237,248,.55); }
+.uf-paths a { color: #fff; overflow-wrap: anywhere; }
+.uf-standing { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; max-width: 86ch; }
+.uf-standing p { margin: 0 0 8px; }
+
+@media (max-width: 900px) {
+  .uf-body { grid-template-columns: minmax(0, 1fr); }
+  .uf-art { width: 190%; max-width: none; }                         /* a closer crop of the name on a narrow screen */
+  .uf-gl { display: none; }
+  .uf-cmeta span { display: none; }
+  .uf-cmp dl > div, .uf-next { grid-template-columns: minmax(0, 1fr); }
+  .uf-bar { grid-template-columns: minmax(0, 152px) minmax(0, 1fr) 40px; gap: 8px; }
+  .uf-acts .btn { flex: 1 1 auto; justify-content: center; }
+  .uf-three, .uf-agents { grid-template-columns: minmax(0, 1fr); }
+  .uf-range { flex: 1 1 100%; }
+  .uf-range input { flex: 1; width: auto; }
+  .uf-chips { margin-right: 0; }
+}
+@media (hover: hover) {
+  .uf-card:not(:hover):not(:focus-within) .uf-hd, .uf-card:not(:hover):not(:focus-within) .uf-on, .uf-card:not(:hover):not(:focus-within) .uf-off { opacity: .38; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uf-text.uf-in { animation: none; }
+  .uf-hd, .uf-on, .uf-off { transition: none; }
+}
+</style>
+<main id="main" class="uf">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M6.5 10l5.5 5.5 5.5-5.5M5 20h14"/></symbol></svg>
+  <div class="wrap phero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Universal Paper</a><span aria-hidden="true">/</span><span>Fonts</span></nav>
+    <h1 class="display">Fonts</h1>
+    <p class="lede uf-lede">Optional typefaces for the things an agreement is made of: clauses, codes, amounts, dates and fingerprints. None of them is part of the language. Any typeface can set an agreement, and the text and its fingerprint are the same in all of them.</p>
+    <p class="uf-stats"><span>1 typeface</span><span>Free to use</span><span>Not part of the language</span></p>
+  </div>
+
+  <section class="band uf-first" id="typefaces" aria-labelledby="typefaces-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">The typefaces</p><h2 class="h2" id="typefaces-h">One so far.</h2></div><p class="lede">Each typeface has its own page, with its files, its license and the tests behind it.</p></div>
+      <ol class="uf-cards" id="uf-cards">
+        <li class="uf-card" data-font="paperf" style="--uf-bg:var(--lilac);--uf-ink:var(--lilac-ink)">
+          <a class="uf-cover" href="/paperf/" tabindex="-1" aria-hidden="true"><svg class="uf-art" viewBox="-330 -907 3930.9 1243" preserveAspectRatio="xMidYMid meet" focusable="false"><line class="uf-gd" x1="-330" y1="-730" x2="3600.9" y2="-730"/><text class="uf-gl" x="-286" y="-746">Cap height</text><line class="uf-gd" x1="-330" y1="-541" x2="3600.9" y2="-541"/><text class="uf-gl" x="-286" y="-557">x-height</text><line class="uf-gd" x1="-330" y1="0" x2="3600.9" y2="0"/><text class="uf-gl" x="-286" y="-16">Baseline</text><path class="uf-ink" d="M96 0L96 -730L388 -730Q499 -730 563 -669Q627 -608 627 -504Q627 -401 562 -340Q498 -278 388 -278L204 -278L204 0ZM204 -373L383 -373Q446 -373 482 -409Q519 -444 519 -504Q519 -565 482 -600Q446 -635 383 -635L204 -635ZM866 10Q785 10 735 -36Q685 -81 685 -154Q685 -231 736 -274Q787 -317 880 -317L1032 -317L1032 -343Q1032 -400 1002 -431Q971 -462 916 -462Q870 -462 840 -441Q811 -420 801 -381L694 -381Q708 -460 768 -506Q828 -551 918 -551Q1019 -551 1076 -497Q1133 -443 1133 -344L1133 0L1034 0L1034 -91L1030 -91Q1009 -44 965 -17Q921 10 866 10ZM888 -77Q929 -77 961 -95Q994 -114 1013 -147Q1032 -179 1032 -220L1032 -239L886 -239Q836 -239 810 -218Q785 -196 785 -159Q785 -121 812 -99Q840 -77 888 -77ZM1288 216L1288 -541L1392 -541L1392 -454L1396 -454Q1443 -551 1560 -551Q1627 -551 1678 -516Q1728 -481 1756 -418Q1784 -355 1784 -270Q1784 -186 1756 -123Q1728 -59 1678 -24Q1627 11 1560 11Q1443 11 1397 -85L1394 -85L1394 216ZM1532 -83Q1599 -83 1639 -134Q1679 -185 1679 -270Q1679 -355 1639 -407Q1599 -458 1532 -458Q1466 -458 1430 -416Q1394 -375 1394 -307L1394 -233Q1394 -166 1430 -125Q1466 -84 1532 -83ZM2138 11Q2064 11 2006 -24Q1949 -59 1916 -122Q1883 -186 1883 -272Q1883 -358 1915 -420Q1947 -483 2004 -517Q2060 -551 2133 -551Q2201 -551 2254 -520Q2308 -490 2339 -432Q2370 -374 2370 -294L2370 -250L1985 -250Q1990 -171 2032 -125Q2073 -80 2137 -80Q2184 -80 2217 -103Q2249 -126 2261 -166L2368 -166Q2357 -111 2325 -71Q2292 -32 2244 -10Q2197 11 2138 11ZM1989 -327L2267 -327Q2261 -391 2224 -427Q2188 -462 2133 -462Q2077 -462 2039 -427Q2001 -391 1989 -327ZM2508 0L2508 -541L2609 -541L2609 -436L2612 -436Q2630 -485 2671 -515Q2711 -545 2769 -545L2810 -545L2810 -452L2763 -452Q2690 -452 2652 -405Q2614 -359 2614 -280L2614 0ZM2952 0L2952 -456L2855 -456L2855 -541L2953 -541L2953 -661Q2953 -709 2978 -733Q3003 -757 3049 -757L3170 -757Q3215 -757 3240 -733Q3265 -709 3265 -661L3265 -605L3182 -605L3182 -672L3056 -672L3056 -541L3176 -541L3176 -456L3057 -456L3057 0Z"/><path class="uf-hd" d="M388 -730L499 -730M499 -730L563 -669M563 -669L627 -608M627 -608L627 -504M627 -504L627 -401M627 -401L562 -340M562 -340L498 -278M498 -278L388 -278M383 -373L446 -373M446 -373L482 -409M482 -409L519 -444M519 -444L519 -504M519 -504L519 -565M519 -565L482 -600M482 -600L446 -635M446 -635L383 -635M866 10L785 10M785 10L735 -36M735 -36L685 -81M685 -81L685 -154M685 -154L685 -231M685 -231L736 -274M736 -274L787 -317M787 -317L880 -317M1032 -343L1032 -400M1032 -400L1002 -431M1002 -431L971 -462M971 -462L916 -462M916 -462L870 -462M870 -462L840 -441M840 -441L811 -420M811 -420L801 -381M694 -381L708 -460M708 -460L768 -506M768 -506L828 -551M828 -551L918 -551M918 -551L1019 -551M1019 -551L1076 -497M1076 -497L1133 -443M1133 -443L1133 -344M1030 -91L1009 -44M1009 -44L965 -17M965 -17L921 10M921 10L866 10M888 -77L929 -77M929 -77L961 -95M961 -95L994 -114M994 -114L1013 -147M1013 -147L1032 -179M1032 -179L1032 -220M886 -239L836 -239M836 -239L810 -218M810 -218L785 -196M785 -196L785 -159M785 -159L785 -121M785 -121L812 -99M812 -99L840 -77M840 -77L888 -77M1396 -454L1443 -551M1443 -551L1560 -551M1560 -551L1627 -551M1627 -551L1678 -516M1678 -516L1728 -481M1728 -481L1756 -418M1756 -418L1784 -355M1784 -355L1784 -270M1784 -270L1784 -186M1784 -186L1756 -123M1756 -123L1728 -59M1728 -59L1678 -24M1678 -24L1627 11M1627 11L1560 11M1560 11L1443 11M1443 11L1397 -85M1532 -83L1599 -83M1599 -83L1639 -134M1639 -134L1679 -185M1679 -185L1679 -270M1679 -270L1679 -355M1679 -355L1639 -407M1639 -407L1599 -458M1599 -458L1532 -458M1532 -458L1466 -458M1466 -458L1430 -416M1430 -416L1394 -375M1394 -375L1394 -307M1394 -233L1394 -166M1394 -166L1430 -125M1430 -125L1466 -84M1466 -84L1532 -83M2138 11L2064 11M2064 11L2006 -24M2006 -24L1949 -59M1949 -59L1916 -122M1916 -122L1883 -186M1883 -186L1883 -272M1883 -272L1883 -358M1883 -358L1915 -420M1915 -420L1947 -483M1947 -483L2004 -517M2004 -517L2060 -551M2060 -551L2133 -551M2133 -551L2201 -551M2201 -551L2254 -520M2254 -520L2308 -490M2308 -490L2339 -432M2339 -432L2370 -374M2370 -374L2370 -294M1985 -250L1990 -171M1990 -171L2032 -125M2032 -125L2073 -80M2073 -80L2137 -80M2137 -80L2184 -80M2184 -80L2217 -103M2217 -103L2249 -126M2249 -126L2261 -166M2368 -166L2357 -111M2357 -111L2325 -71M2325 -71L2292 -32M2292 -32L2244 -10M2244 -10L2197 11M2197 11L2138 11M2267 -327L2261 -391M2261 -391L2224 -427M2224 -427L2188 -462M2188 -462L2133 -462M2133 -462L2077 -462M2077 -462L2039 -427M2039 -427L2001 -391M2001 -391L1989 -327M2612 -436L2630 -485M2630 -485L2671 -515M2671 -515L2711 -545M2711 -545L2769 -545M2763 -452L2690 -452M2690 -452L2652 -405M2652 -405L2614 -359M2614 -359L2614 -280M2953 -661L2953 -709M2953 -709L2978 -733M2978 -733L3003 -757M3003 -757L3049 -757M3170 -757L3215 -757M3215 -757L3240 -733M3240 -733L3265 -709M3265 -709L3265 -661"/><g class="uf-off"><circle cx="446" cy="-635" r="6.5"/><circle cx="446" cy="-373" r="6.5"/><circle cx="498" cy="-278" r="6.5"/><circle cx="499" cy="-730" r="6.5"/><circle cx="519" cy="-565" r="6.5"/><circle cx="519" cy="-444" r="6.5"/><circle cx="627" cy="-608" r="6.5"/><circle cx="627" cy="-401" r="6.5"/><circle cx="685" cy="-231" r="6.5"/><circle cx="685" cy="-81" r="6.5"/><circle cx="708" cy="-460" r="6.5"/><circle cx="785" cy="-196" r="6.5"/><circle cx="785" cy="-121" r="6.5"/><circle cx="785" cy="10" r="6.5"/><circle cx="787" cy="-317" r="6.5"/><circle cx="811" cy="-420" r="6.5"/><circle cx="828" cy="-551" r="6.5"/><circle cx="836" cy="-239" r="6.5"/><circle cx="840" cy="-77" r="6.5"/><circle cx="870" cy="-462" r="6.5"/><circle cx="921" cy="10" r="6.5"/><circle cx="929" cy="-77" r="6.5"/><circle cx="971" cy="-462" r="6.5"/><circle cx="994" cy="-114" r="6.5"/><circle cx="1009" cy="-44" r="6.5"/><circle cx="1019" cy="-551" r="6.5"/><circle cx="1032" cy="-400" r="6.5"/><circle cx="1032" cy="-179" r="6.5"/><circle cx="1133" cy="-443" r="6.5"/><circle cx="1394" cy="-375" r="6.5"/><circle cx="1394" cy="-166" r="6.5"/><circle cx="1443" cy="-551" r="6.5"/><circle cx="1443" cy="11" r="6.5"/><circle cx="1466" cy="-458" r="6.5"/><circle cx="1466" cy="-84" r="6.5"/><circle cx="1599" cy="-458" r="6.5"/><circle cx="1599" cy="-83" r="6.5"/><circle cx="1627" cy="-551" r="6.5"/><circle cx="1627" cy="11" r="6.5"/><circle cx="1679" cy="-355" r="6.5"/><circle cx="1679" cy="-185" r="6.5"/><circle cx="1728" cy="-481" r="6.5"/><circle cx="1728" cy="-59" r="6.5"/><circle cx="1784" cy="-355" r="6.5"/><circle cx="1784" cy="-186" r="6.5"/><circle cx="1883" cy="-358" r="6.5"/><circle cx="1883" cy="-186" r="6.5"/><circle cx="1947" cy="-483" r="6.5"/><circle cx="1949" cy="-59" r="6.5"/><circle cx="1990" cy="-171" r="6.5"/><circle cx="2001" cy="-391" r="6.5"/><circle cx="2060" cy="-551" r="6.5"/><circle cx="2064" cy="11" r="6.5"/><circle cx="2073" cy="-80" r="6.5"/><circle cx="2077" cy="-462" r="6.5"/><circle cx="2184" cy="-80" r="6.5"/><circle cx="2188" cy="-462" r="6.5"/><circle cx="2197" cy="11" r="6.5"/><circle cx="2201" cy="-551" r="6.5"/><circle cx="2249" cy="-126" r="6.5"/><circle cx="2261" cy="-391" r="6.5"/><circle cx="2292" cy="-32" r="6.5"/><circle cx="2308" cy="-490" r="6.5"/><circle cx="2357" cy="-111" r="6.5"/><circle cx="2370" cy="-374" r="6.5"/><circle cx="2614" cy="-359" r="6.5"/><circle cx="2630" cy="-485" r="6.5"/><circle cx="2690" cy="-452" r="6.5"/><circle cx="2711" cy="-545" r="6.5"/><circle cx="2953" cy="-709" r="6.5"/><circle cx="3003" cy="-757" r="6.5"/><circle cx="3215" cy="-757" r="6.5"/><circle cx="3265" cy="-709" r="6.5"/></g><g class="uf-on"><rect x="88.5" y="-737.5" width="15" height="15"/><rect x="88.5" y="-7.5" width="15" height="15"/><rect x="196.5" y="-642.5" width="15" height="15"/><rect x="196.5" y="-380.5" width="15" height="15"/><rect x="196.5" y="-285.5" width="15" height="15"/><rect x="196.5" y="-7.5" width="15" height="15"/><rect x="375.5" y="-642.5" width="15" height="15"/><rect x="375.5" y="-380.5" width="15" height="15"/><rect x="380.5" y="-737.5" width="15" height="15"/><rect x="380.5" y="-285.5" width="15" height="15"/><rect x="474.5" y="-607.5" width="15" height="15"/><rect x="474.5" y="-416.5" width="15" height="15"/><rect x="511.5" y="-511.5" width="15" height="15"/><rect x="554.5" y="-347.5" width="15" height="15"/><rect x="555.5" y="-676.5" width="15" height="15"/><rect x="619.5" y="-511.5" width="15" height="15"/><rect x="677.5" y="-161.5" width="15" height="15"/><rect x="686.5" y="-388.5" width="15" height="15"/><rect x="727.5" y="-43.5" width="15" height="15"/><rect x="728.5" y="-281.5" width="15" height="15"/><rect x="760.5" y="-513.5" width="15" height="15"/><rect x="777.5" y="-166.5" width="15" height="15"/><rect x="793.5" y="-388.5" width="15" height="15"/><rect x="802.5" y="-225.5" width="15" height="15"/><rect x="804.5" y="-106.5" width="15" height="15"/><rect x="832.5" y="-448.5" width="15" height="15"/><rect x="858.5" y="2.5" width="15" height="15"/><rect x="872.5" y="-324.5" width="15" height="15"/><rect x="878.5" y="-246.5" width="15" height="15"/><rect x="880.5" y="-84.5" width="15" height="15"/><rect x="908.5" y="-469.5" width="15" height="15"/><rect x="910.5" y="-558.5" width="15" height="15"/><rect x="953.5" y="-102.5" width="15" height="15"/><rect x="957.5" y="-24.5" width="15" height="15"/><rect x="994.5" y="-438.5" width="15" height="15"/><rect x="1005.5" y="-154.5" width="15" height="15"/><rect x="1022.5" y="-98.5" width="15" height="15"/><rect x="1024.5" y="-350.5" width="15" height="15"/><rect x="1024.5" y="-324.5" width="15" height="15"/><rect x="1024.5" y="-246.5" width="15" height="15"/><rect x="1024.5" y="-227.5" width="15" height="15"/><rect x="1026.5" y="-98.5" width="15" height="15"/><rect x="1026.5" y="-7.5" width="15" height="15"/><rect x="1068.5" y="-504.5" width="15" height="15"/><rect x="1125.5" y="-351.5" width="15" height="15"/><rect x="1125.5" y="-7.5" width="15" height="15"/><rect x="1280.5" y="-548.5" width="15" height="15"/><rect x="1280.5" y="208.5" width="15" height="15"/><rect x="1384.5" y="-548.5" width="15" height="15"/><rect x="1384.5" y="-461.5" width="15" height="15"/><rect x="1386.5" y="-314.5" width="15" height="15"/><rect x="1386.5" y="-240.5" width="15" height="15"/><rect x="1386.5" y="-92.5" width="15" height="15"/><rect x="1386.5" y="208.5" width="15" height="15"/><rect x="1388.5" y="-461.5" width="15" height="15"/><rect x="1389.5" y="-92.5" width="15" height="15"/><rect x="1422.5" y="-423.5" width="15" height="15"/><rect x="1422.5" y="-132.5" width="15" height="15"/><rect x="1524.5" y="-465.5" width="15" height="15"/><rect x="1524.5" y="-90.5" width="15" height="15"/><rect x="1552.5" y="-558.5" width="15" height="15"/><rect x="1552.5" y="3.5" width="15" height="15"/><rect x="1631.5" y="-414.5" width="15" height="15"/><rect x="1631.5" y="-141.5" width="15" height="15"/><rect x="1670.5" y="-523.5" width="15" height="15"/><rect x="1670.5" y="-31.5" width="15" height="15"/><rect x="1671.5" y="-277.5" width="15" height="15"/><rect x="1748.5" y="-425.5" width="15" height="15"/><rect x="1748.5" y="-130.5" width="15" height="15"/><rect x="1776.5" y="-277.5" width="15" height="15"/><rect x="1875.5" y="-279.5" width="15" height="15"/><rect x="1907.5" y="-427.5" width="15" height="15"/><rect x="1908.5" y="-129.5" width="15" height="15"/><rect x="1977.5" y="-257.5" width="15" height="15"/><rect x="1981.5" y="-334.5" width="15" height="15"/><rect x="1996.5" y="-524.5" width="15" height="15"/><rect x="1998.5" y="-31.5" width="15" height="15"/><rect x="2024.5" y="-132.5" width="15" height="15"/><rect x="2031.5" y="-434.5" width="15" height="15"/><rect x="2125.5" y="-558.5" width="15" height="15"/><rect x="2125.5" y="-469.5" width="15" height="15"/><rect x="2129.5" y="-87.5" width="15" height="15"/><rect x="2130.5" y="3.5" width="15" height="15"/><rect x="2209.5" y="-110.5" width="15" height="15"/><rect x="2216.5" y="-434.5" width="15" height="15"/><rect x="2236.5" y="-17.5" width="15" height="15"/><rect x="2246.5" y="-527.5" width="15" height="15"/><rect x="2253.5" y="-173.5" width="15" height="15"/><rect x="2259.5" y="-334.5" width="15" height="15"/><rect x="2317.5" y="-78.5" width="15" height="15"/><rect x="2331.5" y="-439.5" width="15" height="15"/><rect x="2360.5" y="-173.5" width="15" height="15"/><rect x="2362.5" y="-301.5" width="15" height="15"/><rect x="2362.5" y="-257.5" width="15" height="15"/><rect x="2500.5" y="-548.5" width="15" height="15"/><rect x="2500.5" y="-7.5" width="15" height="15"/><rect x="2601.5" y="-548.5" width="15" height="15"/><rect x="2601.5" y="-443.5" width="15" height="15"/><rect x="2604.5" y="-443.5" width="15" height="15"/><rect x="2606.5" y="-287.5" width="15" height="15"/><rect x="2606.5" y="-7.5" width="15" height="15"/><rect x="2644.5" y="-412.5" width="15" height="15"/><rect x="2663.5" y="-522.5" width="15" height="15"/><rect x="2755.5" y="-459.5" width="15" height="15"/><rect x="2761.5" y="-552.5" width="15" height="15"/><rect x="2802.5" y="-552.5" width="15" height="15"/><rect x="2802.5" y="-459.5" width="15" height="15"/><rect x="2847.5" y="-548.5" width="15" height="15"/><rect x="2847.5" y="-463.5" width="15" height="15"/><rect x="2944.5" y="-463.5" width="15" height="15"/><rect x="2944.5" y="-7.5" width="15" height="15"/><rect x="2945.5" y="-668.5" width="15" height="15"/><rect x="2945.5" y="-548.5" width="15" height="15"/><rect x="2970.5" y="-740.5" width="15" height="15"/><rect x="3041.5" y="-764.5" width="15" height="15"/><rect x="3048.5" y="-679.5" width="15" height="15"/><rect x="3048.5" y="-548.5" width="15" height="15"/><rect x="3049.5" y="-463.5" width="15" height="15"/><rect x="3049.5" y="-7.5" width="15" height="15"/><rect x="3162.5" y="-764.5" width="15" height="15"/><rect x="3168.5" y="-548.5" width="15" height="15"/><rect x="3168.5" y="-463.5" width="15" height="15"/><rect x="3174.5" y="-679.5" width="15" height="15"/><rect x="3174.5" y="-612.5" width="15" height="15"/><rect x="3232.5" y="-740.5" width="15" height="15"/><rect x="3257.5" y="-668.5" width="15" height="15"/><rect x="3257.5" y="-612.5" width="15" height="15"/></g></svg><span class="uf-cmeta"><b>01</b><span>The name in Regular, drawn from the font file: 200 points</span></span></a>
+          <div class="uf-body">
+            <div class="uf-intro">
+              <p class="uf-kicker"><b>01</b>Sans serif<span>Version 0.410</span></p>
+              <h3 class="uf-name"><a href="/paperf/" style="font-family:&quot;Paperf&quot;, ui-sans-serif, system-ui, sans-serif">Paperf</a></h3>
+              <p class="uf-tag">A typeface for agreements.</p>
+              <p class="uf-pitch">Agreement text, codes, amounts and fingerprints. The zero is drawn apart from the capital O, and a capital I, a small l and a one are three different shapes.</p>
+              <p class="uf-facts"><span>6 weights and a variable font</span><span>322 characters</span><span>SIL Open Font License 1.1</span></p>
+              <p class="uf-acts"><a class="btn dark" href="/paperf/">Open Paperf<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="/paperf/Paperf-0.410.zip" download aria-label="Download Paperf, 393 KB"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Download<small>393 KB</small></a></p>
+            </div>
+            <div class="uf-proof">
+              <h4>The tests, in short</h4>
+              <p class="uf-claim">Eight typefaces were set on the same pages, scanned clean and rough, and read back by a text recognizer. With the accurate recognizer Paperf has the fewest wrong characters of the eight typefaces on all five kinds of page, at print size and at the small size.</p>
+              <div class="uf-measure"><p><b>Codes, print size</b><span>wrong characters per 1,000</span></p><div class="uf-bar uf-own"><span>Paperf</span><i><b style="width:38.4%"></b></i><em>11.8</em></div><div class="uf-bar"><span>Arial, next best</span><i><b style="width:100.0%"></b></i><em>30.7</em></div></div><div class="uf-measure"><p><b>Look-alike characters, print size</b><span>wrong characters per 1,000</span></p><div class="uf-bar uf-own"><span>Paperf</span><i><b style="width:56.9%"></b></i><em>18.6</em></div><div class="uf-bar"><span>Verdana, next best</span><i><b style="width:100.0%"></b></i><em>32.7</em></div></div><div class="uf-measure"><p><b>Values, small size</b><span>read back exactly, of 595</span></p><div class="uf-bar uf-own"><span>Paperf</span><i><b style="width:95.0%"></b></i><em>565</em></div><div class="uf-bar"><span>Verdana, next best</span><i><b style="width:90.1%"></b></i><em>536</em></div></div>
+              <details class="uf-not"><summary>Where it does not lead</summary><ul><li>A capital O read as a zero is still the largest single error, in Paperf as in every typeface tested. It happens less than half as often as in Verdana or Menlo.</li><li>These are one maker&#x27;s text recognizers reading made-up scans. They are not language models, and no public benchmark compares typefaces for agents.</li></ul></details>
+              <p class="uf-more"><a href="/paperf/#tests">All the numbers</a> <a href="/research/a-typeface-for-agreements/">Research Experiment 027</a></p>
+            </div>
+          </div>
+          <div class="uf-cmp">
+            <h4>The same characters, in two typefaces</h4>
+            <dl><div><dt>Funnel Sans<span>the typeface Paperf started from</span></dt><dd style="font-family:var(--sans)">LOT B10O8I1Z0   ID O0I1l</dd></div><div class="uf-own"><dt>Paperf</dt><dd style="font-family:&quot;Paperf&quot;, ui-sans-serif, system-ui, sans-serif">LOT B10O8I1Z0   ID O0I1l</dd></div></dl>
+          </div>
+        </li>
+        <li class="uf-next">
+          <span class="uf-plus" aria-hidden="true">+</span>
+          <h3>More to come</h3>
+          <p>More typefaces will be added here as they are made. Different screens, printers and uses call for different type.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band tight" id="try" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Try it</p><h2 class="h2" id="try-h">Set your own text.</h2></div><p class="lede">Pick a sample or type your own. The samples are real: a clause, a fingerprint, codes, dates and prices as they appear in an agreement.</p></div>
+      <div class="uf-stage" id="uf-stage">
+        <div class="uf-top"><p class="uf-now"><b id="uf-n">01</b><span id="uf-name">Paperf</span></p><p class="uf-read" id="uf-read" aria-live="polite"></p></div>
+        <div class="uf-text" id="uf-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Sample text. Type to change it." style="font-family:&quot;Paperf&quot;, ui-sans-serif, system-ui, sans-serif">The Supplier pays the Aggregator an administrative fee equal to 2.5% of the net sales reported for that period.</div>
+        <div class="uf-ctl">
+          <div class="uf-chips" role="group" aria-label="Sample text"><button type="button" aria-pressed="true">Clause</button><button type="button" aria-pressed="false">Fingerprint</button><button type="button" aria-pressed="false">Codes</button><button type="button" aria-pressed="false">Dates</button><button type="button" aria-pressed="false">Prices</button></div>
+          <label class="uf-range">Size<input type="range" id="uf-size" min="20" max="140" step="1" value="64"></label>
+          <label class="uf-range" id="uf-wl">Weight<input type="range" id="uf-wght" min="300" max="800" step="1" value="400"></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight" id="optional" aria-labelledby="optional-h">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">How they fit</p><h2 class="h2" id="optional-h">Optional, by design.</h2></div><p class="lede">Universal Paper does not have an official typeface. These are here for people who want type that was drawn and tested for agreements.</p></div>
+      <div class="uf-three">
+        <div><b>01</b><h3>The agreement stays the same</h3><p>Any typeface can set an agreement. The text and its fingerprint are the same in all of them, so a change of typeface changes nothing that was agreed.</p></div>
+        <div><b>02</b><h3>Made for what agreements hold</h3><p>Clauses, codes, amounts, dates and fingerprints. A character that is read as another one is a mistake in a contract, so that is what these typefaces are drawn against.</p></div>
+        <div><b>03</b><h3>Free, with the tests shown</h3><p>Every typeface here is free to use under an open license, and is published with the tests it was put through, including where it does worse.</p></div>
+      </div>
+
+      <div class="uf-agents" id="agents">
+        <div>
+          <h3>If you are an agent</h3>
+          <ul><li>Every typeface here is optional. You never need one to read, check or sign an agreement.</li><li>Read the text whenever the text is there. No typeface makes a picture of text as good as the text.</li><li>No typeface here changes a character. Text copied from one is the text that was written, and its fingerprint is the same.</li><li>Each typeface has its own data file, with a SHA-256 for every font file. Take the files from the addresses it gives.</li></ul>
+        </div>
+        <ul class="uf-paths">
+          <li><span>This page as Markdown</span><a href="/fonts.md">https://universalpaper.org/fonts.md</a></li>
+          <li><span>This page as data</span><a href="/fonts/index.json">https://universalpaper.org/fonts/index.json</a></li>
+          <li><span>Paperf as data, with a SHA-256 for every file</span><a href="/paperf/index.json">https://universalpaper.org/paperf/index.json</a></li>
+        </ul>
+      </div>
+
+      <div class="uf-standing"><p>These typefaces are not part of the Universal Paper language. Agreements do not depend on them.</p><p>Updated 4 December 2026.</p></div>
+    </div>
+  </section>
+<script>
+/* Fonts page: the panel shows one typeface at a time. With more than one typeface, the buttons at its top choose which. */
+(function () {
+  var FONTS = [{"n":"01","name":"Paperf","stack":"\"Paperf\", ui-sans-serif, system-ui, sans-serif","axis":[300,800],"styles":[{"name":"Light","weight":300},{"name":"Regular","weight":400},{"name":"Medium","weight":500},{"name":"SemiBold","weight":600},{"name":"Bold","weight":700},{"name":"ExtraBold","weight":800}]}], SAMPLES = [["Clause", "The Supplier pays the Aggregator an administrative fee equal to 2.5% of the net sales reported for that period."], ["Fingerprint", "sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a"], ["Codes", "HIN HYP001058   LOT B10O8I1Z0   ID O0I1l"], ["Dates", "In force from 1 January 2027, 00:00 UTC until 2028-01-01T00:00:00Z"], ["Prices", "GTIN 00000000000017: A: USD 9.10; B: USD 9.40; C: USD 9.80"]];
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("uf-stage"), text = $("uf-text"), size = $("uf-size"), wght = $("uf-wght"), wl = $("uf-wl"), read = $("uf-read");
+  if (!stage || !text) return;
+  var picks = [].slice.call(stage.querySelectorAll(".uf-pick button"));
+  var chips = [].slice.call(stage.querySelectorAll(".uf-chips button"));
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cur = -1;
+
+  try { text.contentEditable = "plaintext-only"; } catch (e) { /* older browsers keep contenteditable="true" */ }
+  if (text.contentEditable !== "plaintext-only") {
+    text.addEventListener("paste", function (e) {            // keep pasted text plain
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData("text");
+      var s = window.getSelection();
+      if (!s.rangeCount) return;
+      s.deleteFromDocument();
+      s.getRangeAt(0).insertNode(document.createTextNode(t));
+      s.collapseToEnd();
+    });
+  }
+
+  function styleName(f, w) {
+    var best = f.styles[0];
+    f.styles.forEach(function (s) { if (Math.abs(s.weight - w) < Math.abs(best.weight - w)) best = s; });
+    return best.name;
+  }
+  function report() {
+    var f = FONTS[cur];
+    read.textContent = styleName(f, +wght.value) + " " + wght.value + " · " + size.value + " px";
+  }
+  function wipe() {
+    if (calm) return;
+    text.classList.remove("uf-in");
+    void text.offsetWidth;
+    text.classList.add("uf-in");
+  }
+  function show(i, quiet) {
+    if (i === cur) return;
+    cur = i;
+    var f = FONTS[i];
+    text.style.fontFamily = f.stack;
+    $("uf-n").textContent = f.n;
+    $("uf-name").textContent = f.name;
+    wl.hidden = !f.axis;
+    if (f.axis) {
+      wght.min = f.axis[0]; wght.max = f.axis[1];
+      wght.value = Math.min(f.axis[1], Math.max(f.axis[0], +wght.value));
+    } else {
+      wght.value = f.styles[0].weight;
+    }
+    stage.style.setProperty("--uf-wght", wght.value);
+    picks.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    report();
+    if (!quiet) wipe();
+  }
+
+  size.addEventListener("input", function () { stage.style.setProperty("--uf-size", size.value + "px"); report(); });
+  wght.addEventListener("input", function () { stage.style.setProperty("--uf-wght", wght.value); report(); });
+  chips.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      text.textContent = SAMPLES[i][1];
+      chips.forEach(function (c, k) { c.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      wipe();
+    });
+  });
+  text.addEventListener("input", function () { chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); });
+  picks.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
+
+  if (window.innerWidth < 620) { size.value = 34; }
+  stage.style.setProperty("--uf-size", size.value + "px");
+  show(0, true);
+})();
+</script>
+</main>

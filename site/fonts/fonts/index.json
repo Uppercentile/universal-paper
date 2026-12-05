@@ -1,0 +1,132 @@
+{
+ "$comment": "The optional typefaces for Universal Paper agreements. None is part of the language. Each typeface's own data file lists its font files with a SHA-256 for each.",
+ "name": "Fonts",
+ "url": "https://universalpaper.org/fonts/",
+ "markdown": "https://universalpaper.org/fonts.md",
+ "updated": "2026-12-04",
+ "what": "Optional typefaces for the things an agreement is made of: clauses, codes, amounts, dates and fingerprints. None of them is part of the language. Any typeface can set an agreement, and the text and its fingerprint are the same in all of them.",
+ "standing": "These typefaces are not part of the Universal Paper language. Agreements do not depend on them.",
+ "for_agents": [
+  "Every typeface here is optional. You never need one to read, check or sign an agreement.",
+  "Read the text whenever the text is there. No typeface makes a picture of text as good as the text.",
+  "No typeface here changes a character. Text copied from one is the text that was written, and its fingerprint is the same.",
+  "Each typeface has its own data file, with a SHA-256 for every font file. Take the files from the addresses it gives."
+ ],
+ "count": 1,
+ "typefaces": [
+  {
+   "id": "paperf",
+   "name": "Paperf",
+   "url": "https://universalpaper.org/paperf/",
+   "markdown": "https://universalpaper.org/paperf.md",
+   "data": "https://universalpaper.org/paperf/index.json",
+   "tagline": "A typeface for agreements.",
+   "kind": "Sans serif",
+   "made_for": "Agreement text, codes, amounts and fingerprints.",
+   "summary": "The zero is drawn apart from the capital O, and a capital I, a small l and a one are three different shapes.",
+   "version": "0.410",
+   "updated": "2026-12-04",
+   "styles": [
+    {
+     "name": "Light",
+     "weight": 300
+    },
+    {
+     "name": "Regular",
+     "weight": 400
+    },
+    {
+     "name": "Medium",
+     "weight": 500
+    },
+    {
+     "name": "SemiBold",
+     "weight": 600
+    },
+    {
+     "name": "Bold",
+     "weight": 700
+    },
+    {
+     "name": "ExtraBold",
+     "weight": 800
+    }
+   ],
+   "variable": true,
+   "characters": 322,
+   "license": {
+    "name": "SIL Open Font License 1.1",
+    "url": "https://universalpaper.org/paperf/OFL.txt"
+   },
+   "web_font": "https://universalpaper.org/paperf/fonts/Paperf-wght.woff2",
+   "archive": {
+    "url": "https://universalpaper.org/paperf/Paperf-0.410.zip",
+    "format": "zip",
+    "bytes": 402143,
+    "sha256": "3cde22edd98d1efeef48126401015377e03ee9723e72ffa8399fca065e5af833"
+   },
+   "tests_in_short": {
+    "intro": "Eight typefaces were set on the same pages, scanned clean and rough, and read back by a text recognizer.",
+    "typefaces_tested": 8,
+    "claim": "With the accurate recognizer Paperf has the fewest wrong characters of the eight typefaces on all five kinds of page, at print size and at the small size.",
+    "tiles": [
+     {
+      "label": "Codes, print size",
+      "unit": "wrong characters per 1,000",
+      "table": "Print size, 44 pixels per em",
+      "value": 11.8,
+      "next_best": {
+       "typeface": "Arial",
+       "value": 30.7
+      },
+      "scale": 30.7,
+      "higher_is_better": false
+     },
+     {
+      "label": "Look-alike characters, print size",
+      "unit": "wrong characters per 1,000",
+      "table": "Print size, 44 pixels per em",
+      "value": 18.6,
+      "next_best": {
+       "typeface": "Verdana",
+       "value": 32.7
+      },
+      "scale": 32.7,
+      "higher_is_better": false
+     },
+     {
+      "label": "Values, small size",
+      "unit": "read back exactly, of 595",
+      "table": "Small size, 28 pixels per em",
+      "value": 565,
+      "next_best": {
+       "typeface": "Verdana",
+       "value": 536
+      },
+      "scale": 595,
+      "higher_is_better": true
+     }
+    ],
+    "where_it_does_not_lead": [
+     "A capital O read as a zero is still the largest single error, in Paperf as in every typeface tested. It happens less than half as often as in Verdana or Menlo.",
+     "These are one maker's text recognizers reading made-up scans. They are not language models, and no public benchmark compares typefaces for agents."
+    ],
+    "more": {
+     "title": "All the numbers",
+     "url": "https://universalpaper.org/paperf/#tests"
+    },
+    "source": "Copied from the typeface's own data file, where the full tables are."
+   },
+   "research": {
+    "title": "Research Experiment 027: A typeface for agreements",
+    "url": "https://universalpaper.org/research/a-typeface-for-agreements/"
+   }
+  }
+ ],
+ "more": "More typefaces will be added here as they are made. Different screens, printers and uses call for different type.",
+ "about_universal_paper": {
+  "llms_txt": "https://universalpaper.org/llms.txt",
+  "for_ai_systems": "https://universalpaper.org/ai-disclosure/",
+  "agent_discovery": "https://universalpaper.org/.well-known/agent.json"
+ }
+}

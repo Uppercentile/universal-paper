@@ -1196,7 +1196,35 @@ def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
     assert 'href="/paperf/"' in (dist / "faq/index.html").read_text(encoding="utf-8") and 'id="what-is-paperf"' in (dist / "faq/index.html").read_text(encoding="utf-8")
     assert "/paperf/" in (dist / "changelog/index.html").read_text(encoding="utf-8")
     home = (dist / "index.html").read_text(encoding="utf-8")
-    assert 'href="/paperf/">Paperf<' in home[home.rindex("<footer"):]  # footer, Project column, every page
+    assert 'href="/fonts/">Fonts<' in home[home.rindex("<footer"):]  # footer, Project column, every page: Fonts, not Paperf
+    assert 'href="/paperf/">Paperf<' not in home[home.rindex("<footer"):]
+
+
+def test_fonts_page_lists_every_typeface(dist):
+    """/fonts/ lists the optional typefaces (Paperf for now) from its data file, serves its Markdown and data copies byte for
+    byte, loads Paperf from /paperf/fonts/ at the address the file's SHA-256 gives, and is in the sitemap, llms.txt and
+    agent.json. The Paperf page's breadcrumb runs through Fonts."""
+    import hashlib
+
+    src = ROOT / "site/fonts"
+    assert (dist / "fonts/index.json").read_bytes() == (src / "fonts/index.json").read_bytes()
+    assert (dist / "fonts.md").read_bytes() == (src / "fonts.md").read_bytes()
+    data = json.loads((dist / "fonts/index.json").read_text(encoding="utf-8"))
+    page = (dist / "fonts/index.html").read_text(encoding="utf-8")
+    assert data["count"] == len(data["typefaces"]) >= 1
+    for t in data["typefaces"]:
+        path = t["url"].removeprefix("https://universalpaper.org")
+        assert f'href="{path}"' in page and (dist / path.lstrip("/") / "index.html").is_file(), path
+    for href, v in re.findall(r'url\("(/paperf/[^"?]+)\?v=([0-9a-f]+)"\)', page):
+        assert hashlib.sha256((dist / href.lstrip("/")).read_bytes()).hexdigest().startswith(v), href
+    assert '<link rel="alternate" type="application/json" href="/fonts/index.json"' in page
+    assert f'"dateModified":"{data["updated"]}"' in page
+    assert "/fonts/" in sitemap_paths(dist)
+    assert "https://universalpaper.org/fonts.md" in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["fonts"] == "https://universalpaper.org/fonts/index.json"
+    paperf = (dist / "paperf/index.html").read_text(encoding="utf-8")
+    assert '"name":"Fonts","item":"https://universalpaper.org/fonts/"' in paperf and '<a href="/fonts/">Fonts</a>' in paperf
 
 
 def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):
