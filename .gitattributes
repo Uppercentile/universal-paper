@@ -1,4 +1,6 @@
 * text=auto eol=lf
+# iCalendar files keep the CRLF line endings RFC 5545 requires (research/showing-time/ holds files as an agent read them).
+*.ics -text
 
 # Generated files: rebuilt by tools/gen_terms.py, examples/build_examples.py and tools/build_explorer.py.
 # CI fails if they are out of date. Collapsed in GitHub diffs.
