@@ -629,8 +629,8 @@ class Research:
         ans = self.by.get(e.get("answered_by"))
         if ans:
             lines.append(f"Answered by: {L.label(ans)}, {ans['title']} ({self.base}{md_of(ans)}) · Answered {on(ans)}")
-        lines += ["", f"HTML: {self.base}{path_of(e)}", f"Record (JSON): {self.base}{path_of(e)}entry.json", "", e["summary"], ""]
-        return "\n".join(lines)
+        lines += ["", f"HTML: {self.base}{path_of(e)}", f"Record (JSON): {self.base}{path_of(e)}entry.json", "", e["summary"], "", ""]
+        return "\n".join(lines)  # a blank line between the summary and the first heading
 
     def md_filed(self, e):
         built = f" Built on: {', '.join(f'`{b}`' for b in e['built_on'])}." if e["built_on"] else ""

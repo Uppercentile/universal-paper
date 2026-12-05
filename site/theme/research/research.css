@@ -558,3 +558,75 @@ a.rs-topic:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rg
 .rs-tf-r.is-us { background: #F6F3FF; }
 .rs-tf figcaption { margin: 0; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--canvas); font-size: 14px; color: var(--ink-2); }
 @media (max-width: 640px) { .rs-tf-r { grid-template-columns: minmax(0, 1fr); } }
+
+/* Question 028: one figure. Every class starts with rs-dl. */
+.rs-dl { margin: 28px 0 8px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; overflow: hidden; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.rs-dl i { font-style: normal; }
+.rs-dl-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 16px 20px; font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rs-dl-run { padding: 5px 9px 4px; border-radius: 999px; background: #EEE9FF; color: var(--lilac-ink); letter-spacing: .06em; }
+.rs-dl-p { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+.rs-dl-k { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 10px; align-items: center; margin: 0 0 14px; }
+.rs-dl-k b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; }
+.rs-dl-k span { font-weight: 650; font-size: 16px; }
+.rs-dl-k small { grid-column: 2; font-size: 13.5px; color: var(--ink-2); }
+.rs-dl-say { margin: 0 0 14px; }
+.rs-dl-say code { white-space: nowrap; }
+
+/* 1. the deadline on seven clocks */
+.rs-dl-z { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 8em) minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line-2); }
+.rs-dl-zh { padding: 0 0 6px; border-top: 0; }
+.rs-dl-zh > span, .rs-dl-days i { font: 500 11px/1.4 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.rs-dl-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rs-dl-pl b { display: block; font-weight: 650; }
+.rs-dl-pl small { display: block; font-size: 12.5px; color: var(--ink-3); }
+.rs-dl-at { font: 500 12.5px/1.4 var(--mono); font-variation-settings: "MONO" 1; color: var(--ink); white-space: nowrap; }
+.rs-dl-strip { position: relative; display: block; height: 18px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--coral) 24%, #fff); }
+.rs-dl-strip::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 2px), #fff calc(25% - 2px), #fff 25%); }
+.rs-dl-in { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
+.rs-dl-mk { position: absolute; z-index: 1; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--coral); }
+.rs-dl-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font-size: 13px; color: var(--ink-2); }
+.rs-dl-key span { display: inline-flex; align-items: center; gap: 7px; }
+.rs-dl-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.rs-dl-sw.sw-in { background: var(--navy); }
+.rs-dl-sw.sw-out { background: color-mix(in srgb, var(--coral) 24%, #fff); }
+.rs-dl-sw.sw-mk { width: 4px; border-radius: 0; background: var(--coral); }
+
+/* 2. what was printed, and the day readers gave */
+.rs-dl-g { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) minmax(0, 11em); gap: 6px 18px; align-items: start; padding: 12px 0; border-top: 1px dashed var(--line-2); }
+.rs-dl-gk { font-weight: 650; }
+.rs-dl-gs { font-size: 14px; color: var(--ink-2); }
+.rs-dl-ga b { display: block; font-weight: 500; font-size: 14px; }
+.rs-dl-ga small { display: block; font-size: 12.5px; color: var(--ink-3); }
+.rs-dl-v { display: block; width: max-content; margin-bottom: 4px; padding: 2px 8px 1px; border-radius: 999px; font: 500 11px/1.5 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.rs-dl-v::before { margin-right: 5px; }
+.rs-dl-v.v-no { background: color-mix(in srgb, var(--coral) 22%, #fff); color: var(--coral-ink); }
+.rs-dl-v.v-no::before { content: "\00d7"; }
+.rs-dl-v.v-ok { background: color-mix(in srgb, var(--mint) 60%, #fff); color: var(--mint-ink); }
+.rs-dl-v.v-ok::before { content: "\2713"; }
+.rs-dl-key .rs-dl-v { display: inline-block; margin: 0; }
+
+/* 3. where the answers went */
+.rs-dl-b { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 6px 18px; align-items: center; padding: 12px 0; border-top: 1px dashed var(--line-2); }
+.rs-dl-bk b { display: block; font-weight: 650; }
+.rs-dl-bk small { display: block; font-size: 12.5px; color: var(--ink-3); }
+.rs-dl-bar { display: flex; gap: 2px; height: 20px; border-radius: 4px; overflow: hidden; }
+.rs-dl-s { display: block; flex: 0 1 0; min-width: 4px; }
+.rs-dl .s-ok { background: var(--navy); }
+.rs-dl .s-eve { background: var(--sun); }
+.rs-dl .s-no { background: var(--coral); }
+.rs-dl .s-ns { background: var(--canvas-2); box-shadow: inset 0 0 0 1px var(--line); }
+.rs-dl-bn { grid-column: 2; font: 500 12.5px/1.5 var(--mono); font-variation-settings: "MONO" 1; color: var(--ink-2); }
+.rs-dl-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 16px; }
+.rs-dl-sum span { padding: 12px 14px; border-radius: var(--r-md); background: var(--canvas); font-size: 13.5px; color: var(--ink-2); }
+.rs-dl-sum b { display: block; margin-bottom: 2px; font: 400 22px/1.2 var(--serif); letter-spacing: -.012em; color: var(--ink); }
+.rs-dl-cap { padding: 18px 20px 20px; border-top: 1px solid var(--line); font: 400 clamp(19px, 2vw, 22px)/1.3 var(--serif); letter-spacing: -.012em; color: var(--ink); font-variant-ligatures: no-common-ligatures; }
+@media (max-width: 720px) {
+  .rs-dl-p { padding: 16px 16px 18px; }
+  .rs-dl-z { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  .rs-dl-zh > span:not(.rs-dl-days) { display: none; }
+  .rs-dl-days, .rs-dl-strip { grid-column: 1 / -1; }
+  .rs-dl-pl small { display: inline; margin-left: 6px; }
+  .rs-dl-pl b { display: inline; }
+  .rs-dl-g, .rs-dl-b, .rs-dl-sum { grid-template-columns: minmax(0, 1fr); }
+  .rs-dl-bn { grid-column: 1; }
+}

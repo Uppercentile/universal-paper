@@ -1,0 +1,674 @@
+{
+ "bundle": "example:conventional",
+ "spec": "UP/0.1-draft",
+ "now": "2027-05-20T00:00:00Z",
+ "engine": "The hosted engine gave every instant and every status. It is a convenience, not the source. A local engine given the same bundle, Events and times must give the same answers and the same state fingerprints.",
+ "state_fingerprints": [
+  {
+   "label": "Master agreement (hypothetical)",
+   "at": "2027-05-20T00:00:00Z",
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  },
+  {
+   "label": "Participation of Hypothetical Community Hospital",
+   "at": "2027-05-20T00:00:00Z",
+   "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76"
+  },
+  {
+   "label": "Participation of Sample Regional Clinic",
+   "at": "2027-05-20T00:00:00Z",
+   "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39"
+  }
+ ],
+ "degrees": {
+  "used": "For an open duty: (t - period end) / window. 0 when the window opens, below 1 until the due instant.",
+  "over": "For a late duty: (t - due) / window, capped at 1.",
+  "day": "For a calendar day in a place: the share of that local day that lies at or before the last instant in time.",
+  "and": "min",
+  "or": "max",
+  "not": "1 - x"
+ },
+ "checks": {
+  "status": {
+   "probe_days": 12,
+   "duties": 30,
+   "cells": 360,
+   "mismatches": 0
+  },
+  "windows": {
+   "duties": 30,
+   "equal_to_the_terms_period": 30,
+   "notice_lead_days": 90,
+   "last_instant_for_notice": "2027-10-03T00:00:00Z"
+  },
+  "edges": {
+   "probes": 17,
+   "agree": 17,
+   "rows": [
+    {
+     "kind": "notice",
+     "at": "2027-10-02T00:00:00Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-02T06:00:00Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-02T12:00:00Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-02T18:00:00Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-02T23:59:59Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-03T00:00:00Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-03T00:00:01Z",
+     "engine": "too late",
+     "rule": "too late"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-03T06:00:00Z",
+     "engine": "too late",
+     "rule": "too late"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-03T12:00:00Z",
+     "engine": "too late",
+     "rule": "too late"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-03T18:00:00Z",
+     "engine": "too late",
+     "rule": "too late"
+    },
+    {
+     "kind": "notice",
+     "at": "2027-10-04T00:00:00Z",
+     "engine": "too late",
+     "rule": "too late"
+    },
+    {
+     "kind": "status by the clock",
+     "at": "2027-05-30T23:59:59Z",
+     "engine": "open",
+     "rule": "open"
+    },
+    {
+     "kind": "status by the clock",
+     "at": "2027-05-31T00:00:00Z",
+     "engine": "overdue",
+     "rule": "overdue"
+    },
+    {
+     "kind": "status by the clock",
+     "at": "2027-05-31T00:00:01Z",
+     "engine": "overdue",
+     "rule": "overdue"
+    },
+    {
+     "kind": "a report filed",
+     "at": "2027-05-15T23:59:59Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "a report filed",
+     "at": "2027-05-16T00:00:00Z",
+     "engine": "in time",
+     "rule": "in time"
+    },
+    {
+     "kind": "a report filed",
+     "at": "2027-05-16T00:00:01Z",
+     "engine": "late",
+     "rule": "late"
+    }
+   ],
+   "at_the_due_instant": {
+    "status_by_the_clock": "overdue",
+    "a_report_filed_then_is_late": false
+   }
+  },
+  "deadlines": {
+   "count": 31,
+   "at_midnight_utc": 31
+  }
+ },
+ "notice_days": {
+  "instant": "2027-10-03T00:00:00Z",
+  "printed_date": "Oct 3, 2027",
+  "zones": [
+   {
+    "offset": -10,
+    "label": "UTC-10",
+    "city": "Honolulu",
+    "day_before": 0.5833333333333334,
+    "printed_day": 0.0
+   },
+   {
+    "offset": -7,
+    "label": "UTC-7",
+    "city": "Los Angeles",
+    "day_before": 0.7083333333333334,
+    "printed_day": 0.0
+   },
+   {
+    "offset": -5,
+    "label": "UTC-5",
+    "city": "Chicago",
+    "day_before": 0.7916666666666666,
+    "printed_day": 0.0
+   },
+   {
+    "offset": -4,
+    "label": "UTC-4",
+    "city": "New York",
+    "day_before": 0.8333333333333334,
+    "printed_day": 0.0
+   },
+   {
+    "offset": 0,
+    "label": "UTC",
+    "city": "",
+    "day_before": 1.0,
+    "printed_day": 0.0
+   },
+   {
+    "offset": 2,
+    "label": "UTC+2",
+    "city": "Berlin",
+    "day_before": 1.0,
+    "printed_day": 0.08333333333333333
+   },
+   {
+    "offset": 9,
+    "label": "UTC+9",
+    "city": "Tokyo",
+    "day_before": 1.0,
+    "printed_day": 0.375
+   }
+  ],
+  "whole": 0,
+  "partly": 2,
+  "none": 5,
+  "spread": [
+   {
+    "day": "Oct 1",
+    "everywhere": 1.0,
+    "somewhere": 1.0
+   },
+   {
+    "day": "Oct 2",
+    "everywhere": 0.5,
+    "somewhere": 1.0
+   },
+   {
+    "day": "Oct 3",
+    "everywhere": 0.0,
+    "somewhere": 0.5833333333333334
+   },
+   {
+    "day": "Oct 4",
+    "everywhere": 0.0,
+    "somewhere": 0.0
+   }
+  ]
+ },
+ "orders": {
+  "days": 12,
+  "same_first": 12,
+  "pairs": 836,
+  "pairs_flipped": 1,
+  "rows": [
+   {
+    "day": "Jan 20, 2027",
+    "items": 0,
+    "late": 0,
+    "first_by_date": "",
+    "first_by_degree": "",
+    "first_degree": null,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Feb 20, 2027",
+    "items": 1,
+    "late": 0,
+    "first_by_date": "Fee for January 2027",
+    "first_by_degree": "Fee for January 2027",
+    "first_degree": 0.6333333333333333,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Mar 20, 2027",
+    "items": 1,
+    "late": 0,
+    "first_by_date": "Fee for February 2027",
+    "first_by_degree": "Fee for February 2027",
+    "first_degree": 0.6333333333333333,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Apr 20, 2027",
+    "items": 3,
+    "late": 0,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 0.6333333333333333,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "May 20, 2027",
+    "items": 4,
+    "late": 3,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 0.6333333333333333,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Jun 20, 2027",
+    "items": 6,
+    "late": 5,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 1.0,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Jul 20, 2027",
+    "items": 11,
+    "late": 7,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 1.0,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Aug 20, 2027",
+    "items": 13,
+    "late": 11,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 1.0,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Sep 20, 2027",
+    "items": 15,
+    "late": 13,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 1.0,
+    "same_first": true,
+    "pairs_flipped": 1,
+    "flipped": [
+     {
+      "earlier_date": "Fee for August 2027",
+      "its_degree": 0.6333,
+      "later_date": "Notice to stop the first renewal",
+      "its_degree_": 0.8556
+     }
+    ]
+   },
+   {
+    "day": "Oct 20, 2027",
+    "items": 18,
+    "late": 15,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 1.0,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Nov 20, 2027",
+    "items": 20,
+    "late": 19,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 1.0,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   },
+   {
+    "day": "Dec 20, 2027",
+    "items": 22,
+    "late": 21,
+    "first_by_date": "Fee for March 2027",
+    "first_by_degree": "Fee for March 2027",
+    "first_degree": 1.0,
+    "same_first": true,
+    "pairs_flipped": 0,
+    "flipped": []
+   }
+  ]
+ },
+ "today": [
+  {
+   "name": "Fee for March 2027",
+   "who": "Supplier to Aggregator",
+   "kind": "late",
+   "degree": 0.6333,
+   "window_days": 30,
+   "term": "UP:Admin-Fee",
+   "last_instant_in_time": "2027-05-01T00:00:00Z"
+  },
+  {
+   "name": "Fee disclosure to the Clinic for Jan 11 to Apr 11",
+   "who": "Aggregator to Member",
+   "kind": "late",
+   "degree": 0.3,
+   "window_days": 30,
+   "term": "UP:Fee-Disclosure",
+   "last_instant_in_time": "2027-05-11T00:00:00Z"
+  },
+  {
+   "name": "Sales report for April 2027",
+   "who": "Supplier to Aggregator",
+   "kind": "late",
+   "degree": 0.2667,
+   "window_days": 15,
+   "term": "UP:Sales-Reporting",
+   "last_instant_in_time": "2027-05-16T00:00:00Z"
+  },
+  {
+   "name": "Fee for April 2027",
+   "who": "Supplier to Aggregator",
+   "kind": "open",
+   "degree": 0.6333,
+   "window_days": 30,
+   "term": "UP:Admin-Fee",
+   "last_instant_in_time": "2027-05-31T00:00:00Z"
+  }
+ ],
+ "duties": [
+  {
+   "name": "Sales report for January 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-02-01T00:00:00Z",
+   "last_instant_in_time": "2027-02-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Feb 15, 2027",
+   "done": "2027-02-10T12:00:00Z"
+  },
+  {
+   "name": "Fee for January 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-02-01T00:00:00Z",
+   "last_instant_in_time": "2027-03-03T00:00:00Z",
+   "last_whole_utc_day_in_time": "Mar 2, 2027",
+   "done": "2027-02-21T12:00:00Z"
+  },
+  {
+   "name": "Sales report for February 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-03-01T00:00:00Z",
+   "last_instant_in_time": "2027-03-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Mar 15, 2027",
+   "done": "2027-03-10T12:00:00Z"
+  },
+  {
+   "name": "Fee for February 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-03-01T00:00:00Z",
+   "last_instant_in_time": "2027-03-31T00:00:00Z",
+   "last_whole_utc_day_in_time": "Mar 30, 2027",
+   "done": "2027-03-26T12:00:00Z"
+  },
+  {
+   "name": "Sales report for March 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-04-01T00:00:00Z",
+   "last_instant_in_time": "2027-04-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Apr 15, 2027",
+   "done": "2027-04-10T12:00:00Z"
+  },
+  {
+   "name": "Fee for March 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-04-01T00:00:00Z",
+   "last_instant_in_time": "2027-05-01T00:00:00Z",
+   "last_whole_utc_day_in_time": "Apr 30, 2027"
+  },
+  {
+   "name": "Fee disclosure to the Hospital for Jan 5 to Apr 5",
+   "term": "UP:Fee-Disclosure",
+   "window_days": 30,
+   "period_end": "2027-04-05T00:00:00Z",
+   "last_instant_in_time": "2027-05-05T00:00:00Z",
+   "last_whole_utc_day_in_time": "May 4, 2027",
+   "done": "2027-04-20T12:00:00Z"
+  },
+  {
+   "name": "Fee disclosure to the Clinic for Jan 11 to Apr 11",
+   "term": "UP:Fee-Disclosure",
+   "window_days": 30,
+   "period_end": "2027-04-11T00:00:00Z",
+   "last_instant_in_time": "2027-05-11T00:00:00Z",
+   "last_whole_utc_day_in_time": "May 10, 2027"
+  },
+  {
+   "name": "Sales report for April 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-05-01T00:00:00Z",
+   "last_instant_in_time": "2027-05-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "May 15, 2027"
+  },
+  {
+   "name": "Fee for April 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-05-01T00:00:00Z",
+   "last_instant_in_time": "2027-05-31T00:00:00Z",
+   "last_whole_utc_day_in_time": "May 30, 2027"
+  },
+  {
+   "name": "Sales report for May 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-06-01T00:00:00Z",
+   "last_instant_in_time": "2027-06-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Jun 15, 2027"
+  },
+  {
+   "name": "Fee for May 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-06-01T00:00:00Z",
+   "last_instant_in_time": "2027-07-01T00:00:00Z",
+   "last_whole_utc_day_in_time": "Jun 30, 2027"
+  },
+  {
+   "name": "Sales report for June 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-07-01T00:00:00Z",
+   "last_instant_in_time": "2027-07-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Jul 15, 2027"
+  },
+  {
+   "name": "Fee for June 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-07-01T00:00:00Z",
+   "last_instant_in_time": "2027-07-31T00:00:00Z",
+   "last_whole_utc_day_in_time": "Jul 30, 2027"
+  },
+  {
+   "name": "Fee disclosure to the Hospital for Apr 5 to Jul 5",
+   "term": "UP:Fee-Disclosure",
+   "window_days": 30,
+   "period_end": "2027-07-05T00:00:00Z",
+   "last_instant_in_time": "2027-08-04T00:00:00Z",
+   "last_whole_utc_day_in_time": "Aug 3, 2027"
+  },
+  {
+   "name": "Fee disclosure to the Clinic for Apr 11 to Jul 11",
+   "term": "UP:Fee-Disclosure",
+   "window_days": 30,
+   "period_end": "2027-07-11T00:00:00Z",
+   "last_instant_in_time": "2027-08-10T00:00:00Z",
+   "last_whole_utc_day_in_time": "Aug 9, 2027"
+  },
+  {
+   "name": "Sales report for July 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-08-01T00:00:00Z",
+   "last_instant_in_time": "2027-08-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Aug 15, 2027"
+  },
+  {
+   "name": "Fee for July 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-08-01T00:00:00Z",
+   "last_instant_in_time": "2027-08-31T00:00:00Z",
+   "last_whole_utc_day_in_time": "Aug 30, 2027"
+  },
+  {
+   "name": "Sales report for August 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-09-01T00:00:00Z",
+   "last_instant_in_time": "2027-09-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Sep 15, 2027"
+  },
+  {
+   "name": "Fee for August 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-09-01T00:00:00Z",
+   "last_instant_in_time": "2027-10-01T00:00:00Z",
+   "last_whole_utc_day_in_time": "Sep 30, 2027"
+  },
+  {
+   "name": "Sales report for September 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-10-01T00:00:00Z",
+   "last_instant_in_time": "2027-10-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Oct 15, 2027"
+  },
+  {
+   "name": "Fee for September 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-10-01T00:00:00Z",
+   "last_instant_in_time": "2027-10-31T00:00:00Z",
+   "last_whole_utc_day_in_time": "Oct 30, 2027"
+  },
+  {
+   "name": "Fee disclosure to the Hospital for Jul 5 to Oct 5",
+   "term": "UP:Fee-Disclosure",
+   "window_days": 30,
+   "period_end": "2027-10-05T00:00:00Z",
+   "last_instant_in_time": "2027-11-04T00:00:00Z",
+   "last_whole_utc_day_in_time": "Nov 3, 2027"
+  },
+  {
+   "name": "Fee disclosure to the Clinic for Jul 11 to Oct 11",
+   "term": "UP:Fee-Disclosure",
+   "window_days": 30,
+   "period_end": "2027-10-11T00:00:00Z",
+   "last_instant_in_time": "2027-11-10T00:00:00Z",
+   "last_whole_utc_day_in_time": "Nov 9, 2027"
+  },
+  {
+   "name": "Sales report for October 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-11-01T00:00:00Z",
+   "last_instant_in_time": "2027-11-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Nov 15, 2027"
+  },
+  {
+   "name": "Fee for October 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-11-01T00:00:00Z",
+   "last_instant_in_time": "2027-12-01T00:00:00Z",
+   "last_whole_utc_day_in_time": "Nov 30, 2027"
+  },
+  {
+   "name": "Sales report for November 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2027-12-01T00:00:00Z",
+   "last_instant_in_time": "2027-12-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Dec 15, 2027"
+  },
+  {
+   "name": "Fee for November 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2027-12-01T00:00:00Z",
+   "last_instant_in_time": "2027-12-31T00:00:00Z",
+   "last_whole_utc_day_in_time": "Dec 30, 2027"
+  },
+  {
+   "name": "Sales report for December 2027",
+   "term": "UP:Sales-Reporting",
+   "window_days": 15,
+   "period_end": "2028-01-01T00:00:00Z",
+   "last_instant_in_time": "2028-01-16T00:00:00Z",
+   "last_whole_utc_day_in_time": "Jan 15, 2028"
+  },
+  {
+   "name": "Fee for December 2027",
+   "term": "UP:Admin-Fee",
+   "window_days": 30,
+   "period_end": "2028-01-01T00:00:00Z",
+   "last_instant_in_time": "2028-01-31T00:00:00Z",
+   "last_whole_utc_day_in_time": "Jan 30, 2028"
+  }
+ ]
+}

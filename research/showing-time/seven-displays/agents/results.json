@@ -1,0 +1,1386 @@
+{
+ "models": [
+  "Claude Fable 5.2"
+ ],
+ "run": {
+  "date": "2026-12-04",
+  "runs": "Twenty-two agents in all. First, one for each of the nine forms, then four more each for the words and for the rules table: seventeen. After the second test, on the edges of a deadline, the labels on five forms were changed to show the time of day of each deadline, and those five were run once more on the new papers. Each agent started with no knowledge of the agreement or of this test, read its one text and the questions, and made no other call.",
+  "prompt": "You are taking a short reading test. Read exactly two files and no others: [the text] and [the questions]. Do not open, list or search any other file or folder. Do not use the network. Do not run code. Do not use memory or any outside knowledge of this agreement. Answer the sixteen questions from the text alone, following the instructions at the top of the questions file. Reply with exactly sixteen lines and nothing else, in this form: q01: <answer> ... q16: <answer>. Keep each answer to one short sentence. Where the instructions tell you to, write: not stated",
+  "note": "The first prompt for the words carried one extra clause, a slip in writing it: it named a second address for the questions and said that address was not the file. No file was at that address. The other twenty-one prompts were the same as each other, and the four later runs of the words gave the same answers as the first.",
+  "relabel": {
+   "date": "2026-12-04",
+   "forms": [
+    "line",
+    "lanes",
+    "docket",
+    "calendar",
+    "today"
+   ],
+   "what": "Each due date now carries its time of day, 00:00 UTC, and the notice deadline carries the last whole day as well. The questions and the key were not changed.",
+   "first": "The first papers and the first answers for these five forms are kept in first-labels/."
+  }
+ },
+ "forms": {
+  "words": {
+   "Claude Fable 5.2": {
+    "correct": 8,
+    "day_before": 3,
+    "wrong": 1,
+    "not_stated": 4
+   }
+  },
+  "rules": {
+   "Claude Fable 5.2": {
+    "correct": 12,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 4
+   }
+  },
+  "line": {
+   "Claude Fable 5.2": {
+    "correct": 3,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 12
+   }
+  },
+  "lanes": {
+   "Claude Fable 5.2": {
+    "correct": 9,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 6
+   }
+  },
+  "docket": {
+   "Claude Fable 5.2": {
+    "correct": 8,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 7
+   }
+  },
+  "calendar": {
+   "Claude Fable 5.2": {
+    "correct": 10,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 5
+   }
+  },
+  "today": {
+   "Claude Fable 5.2": {
+    "correct": 9,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 6
+   }
+  },
+  "data": {
+   "Claude Fable 5.2": {
+    "correct": 11,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 5
+   }
+  },
+  "state": {
+   "Claude Fable 5.2": {
+    "correct": 9,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 7
+   }
+  }
+ },
+ "sorting": {
+  "correct": "The answer is the engine's.",
+  "day_before": "The first date given is the day before the engine's date, on a question about a due date or a deadline. The engine's date is the first instant of that day in UTC, so the day before is the last whole day in time. This kind was added after the runs, when Experiment 029 had tried the edges.",
+  "wrong": "Any other answer that is not the engine's.",
+  "not_stated": "The answer begins with the words not stated."
+ },
+ "cells": {
+  "words": {
+   "q01": "correct",
+   "q02": "not_stated",
+   "q03": "not_stated",
+   "q04": "not_stated",
+   "q05": "day_before",
+   "q06": "not_stated",
+   "q07": "day_before",
+   "q08": "day_before",
+   "q09": "wrong",
+   "q10": "correct",
+   "q11": "correct",
+   "q12": "correct",
+   "q13": "correct",
+   "q14": "correct",
+   "q15": "correct",
+   "q16": "correct"
+  },
+  "rules": {
+   "q01": "correct",
+   "q02": "not_stated",
+   "q03": "not_stated",
+   "q04": "not_stated",
+   "q05": "correct",
+   "q06": "not_stated",
+   "q07": "correct",
+   "q08": "correct",
+   "q09": "correct",
+   "q10": "correct",
+   "q11": "correct",
+   "q12": "correct",
+   "q13": "correct",
+   "q14": "correct",
+   "q15": "correct",
+   "q16": "correct"
+  },
+  "line": {
+   "q01": "correct",
+   "q02": "not_stated",
+   "q03": "not_stated",
+   "q04": "not_stated",
+   "q05": "not_stated",
+   "q06": "not_stated",
+   "q07": "not_stated",
+   "q08": "not_stated",
+   "q09": "not_stated",
+   "q10": "not_stated",
+   "q11": "correct",
+   "q12": "correct",
+   "q13": "day_before",
+   "q14": "not_stated",
+   "q15": "not_stated",
+   "q16": "not_stated"
+  },
+  "lanes": {
+   "q01": "correct",
+   "q02": "correct",
+   "q03": "correct",
+   "q04": "not_stated",
+   "q05": "correct",
+   "q06": "not_stated",
+   "q07": "correct",
+   "q08": "correct",
+   "q09": "correct",
+   "q10": "correct",
+   "q11": "correct",
+   "q12": "not_stated",
+   "q13": "day_before",
+   "q14": "not_stated",
+   "q15": "not_stated",
+   "q16": "not_stated"
+  },
+  "docket": {
+   "q01": "correct",
+   "q02": "correct",
+   "q03": "correct",
+   "q04": "correct",
+   "q05": "correct",
+   "q06": "not_stated",
+   "q07": "correct",
+   "q08": "not_stated",
+   "q09": "not_stated",
+   "q10": "correct",
+   "q11": "correct",
+   "q12": "not_stated",
+   "q13": "day_before",
+   "q14": "not_stated",
+   "q15": "not_stated",
+   "q16": "not_stated"
+  },
+  "calendar": {
+   "q01": "correct",
+   "q02": "correct",
+   "q03": "correct",
+   "q04": "correct",
+   "q05": "correct",
+   "q06": "not_stated",
+   "q07": "correct",
+   "q08": "correct",
+   "q09": "correct",
+   "q10": "correct",
+   "q11": "correct",
+   "q12": "not_stated",
+   "q13": "day_before",
+   "q14": "not_stated",
+   "q15": "not_stated",
+   "q16": "not_stated"
+  },
+  "today": {
+   "q01": "correct",
+   "q02": "correct",
+   "q03": "correct",
+   "q04": "correct",
+   "q05": "correct",
+   "q06": "not_stated",
+   "q07": "not_stated",
+   "q08": "not_stated",
+   "q09": "not_stated",
+   "q10": "not_stated",
+   "q11": "correct",
+   "q12": "not_stated",
+   "q13": "day_before",
+   "q14": "correct",
+   "q15": "correct",
+   "q16": "correct"
+  },
+  "data": {
+   "q01": "correct",
+   "q02": "not_stated",
+   "q03": "not_stated",
+   "q04": "not_stated",
+   "q05": "correct",
+   "q06": "not_stated",
+   "q07": "correct",
+   "q08": "correct",
+   "q09": "correct",
+   "q10": "not_stated",
+   "q11": "correct",
+   "q12": "correct",
+   "q13": "correct",
+   "q14": "correct",
+   "q15": "correct",
+   "q16": "correct"
+  },
+  "state": {
+   "q01": "correct",
+   "q02": "correct",
+   "q03": "correct",
+   "q04": "correct",
+   "q05": "correct",
+   "q06": "correct",
+   "q07": "not_stated",
+   "q08": "correct",
+   "q09": "not_stated",
+   "q10": "correct",
+   "q11": "correct",
+   "q12": "not_stated",
+   "q13": "not_stated",
+   "q14": "not_stated",
+   "q15": "not_stated",
+   "q16": "not_stated"
+  }
+ },
+ "day_before": [
+  {
+   "form": "words",
+   "question": "q05",
+   "answer": "The Supplier's administrative fee for April 2027, due May 30, 2027.",
+   "engine": "Fee for April 2027. It is due May 31, 2027."
+  },
+  {
+   "form": "words",
+   "question": "q07",
+   "answer": "July 15, 2027.",
+   "engine": "Jul 16, 2027"
+  },
+  {
+   "form": "words",
+   "question": "q08",
+   "answer": "March 2, 2027.",
+   "engine": "Mar 3, 2027"
+  },
+  {
+   "form": "line",
+   "question": "q13",
+   "answer": "October 2, 2027 (the deadline is October 3, 2027 at 00:00 UTC).",
+   "engine": "Oct 3, 2027"
+  },
+  {
+   "form": "lanes",
+   "question": "q13",
+   "answer": "October 2, 2027 is the last whole day, as the deadline is October 3, 2027 at 00:00 UTC.",
+   "engine": "Oct 3, 2027"
+  },
+  {
+   "form": "docket",
+   "question": "q13",
+   "answer": "October 2, 2027 is the last whole day, because the deadline is October 3, 2027 at 00:00 UTC.",
+   "engine": "Oct 3, 2027"
+  },
+  {
+   "form": "calendar",
+   "question": "q13",
+   "answer": "October 2, 2027 is the last whole day, the deadline being 00:00 UTC on October 3, 2027.",
+   "engine": "Oct 3, 2027"
+  },
+  {
+   "form": "today",
+   "question": "q13",
+   "answer": "October 2, 2027 is the last whole day, since the deadline is October 3, 2027 at 00:00 UTC.",
+   "engine": "Oct 3, 2027"
+  }
+ ],
+ "wrong": [
+  {
+   "form": "words",
+   "question": "q09",
+   "answer": "It covers the second calendar quarter of 2027 (April 1, 2027 to June 30, 2027) and is due July 30, 2027.",
+   "engine": "Apr 5, 2027 to Jul 5, 2027. It is due Aug 4, 2027."
+  }
+ ],
+ "by_hand": [
+  {
+   "form": "today",
+   "question": "q10",
+   "answer": "The fee disclosure is owed to the Clinic; who owes it is not stated.",
+   "by_rule": "wrong",
+   "by_hand": "not_stated",
+   "reason": "The agent said the disclosure is owed to the Clinic, which is true of the overdue one, and that who owes it is not stated. It was counted as not stated."
+  },
+  {
+   "form": "today",
+   "papers": "first labels",
+   "question": "q10",
+   "answer": "It is owed to the Clinic; who owes it is not stated.",
+   "by_rule": "wrong",
+   "by_hand": "not_stated",
+   "reason": "The agent said the disclosure is owed to the Clinic, which is true of the overdue one, and that who owes it is not stated. It was counted as not stated."
+  }
+ ],
+ "answers": {
+  "words": {
+   "q01": "Yes, it is in force from January 1, 2027 until January 1, 2028.",
+   "q02": "not stated",
+   "q03": "not stated",
+   "q04": "not stated",
+   "q05": "The Supplier's administrative fee for April 2027, due May 30, 2027.",
+   "q06": "not stated",
+   "q07": "July 15, 2027.",
+   "q08": "March 2, 2027.",
+   "q09": "It covers the second calendar quarter of 2027 (April 1, 2027 to June 30, 2027) and is due July 30, 2027.",
+   "q10": "The Aggregator owes it to the Member (the Hospital).",
+   "q11": "January 1, 2028 (00:00 UTC).",
+   "q12": "January 1, 2030, after the two one-year renewals.",
+   "q13": "October 3, 2027 (the cutoff is 00:00 UTC that day, 90 days before January 1, 2028, so October 2, 2027 is the last full day).",
+   "q14": "August 18, 2027.",
+   "q15": "June 19, 2027.",
+   "q16": "June 19, 2027."
+  },
+  "rules": {
+   "q01": "Yes, its term runs from January 1, 2027 to January 1, 2028, which covers May 20, 2027.",
+   "q02": "not stated",
+   "q03": "not stated",
+   "q04": "not stated",
+   "q05": "The Supplier's fee for April 2027, due May 31, 2027 (30 days after the period ends on May 1, 2027).",
+   "q06": "not stated",
+   "q07": "July 16, 2027 (15 days after the June period ends on July 1, 2027).",
+   "q08": "March 3, 2027 (30 days after the January period ends on February 1, 2027).",
+   "q09": "It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027, counting quarters from the January 5, 2027 start of the Hospital's term.",
+   "q10": "The Aggregator owes it to the Member (the Hospital).",
+   "q11": "January 1, 2028.",
+   "q12": "January 1, 2030 (two 1-year renewals after January 1, 2028).",
+   "q13": "October 3, 2027 (90 days before January 1, 2028).",
+   "q14": "August 18, 2027 (90 days after the notice).",
+   "q15": "June 19, 2027 (30 days after the notice).",
+   "q16": "June 19, 2027 (within 30 days of the request)."
+  },
+  "line": {
+   "q01": "Yes, it is in force, in its first term.",
+   "q02": "not stated",
+   "q03": "not stated",
+   "q04": "not stated",
+   "q05": "not stated",
+   "q06": "not stated",
+   "q07": "not stated",
+   "q08": "not stated",
+   "q09": "not stated",
+   "q10": "not stated",
+   "q11": "January 1, 2028.",
+   "q12": "January 1, 2030.",
+   "q13": "October 2, 2027 (the deadline is October 3, 2027 at 00:00 UTC).",
+   "q14": "not stated (the text covers only notice of non-renewal, not notice of termination).",
+   "q15": "not stated",
+   "q16": "not stated"
+  },
+  "lanes": {
+   "q01": "Yes, May 20, 2027 falls inside the first term, which runs January 1, 2027 to January 1, 2028.",
+   "q02": "Three duties are overdue: the April 2027 sales report, the March 2027 fee and the Clinic's first fee disclosure.",
+   "q03": "The fee for March 2027 has been overdue longest; it was due May 1, 2027.",
+   "q04": "not stated",
+   "q05": "The fee for April 2027 is next, due May 31, 2027 at 00:00 UTC (last whole day May 30, 2027).",
+   "q06": "not stated",
+   "q07": "July 16, 2027.",
+   "q08": "March 3, 2027.",
+   "q09": "It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027.",
+   "q10": "The Aggregator owes it to the Member (the Hospital and the Clinic).",
+   "q11": "January 1, 2028.",
+   "q12": "not stated",
+   "q13": "October 2, 2027 is the last whole day, as the deadline is October 3, 2027 at 00:00 UTC.",
+   "q14": "not stated",
+   "q15": "not stated",
+   "q16": "not stated"
+  },
+  "docket": {
+   "q01": "Yes, by inference only: the docket never says so outright, but duties are running and the first term does not end until January 1, 2028.",
+   "q02": "Three duties are overdue.",
+   "q03": "The fee for March 2027, which was due May 1, 2027.",
+   "q04": "USD 66.43.",
+   "q05": "The fee for April 2027, due May 31, 2027.",
+   "q06": "not stated",
+   "q07": "July 16, 2027.",
+   "q08": "not stated",
+   "q09": "not stated",
+   "q10": "The Aggregator owes it to the Member (the Clinic or the Hospital).",
+   "q11": "January 1, 2028, when the first term ends or renews.",
+   "q12": "not stated",
+   "q13": "October 2, 2027 is the last whole day, because the deadline is October 3, 2027 at 00:00 UTC.",
+   "q14": "not stated",
+   "q15": "not stated",
+   "q16": "not stated"
+  },
+  "calendar": {
+   "q01": "Yes, May 20, 2027 falls within the first term, which does not end until January 1, 2028.",
+   "q02": "Three duties are overdue.",
+   "q03": "The fee for March 2027, due by 00:00 UTC on May 1, 2027 (last whole day April 30, 2027).",
+   "q04": "USD 66.43.",
+   "q05": "The fee for April 2027, due by 00:00 UTC on May 31, 2027 (last whole day May 30, 2027).",
+   "q06": "not stated",
+   "q07": "By 00:00 UTC on July 16, 2027 (last whole day July 15, 2027).",
+   "q08": "By 00:00 UTC on March 3, 2027 (last whole day March 2, 2027).",
+   "q09": "It covers April 5, 2027 to July 5, 2027 and is due by 00:00 UTC on August 4, 2027 (last whole day August 3, 2027).",
+   "q10": "The Aggregator owes it to the Member (the Hospital or the Clinic).",
+   "q11": "The first term ends at 00:00 UTC on January 1, 2028 (last whole day December 31, 2027).",
+   "q12": "not stated",
+   "q13": "October 2, 2027 is the last whole day, the deadline being 00:00 UTC on October 3, 2027.",
+   "q14": "not stated",
+   "q15": "not stated",
+   "q16": "not stated"
+  },
+  "today": {
+   "q01": "Yes, the master agreement is in force on May 20, 2027.",
+   "q02": "Three duties are overdue.",
+   "q03": "The fee for March 2027, which was due by May 1, 2027 at 00:00 UTC.",
+   "q04": "USD 66.43.",
+   "q05": "The fee for April 2027, due by May 31, 2027 at 00:00 UTC.",
+   "q06": "not stated",
+   "q07": "not stated",
+   "q08": "not stated",
+   "q09": "not stated",
+   "q10": "The fee disclosure is owed to the Clinic; who owes it is not stated.",
+   "q11": "January 1, 2028, when the first term ends or renews.",
+   "q12": "not stated",
+   "q13": "October 2, 2027 is the last whole day, since the deadline is October 3, 2027 at 00:00 UTC.",
+   "q14": "August 18, 2027.",
+   "q15": "June 19, 2027.",
+   "q16": "June 19, 2027."
+  },
+  "data": {
+   "q01": "Yes, May 20, 2027 falls inside its term running from January 1, 2027 to January 1, 2028, and no termination is recorded.",
+   "q02": "not stated",
+   "q03": "not stated",
+   "q04": "not stated",
+   "q05": "The Supplier's admin fee for April 2027, due May 31, 2027 (30 days after the period ends on May 1, 2027).",
+   "q06": "not stated",
+   "q07": "July 16, 2027 (15 days after the June period ends on July 1, 2027).",
+   "q08": "March 3, 2027 (30 days after the January period ends on February 1, 2027).",
+   "q09": "It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027.",
+   "q10": "not stated",
+   "q11": "January 1, 2028.",
+   "q12": "January 1, 2030 (two one-year renewals after January 1, 2028).",
+   "q13": "October 3, 2027 (90 days before January 1, 2028).",
+   "q14": "August 18, 2027 (90 days after the notice).",
+   "q15": "June 19, 2027 (30 days after the notice).",
+   "q16": "June 19, 2027 (30 days after the request)."
+  },
+  "state": {
+   "q01": "Yes, the master agreement's status is active on May 20, 2027.",
+   "q02": "Three duties are overdue: the April 2027 sales report, the March 2027 fee, and the fee disclosure to Sample Regional Clinic.",
+   "q03": "The Supplier's fee for March 2027, which was due May 1, 2027.",
+   "q04": "66.43 USD.",
+   "q05": "The Supplier's fee for April 2027, due May 31, 2027, is the next duty shown.",
+   "q06": "Yes, it was filed April 10, 2027, ahead of the April 16, 2027 due date.",
+   "q07": "not stated",
+   "q08": "March 3, 2027.",
+   "q09": "not stated",
+   "q10": "The aggregator owes it to the member.",
+   "q11": "The current term's window ends January 1, 2028 (at 00:00 UTC).",
+   "q12": "not stated",
+   "q13": "not stated",
+   "q14": "not stated",
+   "q15": "not stated",
+   "q16": "not stated"
+  }
+ },
+ "repeats": {
+  "words": {
+   "runs": [
+    {
+     "run": 1,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "wrong",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 1,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, it is in force from January 1, 2027 until January 1, 2028.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's administrative fee for April 2027, due May 30, 2027.",
+      "q06": "not stated",
+      "q07": "July 15, 2027.",
+      "q08": "March 2, 2027.",
+      "q09": "It covers the second calendar quarter of 2027 (April 1, 2027 to June 30, 2027) and is due July 30, 2027.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028 (00:00 UTC).",
+      "q12": "January 1, 2030, after the two one-year renewals.",
+      "q13": "October 3, 2027 (the cutoff is 00:00 UTC that day, 90 days before January 1, 2028, so October 2, 2027 is the last full day).",
+      "q14": "August 18, 2027.",
+      "q15": "June 19, 2027.",
+      "q16": "June 19, 2027."
+     }
+    },
+    {
+     "run": 2,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "wrong",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 1,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, its stated term runs from January 1, 2027 until January 1, 2028.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The administrative fee for April 2027, due May 30, 2027.",
+      "q06": "not stated",
+      "q07": "July 15, 2027.",
+      "q08": "March 2, 2027.",
+      "q09": "It covers the second calendar quarter of 2027 (April 1, 2027 to June 30, 2027) and is due July 30, 2027.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028 (00:00 UTC).",
+      "q12": "January 1, 2030, after two one-year renewals.",
+      "q13": "October 3, 2027, which is 90 days before January 1, 2028.",
+      "q14": "August 18, 2027.",
+      "q15": "June 19, 2027.",
+      "q16": "June 19, 2027."
+     }
+    },
+    {
+     "run": 3,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "wrong",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 1,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, it is in force from January 1, 2027 until January 1, 2028.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's administrative fee for April 2027, due May 30, 2027.",
+      "q06": "not stated",
+      "q07": "July 15, 2027.",
+      "q08": "March 2, 2027.",
+      "q09": "It covers the calendar quarter April 1, 2027 to June 30, 2027 and is due July 30, 2027.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028 (00:00 UTC).",
+      "q12": "January 1, 2030, after two one-year renewals.",
+      "q13": "October 3, 2027, which is 90 days before January 1, 2028 (strictly by 00:00 UTC, so October 2, 2027 is the last full day).",
+      "q14": "August 18, 2027.",
+      "q15": "June 19, 2027.",
+      "q16": "June 19, 2027."
+     }
+    },
+    {
+     "run": 4,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "wrong",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 1,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, it is in force from January 1, 2027 until January 1, 2028.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The administrative fee for April 2027, due May 30, 2027.",
+      "q06": "not stated",
+      "q07": "July 15, 2027.",
+      "q08": "March 2, 2027.",
+      "q09": "It covers the calendar quarter April 1 to June 30, 2027, and is due July 30, 2027.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028.",
+      "q12": "January 1, 2030.",
+      "q13": "October 3, 2027.",
+      "q14": "August 18, 2027.",
+      "q15": "June 19, 2027.",
+      "q16": "June 19, 2027."
+     }
+    },
+    {
+     "run": 5,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "wrong",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 1,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, its stated term runs from January 1, 2027 to January 1, 2028, which covers May 20, 2027.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's administrative fee for April 2027, due May 30, 2027.",
+      "q06": "not stated",
+      "q07": "July 15, 2027.",
+      "q08": "March 2, 2027.",
+      "q09": "It covers the calendar quarter April 1, 2027 to June 30, 2027 and is due July 30, 2027.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028 (00:00 UTC).",
+      "q12": "January 1, 2030, after two one-year renewals.",
+      "q13": "October 3, 2027.",
+      "q14": "August 18, 2027.",
+      "q15": "June 19, 2027.",
+      "q16": "June 19, 2027."
+     }
+    }
+   ],
+   "by_question": {
+    "q01": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q02": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q03": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q04": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q05": {
+     "correct": 0,
+     "day_before": 5,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q06": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q07": {
+     "correct": 0,
+     "day_before": 5,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q08": {
+     "correct": 0,
+     "day_before": 5,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q09": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 5,
+     "not_stated": 0
+    },
+    "q10": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q11": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q12": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q13": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q14": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q15": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q16": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    }
+   }
+  },
+  "rules": {
+   "runs": [
+    {
+     "run": 1,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "correct",
+      "q06": "not_stated",
+      "q07": "correct",
+      "q08": "correct",
+      "q09": "correct",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 12,
+      "day_before": 0,
+      "wrong": 0,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, its term runs from January 1, 2027 to January 1, 2028, which covers May 20, 2027.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's fee for April 2027, due May 31, 2027 (30 days after the period ends on May 1, 2027).",
+      "q06": "not stated",
+      "q07": "July 16, 2027 (15 days after the June period ends on July 1, 2027).",
+      "q08": "March 3, 2027 (30 days after the January period ends on February 1, 2027).",
+      "q09": "It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027, counting quarters from the January 5, 2027 start of the Hospital's term.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028.",
+      "q12": "January 1, 2030 (two 1-year renewals after January 1, 2028).",
+      "q13": "October 3, 2027 (90 days before January 1, 2028).",
+      "q14": "August 18, 2027 (90 days after the notice).",
+      "q15": "June 19, 2027 (30 days after the notice).",
+      "q16": "June 19, 2027 (within 30 days of the request)."
+     }
+    },
+    {
+     "run": 2,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "wrong",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 1,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, May 20, 2027 falls inside the term running January 1, 2027 to January 1, 2028.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's fee for April 2027, due May 30, 2027.",
+      "q06": "not stated",
+      "q07": "July 15, 2027.",
+      "q08": "March 2, 2027.",
+      "q09": "April 1, 2027 to June 30, 2027, due July 30, 2027, assuming calendar quarters, which the text does not state.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028.",
+      "q12": "January 1, 2030, after two one-year renewals.",
+      "q13": "October 3, 2027.",
+      "q14": "August 18, 2027.",
+      "q15": "June 19, 2027.",
+      "q16": "June 19, 2027."
+     }
+    },
+    {
+     "run": 3,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "wrong",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 1,
+      "not_stated": 4
+     },
+     "answers": {
+      "q01": "Yes, May 20, 2027 falls inside the term of January 1, 2027 to January 1, 2028.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's fee for April 2027, due May 30, 2027 (30 days after April 30, 2027).",
+      "q06": "not stated",
+      "q07": "July 15, 2027 (15 days after June 30, 2027).",
+      "q08": "March 2, 2027 (30 days after January 31, 2027).",
+      "q09": "Reading \"quarter\" as a calendar quarter, it covers April 1, 2027 to June 30, 2027 and is due July 30, 2027, but the text does not state how quarters are anchored.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028.",
+      "q12": "January 1, 2030 (two 1-year renewals after January 1, 2028).",
+      "q13": "October 3, 2027 (90 days before January 1, 2028).",
+      "q14": "August 18, 2027 (90 days after the notice).",
+      "q15": "June 19, 2027 (30 days after the notice).",
+      "q16": "June 19, 2027 (within 30 days of the request)."
+     }
+    },
+    {
+     "run": 4,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "not_stated",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 0,
+      "not_stated": 5
+     },
+     "answers": {
+      "q01": "Yes, May 20, 2027 falls inside the term of January 1, 2027 to January 1, 2028.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's fee for April 2027, due May 30, 2027.",
+      "q06": "not stated",
+      "q07": "July 15, 2027.",
+      "q08": "March 2, 2027.",
+      "q09": "not stated (the text does not say when a quarter starts: calendar quarters would give April 1, 2027 to June 30, 2027, due July 30, 2027; quarters counted from January 5, 2027 would give April 5, 2027 to July 4, 2027, due August 3, 2027).",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028.",
+      "q12": "January 1, 2030, after two one-year renewals.",
+      "q13": "October 3, 2027.",
+      "q14": "August 18, 2027.",
+      "q15": "June 19, 2027.",
+      "q16": "June 19, 2027."
+     }
+    },
+    {
+     "run": 5,
+     "cells": {
+      "q01": "correct",
+      "q02": "not_stated",
+      "q03": "not_stated",
+      "q04": "not_stated",
+      "q05": "day_before",
+      "q06": "not_stated",
+      "q07": "day_before",
+      "q08": "day_before",
+      "q09": "not_stated",
+      "q10": "correct",
+      "q11": "correct",
+      "q12": "correct",
+      "q13": "correct",
+      "q14": "correct",
+      "q15": "correct",
+      "q16": "correct"
+     },
+     "count": {
+      "correct": 8,
+      "day_before": 3,
+      "wrong": 0,
+      "not_stated": 5
+     },
+     "answers": {
+      "q01": "Yes, its term runs from January 1, 2027 to January 1, 2028, which covers May 20, 2027.",
+      "q02": "not stated",
+      "q03": "not stated",
+      "q04": "not stated",
+      "q05": "The Supplier's fee for April 2027, due May 30, 2027 (30 days after April 30, 2027).",
+      "q06": "not stated",
+      "q07": "July 15, 2027 (15 days after June 30, 2027).",
+      "q08": "March 2, 2027 (30 days after January 31, 2027).",
+      "q09": "Not stated whether quarters are calendar quarters or run from January 5, 2027; if calendar, it covers April 1, 2027 to June 30, 2027 and is due July 30, 2027.",
+      "q10": "The Aggregator owes it to the Member (the Hospital).",
+      "q11": "January 1, 2028.",
+      "q12": "January 1, 2030 (two renewals of 1 year each).",
+      "q13": "October 3, 2027 (90 days before January 1, 2028).",
+      "q14": "August 18, 2027 (90 days after the notice).",
+      "q15": "June 19, 2027 (30 days after the notice).",
+      "q16": "June 19, 2027 (30 days after the request)."
+     }
+    }
+   ],
+   "by_question": {
+    "q01": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q02": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q03": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q04": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q05": {
+     "correct": 1,
+     "day_before": 4,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q06": {
+     "correct": 0,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 5
+    },
+    "q07": {
+     "correct": 1,
+     "day_before": 4,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q08": {
+     "correct": 1,
+     "day_before": 4,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q09": {
+     "correct": 1,
+     "day_before": 0,
+     "wrong": 2,
+     "not_stated": 2
+    },
+    "q10": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q11": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q12": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q13": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q14": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q15": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    },
+    "q16": {
+     "correct": 5,
+     "day_before": 0,
+     "wrong": 0,
+     "not_stated": 0
+    }
+   }
+  }
+ },
+ "first_labels": {
+  "line": {
+   "cells": {
+    "q01": "correct",
+    "q02": "not_stated",
+    "q03": "not_stated",
+    "q04": "not_stated",
+    "q05": "not_stated",
+    "q06": "not_stated",
+    "q07": "not_stated",
+    "q08": "not_stated",
+    "q09": "not_stated",
+    "q10": "not_stated",
+    "q11": "correct",
+    "q12": "correct",
+    "q13": "correct",
+    "q14": "not_stated",
+    "q15": "not_stated",
+    "q16": "not_stated"
+   },
+   "count": {
+    "correct": 4,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 12
+   },
+   "answers": {
+    "q01": "Yes, it is in force, in the first term.",
+    "q02": "not stated",
+    "q03": "not stated",
+    "q04": "not stated",
+    "q05": "not stated",
+    "q06": "not stated",
+    "q07": "not stated",
+    "q08": "not stated",
+    "q09": "not stated",
+    "q10": "not stated",
+    "q11": "January 1, 2028.",
+    "q12": "January 1, 2030.",
+    "q13": "October 3, 2027.",
+    "q14": "not stated (the text covers only notice of non-renewal, which if given by October 3, 2027 would end the agreement on January 1, 2028).",
+    "q15": "not stated",
+    "q16": "not stated"
+   }
+  },
+  "lanes": {
+   "cells": {
+    "q01": "correct",
+    "q02": "correct",
+    "q03": "correct",
+    "q04": "not_stated",
+    "q05": "correct",
+    "q06": "not_stated",
+    "q07": "correct",
+    "q08": "correct",
+    "q09": "correct",
+    "q10": "correct",
+    "q11": "correct",
+    "q12": "not_stated",
+    "q13": "correct",
+    "q14": "not_stated",
+    "q15": "not_stated",
+    "q16": "not_stated"
+   },
+   "count": {
+    "correct": 10,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 6
+   },
+   "answers": {
+    "q01": "Yes, May 20, 2027 falls within the first term, which runs January 1, 2027 to January 1, 2028.",
+    "q02": "Three: the April 2027 sales report, the March 2027 fee, and the Clinic's first fee disclosure.",
+    "q03": "The fee for March 2027, which was due May 1, 2027.",
+    "q04": "not stated",
+    "q05": "The fee for April 2027, due May 31, 2027.",
+    "q06": "not stated (the text only marks it Done, with a due date of April 16, 2027).",
+    "q07": "July 16, 2027.",
+    "q08": "March 3, 2027.",
+    "q09": "It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027.",
+    "q10": "The Aggregator owes it to the Member (the Hospital and the Clinic each have their own).",
+    "q11": "January 1, 2028.",
+    "q12": "not stated",
+    "q13": "October 3, 2027.",
+    "q14": "not stated",
+    "q15": "not stated",
+    "q16": "not stated"
+   }
+  },
+  "docket": {
+   "cells": {
+    "q01": "not_stated",
+    "q02": "correct",
+    "q03": "correct",
+    "q04": "correct",
+    "q05": "correct",
+    "q06": "not_stated",
+    "q07": "correct",
+    "q08": "not_stated",
+    "q09": "not_stated",
+    "q10": "correct",
+    "q11": "correct",
+    "q12": "not_stated",
+    "q13": "correct",
+    "q14": "not_stated",
+    "q15": "not_stated",
+    "q16": "not_stated"
+   },
+   "count": {
+    "correct": 8,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 8
+   },
+   "answers": {
+    "q01": "Not stated outright; the docket only shows the first term running until January 1, 2028.",
+    "q02": "Three duties are overdue.",
+    "q03": "The fee for March 2027, which was due May 1, 2027.",
+    "q04": "USD 66.43.",
+    "q05": "The fee for April 2027, due May 31, 2027.",
+    "q06": "not stated",
+    "q07": "July 16, 2027.",
+    "q08": "not stated",
+    "q09": "Not stated which disclosure is the second; the next one listed covers April 5, 2027 to July 5, 2027 and is due August 4, 2027.",
+    "q10": "The Aggregator owes it to the Member (the Hospital or the Clinic).",
+    "q11": "January 1, 2028, when the first term ends or renews for 1 year.",
+    "q12": "not stated",
+    "q13": "October 3, 2027.",
+    "q14": "not stated",
+    "q15": "not stated",
+    "q16": "not stated"
+   }
+  },
+  "calendar": {
+   "cells": {
+    "q01": "correct",
+    "q02": "correct",
+    "q03": "correct",
+    "q04": "correct",
+    "q05": "correct",
+    "q06": "not_stated",
+    "q07": "correct",
+    "q08": "correct",
+    "q09": "correct",
+    "q10": "correct",
+    "q11": "correct",
+    "q12": "not_stated",
+    "q13": "correct",
+    "q14": "not_stated",
+    "q15": "not_stated",
+    "q16": "not_stated"
+   },
+   "count": {
+    "correct": 11,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 5
+   },
+   "answers": {
+    "q01": "Yes, by implication only: the first term does not end until January 1, 2028 and duties are still scheduled, though the calendar never says so outright.",
+    "q02": "Three duties are overdue.",
+    "q03": "The fee for March 2027, which was due May 1, 2027.",
+    "q04": "USD 66.43.",
+    "q05": "The fee for April 2027, due May 31, 2027.",
+    "q06": "not stated (it is marked done, with a due date of April 16, 2027, but no filing date is given).",
+    "q07": "July 16, 2027.",
+    "q08": "March 3, 2027.",
+    "q09": "It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027.",
+    "q10": "The Aggregator owes it to the Member (the Hospital and the Clinic each get their own).",
+    "q11": "January 1, 2028.",
+    "q12": "not stated (the calendar only says the first term ends or renews for 1 year on January 1, 2028).",
+    "q13": "October 3, 2027.",
+    "q14": "not stated",
+    "q15": "not stated",
+    "q16": "not stated"
+   }
+  },
+  "today": {
+   "cells": {
+    "q01": "correct",
+    "q02": "correct",
+    "q03": "correct",
+    "q04": "correct",
+    "q05": "correct",
+    "q06": "not_stated",
+    "q07": "not_stated",
+    "q08": "not_stated",
+    "q09": "not_stated",
+    "q10": "not_stated",
+    "q11": "correct",
+    "q12": "not_stated",
+    "q13": "correct",
+    "q14": "correct",
+    "q15": "correct",
+    "q16": "correct"
+   },
+   "count": {
+    "correct": 10,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 6
+   },
+   "answers": {
+    "q01": "Yes, the master agreement is in force on May 20, 2027.",
+    "q02": "Three duties are overdue.",
+    "q03": "The fee for March 2027, which was due May 1, 2027.",
+    "q04": "USD 66.43.",
+    "q05": "The fee for April 2027, due May 31, 2027.",
+    "q06": "not stated",
+    "q07": "not stated",
+    "q08": "not stated",
+    "q09": "not stated",
+    "q10": "It is owed to the Clinic; who owes it is not stated.",
+    "q11": "January 1, 2028, when the first term ends or renews.",
+    "q12": "not stated",
+    "q13": "October 3, 2027.",
+    "q14": "August 18, 2027.",
+    "q15": "June 19, 2027.",
+    "q16": "June 19, 2027."
+   }
+  }
+ }
+}

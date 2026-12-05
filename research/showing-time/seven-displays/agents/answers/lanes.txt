@@ -1,0 +1,16 @@
+q01: Yes, May 20, 2027 falls inside the first term, which runs January 1, 2027 to January 1, 2028.
+q02: Three duties are overdue: the April 2027 sales report, the March 2027 fee and the Clinic's first fee disclosure.
+q03: The fee for March 2027 has been overdue longest; it was due May 1, 2027.
+q04: not stated
+q05: The fee for April 2027 is next, due May 31, 2027 at 00:00 UTC (last whole day May 30, 2027).
+q06: not stated
+q07: July 16, 2027.
+q08: March 3, 2027.
+q09: It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027.
+q10: The Aggregator owes it to the Member (the Hospital and the Clinic).
+q11: January 1, 2028.
+q12: not stated
+q13: October 2, 2027 is the last whole day, as the deadline is October 3, 2027 at 00:00 UTC.
+q14: not stated
+q15: not stated
+q16: not stated

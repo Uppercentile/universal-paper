@@ -1,0 +1,392 @@
+{
+ "what": "For each display and each question: is the engine's answer printed in words, placed (a mark at the right spot, named only in its label), left for the reader to work out from parameters that are printed, or absent.",
+ "now": "2027-05-20T00:00:00Z",
+ "displays": [
+  {
+   "name": "words",
+   "title": "The words",
+   "levels": {
+    "q01": "work out",
+    "q02": "absent",
+    "q03": "absent",
+    "q04": "absent",
+    "q05": "absent",
+    "q06": "absent",
+    "q07": "work out",
+    "q08": "work out",
+    "q09": "work out",
+    "q10": "printed",
+    "q11": "printed",
+    "q12": "work out",
+    "q13": "work out",
+    "q14": "work out",
+    "q15": "work out",
+    "q16": "work out"
+   },
+   "words": 365,
+   "text_twin_characters": 2302,
+   "count": {
+    "printed": 2,
+    "placed": 0,
+    "work out": 9,
+    "absent": 5
+   }
+  },
+  {
+   "name": "rules",
+   "title": "The rules",
+   "levels": {
+    "q01": "work out",
+    "q02": "absent",
+    "q03": "absent",
+    "q04": "absent",
+    "q05": "absent",
+    "q06": "absent",
+    "q07": "work out",
+    "q08": "work out",
+    "q09": "work out",
+    "q10": "printed",
+    "q11": "printed",
+    "q12": "work out",
+    "q13": "work out",
+    "q14": "work out",
+    "q15": "work out",
+    "q16": "work out"
+   },
+   "words": 180,
+   "text_twin_characters": 1214,
+   "count": {
+    "printed": 2,
+    "placed": 0,
+    "work out": 9,
+    "absent": 5
+   }
+  },
+  {
+   "name": "line",
+   "title": "The line",
+   "levels": {
+    "q01": "printed",
+    "q02": "absent",
+    "q03": "absent",
+    "q04": "absent",
+    "q05": "absent",
+    "q06": "absent",
+    "q07": "absent",
+    "q08": "absent",
+    "q09": "absent",
+    "q10": "absent",
+    "q11": "printed",
+    "q12": "printed",
+    "q13": "printed",
+    "q14": "absent",
+    "q15": "absent",
+    "q16": "absent"
+   },
+   "words": 153,
+   "text_twin_characters": 585,
+   "count": {
+    "printed": 4,
+    "placed": 0,
+    "work out": 0,
+    "absent": 12
+   }
+  },
+  {
+   "name": "lanes",
+   "title": "The lanes",
+   "levels": {
+    "q01": "placed",
+    "q02": "placed",
+    "q03": "placed",
+    "q04": "absent",
+    "q05": "placed",
+    "q06": "placed",
+    "q07": "placed",
+    "q08": "placed",
+    "q09": "placed",
+    "q10": "printed",
+    "q11": "placed",
+    "q12": "absent",
+    "q13": "placed",
+    "q14": "absent",
+    "q15": "absent",
+    "q16": "absent"
+   },
+   "words": 119,
+   "text_twin_characters": 2177,
+   "count": {
+    "printed": 1,
+    "placed": 10,
+    "work out": 0,
+    "absent": 5
+   }
+  },
+  {
+   "name": "docket",
+   "title": "The docket",
+   "levels": {
+    "q01": "absent",
+    "q02": "printed",
+    "q03": "printed",
+    "q04": "printed",
+    "q05": "printed",
+    "q06": "absent",
+    "q07": "printed",
+    "q08": "absent",
+    "q09": "printed",
+    "q10": "printed",
+    "q11": "printed",
+    "q12": "absent",
+    "q13": "printed",
+    "q14": "absent",
+    "q15": "absent",
+    "q16": "absent"
+   },
+   "words": 452,
+   "text_twin_characters": 2523,
+   "count": {
+    "printed": 9,
+    "placed": 0,
+    "work out": 0,
+    "absent": 7
+   }
+  },
+  {
+   "name": "calendar",
+   "title": "The calendar",
+   "levels": {
+    "q01": "placed",
+    "q02": "placed",
+    "q03": "placed",
+    "q04": "absent",
+    "q05": "placed",
+    "q06": "placed",
+    "q07": "placed",
+    "q08": "placed",
+    "q09": "placed",
+    "q10": "absent",
+    "q11": "printed",
+    "q12": "absent",
+    "q13": "placed",
+    "q14": "absent",
+    "q15": "absent",
+    "q16": "absent"
+   },
+   "words": 480,
+   "text_twin_characters": 8387,
+   "count": {
+    "printed": 1,
+    "placed": 9,
+    "work out": 0,
+    "absent": 6
+   }
+  },
+  {
+   "name": "today",
+   "title": "The day card",
+   "levels": {
+    "q01": "printed",
+    "q02": "printed",
+    "q03": "printed",
+    "q04": "printed",
+    "q05": "printed",
+    "q06": "absent",
+    "q07": "absent",
+    "q08": "absent",
+    "q09": "absent",
+    "q10": "absent",
+    "q11": "printed",
+    "q12": "absent",
+    "q13": "printed",
+    "q14": "printed",
+    "q15": "printed",
+    "q16": "printed"
+   },
+   "words": 249,
+   "text_twin_characters": 1153,
+   "count": {
+    "printed": 10,
+    "placed": 0,
+    "work out": 0,
+    "absent": 6
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "group": "now",
+   "question": "Is the master agreement in force on May 20, 2027?",
+   "answer": "Yes. Its status is active."
+  },
+  {
+   "id": "q02",
+   "group": "now",
+   "question": "How many duties are overdue on May 20, 2027, across the master agreement and the two participations?",
+   "answer": "3"
+  },
+  {
+   "id": "q03",
+   "group": "now",
+   "question": "Which overdue duty has been overdue longest, and when was it due?",
+   "answer": "Fee for March 2027. It was due May 1, 2027."
+  },
+  {
+   "id": "q04",
+   "group": "now",
+   "question": "How much is the overdue fee?",
+   "answer": "USD 66.43"
+  },
+  {
+   "id": "q05",
+   "group": "now",
+   "question": "What is the next duty to fall due after May 20, 2027, and when?",
+   "answer": "Fee for April 2027. It is due May 31, 2027."
+  },
+  {
+   "id": "q06",
+   "group": "now",
+   "question": "Was the sales report for March 2027 filed on time?",
+   "answer": "Yes. It was due Apr 16, 2027 and was filed Apr 10, 2027."
+  },
+  {
+   "id": "q07",
+   "group": "schedule",
+   "question": "When is the sales report for June 2027 due?",
+   "answer": "Jul 16, 2027"
+  },
+  {
+   "id": "q08",
+   "group": "schedule",
+   "question": "When was the fee for January 2027 due?",
+   "answer": "Mar 3, 2027"
+  },
+  {
+   "id": "q09",
+   "group": "schedule",
+   "question": "The Hospital's second fee disclosure: what period does it cover, and when is it due?",
+   "answer": "Apr 5, 2027 to Jul 5, 2027. It is due Aug 4, 2027."
+  },
+  {
+   "id": "q10",
+   "group": "schedule",
+   "question": "Who owes the fee disclosure, and to whom?",
+   "answer": "The Aggregator owes it to the Member."
+  },
+  {
+   "id": "q11",
+   "group": "term",
+   "question": "When does the current term of the master agreement end?",
+   "answer": "Jan 1, 2028"
+  },
+  {
+   "id": "q12",
+   "group": "term",
+   "question": "If no one ever gives notice, until when can the master agreement stay in force?",
+   "answer": "Jan 1, 2030"
+  },
+  {
+   "id": "q13",
+   "group": "term",
+   "question": "What is the last day to give the notice that stops the first renewal?",
+   "answer": "Oct 3, 2027"
+  },
+  {
+   "id": "q14",
+   "group": "if",
+   "question": "If the Supplier gives notice of termination on May 20, 2027, when does the master agreement end?",
+   "answer": "Aug 18, 2027"
+  },
+  {
+   "id": "q15",
+   "group": "if",
+   "question": "If the Hospital gives notice on May 20, 2027, when does its participation end?",
+   "answer": "Jun 19, 2027"
+  },
+  {
+   "id": "q16",
+   "group": "if",
+   "question": "If the Aggregator asks for an audit on May 20, 2027, by when must the Supplier make the records available?",
+   "answer": "Jun 19, 2027"
+  }
+ ],
+ "best_pair": {
+  "displays": [
+   "docket",
+   "today"
+  ],
+  "printed": 13,
+  "of": 16,
+  "ties": []
+ },
+ "best_three": {
+  "displays": [
+   "line",
+   "docket",
+   "today"
+  ],
+  "printed": 14,
+  "of": 16,
+  "ties": []
+ },
+ "state_fingerprints": {
+  "Master agreement (hypothetical)": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+  "Participation of Hypothetical Community Hospital": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+  "Participation of Sample Regional Clinic": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39"
+ },
+ "engine": {
+  "endpoint": "https://mcp.universalpaper.org/mcp",
+  "bundle": "example:conventional",
+  "spec": "UP/0.1-draft",
+  "calls": 34,
+  "note": "The hosted engine is a convenience, not the source. A local engine given the same bundle, Events and times must give the same answers and the same state fingerprints. That was not done here."
+ },
+ "agent_forms": [
+  {
+   "name": "words",
+   "file": "agents/words.md",
+   "characters": 2302
+  },
+  {
+   "name": "rules",
+   "file": "agents/rules.md",
+   "characters": 1214
+  },
+  {
+   "name": "line",
+   "file": "agents/line.md",
+   "characters": 585
+  },
+  {
+   "name": "lanes",
+   "file": "agents/lanes.md",
+   "characters": 2177
+  },
+  {
+   "name": "docket",
+   "file": "agents/docket.md",
+   "characters": 2523
+  },
+  {
+   "name": "calendar",
+   "file": "agents/calendar.ics",
+   "characters": 8387
+  },
+  {
+   "name": "today",
+   "file": "agents/today.md",
+   "characters": 1153
+  },
+  {
+   "name": "data",
+   "file": "agents/data.md",
+   "characters": 4673
+  },
+  {
+   "name": "state",
+   "file": "agents/state.md",
+   "characters": 4462
+  }
+ ]
+}

@@ -1,0 +1,1795 @@
+{
+ "engine": "https://mcp.universalpaper.org/mcp",
+ "bundle": "example:conventional",
+ "spec": "UP/0.1-draft",
+ "now": "2027-05-20T00:00:00Z",
+ "chains": [
+  {
+   "position": 0,
+   "chain_id": "sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb",
+   "label": "Master agreement (hypothetical)",
+   "status": "active",
+   "window": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+   "obligations": [
+    {
+     "clause": "reporting",
+     "duty": "report",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z"
+     },
+     "due": "2027-02-16T00:00:00Z",
+     "status": "discharged",
+     "discharged_at": "2027-02-10T12:00:00Z",
+     "late": false
+    },
+    {
+     "clause": "reporting",
+     "duty": "report",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-02-01T00:00:00Z",
+      "end": "2027-03-01T00:00:00Z"
+     },
+     "due": "2027-03-16T00:00:00Z",
+     "status": "discharged",
+     "discharged_at": "2027-03-10T12:00:00Z",
+     "late": false
+    },
+    {
+     "clause": "reporting",
+     "duty": "report",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-03-01T00:00:00Z",
+      "end": "2027-04-01T00:00:00Z"
+     },
+     "due": "2027-04-16T00:00:00Z",
+     "status": "discharged",
+     "discharged_at": "2027-04-10T12:00:00Z",
+     "late": false
+    },
+    {
+     "clause": "reporting",
+     "duty": "report",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-04-01T00:00:00Z",
+      "end": "2027-05-01T00:00:00Z"
+     },
+     "due": "2027-05-16T00:00:00Z",
+     "status": "overdue"
+    },
+    {
+     "clause": "fee",
+     "duty": "pay",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z"
+     },
+     "due": "2027-03-03T00:00:00Z",
+     "status": "discharged",
+     "amount": {
+      "value": "61.00",
+      "currency": "USD"
+     },
+     "discharged_at": "2027-02-21T12:00:00Z",
+     "late": false
+    },
+    {
+     "clause": "fee",
+     "duty": "pay",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-02-01T00:00:00Z",
+      "end": "2027-03-01T00:00:00Z"
+     },
+     "due": "2027-03-31T00:00:00Z",
+     "status": "discharged",
+     "amount": {
+      "value": "62.13",
+      "currency": "USD"
+     },
+     "discharged_at": "2027-03-26T12:00:00Z",
+     "late": false
+    },
+    {
+     "clause": "fee",
+     "duty": "pay",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-03-01T00:00:00Z",
+      "end": "2027-04-01T00:00:00Z"
+     },
+     "due": "2027-05-01T00:00:00Z",
+     "status": "overdue",
+     "amount": {
+      "value": "66.43",
+      "currency": "USD"
+     }
+    },
+    {
+     "clause": "fee",
+     "duty": "pay",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-04-01T00:00:00Z",
+      "end": "2027-05-01T00:00:00Z"
+     },
+     "due": "2027-05-31T00:00:00Z",
+     "status": "open",
+     "amount": "no base reported yet"
+    }
+   ]
+  },
+  {
+   "position": 1,
+   "chain_id": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+   "label": "Participation of Hypothetical Community Hospital",
+   "status": "active",
+   "window": {
+    "start": "2027-01-05T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+   "obligations": [
+    {
+     "clause": "disclosure",
+     "duty": "disclose",
+     "from": "aggregator",
+     "to": "member",
+     "period": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2027-04-05T00:00:00Z"
+     },
+     "due": "2027-05-05T00:00:00Z",
+     "status": "discharged",
+     "discharged_at": "2027-04-20T12:00:00Z",
+     "late": false
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "chain_id": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+   "label": "Participation of Sample Regional Clinic",
+   "status": "active",
+   "window": {
+    "start": "2027-01-11T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+   "obligations": [
+    {
+     "clause": "disclosure",
+     "duty": "disclose",
+     "from": "aggregator",
+     "to": "member",
+     "period": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2027-04-11T00:00:00Z"
+     },
+     "due": "2027-05-11T00:00:00Z",
+     "status": "overdue"
+    }
+   ]
+  }
+ ],
+ "earlier_day": {
+  "asked_at": "2027-04-21T00:00:00Z",
+  "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+  "overdue": 0
+ },
+ "schedule": {
+  "asked_at": "2028-01-02T00:00:00Z",
+  "chains": [
+   {
+    "position": 0,
+    "status": "active",
+    "window": {
+     "start": "2027-01-01T00:00:00Z",
+     "end": "2029-01-01T00:00:00Z"
+    },
+    "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+    "obligations": [
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-01-01T00:00:00Z",
+       "end": "2027-02-01T00:00:00Z"
+      },
+      "due": "2027-02-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-02-01T00:00:00Z",
+       "end": "2027-03-01T00:00:00Z"
+      },
+      "due": "2027-03-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-03-01T00:00:00Z",
+       "end": "2027-04-01T00:00:00Z"
+      },
+      "due": "2027-04-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-04-01T00:00:00Z",
+       "end": "2027-05-01T00:00:00Z"
+      },
+      "due": "2027-05-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-05-01T00:00:00Z",
+       "end": "2027-06-01T00:00:00Z"
+      },
+      "due": "2027-06-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-06-01T00:00:00Z",
+       "end": "2027-07-01T00:00:00Z"
+      },
+      "due": "2027-07-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-07-01T00:00:00Z",
+       "end": "2027-08-01T00:00:00Z"
+      },
+      "due": "2027-08-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-08-01T00:00:00Z",
+       "end": "2027-09-01T00:00:00Z"
+      },
+      "due": "2027-09-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-09-01T00:00:00Z",
+       "end": "2027-10-01T00:00:00Z"
+      },
+      "due": "2027-10-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-10-01T00:00:00Z",
+       "end": "2027-11-01T00:00:00Z"
+      },
+      "due": "2027-11-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-11-01T00:00:00Z",
+       "end": "2027-12-01T00:00:00Z"
+      },
+      "due": "2027-12-16T00:00:00Z"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-12-01T00:00:00Z",
+       "end": "2028-01-01T00:00:00Z"
+      },
+      "due": "2028-01-16T00:00:00Z"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-01-01T00:00:00Z",
+       "end": "2027-02-01T00:00:00Z"
+      },
+      "due": "2027-03-03T00:00:00Z",
+      "amount": {
+       "value": "61.00",
+       "currency": "USD"
+      }
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-02-01T00:00:00Z",
+       "end": "2027-03-01T00:00:00Z"
+      },
+      "due": "2027-03-31T00:00:00Z",
+      "amount": {
+       "value": "62.13",
+       "currency": "USD"
+      }
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-03-01T00:00:00Z",
+       "end": "2027-04-01T00:00:00Z"
+      },
+      "due": "2027-05-01T00:00:00Z",
+      "amount": {
+       "value": "66.43",
+       "currency": "USD"
+      }
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-04-01T00:00:00Z",
+       "end": "2027-05-01T00:00:00Z"
+      },
+      "due": "2027-05-31T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-05-01T00:00:00Z",
+       "end": "2027-06-01T00:00:00Z"
+      },
+      "due": "2027-07-01T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-06-01T00:00:00Z",
+       "end": "2027-07-01T00:00:00Z"
+      },
+      "due": "2027-07-31T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-07-01T00:00:00Z",
+       "end": "2027-08-01T00:00:00Z"
+      },
+      "due": "2027-08-31T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-08-01T00:00:00Z",
+       "end": "2027-09-01T00:00:00Z"
+      },
+      "due": "2027-10-01T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-09-01T00:00:00Z",
+       "end": "2027-10-01T00:00:00Z"
+      },
+      "due": "2027-10-31T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-10-01T00:00:00Z",
+       "end": "2027-11-01T00:00:00Z"
+      },
+      "due": "2027-12-01T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-11-01T00:00:00Z",
+       "end": "2027-12-01T00:00:00Z"
+      },
+      "due": "2027-12-31T00:00:00Z",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-12-01T00:00:00Z",
+       "end": "2028-01-01T00:00:00Z"
+      },
+      "due": "2028-01-31T00:00:00Z",
+      "amount": "no base reported yet"
+     }
+    ]
+   },
+   {
+    "position": 1,
+    "status": "expired",
+    "window": {
+     "start": "2027-01-05T00:00:00Z",
+     "end": "2028-01-01T00:00:00Z"
+    },
+    "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+    "obligations": [
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-01-05T00:00:00Z",
+       "end": "2027-04-05T00:00:00Z"
+      },
+      "due": "2027-05-05T00:00:00Z"
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-04-05T00:00:00Z",
+       "end": "2027-07-05T00:00:00Z"
+      },
+      "due": "2027-08-04T00:00:00Z"
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-07-05T00:00:00Z",
+       "end": "2027-10-05T00:00:00Z"
+      },
+      "due": "2027-11-04T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "position": 2,
+    "status": "expired",
+    "window": {
+     "start": "2027-01-11T00:00:00Z",
+     "end": "2028-01-01T00:00:00Z"
+    },
+    "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+    "obligations": [
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-01-11T00:00:00Z",
+       "end": "2027-04-11T00:00:00Z"
+      },
+      "due": "2027-05-11T00:00:00Z"
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-04-11T00:00:00Z",
+       "end": "2027-07-11T00:00:00Z"
+      },
+      "due": "2027-08-10T00:00:00Z"
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-07-11T00:00:00Z",
+       "end": "2027-10-11T00:00:00Z"
+      },
+      "due": "2027-11-10T00:00:00Z"
+     }
+    ]
+   }
+  ]
+ },
+ "life": [
+  {
+   "asked_at": "2028-01-02T00:00:00Z",
+   "status": "active",
+   "window": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  },
+  {
+   "asked_at": "2029-01-02T00:00:00Z",
+   "status": "active",
+   "window": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2030-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  },
+  {
+   "asked_at": "2030-01-02T00:00:00Z",
+   "status": "expired",
+   "window": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2030-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  }
+ ],
+ "optout_probes": [
+  {
+   "notice_at": "2027-10-02T00:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:8ee0f62a4d6f058b005d6cd87159de039ce6c82c238484f984dd231ba6e5fd86"
+  },
+  {
+   "notice_at": "2027-10-03T00:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:4a9c632db116811f08c2334e59d89e3ba50c6b541eb787cbd05eb5231a8fae6e"
+  },
+  {
+   "notice_at": "2027-10-03T00:00:01Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "active",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:4339038e79880eea1080b1426f6df2598bca5bb01becda26e28526fb8b317f0d"
+  },
+  {
+   "notice_at": "2027-10-04T00:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "active",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:17f9ecb24a955287dab8fff4fdf36e36258d25376f62d1055d884dcd42db1e7a"
+  }
+ ],
+ "termination": {
+  "master_by_supplier": {
+   "hypothetical": true,
+   "chain": 0,
+   "label": "Master agreement (hypothetical)",
+   "at": "2027-05-20T00:00:00Z",
+   "by": {
+    "key": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+    "name": "Example Medical Supply Co.",
+    "roles": [
+     "supplier"
+    ]
+   },
+   "status_now": "active",
+   "allowed": true,
+   "clause": "exit",
+   "effective_at": "2027-08-18T00:00:00Z",
+   "reason": "Notice under 'exit' at 2027-05-20T00:00:00Z takes effect at 2027-08-18T00:00:00Z (notice period: 90 days). 2 participation(s) under it stop being in force then. 9 duties for periods ending by then are not yet discharged, 5 of them fee payment(s).",
+   "options": [
+    {
+     "clause": "exit",
+     "term": "UP:Termination-Convenience",
+     "notice": {
+      "count": 90,
+      "unit": "day"
+     },
+     "allowed": true,
+     "effective_at": "2027-08-18T00:00:00Z",
+     "reason": "Notice under 'exit' at 2027-05-20T00:00:00Z takes effect at 2027-08-18T00:00:00Z (notice period: 90 days).",
+     "still_owed": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status_now": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-16T00:00:00Z",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-16T00:00:00Z",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       },
+       "status_now": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-31T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      }
+     ],
+     "fees_still_owed": [
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       },
+       "status_now": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "obligor": "supplier",
+       "obligee": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-31T00:00:00Z",
+       "amount": "no base reported yet",
+       "status_now": "not yet due"
+      }
+     ],
+     "affected_participations": [
+      {
+       "chain": 1,
+       "label": "Participation of Hypothetical Community Hospital",
+       "status_after": "suspended"
+      },
+      {
+       "chain": 2,
+       "label": "Participation of Sample Regional Clinic",
+       "status_after": "suspended"
+      }
+     ]
+    }
+   ]
+  },
+  "hospital_by_member": {
+   "hypothetical": true,
+   "chain": 1,
+   "label": "Participation of Hypothetical Community Hospital",
+   "at": "2027-05-20T00:00:00Z",
+   "by": {
+    "key": "ed25519:596b468a4eedba809e3411d6afddf28b7a706c70b118d3f93ad6885e946d3b07",
+    "name": "Hypothetical Community Hospital",
+    "roles": [
+     "member"
+    ]
+   },
+   "status_now": "active",
+   "allowed": true,
+   "clause": "exit",
+   "effective_at": "2027-06-19T00:00:00Z",
+   "reason": "Notice under 'exit' at 2027-05-20T00:00:00Z takes effect at 2027-06-19T00:00:00Z (notice period: 30 days).",
+   "options": [
+    {
+     "clause": "exit",
+     "term": "UP:Termination-Convenience",
+     "notice": {
+      "count": 30,
+      "unit": "day"
+     },
+     "allowed": true,
+     "effective_at": "2027-06-19T00:00:00Z",
+     "reason": "Notice under 'exit' at 2027-05-20T00:00:00Z takes effect at 2027-06-19T00:00:00Z (notice period: 30 days).",
+     "still_owed": [],
+     "fees_still_owed": [],
+     "affected_participations": []
+    }
+   ]
+  }
+ },
+ "audit": {
+  "first": {
+   "accepted": true,
+   "reason": "",
+   "duty": [
+    {
+     "clause": "audit",
+     "duty": "make-records-available",
+     "from": "supplier",
+     "to": "aggregator",
+     "period": {
+      "start": "2027-05-20T00:00:00Z",
+      "end": "2027-05-20T00:00:00Z"
+     },
+     "due": "2027-06-19T00:00:00Z",
+     "status": "open"
+    }
+   ],
+   "state_fingerprint": "sha256:0f62b19f24aa07844f3695109a6fc67c077586d9fdb420a04ee682bbc816c9dd"
+  },
+  "second": {
+   "at": "2027-05-30T00:00:00Z",
+   "accepted": false,
+   "reason": "This request exceeds the limit of 1 per period."
+  }
+ },
+ "agreements": [
+  {
+   "position": 0,
+   "label": "Master agreement (hypothetical)",
+   "parties": {
+    "aggregator": "Hypothetical Health Purchasing Alliance",
+    "supplier": "Example Medical Supply Co."
+   },
+   "clauses": [
+    {
+     "n": "term",
+     "term": "UP:Renewing-Term",
+     "params": {
+      "end": "2028-01-01T00:00:00Z",
+      "max_renewals": 2,
+      "optout_notice": {
+       "count": 90,
+       "unit": "day"
+      },
+      "optout_roles": [
+       "aggregator",
+       "supplier"
+      ],
+      "renewal_period": {
+       "count": 1,
+       "unit": "year"
+      },
+      "start": "2027-01-01T00:00:00Z"
+     }
+    },
+    {
+     "n": "tiers",
+     "term": "UP:Tiers",
+     "params": {
+      "prices": [
+       {
+        "by": {
+         "A": {
+          "currency": "USD",
+          "value": "9.10"
+         },
+         "B": {
+          "currency": "USD",
+          "value": "9.40"
+         },
+         "C": {
+          "currency": "USD",
+          "value": "9.80"
+         }
+        },
+        "item": {
+         "id": "00000000000017",
+         "scheme": "GTIN"
+        }
+       },
+       {
+        "by": {
+         "A": {
+          "currency": "USD",
+          "value": "21.00"
+         },
+         "B": {
+          "currency": "USD",
+          "value": "21.75"
+         },
+         "C": {
+          "currency": "USD",
+          "value": "22.50"
+         }
+        },
+        "item": {
+         "id": "00000000000024",
+         "scheme": "GTIN"
+        }
+       },
+       {
+        "by": {
+         "A": {
+          "currency": "USD",
+          "value": "3.05"
+         },
+         "B": {
+          "currency": "USD",
+          "value": "3.15"
+         },
+         "C": {
+          "currency": "USD",
+          "value": "3.30"
+         }
+        },
+        "item": {
+         "id": "00000000000031",
+         "scheme": "GTIN"
+        }
+       }
+      ],
+      "tiers": [
+       {
+        "conditions": "Hypothetical: the Member's annual category purchases are at or above level A",
+        "name": "A"
+       },
+       {
+        "conditions": "Hypothetical: the Member's annual category purchases are at or above level B",
+        "name": "B"
+       },
+       {
+        "conditions": "Hypothetical: any participating Member",
+        "name": "C"
+       }
+      ]
+     }
+    },
+    {
+     "n": "reporting",
+     "term": "UP:Sales-Reporting",
+     "params": {
+      "due": {
+       "count": 15,
+       "unit": "day"
+      },
+      "period": {
+       "count": 1,
+       "unit": "month"
+      },
+      "recipient": "aggregator",
+      "reporter": "supplier"
+     }
+    },
+    {
+     "n": "fee",
+     "term": "UP:Admin-Fee",
+     "params": {
+      "due": {
+       "count": 30,
+       "unit": "day"
+      },
+      "payee": "aggregator",
+      "payer": "supplier",
+      "period": {
+       "count": 1,
+       "unit": "month"
+      },
+      "rate": "0.02",
+      "report_clause": "reporting",
+      "rounding": {
+       "mode": "half-even",
+       "scale": 2
+      }
+     }
+    },
+    {
+     "n": "audit",
+     "term": "UP:Audit",
+     "params": {
+      "auditee": "supplier",
+      "auditor": "aggregator",
+      "max_requests": 1,
+      "per": {
+       "count": 1,
+       "unit": "year"
+      },
+      "response": {
+       "count": 30,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "exit",
+     "term": "UP:Termination-Convenience",
+     "params": {
+      "holders": [
+       "aggregator",
+       "supplier"
+      ],
+      "notice": {
+       "count": 90,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "notices",
+     "term": "UP:Notices",
+     "params": {}
+    },
+    {
+     "n": "law",
+     "term": "UP:Governing-Law",
+     "params": {
+      "forum": "[hypothetical forum]",
+      "law": "[hypothetical jurisdiction]"
+     }
+    }
+   ]
+  },
+  {
+   "position": 1,
+   "label": "Participation of Hypothetical Community Hospital",
+   "parties": {
+    "aggregator": "Hypothetical Health Purchasing Alliance",
+    "member": "Hypothetical Community Hospital",
+    "supplier": "Example Medical Supply Co."
+   },
+   "clauses": [
+    {
+     "n": "participation",
+     "term": "UP:Participation",
+     "params": {
+      "parent": "sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb"
+     }
+    },
+    {
+     "n": "tier",
+     "term": "UP:Tier-Selection",
+     "params": {
+      "effective": "on-ack",
+      "initial": "C",
+      "tiers_clause": "tiers"
+     }
+    },
+    {
+     "n": "term",
+     "term": "UP:Fixed-Term",
+     "params": {
+      "end": "2028-01-01T00:00:00Z",
+      "start": "2027-01-05T00:00:00Z"
+     }
+    },
+    {
+     "n": "disclosure",
+     "term": "UP:Fee-Disclosure",
+     "params": {
+      "due": {
+       "count": 30,
+       "unit": "day"
+      },
+      "period": {
+       "count": 1,
+       "unit": "quarter"
+      }
+     }
+    },
+    {
+     "n": "exit",
+     "term": "UP:Termination-Convenience",
+     "params": {
+      "holders": [
+       "member"
+      ],
+      "notice": {
+       "count": 30,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "notices",
+     "term": "UP:Notices",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "label": "Participation of Sample Regional Clinic",
+   "parties": {
+    "aggregator": "Hypothetical Health Purchasing Alliance",
+    "member": "Sample Regional Clinic",
+    "supplier": "Example Medical Supply Co."
+   },
+   "clauses": [
+    {
+     "n": "participation",
+     "term": "UP:Participation",
+     "params": {
+      "parent": "sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb"
+     }
+    },
+    {
+     "n": "tier",
+     "term": "UP:Tier-Selection",
+     "params": {
+      "effective": "on-ack",
+      "initial": "C",
+      "tiers_clause": "tiers"
+     }
+    },
+    {
+     "n": "term",
+     "term": "UP:Fixed-Term",
+     "params": {
+      "end": "2028-01-01T00:00:00Z",
+      "start": "2027-01-11T00:00:00Z"
+     }
+    },
+    {
+     "n": "disclosure",
+     "term": "UP:Fee-Disclosure",
+     "params": {
+      "due": {
+       "count": 30,
+       "unit": "day"
+      },
+      "period": {
+       "count": 1,
+       "unit": "quarter"
+      }
+     }
+    },
+    {
+     "n": "exit",
+     "term": "UP:Termination-Convenience",
+     "params": {
+      "holders": [
+       "member"
+      ],
+      "notice": {
+       "count": 30,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "notices",
+     "term": "UP:Notices",
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "id": "UP:Admin-Fee",
+   "title": "Administrative fee",
+   "hash": "sha256:86262a69a7bfba34d47e0f3052aecb541702abea12286e098e60333fa1e24168",
+   "params": {
+    "payer": "Role",
+    "payee": "Role",
+    "rate": "Rate",
+    "report_clause": "Name",
+    "period": "Period",
+    "due": "Period",
+    "rounding": "Rounding"
+   }
+  },
+  {
+   "id": "UP:Audit",
+   "title": "Audit right",
+   "hash": "sha256:8d60e3ce9a589784026b794689da8d9fe153f926552b99892fd00038409d41a8",
+   "params": {
+    "auditor": "Role",
+    "auditee": "Role",
+    "response": "Period",
+    "max_requests": "int",
+    "per": "Period"
+   }
+  },
+  {
+   "id": "UP:Fee-Disclosure",
+   "title": "Fee disclosure",
+   "hash": "sha256:bbee8002e913a12e1472c6d7f0763f94a07f3dc6451048b3cece180d359149ac",
+   "params": {
+    "period": "Period",
+    "due": "Period"
+   }
+  },
+  {
+   "id": "UP:Fixed-Term",
+   "title": "Term of agreement",
+   "hash": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+   "params": {
+    "start": "Time",
+    "end": "Time"
+   }
+  },
+  {
+   "id": "UP:Governing-Law",
+   "title": "Governing law",
+   "hash": "sha256:0b111a86bffafa0e54bacb62d294082939bfb1e61cd121f41b099f54295e49d2",
+   "params": {
+    "law": "string",
+    "forum": "string"
+   }
+  },
+  {
+   "id": "UP:Notices",
+   "title": "Notices",
+   "hash": "sha256:ac1e78bc3e0ed82e0cda2f203c4cd5446cb1da7ef7ce1dd972763ca76fcc59e1",
+   "params": {}
+  },
+  {
+   "id": "UP:Overlay",
+   "title": "Overlay of an existing agreement",
+   "hash": "sha256:120f918ad9a1a2a8f55d269f44a5fdb18ed19ca6a235142300330a962338b94a",
+   "params": {
+    "document": "Hash",
+    "document_title": "string",
+    "document_date": "Time",
+    "governs": "\"document\" | \"this-record\""
+   }
+  },
+  {
+   "id": "UP:Participation",
+   "title": "Participation in an aggregator agreement",
+   "hash": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+   "params": {
+    "parent": "ChainId"
+   }
+  },
+  {
+   "id": "UP:Price-Reference",
+   "title": "Price by reference to a price list",
+   "hash": "sha256:589002827fe61e7caefda7f6c7221de0f2a6f3dd12aea13d731369c9efefae12",
+   "params": {
+    "items": "[Identifier]",
+    "list_role": "Role",
+    "factor": "Decimal",
+    "rounding": "Rounding"
+   }
+  },
+  {
+   "id": "UP:Purchase-Commitment",
+   "title": "Purchase commitment",
+   "hash": "sha256:878498986dfb65d2060889abbff61c30a2c285c793c75dd505a1eb972c49ce34",
+   "params": {
+    "category": "string",
+    "share": "Rate",
+    "period": "Period",
+    "due": "Period"
+   }
+  },
+  {
+   "id": "UP:Renewing-Term",
+   "title": "Term of agreement with renewal",
+   "hash": "sha256:19126e50a5e29d7b86c6c2cac51bd3b743048e3139b0b02763cb6d685d5e5d22",
+   "params": {
+    "start": "Time",
+    "end": "Time",
+    "renewal_period": "Period",
+    "max_renewals": "int",
+    "optout_roles": "[Role]",
+    "optout_notice": "Period"
+   }
+  },
+  {
+   "id": "UP:Sales-Reporting",
+   "title": "Sales reporting",
+   "hash": "sha256:dbef07d6cee32d6bf7293f28239c09b66efa98ddb73195ce329568d3bc7cba84",
+   "params": {
+    "reporter": "Role",
+    "recipient": "Role",
+    "period": "Period",
+    "due": "Period"
+   }
+  },
+  {
+   "id": "UP:Termination-Cause",
+   "title": "Termination for cause",
+   "hash": "sha256:372d5a69edc5f19ca1f986c67312957711d4b2bc45d61457ce85dfd630faa492",
+   "params": {
+    "holders": "[Role]",
+    "cure_period": "Period",
+    "notice": "Period"
+   }
+  },
+  {
+   "id": "UP:Termination-Convenience",
+   "title": "Termination for convenience",
+   "hash": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+   "params": {
+    "holders": "[Role]",
+    "notice": "Period"
+   }
+  },
+  {
+   "id": "UP:Tier-Selection",
+   "title": "Tier attestation and selection",
+   "hash": "sha256:caca2ea12ee3bdab2d1c22cd36ffa18970e3e65991a60b9ca0724982f0e710e5",
+   "params": {
+    "tiers_clause": "Name",
+    "initial": "Name",
+    "effective": "\"on-ack\" | {next: Period}"
+   }
+  },
+  {
+   "id": "UP:Tiers",
+   "title": "Tiered price schedule",
+   "hash": "sha256:d93331fba3ba3e376b1e9b40ee1ea9dedecdc1db8da49981aaa4ce56bbc39f70",
+   "params": {
+    "tiers": "[{name: Name, conditions: string}]",
+    "prices": "[{item: Identifier, by: {<tier>: Amount}}]"
+   }
+  }
+ ],
+ "text": {
+  "result": "# Master agreement (hypothetical)\n\nSpec version: UP/0.1-draft\nAgreement hash: sha256:b6f070ef609191eae76ad8e2c6c6f435b2aa00d05e5847180c310c9b8f990f6d\n\n## Parties\n\n- Hypothetical Health Purchasing Alliance, as the Aggregator (key ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb; GLN 0000000000017)\n- Example Medical Supply Co., as the Supplier (key ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678; GLN 0000000000024)\n\n## Terms\n\n### 1. Term of agreement with renewal (UP:Renewing-Term, clause \"term\")\n\nThis Agreement is in force from 1 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC. It then renews for successive periods of 1 year, up to 2 times, unless the Aggregator or the Supplier gives notice of non-renewal at least 90 days before the end of the then-current term.\n\n### 2. Tiered price schedule (UP:Tiers, clause \"tiers\")\n\nThe following tiers apply. Tier A: Hypothetical: the Member's annual category purchases are at or above level A. Tier B: Hypothetical: the Member's annual category purchases are at or above level B. Tier C: Hypothetical: any participating Member. The price of each Item in each tier is: GTIN 00000000000017: A: USD 9.10; B: USD 9.40; C: USD 9.80. GTIN 00000000000024: A: USD 21.00; B: USD 21.75; C: USD 22.50. GTIN 00000000000031: A: USD 3.05; B: USD 3.15; C: USD 3.30. Whether a Member meets a tier's conditions is established by that Member's attestation and the Supplier's acknowledgment, as set out in the tier selection clause of the Member's participation.\n\n### 3. Sales reporting (UP:Sales-Reporting, clause \"reporting\")\n\nThe Supplier reports to the Aggregator the sales made under this Agreement in each reporting period of 1 calendar month, by Member participation and Item, within 15 days after the period ends.\n\n### 4. Administrative fee (UP:Admin-Fee, clause \"fee\")\n\nFor each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to 2% of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends. The fee is fixed at that rate for the term of this Agreement unless the Agreement is amended.\n\n### 5. Audit right (UP:Audit, clause \"audit\")\n\nThe Aggregator may request an audit of the records of the Supplier relating to this Agreement. The number of audit requests may not exceed 1 in any period of 1 year. The Supplier makes the requested records available within 30 days of each request.\n\n### 6. Termination for convenience (UP:Termination-Convenience, clause \"exit\")\n\nThe Aggregator or the Supplier may terminate this Agreement without cause by notice. Termination takes effect 90 days after the notice is given.\n\n### 7. Notices (UP:Notices, clause \"notices\")\n\nAny notice under this Agreement is given by a signed attestation recorded on this Agreement's chain of events, and is given at the time stated in that attestation.\n\n### 8. Governing law (UP:Governing-Law, clause \"law\")\n\nThis Agreement is governed by the law of [hypothetical jurisdiction]. Disputes are resolved in [hypothetical forum].\n\n## Signatures\n\nEach party below signs the agreement identified by sha256:b6f070ef609191eae76ad8e2c6c6f435b2aa00d05e5847180c310c9b8f990f6d. The signed text above is generated from that agreement and the Term definitions it pins by hash, so the text and the data cannot differ.\n\n- Hypothetical Health Purchasing Alliance (the Aggregator): signature over sha256:b6f070ef609191eae76ad8e2c6c6f435b2aa00d05e5847180c310c9b8f990f6d\n- Example Medical Supply Co. (the Supplier): signature over sha256:b6f070ef609191eae76ad8e2c6c6f435b2aa00d05e5847180c310c9b8f990f6d\n\n\n# Participation of Hypothetical Community Hospital\n\nSpec version: UP/0.1-draft\nAgreement hash: sha256:426d8b2206e8eb7b6d74cbdb1795f731ab71c94fb7f34ce4b84cfabdb03c8fbc\n\n## Parties\n\n- Hypothetical Health Purchasing Alliance, as the Aggregator (key ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb; GLN 0000000000017)\n- Hypothetical Community Hospital, as the Member (key ed25519:596b468a4eedba809e3411d6afddf28b7a706c70b118d3f93ad6885e946d3b07; HIN HYP000001)\n- Example Medical Supply Co., as the Supplier (key ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678; GLN 0000000000024)\n\n## Terms\n\n### 1. Participation in an aggregator agreement (UP:Participation, clause \"participation\")\n\nThis Agreement is a participation under the agreement identified by sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb. The Aggregator and the Supplier of that agreement are parties to this one in the same roles. This Agreement is in force only while that agreement is in force.\n\n### 2. Tier attestation and selection (UP:Tier-Selection, clause \"tier\")\n\nThe Member's tier is C until changed under this clause. The Member may attest that it meets the conditions of another tier, stating the basis. The change takes effect when the Supplier acknowledges the attestation, upon acknowledgment.\n\n### 3. Term of agreement (UP:Fixed-Term, clause \"term\")\n\nThis Agreement is in force from 5 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC.\n\n### 4. Fee disclosure (UP:Fee-Disclosure, clause \"disclosure\")\n\nFor each period of 1 calendar quarter, the Aggregator discloses to the Member, in writing, the amount of administrative fees it received from the Supplier under the parent agreement for that period, within 30 days after the period ends. This clause records a disclosure process. It makes no statement about whether any arrangement satisfies any law.\n\n### 5. Termination for convenience (UP:Termination-Convenience, clause \"exit\")\n\nThe Member may terminate this Agreement without cause by notice. Termination takes effect 30 days after the notice is given.\n\n### 6. Notices (UP:Notices, clause \"notices\")\n\nAny notice under this Agreement is given by a signed attestation recorded on this Agreement's chain of events, and is given at the time stated in that attestation.\n\n## Signatures\n\nEach party below signs the agreement identified by sha256:426d8b2206e8eb7b6d74cbdb1795f731ab71c94fb7f34ce4b84cfabdb03c8fbc. The signed text above is generated from that agreement and the Term definitions it pins by hash, so the text and the data cannot differ.\n\n- Hypothetical Health Purchasing Alliance (the Aggregator): signature over sha256:426d8b2206e8eb7b6d74cbdb1795f731ab71c94fb7f34ce4b84cfabdb03c8fbc\n- Hypothetical Community Hospital (the Member): signature over sha256:426d8b2206e8eb7b6d74cbdb1795f731ab71c94fb7f34ce4b84cfabdb03c8fbc\n- Example Medical Supply Co. (the Supplier): signature over sha256:426d8b2206e8eb7b6d74cbdb1795f731ab71c94fb7f34ce4b84cfabdb03c8fbc\n\n\n# Participation of Sample Regional Clinic\n\nSpec version: UP/0.1-draft\nAgreement hash: sha256:97f98d2edf8e0c29149b2ce9102ce33bf02290ae6141eb1db165331030e8cc48\n\n## Parties\n\n- Hypothetical Health Purchasing Alliance, as the Aggregator (key ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb; GLN 0000000000017)\n- Sample Regional Clinic, as the Member (key ed25519:2fcceea115362ee7f3eed44d1f13e2ca80b11dac20e44a2572ac5d69a74bc1a8; HIN HYP000002)\n- Example Medical Supply Co., as the Supplier (key ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678; GLN 0000000000024)\n\n## Terms\n\n### 1. Participation in an aggregator agreement (UP:Participation, clause \"participation\")\n\nThis Agreement is a participation under the agreement identified by sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb. The Aggregator and the Supplier of that agreement are parties to this one in the same roles. This Agreement is in force only while that agreement is in force.\n\n### 2. Tier attestation and selection (UP:Tier-Selection, clause \"tier\")\n\nThe Member's tier is C until changed under this clause. The Member may attest that it meets the conditions of another tier, stating the basis. The change takes effect when the Supplier acknowledges the attestation, upon acknowledgment.\n\n### 3. Term of agreement (UP:Fixed-Term, clause \"term\")\n\nThis Agreement is in force from 11 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC.\n\n### 4. Fee disclosure (UP:Fee-Disclosure, clause \"disclosure\")\n\nFor each period of 1 calendar quarter, the Aggregator discloses to the Member, in writing, the amount of administrative fees it received from the Supplier under the parent agreement for that period, within 30 days after the period ends. This clause records a disclosure process. It makes no statement about whether any arrangement satisfies any law.\n\n### 5. Termination for convenience (UP:Termination-Convenience, clause \"exit\")\n\nThe Member may terminate this Agreement without cause by notice. Termination takes effect 30 days after the notice is given.\n\n### 6. Notices (UP:Notices, clause \"notices\")\n\nAny notice under this Agreement is given by a signed attestation recorded on this Agreement's chain of events, and is given at the time stated in that attestation.\n\n## Signatures\n\nEach party below signs the agreement identified by sha256:97f98d2edf8e0c29149b2ce9102ce33bf02290ae6141eb1db165331030e8cc48. The signed text above is generated from that agreement and the Term definitions it pins by hash, so the text and the data cannot differ.\n\n- Hypothetical Health Purchasing Alliance (the Aggregator): signature over sha256:97f98d2edf8e0c29149b2ce9102ce33bf02290ae6141eb1db165331030e8cc48\n- Sample Regional Clinic (the Member): signature over sha256:97f98d2edf8e0c29149b2ce9102ce33bf02290ae6141eb1db165331030e8cc48\n- Example Medical Supply Co. (the Supplier): signature over sha256:97f98d2edf8e0c29149b2ce9102ce33bf02290ae6141eb1db165331030e8cc48\n"
+ },
+ "calls": [
+  {
+   "tool": "validate_bundle",
+   "arguments": {
+    "bundle": "example:conventional"
+   }
+  },
+  {
+   "tool": "render_text",
+   "arguments": {
+    "bundle": "example:conventional"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-05-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-04-21T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2029-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2030-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-02T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-03T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-03T00:00:01Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-04T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_termination",
+   "arguments": {
+    "bundle": "example:conventional",
+    "chain": 0,
+    "by": "supplier",
+    "at": "2027-05-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_termination",
+   "arguments": {
+    "bundle": "example:conventional",
+    "chain": 1,
+    "by": "Hypothetical Community Hospital",
+    "at": "2027-05-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-05-20T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "audit",
+        "type": "UP:Audit/request",
+        "data": {
+         "scope": "Hypothetical: sales records for the first quarter",
+         "lookback": {
+          "start": "2027-01-01T00:00:00Z",
+          "end": "2027-04-01T00:00:00Z"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "at": "2027-05-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-05-20T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "audit",
+        "type": "UP:Audit/request",
+        "data": {
+         "scope": "Hypothetical: sales records for the first quarter",
+         "lookback": {
+          "start": "2027-01-01T00:00:00Z",
+          "end": "2027-04-01T00:00:00Z"
+         }
+        }
+       }
+      }
+     },
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-05-30T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "audit",
+        "type": "UP:Audit/request",
+        "data": {
+         "scope": "Hypothetical: sales records for the first quarter",
+         "lookback": {
+          "start": "2027-01-01T00:00:00Z",
+          "end": "2027-04-01T00:00:00Z"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "at": "2027-05-30T00:00:00Z"
+   }
+  },
+  {
+   "tool": "get_example",
+   "arguments": {
+    "name": "conventional"
+   }
+  },
+  {
+   "tool": "list_terms",
+   "arguments": {}
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Admin-Fee"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Audit"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Fee-Disclosure"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Fixed-Term"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Governing-Law"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Notices"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Overlay"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Participation"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Price-Reference"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Purchase-Commitment"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Renewing-Term"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Sales-Reporting"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Termination-Cause"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Termination-Convenience"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Tier-Selection"
+   }
+  },
+  {
+   "tool": "explain_term",
+   "arguments": {
+    "term_id": "UP:Tiers"
+   }
+  }
+ ]
+}

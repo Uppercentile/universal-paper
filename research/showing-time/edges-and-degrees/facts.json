@@ -1,0 +1,4350 @@
+{
+ "engine": "https://mcp.universalpaper.org/mcp",
+ "bundle": "example:conventional",
+ "spec": "UP/0.1-draft",
+ "now": "2027-05-20T00:00:00Z",
+ "labels": [
+  "Master agreement (hypothetical)",
+  "Participation of Hypothetical Community Hospital",
+  "Participation of Sample Regional Clinic"
+ ],
+ "chain_ids": [
+  "sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb",
+  "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+  "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20"
+ ],
+ "days": [
+  {
+   "asked_at": "2027-01-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:ddadd3448f6286da0395971368d713cdfbdad33eab77561b624453b95d08b4a5",
+     "obligations": []
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:4baf71a06137b512e85d217346c4a9376ac992ef75d056ef6f67fe7c1f081a97",
+     "obligations": []
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": []
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-02-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:125fb4e3f9dc3d5cec416574cfcdf5600845742047b5cbf7385c8f55a652d8d2",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "open",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       }
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:d450674ef4204394954019e3eb2d6fe9a779cf87da6dbf8489b7c12305a2cbad",
+     "obligations": []
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": []
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-03-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:4042eb1780e2da0c7ec48648b55d642b7ef78652653e9f70049820b754e6241f",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "open",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       }
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:d450674ef4204394954019e3eb2d6fe9a779cf87da6dbf8489b7c12305a2cbad",
+     "obligations": []
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": []
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-04-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "open",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:d450674ef4204394954019e3eb2d6fe9a779cf87da6dbf8489b7c12305a2cbad",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "open"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-05-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-06-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-07-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-05T00:00:00Z",
+        "end": "2027-07-05T00:00:00Z"
+       },
+       "due": "2027-08-04T00:00:00Z",
+       "status": "open"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-11T00:00:00Z",
+        "end": "2027-07-11T00:00:00Z"
+       },
+       "due": "2027-08-10T00:00:00Z",
+       "status": "open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-08-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-31T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-05T00:00:00Z",
+        "end": "2027-07-05T00:00:00Z"
+       },
+       "due": "2027-08-04T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-11T00:00:00Z",
+        "end": "2027-07-11T00:00:00Z"
+       },
+       "due": "2027-08-10T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-09-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-09-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-10-01T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-05T00:00:00Z",
+        "end": "2027-07-05T00:00:00Z"
+       },
+       "due": "2027-08-04T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-11T00:00:00Z",
+        "end": "2027-07-11T00:00:00Z"
+       },
+       "due": "2027-08-10T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-10-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-09-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-09-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z"
+       },
+       "due": "2027-10-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-10-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-09-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z"
+       },
+       "due": "2027-10-31T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-05T00:00:00Z",
+        "end": "2027-07-05T00:00:00Z"
+       },
+       "due": "2027-08-04T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-07-05T00:00:00Z",
+        "end": "2027-10-05T00:00:00Z"
+       },
+       "due": "2027-11-04T00:00:00Z",
+       "status": "open"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-11T00:00:00Z",
+        "end": "2027-07-11T00:00:00Z"
+       },
+       "due": "2027-08-10T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-07-11T00:00:00Z",
+        "end": "2027-10-11T00:00:00Z"
+       },
+       "due": "2027-11-10T00:00:00Z",
+       "status": "open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-11-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-09-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-09-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z"
+       },
+       "due": "2027-10-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-10-01T00:00:00Z",
+        "end": "2027-11-01T00:00:00Z"
+       },
+       "due": "2027-11-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-10-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-09-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z"
+       },
+       "due": "2027-10-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-10-01T00:00:00Z",
+        "end": "2027-11-01T00:00:00Z"
+       },
+       "due": "2027-12-01T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-05T00:00:00Z",
+        "end": "2027-07-05T00:00:00Z"
+       },
+       "due": "2027-08-04T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-07-05T00:00:00Z",
+        "end": "2027-10-05T00:00:00Z"
+       },
+       "due": "2027-11-04T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-11T00:00:00Z",
+        "end": "2027-07-11T00:00:00Z"
+       },
+       "due": "2027-08-10T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-07-11T00:00:00Z",
+        "end": "2027-10-11T00:00:00Z"
+       },
+       "due": "2027-11-10T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "asked_at": "2027-12-20T00:00:00Z",
+   "chains": [
+    {
+     "position": 0,
+     "status": "active",
+     "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+     "obligations": [
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-02-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-02-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-03-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-04-16T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-10T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-06-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-09-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-09-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z"
+       },
+       "due": "2027-10-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-10-01T00:00:00Z",
+        "end": "2027-11-01T00:00:00Z"
+       },
+       "due": "2027-11-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "reporting",
+       "duty": "report",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-11-01T00:00:00Z",
+        "end": "2027-12-01T00:00:00Z"
+       },
+       "due": "2027-12-16T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z"
+       },
+       "due": "2027-03-03T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "61.00",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-02-21T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-02-01T00:00:00Z",
+        "end": "2027-03-01T00:00:00Z"
+       },
+       "due": "2027-03-31T00:00:00Z",
+       "status": "discharged",
+       "amount": {
+        "value": "62.13",
+        "currency": "USD"
+       },
+       "discharged_at": "2027-03-26T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-03-01T00:00:00Z",
+        "end": "2027-04-01T00:00:00Z"
+       },
+       "due": "2027-05-01T00:00:00Z",
+       "status": "overdue",
+       "amount": {
+        "value": "66.43",
+        "currency": "USD"
+       }
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-04-01T00:00:00Z",
+        "end": "2027-05-01T00:00:00Z"
+       },
+       "due": "2027-05-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-05-01T00:00:00Z",
+        "end": "2027-06-01T00:00:00Z"
+       },
+       "due": "2027-07-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-06-01T00:00:00Z",
+        "end": "2027-07-01T00:00:00Z"
+       },
+       "due": "2027-07-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-07-01T00:00:00Z",
+        "end": "2027-08-01T00:00:00Z"
+       },
+       "due": "2027-08-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-08-01T00:00:00Z",
+        "end": "2027-09-01T00:00:00Z"
+       },
+       "due": "2027-10-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-09-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z"
+       },
+       "due": "2027-10-31T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-10-01T00:00:00Z",
+        "end": "2027-11-01T00:00:00Z"
+       },
+       "due": "2027-12-01T00:00:00Z",
+       "status": "overdue",
+       "amount": "no base reported yet"
+      },
+      {
+       "clause": "fee",
+       "duty": "pay",
+       "from": "supplier",
+       "to": "aggregator",
+       "period": {
+        "start": "2027-11-01T00:00:00Z",
+        "end": "2027-12-01T00:00:00Z"
+       },
+       "due": "2027-12-31T00:00:00Z",
+       "status": "open",
+       "amount": "no base reported yet"
+      }
+     ]
+    },
+    {
+     "position": 1,
+     "status": "active",
+     "window": {
+      "start": "2027-01-05T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-05T00:00:00Z",
+        "end": "2027-04-05T00:00:00Z"
+       },
+       "due": "2027-05-05T00:00:00Z",
+       "status": "discharged",
+       "discharged_at": "2027-04-20T12:00:00Z",
+       "late": false
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-05T00:00:00Z",
+        "end": "2027-07-05T00:00:00Z"
+       },
+       "due": "2027-08-04T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-07-05T00:00:00Z",
+        "end": "2027-10-05T00:00:00Z"
+       },
+       "due": "2027-11-04T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "status": "active",
+     "window": {
+      "start": "2027-01-11T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+     },
+     "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+     "obligations": [
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-01-11T00:00:00Z",
+        "end": "2027-04-11T00:00:00Z"
+       },
+       "due": "2027-05-11T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-04-11T00:00:00Z",
+        "end": "2027-07-11T00:00:00Z"
+       },
+       "due": "2027-08-10T00:00:00Z",
+       "status": "overdue"
+      },
+      {
+       "clause": "disclosure",
+       "duty": "disclose",
+       "from": "aggregator",
+       "to": "member",
+       "period": {
+        "start": "2027-07-11T00:00:00Z",
+        "end": "2027-10-11T00:00:00Z"
+       },
+       "due": "2027-11-10T00:00:00Z",
+       "status": "overdue"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "schedule": {
+  "asked_at": "2028-01-02T00:00:00Z",
+  "chains": [
+   {
+    "position": 0,
+    "status": "active",
+    "window": {
+     "start": "2027-01-01T00:00:00Z",
+     "end": "2029-01-01T00:00:00Z"
+    },
+    "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+    "obligations": [
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-01-01T00:00:00Z",
+       "end": "2027-02-01T00:00:00Z"
+      },
+      "due": "2027-02-16T00:00:00Z",
+      "status": "discharged",
+      "discharged_at": "2027-02-10T12:00:00Z",
+      "late": false
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-02-01T00:00:00Z",
+       "end": "2027-03-01T00:00:00Z"
+      },
+      "due": "2027-03-16T00:00:00Z",
+      "status": "discharged",
+      "discharged_at": "2027-03-10T12:00:00Z",
+      "late": false
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-03-01T00:00:00Z",
+       "end": "2027-04-01T00:00:00Z"
+      },
+      "due": "2027-04-16T00:00:00Z",
+      "status": "discharged",
+      "discharged_at": "2027-04-10T12:00:00Z",
+      "late": false
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-04-01T00:00:00Z",
+       "end": "2027-05-01T00:00:00Z"
+      },
+      "due": "2027-05-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-05-01T00:00:00Z",
+       "end": "2027-06-01T00:00:00Z"
+      },
+      "due": "2027-06-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-06-01T00:00:00Z",
+       "end": "2027-07-01T00:00:00Z"
+      },
+      "due": "2027-07-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-07-01T00:00:00Z",
+       "end": "2027-08-01T00:00:00Z"
+      },
+      "due": "2027-08-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-08-01T00:00:00Z",
+       "end": "2027-09-01T00:00:00Z"
+      },
+      "due": "2027-09-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-09-01T00:00:00Z",
+       "end": "2027-10-01T00:00:00Z"
+      },
+      "due": "2027-10-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-10-01T00:00:00Z",
+       "end": "2027-11-01T00:00:00Z"
+      },
+      "due": "2027-11-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-11-01T00:00:00Z",
+       "end": "2027-12-01T00:00:00Z"
+      },
+      "due": "2027-12-16T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "reporting",
+      "duty": "report",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-12-01T00:00:00Z",
+       "end": "2028-01-01T00:00:00Z"
+      },
+      "due": "2028-01-16T00:00:00Z",
+      "status": "open"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-01-01T00:00:00Z",
+       "end": "2027-02-01T00:00:00Z"
+      },
+      "due": "2027-03-03T00:00:00Z",
+      "status": "discharged",
+      "amount": {
+       "value": "61.00",
+       "currency": "USD"
+      },
+      "discharged_at": "2027-02-21T12:00:00Z",
+      "late": false
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-02-01T00:00:00Z",
+       "end": "2027-03-01T00:00:00Z"
+      },
+      "due": "2027-03-31T00:00:00Z",
+      "status": "discharged",
+      "amount": {
+       "value": "62.13",
+       "currency": "USD"
+      },
+      "discharged_at": "2027-03-26T12:00:00Z",
+      "late": false
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-03-01T00:00:00Z",
+       "end": "2027-04-01T00:00:00Z"
+      },
+      "due": "2027-05-01T00:00:00Z",
+      "status": "overdue",
+      "amount": {
+       "value": "66.43",
+       "currency": "USD"
+      }
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-04-01T00:00:00Z",
+       "end": "2027-05-01T00:00:00Z"
+      },
+      "due": "2027-05-31T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-05-01T00:00:00Z",
+       "end": "2027-06-01T00:00:00Z"
+      },
+      "due": "2027-07-01T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-06-01T00:00:00Z",
+       "end": "2027-07-01T00:00:00Z"
+      },
+      "due": "2027-07-31T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-07-01T00:00:00Z",
+       "end": "2027-08-01T00:00:00Z"
+      },
+      "due": "2027-08-31T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-08-01T00:00:00Z",
+       "end": "2027-09-01T00:00:00Z"
+      },
+      "due": "2027-10-01T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-09-01T00:00:00Z",
+       "end": "2027-10-01T00:00:00Z"
+      },
+      "due": "2027-10-31T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-10-01T00:00:00Z",
+       "end": "2027-11-01T00:00:00Z"
+      },
+      "due": "2027-12-01T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-11-01T00:00:00Z",
+       "end": "2027-12-01T00:00:00Z"
+      },
+      "due": "2027-12-31T00:00:00Z",
+      "status": "overdue",
+      "amount": "no base reported yet"
+     },
+     {
+      "clause": "fee",
+      "duty": "pay",
+      "from": "supplier",
+      "to": "aggregator",
+      "period": {
+       "start": "2027-12-01T00:00:00Z",
+       "end": "2028-01-01T00:00:00Z"
+      },
+      "due": "2028-01-31T00:00:00Z",
+      "status": "open",
+      "amount": "no base reported yet"
+     }
+    ]
+   },
+   {
+    "position": 1,
+    "status": "expired",
+    "window": {
+     "start": "2027-01-05T00:00:00Z",
+     "end": "2028-01-01T00:00:00Z"
+    },
+    "state_fingerprint": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+    "obligations": [
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-01-05T00:00:00Z",
+       "end": "2027-04-05T00:00:00Z"
+      },
+      "due": "2027-05-05T00:00:00Z",
+      "status": "discharged",
+      "discharged_at": "2027-04-20T12:00:00Z",
+      "late": false
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-04-05T00:00:00Z",
+       "end": "2027-07-05T00:00:00Z"
+      },
+      "due": "2027-08-04T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-07-05T00:00:00Z",
+       "end": "2027-10-05T00:00:00Z"
+      },
+      "due": "2027-11-04T00:00:00Z",
+      "status": "overdue"
+     }
+    ]
+   },
+   {
+    "position": 2,
+    "status": "expired",
+    "window": {
+     "start": "2027-01-11T00:00:00Z",
+     "end": "2028-01-01T00:00:00Z"
+    },
+    "state_fingerprint": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39",
+    "obligations": [
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-01-11T00:00:00Z",
+       "end": "2027-04-11T00:00:00Z"
+      },
+      "due": "2027-05-11T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-04-11T00:00:00Z",
+       "end": "2027-07-11T00:00:00Z"
+      },
+      "due": "2027-08-10T00:00:00Z",
+      "status": "overdue"
+     },
+     {
+      "clause": "disclosure",
+      "duty": "disclose",
+      "from": "aggregator",
+      "to": "member",
+      "period": {
+       "start": "2027-07-11T00:00:00Z",
+       "end": "2027-10-11T00:00:00Z"
+      },
+      "due": "2027-11-10T00:00:00Z",
+      "status": "overdue"
+     }
+    ]
+   }
+  ]
+ },
+ "notice_edge": [
+  {
+   "notice_at": "2027-10-02T00:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:8ee0f62a4d6f058b005d6cd87159de039ce6c82c238484f984dd231ba6e5fd86"
+  },
+  {
+   "notice_at": "2027-10-02T06:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:e50e3715c6479b3b87aa6c3bf74ebb6b8685bb19746c00bc382ecf1a50a169da"
+  },
+  {
+   "notice_at": "2027-10-02T12:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:595798fca4691911f55d7030eac75af5a76d64c64d58b16eb95239d2b67f1b50"
+  },
+  {
+   "notice_at": "2027-10-02T18:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:69e55f5cf897dac9caba43eb85728aa7010780f7068dd98f52bc3d74e1810816"
+  },
+  {
+   "notice_at": "2027-10-02T23:59:59Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:009987084e1b71f70016827f6395edbb2cdfa0129ae9e902deaf012f5c5cc003"
+  },
+  {
+   "notice_at": "2027-10-03T00:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "expired",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2028-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:4a9c632db116811f08c2334e59d89e3ba50c6b541eb787cbd05eb5231a8fae6e"
+  },
+  {
+   "notice_at": "2027-10-03T00:00:01Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "active",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:4339038e79880eea1080b1426f6df2598bca5bb01becda26e28526fb8b317f0d"
+  },
+  {
+   "notice_at": "2027-10-03T06:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "active",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:4191638145ebffbe4d898e36b4fe7006c518fb93a4cb63984d891ff181a933ec"
+  },
+  {
+   "notice_at": "2027-10-03T12:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "active",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:03c588d491c2573461b22874e0a32843cb0e1002bd28c3d3ae76c29f69a6a4a1"
+  },
+  {
+   "notice_at": "2027-10-03T18:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "active",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:f061964b1fb02f3ecb36ccc8160105958a99db5ef7dc47dacd621d82c606a48f"
+  },
+  {
+   "notice_at": "2027-10-04T00:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "status_after": "active",
+   "window_after": {
+    "start": "2027-01-01T00:00:00Z",
+    "end": "2029-01-01T00:00:00Z"
+   },
+   "state_fingerprint": "sha256:17f9ecb24a955287dab8fff4fdf36e36258d25376f62d1055d884dcd42db1e7a"
+  }
+ ],
+ "due_edge_clock": [
+  {
+   "asked_at": "2027-05-30T23:59:59Z",
+   "duty": {
+    "clause": "fee",
+    "duty": "pay",
+    "from": "supplier",
+    "to": "aggregator",
+    "period": {
+     "start": "2027-04-01T00:00:00Z",
+     "end": "2027-05-01T00:00:00Z"
+    },
+    "due": "2027-05-31T00:00:00Z",
+    "status": "open",
+    "amount": "no base reported yet"
+   },
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  },
+  {
+   "asked_at": "2027-05-31T00:00:00Z",
+   "duty": {
+    "clause": "fee",
+    "duty": "pay",
+    "from": "supplier",
+    "to": "aggregator",
+    "period": {
+     "start": "2027-04-01T00:00:00Z",
+     "end": "2027-05-01T00:00:00Z"
+    },
+    "due": "2027-05-31T00:00:00Z",
+    "status": "overdue",
+    "amount": "no base reported yet"
+   },
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  },
+  {
+   "asked_at": "2027-05-31T00:00:01Z",
+   "duty": {
+    "clause": "fee",
+    "duty": "pay",
+    "from": "supplier",
+    "to": "aggregator",
+    "period": {
+     "start": "2027-04-01T00:00:00Z",
+     "end": "2027-05-01T00:00:00Z"
+    },
+    "due": "2027-05-31T00:00:00Z",
+    "status": "overdue",
+    "amount": "no base reported yet"
+   },
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  }
+ ],
+ "due_edge_act": [
+  {
+   "filed_at": "2027-05-15T23:59:59Z",
+   "accepted": true,
+   "reason": "",
+   "duty": {
+    "clause": "reporting",
+    "duty": "report",
+    "from": "supplier",
+    "to": "aggregator",
+    "period": {
+     "start": "2027-04-01T00:00:00Z",
+     "end": "2027-05-01T00:00:00Z"
+    },
+    "due": "2027-05-16T00:00:00Z",
+    "status": "discharged",
+    "discharged_at": "2027-05-15T23:59:59Z",
+    "late": false
+   },
+   "state_fingerprint": "sha256:dea2ad0773a71a284eb383f7763c61c5cea937b1e173103c615f970c834ad5a6"
+  },
+  {
+   "filed_at": "2027-05-16T00:00:00Z",
+   "accepted": true,
+   "reason": "",
+   "duty": {
+    "clause": "reporting",
+    "duty": "report",
+    "from": "supplier",
+    "to": "aggregator",
+    "period": {
+     "start": "2027-04-01T00:00:00Z",
+     "end": "2027-05-01T00:00:00Z"
+    },
+    "due": "2027-05-16T00:00:00Z",
+    "status": "discharged",
+    "discharged_at": "2027-05-16T00:00:00Z",
+    "late": false
+   },
+   "state_fingerprint": "sha256:752c92879e7b31147dc95131217447372428c30ac870f33d4bb665dcfce1c0e4"
+  },
+  {
+   "filed_at": "2027-05-16T00:00:01Z",
+   "accepted": true,
+   "reason": "",
+   "duty": {
+    "clause": "reporting",
+    "duty": "report",
+    "from": "supplier",
+    "to": "aggregator",
+    "period": {
+     "start": "2027-04-01T00:00:00Z",
+     "end": "2027-05-01T00:00:00Z"
+    },
+    "due": "2027-05-16T00:00:00Z",
+    "status": "discharged",
+    "discharged_at": "2027-05-16T00:00:01Z",
+    "late": true
+   },
+   "state_fingerprint": "sha256:c05cfded359a7897fe338fda6bec49f71a8d3383df14c400d59e591b33b2d4eb"
+  }
+ ],
+ "agreements": [
+  {
+   "position": 0,
+   "label": "Master agreement (hypothetical)",
+   "clauses": [
+    {
+     "n": "term",
+     "term": "UP:Renewing-Term",
+     "params": {
+      "end": "2028-01-01T00:00:00Z",
+      "max_renewals": 2,
+      "optout_notice": {
+       "count": 90,
+       "unit": "day"
+      },
+      "optout_roles": [
+       "aggregator",
+       "supplier"
+      ],
+      "renewal_period": {
+       "count": 1,
+       "unit": "year"
+      },
+      "start": "2027-01-01T00:00:00Z"
+     }
+    },
+    {
+     "n": "tiers",
+     "term": "UP:Tiers",
+     "params": {
+      "prices": [
+       {
+        "by": {
+         "A": {
+          "currency": "USD",
+          "value": "9.10"
+         },
+         "B": {
+          "currency": "USD",
+          "value": "9.40"
+         },
+         "C": {
+          "currency": "USD",
+          "value": "9.80"
+         }
+        },
+        "item": {
+         "id": "00000000000017",
+         "scheme": "GTIN"
+        }
+       },
+       {
+        "by": {
+         "A": {
+          "currency": "USD",
+          "value": "21.00"
+         },
+         "B": {
+          "currency": "USD",
+          "value": "21.75"
+         },
+         "C": {
+          "currency": "USD",
+          "value": "22.50"
+         }
+        },
+        "item": {
+         "id": "00000000000024",
+         "scheme": "GTIN"
+        }
+       },
+       {
+        "by": {
+         "A": {
+          "currency": "USD",
+          "value": "3.05"
+         },
+         "B": {
+          "currency": "USD",
+          "value": "3.15"
+         },
+         "C": {
+          "currency": "USD",
+          "value": "3.30"
+         }
+        },
+        "item": {
+         "id": "00000000000031",
+         "scheme": "GTIN"
+        }
+       }
+      ],
+      "tiers": [
+       {
+        "conditions": "Hypothetical: the Member's annual category purchases are at or above level A",
+        "name": "A"
+       },
+       {
+        "conditions": "Hypothetical: the Member's annual category purchases are at or above level B",
+        "name": "B"
+       },
+       {
+        "conditions": "Hypothetical: any participating Member",
+        "name": "C"
+       }
+      ]
+     }
+    },
+    {
+     "n": "reporting",
+     "term": "UP:Sales-Reporting",
+     "params": {
+      "due": {
+       "count": 15,
+       "unit": "day"
+      },
+      "period": {
+       "count": 1,
+       "unit": "month"
+      },
+      "recipient": "aggregator",
+      "reporter": "supplier"
+     }
+    },
+    {
+     "n": "fee",
+     "term": "UP:Admin-Fee",
+     "params": {
+      "due": {
+       "count": 30,
+       "unit": "day"
+      },
+      "payee": "aggregator",
+      "payer": "supplier",
+      "period": {
+       "count": 1,
+       "unit": "month"
+      },
+      "rate": "0.02",
+      "report_clause": "reporting",
+      "rounding": {
+       "mode": "half-even",
+       "scale": 2
+      }
+     }
+    },
+    {
+     "n": "audit",
+     "term": "UP:Audit",
+     "params": {
+      "auditee": "supplier",
+      "auditor": "aggregator",
+      "max_requests": 1,
+      "per": {
+       "count": 1,
+       "unit": "year"
+      },
+      "response": {
+       "count": 30,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "exit",
+     "term": "UP:Termination-Convenience",
+     "params": {
+      "holders": [
+       "aggregator",
+       "supplier"
+      ],
+      "notice": {
+       "count": 90,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "notices",
+     "term": "UP:Notices",
+     "params": {}
+    },
+    {
+     "n": "law",
+     "term": "UP:Governing-Law",
+     "params": {
+      "forum": "[hypothetical forum]",
+      "law": "[hypothetical jurisdiction]"
+     }
+    }
+   ]
+  },
+  {
+   "position": 1,
+   "label": "Participation of Hypothetical Community Hospital",
+   "clauses": [
+    {
+     "n": "participation",
+     "term": "UP:Participation",
+     "params": {
+      "parent": "sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb"
+     }
+    },
+    {
+     "n": "tier",
+     "term": "UP:Tier-Selection",
+     "params": {
+      "effective": "on-ack",
+      "initial": "C",
+      "tiers_clause": "tiers"
+     }
+    },
+    {
+     "n": "term",
+     "term": "UP:Fixed-Term",
+     "params": {
+      "end": "2028-01-01T00:00:00Z",
+      "start": "2027-01-05T00:00:00Z"
+     }
+    },
+    {
+     "n": "disclosure",
+     "term": "UP:Fee-Disclosure",
+     "params": {
+      "due": {
+       "count": 30,
+       "unit": "day"
+      },
+      "period": {
+       "count": 1,
+       "unit": "quarter"
+      }
+     }
+    },
+    {
+     "n": "exit",
+     "term": "UP:Termination-Convenience",
+     "params": {
+      "holders": [
+       "member"
+      ],
+      "notice": {
+       "count": 30,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "notices",
+     "term": "UP:Notices",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "label": "Participation of Sample Regional Clinic",
+   "clauses": [
+    {
+     "n": "participation",
+     "term": "UP:Participation",
+     "params": {
+      "parent": "sha256:da1ba49ea857b0f6e695273246dfd4fdae28e52a2d4ac7a131bbbd555ee70fdb"
+     }
+    },
+    {
+     "n": "tier",
+     "term": "UP:Tier-Selection",
+     "params": {
+      "effective": "on-ack",
+      "initial": "C",
+      "tiers_clause": "tiers"
+     }
+    },
+    {
+     "n": "term",
+     "term": "UP:Fixed-Term",
+     "params": {
+      "end": "2028-01-01T00:00:00Z",
+      "start": "2027-01-11T00:00:00Z"
+     }
+    },
+    {
+     "n": "disclosure",
+     "term": "UP:Fee-Disclosure",
+     "params": {
+      "due": {
+       "count": 30,
+       "unit": "day"
+      },
+      "period": {
+       "count": 1,
+       "unit": "quarter"
+      }
+     }
+    },
+    {
+     "n": "exit",
+     "term": "UP:Termination-Convenience",
+     "params": {
+      "holders": [
+       "member"
+      ],
+      "notice": {
+       "count": 30,
+       "unit": "day"
+      }
+     }
+    },
+    {
+     "n": "notices",
+     "term": "UP:Notices",
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "tool": "validate_bundle",
+   "arguments": {
+    "bundle": "example:conventional"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-01-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-02-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-03-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-04-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-05-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-06-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-07-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-08-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-09-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-10-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-11-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-12-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-02T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-02T06:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-02T12:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-02T18:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-02T23:59:59Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-03T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-03T00:00:01Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-03T06:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-03T12:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-03T18:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:315acb5c6ded280903455062c22cb22cb02dd1a46ae3db7e787aa2bb0f8042fb",
+      "at": "2027-10-04T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "term",
+        "type": "UP:Renewing-Term/optout",
+        "data": {}
+       }
+      }
+     }
+    ],
+    "at": "2028-01-02T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-05-30T23:59:59Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-05-31T00:00:00Z"
+   }
+  },
+  {
+   "tool": "derive_state",
+   "arguments": {
+    "bundle": "example:conventional",
+    "at": "2027-05-31T00:00:01Z"
+   }
+  },
+  {
+   "tool": "get_example",
+   "arguments": {
+    "name": "conventional"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+      "at": "2027-05-15T23:59:59Z",
+      "body": {
+       "claim": {
+        "clause": "reporting",
+        "type": "UP:Sales-Reporting/report",
+        "data": {
+         "lines": [
+          {
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "1001.00"
+           },
+           "participation": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+           "quantity": "110"
+          },
+          {
+           "item": {
+            "id": "00000000000024",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "630.00"
+           },
+           "participation": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+           "quantity": "30"
+          },
+          {
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "409.50"
+           },
+           "participation": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+           "quantity": "45"
+          },
+          {
+           "item": {
+            "id": "00000000000031",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "1281.00"
+           },
+           "participation": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+           "quantity": "420"
+          }
+         ],
+         "period": {
+          "start": "2027-04-01T00:00:00Z",
+          "end": "2027-05-01T00:00:00Z"
+         },
+         "total_net": {
+          "currency": "USD",
+          "value": "3321.50"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "at": "2027-05-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+      "at": "2027-05-16T00:00:00Z",
+      "body": {
+       "claim": {
+        "clause": "reporting",
+        "type": "UP:Sales-Reporting/report",
+        "data": {
+         "lines": [
+          {
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "1001.00"
+           },
+           "participation": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+           "quantity": "110"
+          },
+          {
+           "item": {
+            "id": "00000000000024",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "630.00"
+           },
+           "participation": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+           "quantity": "30"
+          },
+          {
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "409.50"
+           },
+           "participation": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+           "quantity": "45"
+          },
+          {
+           "item": {
+            "id": "00000000000031",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "1281.00"
+           },
+           "participation": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+           "quantity": "420"
+          }
+         ],
+         "period": {
+          "start": "2027-04-01T00:00:00Z",
+          "end": "2027-05-01T00:00:00Z"
+         },
+         "total_net": {
+          "currency": "USD",
+          "value": "3321.50"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "at": "2027-05-20T00:00:00Z"
+   }
+  },
+  {
+   "tool": "simulate_events",
+   "arguments": {
+    "bundle": "example:conventional",
+    "events": [
+     {
+      "chain": 0,
+      "kind": "attest",
+      "by": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+      "at": "2027-05-16T00:00:01Z",
+      "body": {
+       "claim": {
+        "clause": "reporting",
+        "type": "UP:Sales-Reporting/report",
+        "data": {
+         "lines": [
+          {
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "1001.00"
+           },
+           "participation": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+           "quantity": "110"
+          },
+          {
+           "item": {
+            "id": "00000000000024",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "630.00"
+           },
+           "participation": "sha256:66c4a315768e55874ab69d2c6890d3a93f28ccdc5c2cdd91ae42b5ac655c24be",
+           "quantity": "30"
+          },
+          {
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "409.50"
+           },
+           "participation": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+           "quantity": "45"
+          },
+          {
+           "item": {
+            "id": "00000000000031",
+            "scheme": "GTIN"
+           },
+           "net": {
+            "currency": "USD",
+            "value": "1281.00"
+           },
+           "participation": "sha256:3127d8a971c58ff1068fd91951155d1776dbcfc27ab8e993db7f749682cafd20",
+           "quantity": "420"
+          }
+         ],
+         "period": {
+          "start": "2027-04-01T00:00:00Z",
+          "end": "2027-05-01T00:00:00Z"
+         },
+         "total_net": {
+          "currency": "USD",
+          "value": "3321.50"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "at": "2027-05-20T00:00:00Z"
+   }
+  }
+ ]
+}

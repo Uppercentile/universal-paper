@@ -1,0 +1,197 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Universal Paper Research//Experiment 028//EN
+X-WR-CALNAME:Hypothetical master agreement and participations
+X-WR-CALDESC:Each event is a deadline at 00:00 UTC on that day. The last whole day in time is the day before.
+X-TODAY:20270520
+BEGIN:VEVENT
+UID:reporting-2027-01-01-0@example.invalid
+DTSTART:20270216T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for January 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-01-01 to 2027-02-01. Status on 2027-05-20: Done.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-01-01-0@example.invalid
+DTSTART:20270303T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for January 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-01-01 to 2027-02-01. Status on 2027-05-20: Done. Amount USD 61.00.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-02-01-0@example.invalid
+DTSTART:20270316T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for February 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-02-01 to 2027-03-01. Status on 2027-05-20: Done.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-02-01-0@example.invalid
+DTSTART:20270331T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for February 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-02-01 to 2027-03-01. Status on 2027-05-20: Done. Amount USD 62.13.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-03-01-0@example.invalid
+DTSTART:20270416T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for March 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-03-01 to 2027-04-01. Status on 2027-05-20: Done.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-03-01-0@example.invalid
+DTSTART:20270501T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for March 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-03-01 to 2027-04-01. Status on 2027-05-20: Overdue. Amount USD 66.43.
+END:VEVENT
+BEGIN:VEVENT
+UID:disclosure-2027-01-05-1@example.invalid
+DTSTART:20270505T000000Z
+SUMMARY:Due by 00:00 UTC: Fee disclosure to the Hospital for Jan 5, 2027 to Apr 5, 2027
+DESCRIPTION:Aggregator to Member (Hospital). Period 2027-01-05 to 2027-04-05. Status on 2027-05-20: Done.
+END:VEVENT
+BEGIN:VEVENT
+UID:disclosure-2027-01-11-2@example.invalid
+DTSTART:20270511T000000Z
+SUMMARY:Due by 00:00 UTC: Fee disclosure to the Clinic for Jan 11, 2027 to Apr 11, 2027
+DESCRIPTION:Aggregator to Member (Clinic). Period 2027-01-11 to 2027-04-11. Status on 2027-05-20: Overdue.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-04-01-0@example.invalid
+DTSTART:20270516T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for April 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-04-01 to 2027-05-01. Status on 2027-05-20: Overdue.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-04-01-0@example.invalid
+DTSTART:20270531T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for April 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-04-01 to 2027-05-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-05-01-0@example.invalid
+DTSTART:20270616T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for May 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-05-01 to 2027-06-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-05-01-0@example.invalid
+DTSTART:20270701T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for May 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-05-01 to 2027-06-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-06-01-0@example.invalid
+DTSTART:20270716T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for June 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-06-01 to 2027-07-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-06-01-0@example.invalid
+DTSTART:20270731T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for June 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-06-01 to 2027-07-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:disclosure-2027-04-05-1@example.invalid
+DTSTART:20270804T000000Z
+SUMMARY:Due by 00:00 UTC: Fee disclosure to the Hospital for Apr 5, 2027 to Jul 5, 2027
+DESCRIPTION:Aggregator to Member (Hospital). Period 2027-04-05 to 2027-07-05. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:disclosure-2027-04-11-2@example.invalid
+DTSTART:20270810T000000Z
+SUMMARY:Due by 00:00 UTC: Fee disclosure to the Clinic for Apr 11, 2027 to Jul 11, 2027
+DESCRIPTION:Aggregator to Member (Clinic). Period 2027-04-11 to 2027-07-11. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-07-01-0@example.invalid
+DTSTART:20270816T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for July 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-07-01 to 2027-08-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-07-01-0@example.invalid
+DTSTART:20270831T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for July 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-07-01 to 2027-08-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-08-01-0@example.invalid
+DTSTART:20270916T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for August 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-08-01 to 2027-09-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-08-01-0@example.invalid
+DTSTART:20271001T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for August 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-08-01 to 2027-09-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-09-01-0@example.invalid
+DTSTART:20271016T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for September 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-09-01 to 2027-10-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-09-01-0@example.invalid
+DTSTART:20271031T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for September 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-09-01 to 2027-10-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:disclosure-2027-07-05-1@example.invalid
+DTSTART:20271104T000000Z
+SUMMARY:Due by 00:00 UTC: Fee disclosure to the Hospital for Jul 5, 2027 to Oct 5, 2027
+DESCRIPTION:Aggregator to Member (Hospital). Period 2027-07-05 to 2027-10-05. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:disclosure-2027-07-11-2@example.invalid
+DTSTART:20271110T000000Z
+SUMMARY:Due by 00:00 UTC: Fee disclosure to the Clinic for Jul 11, 2027 to Oct 11, 2027
+DESCRIPTION:Aggregator to Member (Clinic). Period 2027-07-11 to 2027-10-11. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-10-01-0@example.invalid
+DTSTART:20271116T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for October 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-10-01 to 2027-11-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-10-01-0@example.invalid
+DTSTART:20271201T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for October 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-10-01 to 2027-11-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-11-01-0@example.invalid
+DTSTART:20271216T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for November 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-11-01 to 2027-12-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-11-01-0@example.invalid
+DTSTART:20271231T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for November 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-11-01 to 2027-12-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:reporting-2027-12-01-0@example.invalid
+DTSTART:20280116T000000Z
+SUMMARY:Due by 00:00 UTC: Sales report for December 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-12-01 to 2028-01-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:fee-2027-12-01-0@example.invalid
+DTSTART:20280131T000000Z
+SUMMARY:Due by 00:00 UTC: Fee for December 2027
+DESCRIPTION:Supplier to Aggregator. Period 2027-12-01 to 2028-01-01. Status on 2027-05-20: Not yet due.
+END:VEVENT
+BEGIN:VEVENT
+UID:key-2027-10-03@example.invalid
+DTSTART:20271003T000000Z
+SUMMARY:Deadline for a notice of non-renewal. The last whole day is Oct 2, 2027
+END:VEVENT
+BEGIN:VEVENT
+UID:key-2028-01-01@example.invalid
+DTSTART:20280101T000000Z
+SUMMARY:The first term ends, or renews for 1 year
+END:VEVENT
+END:VCALENDAR

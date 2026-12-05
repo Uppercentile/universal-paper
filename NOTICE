@@ -10,7 +10,8 @@ free under open licenses:
     and the text of the website in site/): Creative Commons Attribution 4.0
     International (CC BY 4.0). See spec/LICENSE.
   - Code, JSON Schemas, tools, tests and test vectors (src/, explorer/,
-    schema/, tools/, tests/, site/*.py, research/agreement-vault/):
+    schema/, tools/, tests/, site/*.py, research/agreement-vault/,
+    research/showing-time/):
     Apache License, Version 2.0.
     See LICENSE.
   - The Paperf typeface (the font files in site/paperf/): SIL Open Font
