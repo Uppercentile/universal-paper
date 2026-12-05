@@ -12,7 +12,7 @@ The typeface: https://universalpaper.org/paperf/
 
 - A Mac with the Xcode command line tools. The tests use the system to draw the fonts and to read the pictures back, so the recognizers are the ones that ship with it.
 - Python 3. No packages.
-- The Paperf source folder: https://github.com/Uppercentile/universal-paper/tree/main/research/paperf
+- The Paperf source folder: https://github.com/Uppercentile/paperf
 
 ## The steps
 
