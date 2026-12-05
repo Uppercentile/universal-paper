@@ -167,9 +167,9 @@ def footer(legal, tagline, repo_url, extra_build=()):
         <p class="fine" style="font:400 26px/1.22 var(--serif);color:var(--ink);max-width:20ch;letter-spacing:-.012em">{esc(tagline)}.</p>
         {cmd}
       </div>
-      <div><h4>Protocol</h4><ul>{col([("/spec/", "Specification"), ("/spec/overview/", "Overview"), ("/spec/axioms/", "Axioms"), ("/spec/terms/", "Term library"), ("/spec/mapping-guide/", "Mapping guide")])}</ul></div>
+      <div><h4>Protocol</h4><ul>{col([("/spec/", "Specification"), ("/spec/overview/", "Overview"), ("/spec/axioms/", "Axioms"), ("/spec/terms/", "Term library"), ("/spec/mapping-guide/", "Mapping guide"), ("/spec/design-notes/", "Design notes")])}</ul></div>
       <div><h4>Build</h4><ul>{col(build)}</ul></div>
-      <div><h4>Project</h4><ul>{col([("/faq/", "FAQ"), ("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/spec/design-notes/", "Design notes"), ("/research/", "Research"), ("/fonts/", "Fonts")])}</ul></div>
+      <div><h4>Project</h4><ul>{col([("/faq/", "FAQ"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/license/", "Licenses"), ("/research/", "Research"), ("/visual-systems/", "Visual systems")])}</ul></div>
     </div>
     <div class="giant" aria-hidden="true"><span class="mark"></span>Universal Paper</div>
     {legal}

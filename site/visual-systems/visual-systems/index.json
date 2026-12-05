@@ -1,0 +1,274 @@
+{
+ "$comment": "The optional visual systems for Universal Paper agreements. None is part of the language, and none changes a character of an agreement.",
+ "name": "Visual systems",
+ "url": "https://universalpaper.org/visual-systems/",
+ "markdown": "https://universalpaper.org/visual-systems.md",
+ "updated": "2026-12-05",
+ "what": "An agreement in Universal Paper is the same for everyone who holds it. Its presentation, how it is shown, is where a person meets it. These are optional layers for that meeting: type, character forms, icons, color and time. An agent reads past all of them.",
+ "standing": "These systems are not part of the Universal Paper language. Agreements do not depend on them.",
+ "for_agents": [
+  "Every system here is optional. You never need one to read, check or sign an agreement.",
+  "Read the text whenever the text is there. No system here makes a picture of text as good as the text.",
+  "No system here changes a character. Text copied from a styled agreement is the text that was written, and its fingerprint is the same.",
+  "Icons and colors carry no meaning of their own. The word beside them does.",
+  "Take instants and states from an engine. A drawing of time is worked out from those answers and is never the source."
+ ],
+ "count": 5,
+ "systems": [
+  {
+   "id": "type",
+   "name": "Type",
+   "status": "Published",
+   "tested": "Tested in part",
+   "tested_so_far": "Eight typefaces on five kinds of page, at two sizes, read back by text recognizers. Not yet with people.",
+   "in_one_line": "The drawing of each character.",
+   "what": "A typeface decides whether a zero and a capital O can be told apart, and whether a capital I, a small l and a one are three shapes or one. Paperf is the first typeface here. Any typeface can set an agreement.",
+   "for_a_person": "Codes, amounts and fingerprints that are read right the first time.",
+   "for_an_agent": "Nothing to read. An agent takes the characters, not their drawing. A scanned page is different. With the accurate recognizer Paperf has the fewest wrong characters of the eight typefaces on all five kinds of page, at print size and at the small size.",
+   "on_this_page": "https://universalpaper.org/visual-systems/#type",
+   "where": [
+    {
+     "title": "Fonts",
+     "url": "https://universalpaper.org/fonts/"
+    },
+    {
+     "title": "Paperf",
+     "url": "https://universalpaper.org/paperf/"
+    }
+   ]
+  },
+  {
+   "id": "characters",
+   "name": "Characters",
+   "status": "In Paperf",
+   "tested": "Tested in part",
+   "tested_so_far": "Tested as part of Paperf, by the same text recognizers. Not yet with people.",
+   "in_one_line": "Forms that appear where they help.",
+   "what": "Inside Paperf, some characters change their drawing by what stands around them. A zero in a fingerprint takes a stroke. A hyphen between figures sits at their middle. Nothing is added to the text: copy it, and you get the characters that were typed.",
+   "for_a_person": "A fingerprint looks like a fingerprint, and a long code keeps the eye in place.",
+   "for_an_agent": "The same characters, with the forms or without them.",
+   "on_this_page": "https://universalpaper.org/visual-systems/#characters",
+   "where": [
+    {
+     "title": "What Paperf changes",
+     "url": "https://universalpaper.org/paperf/#changes"
+    }
+   ]
+  },
+  {
+   "id": "icons",
+   "name": "Icons",
+   "status": "Not built yet",
+   "tested": "Nothing to test yet",
+   "tested_so_far": "Nothing to test yet. The set has not been drawn.",
+   "in_one_line": "A mark beside a word. Coming.",
+   "what": "No icon set has been drawn for agreements yet. One is coming: optional, drawn to sit with Paperf, and matched to things the language already names. This is the room kept for it, with sketches of what it could do. An icon will sit beside its word and never take its place.",
+   "for_a_person": "A faster way to find the kind of clause on a page, once a set exists.",
+   "for_an_agent": "Hidden from the reading. The word carries the meaning.",
+   "on_this_page": "https://universalpaper.org/visual-systems/#icons",
+   "where": []
+  },
+  {
+   "id": "color",
+   "name": "Color",
+   "status": "On this site",
+   "tested": "Not tested yet",
+   "tested_so_far": "Not tested. The contrast figures are worked out from the colors. No reader has been tried, person or agent.",
+   "in_one_line": "A second signal, never the only one.",
+   "what": "Four grounds, each with an ink that reads on it, and one accent. These are the site's own colors. Color can show a state at a glance, and it always travels with a word. No color is assigned to a state yet, and none of this has been tested.",
+   "for_a_person": "A state seen at a glance, before the words are read.",
+   "for_an_agent": "Not there. A state is a word in the data.",
+   "on_this_page": "https://universalpaper.org/visual-systems/#color",
+   "where": []
+  },
+  {
+   "id": "time",
+   "name": "Time",
+   "status": "Research",
+   "tested": "Tested in part",
+   "tested_so_far": "Seven displays and two labels, each read by agents. Not yet with people.",
+   "in_one_line": "Where today falls.",
+   "what": "A deadline is an instant. A person asks a softer question: how long is left, and what is the last day? Research Question 028 tests how to show that without leading a reader one day wrong.",
+   "for_a_person": "How far along things are, and the last whole day to act.",
+   "for_an_agent": "The instant, from an engine. A drawing of time is a convenience, not the source.",
+   "on_this_page": "https://universalpaper.org/visual-systems/#time",
+   "where": [
+    {
+     "title": "Research Question 028: How should an agreement show its time?",
+     "url": "https://universalpaper.org/research/how-an-agreement-shows-time/"
+    }
+   ]
+  }
+ ],
+ "every_system_keeps": [
+  {
+   "rule": "Optional",
+   "meaning": "An agreement never needs one of these. It can be read, checked and signed with none of them."
+  },
+  {
+   "rule": "No character changes",
+   "meaning": "A system changes how text is drawn, or sets something beside it. The text and its fingerprint stay as they were."
+  },
+  {
+   "rule": "The word is always there",
+   "meaning": "An icon or a color goes with a word and never stands in for one. Take them away and nothing is lost."
+  },
+  {
+   "rule": "Each one stands alone",
+   "meaning": "Use one and leave the rest. Only the character forms need something else: they live inside Paperf."
+  }
+ ],
+ "typefaces": {
+  "url": "https://universalpaper.org/fonts/",
+  "data": "https://universalpaper.org/fonts/index.json"
+ },
+ "where_the_line_is": {
+  "the_language": {
+   "what": "Parties, Terms, Events and State. It is set down in the specification, and the Design notes record why it is built the way it is.",
+   "specification": "https://universalpaper.org/spec/",
+   "design_notes": "https://universalpaper.org/spec/design-notes/"
+  },
+  "this_page": {
+   "what": "Type, characters, icons, color and time. All of it is outside the language. Nothing in the specification depends on it, and it changes nothing there."
+  }
+ },
+ "icons": {
+  "status": "Not built yet",
+  "note": "Sketches, made for this page to show the idea. No set has been drawn and no mark is assigned to anything.",
+  "sketches": [
+   {
+    "clause_form": "Window",
+    "what": "When a clause is in force.",
+    "terms": [
+     "UP:Fixed-Term",
+     "UP:Renewing-Term"
+    ]
+   },
+   {
+    "clause_form": "Exit",
+    "what": "A way to end it.",
+    "terms": [
+     "UP:Termination-Cause",
+     "UP:Termination-Convenience"
+    ]
+   },
+   {
+    "clause_form": "Selection",
+    "what": "Which option applies to a party.",
+    "terms": [
+     "UP:Tier-Selection"
+    ]
+   },
+   {
+    "clause_form": "Valuation",
+    "what": "A value looked up by option.",
+    "terms": [
+     "UP:Price-Reference",
+     "UP:Tiers"
+    ]
+   },
+   {
+    "clause_form": "Duty",
+    "what": "Something one party owes another.",
+    "terms": [
+     "UP:Admin-Fee",
+     "UP:Audit",
+     "UP:Fee-Disclosure",
+     "UP:Purchase-Commitment",
+     "UP:Sales-Reporting"
+    ]
+   },
+   {
+    "clause_form": "Link",
+    "what": "A tie to a master agreement.",
+    "terms": [
+     "UP:Participation"
+    ]
+   }
+  ],
+  "terms_without_a_form": [
+   "UP:Governing-Law",
+   "UP:Notices",
+   "UP:Overlay"
+  ],
+  "beside_paperf": {
+   "what": "A sketch mark is drawn on a 24 by 24 grid with one stroke, round ends and no fill. Its 16 middle units stand as tall as Paperf's capitals, and its stroke follows the weight of the type.",
+   "cap_height_of_the_em": 0.735,
+   "stroke_of_the_em_by_weight": {
+    "300": 0.083,
+    "400": 0.105,
+    "500": 0.123,
+    "600": 0.133,
+    "700": 0.15,
+    "800": 0.16
+   }
+  }
+ },
+ "colors": [
+  {
+   "ground": "navy",
+   "ground_hex": "#19173F",
+   "ink": "white",
+   "ink_hex": "#FFFFFF",
+   "contrast": 17.0
+  },
+  {
+   "ground": "lilac",
+   "ground_hex": "#CDBEFF",
+   "ink": "lilac-ink",
+   "ink_hex": "#2F2275",
+   "contrast": 7.7
+  },
+  {
+   "ground": "mint",
+   "ground_hex": "#BDEFD6",
+   "ink": "mint-ink",
+   "ink_hex": "#0F4D33",
+   "contrast": 7.7
+  },
+  {
+   "ground": "sun",
+   "ground_hex": "#FFD873",
+   "ink": "sun-ink",
+   "ink_hex": "#5C3D00",
+   "contrast": 7.2
+  }
+ ],
+ "accent": {
+  "name": "coral",
+  "hex": "#FF6A4A",
+  "use": "For a rule, a marker or an underline. Not a ground for text.",
+  "contrast": {
+   "coral-ink on coral": 3.7,
+   "navy on coral": 6.0,
+   "coral-ink on the 22% tint": 8.3
+  }
+ },
+ "colors_note": "The site's own colors. No color is assigned to a state yet, and none of this has been tested.",
+ "example": {
+  "note": "Example data. Every party and value is made up.",
+  "as_of": "May 20, 2027",
+  "values": {
+   "label": "Master agreement (hypothetical)",
+   "status": "active",
+   "term": "UP:Renewing-Term",
+   "text": "This Agreement is in force from 1 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC. It then renews for successive periods of 1 year, up to 2 times, unless the Aggregator or the Supplier gives notice of non-renewal at least 90 days before the end of the then-current term.",
+   "window.start": "2027-01-01T00:00:00Z",
+   "window.end": "2028-01-01T00:00:00Z",
+   "state_fingerprint": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa"
+  },
+  "sha256_of_the_values": {
+   "what": "SHA-256 of the seven values joined by a line feed, as UTF-8. It is the same read off the styled side of the page and the plain side. It is not a Universal Paper fingerprint.",
+   "hex": "27a5155c9cd55e946014152aad683c9bc30ae11c94cc85e678cd36ada17c5abf"
+  },
+  "worked_out_by_an_engine": {
+   "day": "May 20, 2027. The master agreement is in force. Day 140 of 365 in the first term.",
+   "deadline": "Deadline for a notice of non-renewal: Oct 3, 2027, 00:00 UTC, in 136 days. The last whole day is Oct 2, 2027."
+  }
+ },
+ "about_universal_paper": {
+  "llms_txt": "https://universalpaper.org/llms.txt",
+  "for_ai_systems": "https://universalpaper.org/ai-disclosure/",
+  "agent_discovery": "https://universalpaper.org/.well-known/agent.json"
+ }
+}
