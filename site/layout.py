@@ -232,7 +232,7 @@ def document(*, title, head, header_html, footer_html, main, style="", scripts="
 def fragment(name):
     """Split a page fragment from site/theme/pages/ into (style, main, scripts)."""
     s = (THEME / "pages" / f"{name}.html").read_text(encoding="utf-8")
-    i, j = s.index('<main id="main">'), s.rindex("</main>") + len("</main>")
+    i, j = s.index('<main id="main"'), s.rindex("</main>") + len("</main>")  # the tag may carry a class
     return s[:i].strip(), s[i:j], s[j:].strip()
 
 

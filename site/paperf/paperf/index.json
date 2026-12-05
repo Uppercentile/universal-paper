@@ -1,0 +1,679 @@
+{
+ "$comment": "Everything on the Paperf page, for agents and tools. sha256 is the SHA-256 of the file bytes. It is not a Universal Paper content hash, which is taken over canonical JSON.",
+ "name": "Paperf",
+ "url": "https://universalpaper.org/paperf/",
+ "markdown": "https://universalpaper.org/paperf.md",
+ "updated": "2026-12-04",
+ "version": "0.410",
+ "what": "The typeface made to express Universal Paper agreements, Term by Term.",
+ "standing": "Paperf is not part of the Universal Paper language. Agreements do not depend on it. Any typeface can set an agreement, and the text and its fingerprint are the same in all of them.",
+ "license": {
+  "name": "SIL Open Font License 1.1",
+  "url": "https://universalpaper.org/paperf/OFL.txt"
+ },
+ "based_on": {
+  "name": "Funnel Sans",
+  "version": "1.000",
+  "source": "https://github.com/Dicotype/Funnel",
+  "note": "Paperf is based on Funnel Sans, designed by NORD ID and Kristian Möller. Funnel Sans is Copyright 2023 The Funnel Project Authors and is licensed under the SIL Open Font License 1.1. Paperf is not Funnel Sans and is not endorsed by its authors."
+ },
+ "for_agents": [
+  "Paperf is optional. You never need it to read, check or sign an agreement.",
+  "Read the text whenever the text is there. No typeface makes a picture of text as good as the text.",
+  "When you make something a person or another agent may read as a picture (a PDF, a screenshot, a printed page), Paperf keeps codes, amounts and fingerprints apart.",
+  "Paperf never changes a character. Text copied from it is the text that was written, and its fingerprint is the same.",
+  "Take the files from these addresses. Each has a SHA-256 of its bytes in the data file, so a copy can be checked against it."
+ ],
+ "styles": [
+  {
+   "name": "Light",
+   "weight": 300
+  },
+  {
+   "name": "Regular",
+   "weight": 400
+  },
+  {
+   "name": "Medium",
+   "weight": 500
+  },
+  {
+   "name": "SemiBold",
+   "weight": 600
+  },
+  {
+   "name": "Bold",
+   "weight": 700
+  },
+  {
+   "name": "ExtraBold",
+   "weight": 800
+  }
+ ],
+ "variable_axis": {
+  "tag": "wght",
+  "min": 300,
+  "max": 800
+ },
+ "characters": 322,
+ "units_per_em": 1110,
+ "css": "@font-face {\n  font-family: \"Paperf\";\n  /* keep the file with your own pages */\n  src: url(\"fonts/Paperf-wght.woff2\") format(\"woff2\");\n  font-weight: 300 800;\n  font-display: swap;\n}\n/* the agreement and its values, not the whole page */\n.agreement, .value { font-family: \"Paperf\", sans-serif; }\n\n/* optional */\n.fingerprint { font-feature-settings: \"ss03\"; }  /* groups of four */\n.code { font-feature-settings: \"ss01\"; }         /* marked 0, barred I */",
+ "features": {
+  "calt": "On by default. After sha256: or ed25519:, the zero takes a short stroke. Between figures, the hyphen, colon and en dash sit at the middle of the figures. Where letters and figures stand together, the zero takes the stroke and the capital I takes bars. The zeros of a date or a time stay plain. The I also takes bars beside an l, a bar or another I.",
+  "ss03": "Fingerprints in groups of four. Easier for people to compare, harder for text recognizers, so it is off unless asked for.",
+  "zero": "The marked zero everywhere.",
+  "ss01": "The marked zero and the barred I everywhere.",
+  "ss02": "Funnel's own l, without the foot.",
+  "ss04": "Funnel's own f, with a flat arm.",
+  "pnum": "Proportional figures. Figures are tabular unless this is on."
+ },
+ "changes": [
+  {
+   "glyph": "l",
+   "when": "always",
+   "what": "A foot that turns right, like the foot of Funnel's t."
+  },
+  {
+   "glyph": "f",
+   "when": "always",
+   "what": "The arm reaches farther and its tip turns down, so it is not read as t."
+  },
+  {
+   "glyph": "I",
+   "when": "next to a figure, an l, a bar or another I",
+   "what": "Bars top and bottom."
+  },
+  {
+   "glyph": "O",
+   "when": "always",
+   "what": "A full circle, wider than Funnel's, so it is not read as a zero. The Q follows."
+  },
+  {
+   "glyph": "0",
+   "when": "always",
+   "what": "Narrower than Funnel's, in the same width of figure."
+  },
+  {
+   "glyph": "R",
+   "when": "always",
+   "what": "A leg that runs out at a slant. Funnel's upright leg is read as A in a rough scan."
+  },
+  {
+   "glyph": "1",
+   "when": "always",
+   "what": "No bar at its foot, as on Funnel's proportional one. With the bar it is read as l or I."
+  },
+  {
+   "glyph": ": ;",
+   "when": "always",
+   "what": "Larger dots and more room on each side, so they are not lost between figures."
+  },
+  {
+   "glyph": "0",
+   "when": "in a fingerprint, and next to a letter",
+   "what": "A short stroke inside."
+  },
+  {
+   "glyph": "weights",
+   "when": "always",
+   "what": "Regular, Medium, SemiBold and Bold are a little heavier than Funnel's. Light and ExtraBold are the same."
+  },
+  {
+   "glyph": "all",
+   "when": "always",
+   "what": "Larger on the body: 1110 units to the em where Funnel has 1200, so capitals stand 73% of the type size."
+  }
+ ],
+ "changes_on_the_page": [
+  {
+   "anchor": "https://universalpaper.org/paperf/#change-zero",
+   "title": "A round O and a narrow zero",
+   "when": "Always. The stroke next to letters, and in fingerprints",
+   "text": "The capital O and the zero are the pair that text recognizers swap most, in every typeface tested. Paperf pulls them apart from both sides. The O is a full circle. The zero is narrower than Funnel's and keeps the width of the other figures. Next to letters and inside a fingerprint, the zero also takes a short stroke. A dot was tried first: the older recognizer still read it as an O. A long stroke was read as @ or 8. In a price, a date, a time or a plain number the zero stays plain. The stroke was also tried in codes written with hyphens, such as LOT-0042, where the zeros stand among figures and not against a letter. It read no better at print size, and in rough scans at the small size the stroked zero came back as an 8. So those zeros stay plain.",
+   "sample": "LOT B10O8 0O"
+  },
+  {
+   "anchor": "https://universalpaper.org/paperf/#change-l",
+   "title": "A foot for the l",
+   "when": "Always",
+   "text": "In Funnel Sans the small l is a plain stroke, the same as a capital I and close to a one. Paperf gives it the foot Funnel already draws on its t: the same curve, the same thickness, a little shorter.",
+   "sample": "all bills, legal"
+  },
+  {
+   "anchor": "https://universalpaper.org/paperf/#change-i",
+   "title": "Bars on the I, none on the one",
+   "when": "The one always. The bars next to figures, l, | and I",
+   "text": "In a code such as a lot number, a capital I and a one can stand side by side. There the I takes wide bars, cut to the weight of the bar of the T. It does the same beside a small l, a bar or another I. In other words it stays a plain stroke, as Funnel drew it. The one gives up the bar at its foot, as Funnel's own proportional one already does. With the bar, the older recognizer read a one as an l or an I.",
+   "sample": "B10I1Z II1 Il"
+  },
+  {
+   "anchor": "https://universalpaper.org/paperf/#change-f",
+   "title": "A tip on the f",
+   "when": "Always",
+   "text": "Funnel's f ends flat, at about the height and reach of the bar of its t. Text recognizers read it as a t: fees became tees. Paperf carries the arm farther out and turns its tip down. It matters most inside a fingerprint, where an f is one of sixteen characters that carry no meaning to check against.",
+   "sample": "fees differ, after"
+  },
+  {
+   "anchor": "https://universalpaper.org/paperf/#change-r",
+   "title": "A slanted leg on the R",
+   "when": "Always",
+   "text": "Funnel's R stands on an upright leg that closes the letter at the bottom. In a rough scan it was read as an A. Paperf's leg runs out at a slant, as it does on the K.",
+   "sample": "RARE R8A"
+  },
+  {
+   "anchor": "https://universalpaper.org/paperf/#change-marks",
+   "title": "Marks that sit with the figures",
+   "when": "The room always. The rise between figures",
+   "text": "A hyphen or colon is drawn to sit among small letters. Between figures it sits low. In Paperf, a hyphen, colon or en dash between two figures rises to the middle of the figures. The colon and semicolon also have larger dots and more room on each side. At small sizes Funnel's were read as a comma, a period or a hyphen.",
+   "sample": "06-02 09:45; A: 9.10"
+  },
+  {
+   "anchor": "https://universalpaper.org/paperf/#change-size",
+   "title": "Larger at the same size",
+   "when": "Always",
+   "text": "Funnel Sans is drawn small for its type size. Its capitals stand 67.5% of it, where Verdana's and Menlo's stand 73%. Paperf draws every letter 8% larger, to the same height as those two. In small text that is the difference between reading a 5 and reading an S. A page set in Paperf needs a slightly smaller type size than the same page in Funnel Sans.",
+   "sample": "Renews 2028"
+  }
+ ],
+ "files": [
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-wght.ttf",
+   "style": "Variable",
+   "weight": "300 to 800",
+   "format": "truetype",
+   "bytes": 58584,
+   "sha256": "e8f0b9ffa61fde6f4fca64099cb96a4a3541f19a263d739ca7bd4e8f5aaf411d"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-wght.woff2",
+   "style": "Variable",
+   "weight": "300 to 800",
+   "format": "woff2",
+   "bytes": 27940,
+   "sha256": "15419cdb8de44e499ff0878730a9d73a331ea6cc5507c1978c77dd06b155dab5"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Light.ttf",
+   "style": "Light",
+   "weight": 300,
+   "format": "truetype",
+   "bytes": 138560,
+   "sha256": "c3e76e8980dc0e2c706769f3abcd757727874dedea2386ff8c7eb96d84fba3a6"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Light.woff2",
+   "style": "Light",
+   "weight": 300,
+   "format": "woff2",
+   "bytes": 27568,
+   "sha256": "fd7d7498438994b43aeeb9897fdb9b9965b4dd4e1085b16e3bab4a432829de2c"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Regular.ttf",
+   "style": "Regular",
+   "weight": 400,
+   "format": "truetype",
+   "bytes": 138548,
+   "sha256": "13c629c0913a121aeeaa5ebdebfc2e984df2807c517a472d53d01209f12ffe75"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Regular.woff2",
+   "style": "Regular",
+   "weight": 400,
+   "format": "woff2",
+   "bytes": 28872,
+   "sha256": "f5f66efbb35d194c5fd88753653bed0a1f378606ca107f4cb16190948bb0fdb9"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Medium.ttf",
+   "style": "Medium",
+   "weight": 500,
+   "format": "truetype",
+   "bytes": 138572,
+   "sha256": "56c95bd4ad9da967fce337b3dd8b4dffeaf980ad0c8a1332e2608ad36d9daa41"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Medium.woff2",
+   "style": "Medium",
+   "weight": 500,
+   "format": "woff2",
+   "bytes": 28760,
+   "sha256": "ad9bddb5d7c043b615bdca8deaed054ad9c5bbdd4f2e7edcd995e0b09e94da41"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-SemiBold.ttf",
+   "style": "SemiBold",
+   "weight": 600,
+   "format": "truetype",
+   "bytes": 138592,
+   "sha256": "596aad56e30a4a707e5851b5bcea02854818f91b09967795fcec6339f8377a6f"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-SemiBold.woff2",
+   "style": "SemiBold",
+   "weight": 600,
+   "format": "woff2",
+   "bytes": 28804,
+   "sha256": "291e1f6a29dc660f9d92b4ae7673c3eebb62ca343109e0f41f66ada62a359a94"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Bold.ttf",
+   "style": "Bold",
+   "weight": 700,
+   "format": "truetype",
+   "bytes": 138536,
+   "sha256": "de73bb780cb3acd6893d5062a063a8dc31c7115f3e817b8b21d61c1519e600d0"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-Bold.woff2",
+   "style": "Bold",
+   "weight": 700,
+   "format": "woff2",
+   "bytes": 28936,
+   "sha256": "9f579ade580fe7f1cbdb330ec865f1f9a04134f96a7c2b361abe2d1ce056efb2"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-ExtraBold.ttf",
+   "style": "ExtraBold",
+   "weight": 800,
+   "format": "truetype",
+   "bytes": 138600,
+   "sha256": "108f11c5fbdfa8f9b9a6827ab5ad31cb14154931b5be3d855a1ebdc0ecb392ba"
+  },
+  {
+   "url": "https://universalpaper.org/paperf/fonts/Paperf-ExtraBold.woff2",
+   "style": "ExtraBold",
+   "weight": 800,
+   "format": "woff2",
+   "bytes": 27884,
+   "sha256": "fe50b80ea519d207e688884b9e4113bcf9af8d5d8a05e6815f34a8c2ce894eee"
+  }
+ ],
+ "archive": {
+  "url": "https://universalpaper.org/paperf/Paperf-0.410.zip",
+  "format": "zip",
+  "bytes": 402143,
+  "sha256": "21e7baf8d31230981092d427d28c9d87a48cdd3ba50e907a12271d5d9009fef2"
+ },
+ "manifest_in_archive": "https://universalpaper.org/paperf/fonts/manifest.json",
+ "tests": {
+  "unit": "wrong characters per 1,000 characters read; lower is better",
+  "tables": [
+   {
+    "title": "Print size, 44 pixels per em",
+    "note": "About 11 point at 300 dots per inch. Wrong characters per 1,000. Each page was read clean, as a light scan and as a rough scan (3 different noise patterns each).",
+    "recognizer": "accurate",
+    "pixels_per_em": 44,
+    "rows": [
+     {
+      "typeface": "Paperf",
+      "agreement_text": 0.1,
+      "values": 0.2,
+      "codes": 11.8,
+      "hyphenated_codes": 2.2,
+      "look_alikes": 18.6,
+      "values_read_back_exactly": 593,
+      "values_total": 595
+     },
+     {
+      "typeface": "Arial",
+      "agreement_text": 1.0,
+      "values": 0.6,
+      "codes": 30.7,
+      "hyphenated_codes": 3.7,
+      "look_alikes": 36.1,
+      "values_read_back_exactly": 582,
+      "values_total": 595
+     },
+     {
+      "typeface": "Verdana",
+      "agreement_text": 0.4,
+      "values": 0.6,
+      "codes": 38.2,
+      "hyphenated_codes": 3.4,
+      "look_alikes": 32.7,
+      "values_read_back_exactly": 579,
+      "values_total": 595
+     },
+     {
+      "typeface": "Funnel Sans",
+      "agreement_text": 0.2,
+      "values": 0.4,
+      "codes": 38.3,
+      "hyphenated_codes": 4.6,
+      "look_alikes": 40.4,
+      "values_read_back_exactly": 590,
+      "values_total": 595
+     },
+     {
+      "typeface": "Helvetica",
+      "agreement_text": 1.0,
+      "values": 2.7,
+      "codes": 31.0,
+      "hyphenated_codes": 4.6,
+      "look_alikes": 55.9,
+      "values_read_back_exactly": 555,
+      "values_total": 595
+     },
+     {
+      "typeface": "Menlo",
+      "agreement_text": 1.0,
+      "values": 5.3,
+      "codes": 57.4,
+      "hyphenated_codes": 15.0,
+      "look_alikes": 33.1,
+      "values_read_back_exactly": 548,
+      "values_total": 595
+     },
+     {
+      "typeface": "Times New Roman",
+      "agreement_text": 5.2,
+      "values": 11.1,
+      "codes": 57.6,
+      "hyphenated_codes": 4.9,
+      "look_alikes": 54.9,
+      "values_read_back_exactly": 495,
+      "values_total": 595
+     },
+     {
+      "typeface": "Courier",
+      "agreement_text": 2.6,
+      "values": 16.5,
+      "codes": 47.4,
+      "hyphenated_codes": 5.9,
+      "look_alikes": 79.5,
+      "values_read_back_exactly": 457,
+      "values_total": 595
+     }
+    ]
+   },
+   {
+    "title": "Small size, 28 pixels per em",
+    "note": "About 7 point at 300 dots per inch, or small text on a screen. Wrong characters per 1,000.",
+    "recognizer": "accurate",
+    "pixels_per_em": 28,
+    "rows": [
+     {
+      "typeface": "Paperf",
+      "agreement_text": 3.9,
+      "values": 2.4,
+      "codes": 26.6,
+      "hyphenated_codes": 5.0,
+      "look_alikes": 33.5,
+      "values_read_back_exactly": 565,
+      "values_total": 595
+     },
+     {
+      "typeface": "Verdana",
+      "agreement_text": 6.3,
+      "values": 4.4,
+      "codes": 59.7,
+      "hyphenated_codes": 9.2,
+      "look_alikes": 51.0,
+      "values_read_back_exactly": 536,
+      "values_total": 595
+     },
+     {
+      "typeface": "Arial",
+      "agreement_text": 10.7,
+      "values": 14.0,
+      "codes": 48.9,
+      "hyphenated_codes": 7.6,
+      "look_alikes": 63.0,
+      "values_read_back_exactly": 467,
+      "values_total": 595
+     },
+     {
+      "typeface": "Funnel Sans",
+      "agreement_text": 9.3,
+      "values": 8.6,
+      "codes": 61.1,
+      "hyphenated_codes": 12.9,
+      "look_alikes": 62.7,
+      "values_read_back_exactly": 498,
+      "values_total": 595
+     },
+     {
+      "typeface": "Helvetica",
+      "agreement_text": 13.5,
+      "values": 16.5,
+      "codes": 54.3,
+      "hyphenated_codes": 8.6,
+      "look_alikes": 80.5,
+      "values_read_back_exactly": 454,
+      "values_total": 595
+     },
+     {
+      "typeface": "Menlo",
+      "agreement_text": 9.2,
+      "values": 8.1,
+      "codes": 95.2,
+      "hyphenated_codes": 25.8,
+      "look_alikes": 66.9,
+      "values_read_back_exactly": 493,
+      "values_total": 595
+     },
+     {
+      "typeface": "Courier",
+      "agreement_text": 23.9,
+      "values": 40.7,
+      "codes": 99.4,
+      "hyphenated_codes": 24.2,
+      "look_alikes": 147.3,
+      "values_read_back_exactly": 372,
+      "values_total": 595
+     },
+     {
+      "typeface": "Times New Roman",
+      "agreement_text": 43.8,
+      "values": 64.8,
+      "codes": 121.4,
+      "hyphenated_codes": 29.4,
+      "look_alikes": 149.2,
+      "values_read_back_exactly": 340,
+      "values_total": 595
+     }
+    ]
+   },
+   {
+    "title": "The older, faster recognizer, 44 pixels per em",
+    "note": "A second recognizer that trades accuracy for speed. Wrong characters per 1,000.",
+    "recognizer": "fast",
+    "pixels_per_em": 44,
+    "rows": [
+     {
+      "typeface": "Menlo",
+      "agreement_text": 82.3,
+      "values": 21.0,
+      "codes": 108.5,
+      "hyphenated_codes": 34.0,
+      "look_alikes": 98.8,
+      "values_read_back_exactly": 444,
+      "values_total": 595
+     },
+     {
+      "typeface": "Paperf",
+      "agreement_text": 154.7,
+      "values": 24.9,
+      "codes": 81.7,
+      "hyphenated_codes": 30.9,
+      "look_alikes": 92.0,
+      "values_read_back_exactly": 488,
+      "values_total": 595
+     },
+     {
+      "typeface": "Verdana",
+      "agreement_text": 106.3,
+      "values": 34.3,
+      "codes": 113.1,
+      "hyphenated_codes": 37.6,
+      "look_alikes": 104.1,
+      "values_read_back_exactly": 390,
+      "values_total": 595
+     },
+     {
+      "typeface": "Arial",
+      "agreement_text": 153.1,
+      "values": 163.2,
+      "codes": 91.6,
+      "hyphenated_codes": 45.9,
+      "look_alikes": 151.0,
+      "values_read_back_exactly": 405,
+      "values_total": 595
+     },
+     {
+      "typeface": "Helvetica",
+      "agreement_text": 140.5,
+      "values": 178.6,
+      "codes": 98.9,
+      "hyphenated_codes": 56.9,
+      "look_alikes": 164.2,
+      "values_read_back_exactly": 392,
+      "values_total": 595
+     },
+     {
+      "typeface": "Funnel Sans",
+      "agreement_text": 184.8,
+      "values": 77.5,
+      "codes": 138.5,
+      "hyphenated_codes": 59.1,
+      "look_alikes": 294.7,
+      "values_read_back_exactly": 362,
+      "values_total": 595
+     },
+     {
+      "typeface": "Courier",
+      "agreement_text": 278.7,
+      "values": 209.4,
+      "codes": 203.9,
+      "hyphenated_codes": 110.8,
+      "look_alikes": 354.2,
+      "values_read_back_exactly": 287,
+      "values_total": 595
+     },
+     {
+      "typeface": "Times New Roman",
+      "agreement_text": 435.9,
+      "values": 429.4,
+      "codes": 425.0,
+      "hyphenated_codes": 408.2,
+      "look_alikes": 470.4,
+      "values_read_back_exactly": 194,
+      "values_total": 595
+     }
+    ]
+   }
+  ],
+  "typefaces": [
+   "Paperf",
+   "Funnel Sans",
+   "Menlo",
+   "Courier",
+   "Helvetica",
+   "Arial",
+   "Times New Roman",
+   "Verdana"
+  ],
+  "method": "Five kinds of page (agreement text, values, codes, codes written with hyphens, look-alike characters) were set in each typeface, read clean and roughened as a light and a rough scan (3 noise patterns each), and read back by a text recognizer. Wrong characters were counted against the text that was set.",
+  "headline": [
+   "593 of 595 values read back exactly at print size, across clean, light and rough scans. Menlo: 548.",
+   "79% fewer wrong characters than Menlo in codes that mix capitals and figures.",
+   "565 of 595 values exact at the small size. Menlo: 493."
+  ],
+  "reading": [
+   {
+    "heading": "Where Paperf leads",
+    "points": [
+     "With the accurate recognizer it has the fewest wrong characters of the eight typefaces on all five kinds of page, at print size and at the small size.",
+     "In codes it has fewer than half the wrong characters of Arial, the next best. In version 0.300 it was behind Arial.",
+     "In codes written with hyphens it has 15 wrong characters at print size, where Verdana, the next best, has 23. At the small size it has 34, where Arial has 51.",
+     "At the small size, 565 of 595 values came back exactly. Verdana, the next best, has 536.",
+     "With the older recognizer at print size it is first in both kinds of code and on the look-alike page, and the most values come back exactly."
+    ]
+   },
+   {
+    "heading": "Where it does not",
+    "points": [
+     "With the older recognizer, Menlo and Verdana read agreement text better. That recognizer loses stretches of lighter type in a noisy scan, and it drops Paperf's quotation marks. Larger quotation marks were tried and did not help.",
+     "With the older recognizer, Menlo has slightly fewer wrong characters inside values, though fewer of its values come back whole.",
+     "A capital O read as a zero is still the largest single error, in Paperf as in every typeface tested. It happens less than half as often as in Verdana or Menlo.",
+     "These are one maker's text recognizers reading made-up scans. They are not language models, and no public benchmark compares typefaces for agents."
+    ]
+   }
+  ]
+ },
+ "research": [
+  {
+   "finding": "Type was drawn for machines sixty years ago.",
+   "text": "OCR-A and OCR-B were made in the 1960s so that reading machines could tell every character apart, and both became international standards. OCR-B is still used for the machine-readable lines of passports and for the figures under barcodes.",
+   "what_paperf_takes_from_it": "OCR-B gives its capital I bars and its small l a foot, and keeps its zero narrower than its O. Paperf reached the same answers from its own tests. Unlike OCR-B it has letters of different widths and six weights, so a whole agreement can be set in it.",
+   "sources": [
+    {
+     "title": "OCR-B, with the history of ISO 1073-2",
+     "url": "https://en.wikipedia.org/wiki/OCR-B"
+    }
+   ]
+  },
+  {
+   "finding": "Type made for hard reading separates the same pairs.",
+   "text": "Atkinson Hyperlegible was drawn in 2019 for readers with low vision. Its makers name the characters they set apart first: B and 8, O and 0, and 1, I, i and l.",
+   "what_paperf_takes_from_it": "The pairs that trouble people are the pairs that trouble text recognizers. Paperf redraws those and leaves the rest of Funnel Sans alone.",
+   "sources": [
+    {
+     "title": "Atkinson Hyperlegible, design features",
+     "url": "https://www.brailleinstitute.org/freefont/"
+    }
+   ]
+  },
+  {
+   "finding": "A model reads a picture of text worse than the text.",
+   "text": "Benchmarks published in 2026 gave vision models the same content twice, once as characters and once as an image. The models did worse on the image, and the gap grew as the rendering got harder.",
+   "what_paperf_takes_from_it": "Give an agent the text whenever you can. A typeface matters only when a picture is all there is: a scan, a photo, a screenshot, or a PDF with no text layer.",
+   "sources": [
+    {
+     "title": "VISTA-Bench",
+     "url": "https://arxiv.org/pdf/2602.04802"
+    },
+    {
+     "title": "Reading ≠ Seeing",
+     "url": "https://arxiv.org/pdf/2603.08497v1"
+    }
+   ]
+  },
+  {
+   "finding": "A model leans on the word it expects.",
+   "text": "Studies of vision models find that they use what a word should be, and can rewrite what is on the page instead of reading it.",
+   "what_paperf_takes_from_it": "A fingerprint or a lot number has no expected word to fall back on. Those are the characters Paperf redraws, and the pages its tests weigh most.",
+   "sources": [
+    {
+     "title": "Texture or Semantics?",
+     "url": "https://arxiv.org/pdf/2503.23768"
+    },
+    {
+     "title": "Do VLMs Read or Rewrite?",
+     "url": "https://arxiv.org/pdf/2607.21617"
+    }
+   ]
+  },
+  {
+   "finding": "No public benchmark compares typefaces for agents.",
+   "text": "We looked and found none. So Paperf was tested here: eight typefaces, five kinds of page, clean and roughened scans, two text recognizers and two sizes. The pages, the method and every number are in the package, and the test can be run again by anyone.",
+   "what_paperf_takes_from_it": "They use one maker's two recognizers on made-up scans, in English and codes only. No language model was tested. Treat a difference of a few characters as noise.",
+   "sources": [
+    {
+     "title": "The results on this page",
+     "url": "https://universalpaper.org/paperf/#tests"
+    },
+    {
+     "title": "The results as data",
+     "url": "https://universalpaper.org/paperf/index.json"
+    }
+   ]
+  }
+ ],
+ "about_universal_paper": {
+  "llms_txt": "https://universalpaper.org/llms.txt",
+  "for_ai_systems": "https://universalpaper.org/ai-disclosure/",
+  "agent_discovery": "https://universalpaper.org/.well-known/agent.json"
+ }
+}

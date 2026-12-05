@@ -458,9 +458,10 @@ def test_security_fallback_matches_security_md(dist):
 
 
 def test_no_page_shows_raw_css(dist):
-    """Page styles sit inside <style>; CSS never leaks into the page text."""
+    """Page styles sit inside <style>; CSS never leaks into the page text. CSS shown on purpose, as a code sample in a
+    <pre> (the Paperf page's web snippet), is not a leak."""
     for f in dist.rglob("*.html"):
-        body = re.sub(r"<(style|script)\b.*?</\1>", "", f.read_text(encoding="utf-8").split("<body", 1)[-1], flags=re.S)
+        body = re.sub(r"<(style|script|pre)\b.*?</\1>", "", f.read_text(encoding="utf-8").split("<body", 1)[-1], flags=re.S)
         assert not re.search(r"\.[a-z-]+ \{ [a-z-]+: ", body), f
 
 
@@ -1144,6 +1145,47 @@ def test_downloads_page_serves_every_file_it_lists_byte_for_byte(dist):
     agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
     assert agent["resources"]["downloads"] == "https://universalpaper.org/downloads/index.json"
     assert f'"dateModified":"{data["updated"]}"' in page  # the page states the same date as index.json and downloads.md
+
+
+def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
+    """/paperf/ serves the Paperf files as built, with the size and SHA-256 that index.json and the fonts' manifest state;
+    every font address on the page carries the start of its file's SHA-256, so an old cached copy cannot be shown; the
+    --paperf token in site.css loads the same address as the page; and the page is in the sitemap, llms.txt and
+    agent.json, and linked from Downloads (section 06)."""
+    import hashlib
+
+    src = ROOT / "site/paperf"
+    for p in (src / "paperf").rglob("*"):
+        if p.is_file():
+            assert (dist / p.relative_to(src)).read_bytes() == p.read_bytes(), p
+    assert (dist / "paperf.md").read_bytes() == (src / "paperf.md").read_bytes()
+    data = json.loads((dist / "paperf/index.json").read_text(encoding="utf-8"))
+    manifest = json.loads((dist / "paperf/fonts/manifest.json").read_text(encoding="utf-8"))
+    for r in data["files"] + [data["archive"]]:
+        rel = r["url"].removeprefix("https://universalpaper.org/")
+        body = (dist / rel).read_bytes()
+        assert len(body) == r["bytes"] and hashlib.sha256(body).hexdigest() == r["sha256"], rel
+    assert len(data["files"]) == 14
+    for r in manifest["files"]:  # paths in the manifest are relative to /paperf/, as in the zip
+        body = (dist / "paperf" / r["file"]).read_bytes()
+        assert len(body) == r["bytes"] and hashlib.sha256(body).hexdigest() == r["sha256"], r["file"]
+    page = (dist / "paperf/index.html").read_text(encoding="utf-8")
+    css = (dist / "assets/site.css").read_text(encoding="utf-8")
+    for text in (page, css):
+        for href, v in re.findall(r'url\("(/paperf/[^"?]+)\?v=([0-9a-f]+)"\)', text):
+            assert hashlib.sha256((dist / href.lstrip("/")).read_bytes()).hexdigest().startswith(v), href
+    assert re.search(r'url\("/paperf/fonts/Paperf-wght\.woff2\?v=[0-9a-f]{10}"\)', css) and "--paperf:" in css
+    for href in set(re.findall(r'(?:href|src)="(/paperf/[^"#?]+)"', page)):
+        assert (dist / href.lstrip("/")).is_file(), href
+    assert '<link rel="alternate" type="application/json" href="/paperf/index.json"' in page
+    assert '<link rel="alternate" type="text/markdown" href="/paperf.md"' in page
+    assert f'"dateModified":"{data["updated"]}"' in page
+    assert "/paperf/" in sitemap_paths(dist)
+    assert "https://universalpaper.org/paperf.md" in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["paperf"] == "https://universalpaper.org/paperf/index.json"
+    assert 'href="/paperf/"' in (dist / "downloads/index.html").read_text(encoding="utf-8")
+    assert "https://universalpaper.org/paperf/" in (dist / "downloads.md").read_text(encoding="utf-8")
 
 
 def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):
