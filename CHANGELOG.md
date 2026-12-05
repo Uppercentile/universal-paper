@@ -24,6 +24,7 @@ All notable changes to the specification, the Term library, and the reference im
 - New page `/fonts/`: the optional typefaces for Universal Paper agreements, one card for each (Paperf for now) with its figures read from the typeface's own data file, a type tester, and `/fonts.md` and `/fonts/index.json`. The footer's Project column links Fonts; the Paperf page's breadcrumb runs through it. In the sitemap, the search, llms.txt and agent.json. No change to the language.
 - Research: new Experiment 027, "A typeface for agreements" (`/research/a-typeface-for-agreements/`), held in part: Paperf set beside nine other typefaces and read back by two text recognizers at print and screen sizes. An experiment that publishes its own files no longer needs a parent note. No change to the language.
 - Research: new Experiment 028, "Seven ways to show time" (`/research/seven-ways-to-show-time/`), did not hold: one agreement's dates and duties drawn seven ways from the engine's answers, a count of which of sixteen answers each way prints, and a test with agents reading each way as text. In a check, code written in backticks now shows as code. Reading time can leave out an entry's drawn displays. No change to the language.
+- Research: new Experiment 029, "A timeline in degrees" (`/research/a-timeline-in-degrees/`), did not hold: the same agreement's time read as degrees from 0 to 1, scaled by its own Terms, showing that the date printed for a deadline is the first day that is too late. No change to the language.
 
 ## [0.1.4] - 2026-11-28
 
