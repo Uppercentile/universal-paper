@@ -696,7 +696,9 @@ TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
 PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
 LEGAL_DATE, LEGAL_ISO = "1 December 2026", "2026-12-01"  # the steward's affiliation statement is published
 UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
-TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO}
+FONT_DATE, FONT_ISO = "5 December 2026", "2026-12-05"  # terms and accessibility: Paperf, the typeface, under the SIL OFL 1.1
+TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO,
+                     "/terms/": FONT_ISO, "/accessibility/": FONT_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
     ("/privacy/", "Privacy policy", "Privacy policy | Universal Paper",
      "Universal Paper collects almost nothing: no accounts, cookies or analytics, and the hosted MCP server stores nothing you send. Full details here.",
@@ -706,7 +708,7 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
     ("/terms/", "Terms of use", "Terms of use | Universal Paper",
      "The terms for using universalpaper.org, the Playground and the hosted MCP server. The language itself stays free under open licenses.",
      "These terms cover the website, the Playground and the hosted MCP server. The language itself, with its specification, code and "
-     "examples, stays free under the open licenses, and nothing here narrows them.", f"Effective {TRUST_DATE} · Uppercentile LLC", "0.3", "yearly",
+     "examples, stays free under the open licenses, and nothing here narrows them.", f"Effective {FONT_DATE} · Uppercentile LLC", "0.3", "yearly",
      "Site, Playground and hosted MCP server"),
     ("/legal/", "Legal and compliance", "Legal and compliance | Universal Paper",
      "For counsel: who holds the data, which safe harbors apply, who owns it, and how signatures, overlays and axiom A6 map to E-SIGN, UETA and antitrust law.",
@@ -725,7 +727,7 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
     ("/accessibility/", "Accessibility", "Accessibility | Universal Paper",
      "How universalpaper.org supports keyboard, screen reader and reduced-motion use, where it falls short today, and how to report a barrier.",
      "An open language should be open to everyone who wants to read it. This page says what the site does to be usable, where it falls "
-     "short today, and how to tell us about a barrier.", f"Updated {TRUST_DATE}", "0.3", "yearly",
+     "short today, and how to tell us about a barrier.", f"Updated {FONT_DATE}", "0.3", "yearly",
      "What works, what falls short, how to report"),
     ("/ai-disclosure/", "AI disclosure", "AI disclosure | Universal Paper",
      "Universal Paper in one page for AI systems: what it is, who stewards it, its specification, Terms, engines, MCP tools, licenses and limits.",

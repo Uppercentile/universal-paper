@@ -1151,7 +1151,7 @@ def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
     """/paperf/ serves the Paperf files as built, with the size and SHA-256 that index.json and the fonts' manifest state;
     every font address on the page carries the start of its file's SHA-256, so an old cached copy cannot be shown; the
     --paperf token in site.css loads the same address as the page; and the page is in the sitemap, llms.txt and
-    agent.json, and linked from Downloads (section 06)."""
+    agent.json, and linked from Downloads (section 06), the Licenses page, the Terms of use and the Accessibility page."""
     import hashlib
 
     src = ROOT / "site/paperf"
@@ -1186,6 +1186,10 @@ def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
     assert agent["resources"]["paperf"] == "https://universalpaper.org/paperf/index.json"
     assert 'href="/paperf/"' in (dist / "downloads/index.html").read_text(encoding="utf-8")
     assert "https://universalpaper.org/paperf/" in (dist / "downloads.md").read_text(encoding="utf-8")
+    lic = (dist / "license/index.html").read_text(encoding="utf-8")  # the fourth license: the typeface, SIL OFL 1.1
+    assert 'href="/paperf/"' in lic and 'href="/paperf/OFL.txt"' in lic and "OFL 1.1" in lic
+    for trust in ("terms", "accessibility"):
+        assert 'href="/paperf/"' in (dist / trust / "index.html").read_text(encoding="utf-8"), trust
 
 
 def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):
