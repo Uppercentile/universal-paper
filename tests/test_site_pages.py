@@ -1217,8 +1217,9 @@ def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
     assert 'href="/paperf/"' in (dist / "faq/index.html").read_text(encoding="utf-8") and 'id="what-is-paperf"' in (dist / "faq/index.html").read_text(encoding="utf-8")
     assert "/paperf/" in (dist / "changelog/index.html").read_text(encoding="utf-8")
     home = (dist / "index.html").read_text(encoding="utf-8")
-    assert 'href="/fonts/">Fonts<' in home[home.rindex("<footer"):]  # footer, Project column, every page: Fonts, not Paperf
-    assert 'href="/paperf/">Paperf<' not in home[home.rindex("<footer"):]
+    foot = home[home.rindex("<footer"):]  # footer, Project column, every page: Visual systems, not Fonts or Paperf
+    assert 'href="/visual-systems/">Visual systems<' in foot
+    assert 'href="/fonts/">Fonts<' not in foot and 'href="/paperf/">Paperf<' not in foot
 
 
 def test_fonts_page_lists_every_typeface(dist):
@@ -1246,6 +1247,32 @@ def test_fonts_page_lists_every_typeface(dist):
     assert agent["resources"]["fonts"] == "https://universalpaper.org/fonts/index.json"
     paperf = (dist / "paperf/index.html").read_text(encoding="utf-8")
     assert '"name":"Fonts","item":"https://universalpaper.org/fonts/"' in paperf and '<a href="/fonts/">Fonts</a>' in paperf
+    for p in (page, paperf):  # Fonts and Paperf sit under Visual systems
+        assert '"name":"Visual systems","item":"https://universalpaper.org/visual-systems/"' in p and '<a href="/visual-systems/">Visual systems</a>' in p
+
+
+def test_visual_systems_page(dist):
+    """/visual-systems/ lists the optional visual systems from its data file, serves its Markdown and data copies byte for
+    byte, links Fonts, Paperf and the Design notes, is in the sitemap, llms.txt, agent.json and search, and is linked from
+    the footer. It stays out of the specification's menus: it is not part of the language."""
+    src = ROOT / "site/visual-systems"
+    assert (dist / "visual-systems/index.json").read_bytes() == (src / "visual-systems/index.json").read_bytes()
+    assert (dist / "visual-systems.md").read_bytes() == (src / "visual-systems.md").read_bytes()
+    data = json.loads((dist / "visual-systems/index.json").read_text(encoding="utf-8"))
+    page = (dist / "visual-systems/index.html").read_text(encoding="utf-8")
+    assert data["count"] == len(data["systems"]) >= 1
+    for s in data["systems"]:
+        assert f'id="{s["id"]}"' in page, s["id"]
+    for href in ("/fonts/", "/paperf/", "/spec/design-notes/", "/visual-systems.md", "/visual-systems/index.json"):
+        assert f'href="{href}"' in page, href
+    assert page.count("<h1") == 1 and f'"dateModified":"{data["updated"]}"' in page
+    assert "/visual-systems/" in sitemap_paths(dist)
+    assert "https://universalpaper.org/visual-systems.md" in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["visualSystems"] == "https://universalpaper.org/visual-systems/index.json"
+    assert "/visual-systems/" in (dist / "assets/search-index.js").read_text(encoding="utf-8")
+    spec = (dist / "spec/index.html").read_text(encoding="utf-8")
+    assert 'href="/visual-systems/"' not in spec[:spec.rindex("<footer")]
 
 
 def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):

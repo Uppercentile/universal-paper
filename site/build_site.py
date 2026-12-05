@@ -634,7 +634,8 @@ def build_paperf(site):
                           "encoding": enc}}]
     links = [("alternate", "application/json", "/paperf/index.json", "Paperf as data, with a SHA-256 for every file"),
              ("alternate", "text/markdown", "/paperf.md", "Paperf (Markdown)")]
-    crumbs = [("Universal Paper", site.url("/")), ("Fonts", site.url("/fonts/")), ("Paperf", url)]
+    crumbs = [("Universal Paper", site.url("/")), ("Visual systems", site.url("/visual-systems/")), ("Fonts", site.url("/fonts/")),
+              ("Paperf", url)]
     site.write("paperf/index.html", site.page("/paperf/", title, desc, main, style=style, scripts=scripts, ld=ld, links=links, crumbs=crumbs))
     site.add_page("/paperf/", "0.5", "monthly", src=PAPERF_SRC)
     site.add_search("/paperf/", "Paperf", "The typeface made to express Universal Paper agreements, Term by Term. Optional and free: "
@@ -649,7 +650,7 @@ def build_fonts(site):
     """/fonts/: the optional typefaces for Universal Paper agreements (Paperf for now), with the same list as Markdown
     (/fonts.md) and as data (/fonts/index.json). The page is made by the Fonts page build outside this repository, which
     reads each typeface's own data file; this build only places it. The page ships no font files: it loads Paperf from
-    /paperf/fonts/. Linked from the footer (Project)."""
+    /paperf/fonts/. A subpage of Visual systems (/visual-systems/), which the footer links."""
     shutil.copytree(FONTS / "fonts", site.out / "fonts", dirs_exist_ok=True)
     shutil.copyfile(FONTS / "fonts.md", site.out / "fonts.md")
     style, main, scripts = L.fragment("fonts")
@@ -667,10 +668,44 @@ def build_fonts(site):
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}]
     links = [("alternate", "application/json", "/fonts/index.json", "The typefaces as data"),
              ("alternate", "text/markdown", "/fonts.md", "Fonts (Markdown)")]
-    site.write("fonts/index.html", site.page("/fonts/", title, desc, main, style=style, scripts=scripts, ld=ld, links=links))
+    crumbs = [("Universal Paper", site.url("/")), ("Visual systems", site.url("/visual-systems/")), ("Fonts", url)]
+    site.write("fonts/index.html", site.page("/fonts/", title, desc, main, style=style, scripts=scripts, ld=ld, links=links, crumbs=crumbs))
     site.add_page("/fonts/", "0.5", "monthly", src=FONTS_SRC)
     site.add_search("/fonts/", "Fonts", "Optional, free typefaces drawn and tested for agreements: clauses, codes, amounts, dates and fingerprints.",
                     "page", main, rank=9)
+
+
+VISUAL = HERE / "visual-systems"  # served byte for byte: visual-systems/index.json at /visual-systems/, plus visual-systems.md
+VISUAL_SRC = ("site/theme/pages/visual-systems.html", "site/visual-systems")
+
+
+def build_visual_systems(site):
+    """/visual-systems/: the optional systems for how an agreement is shown to a person (type, character forms, icons,
+    color, time), with the same content as Markdown (/visual-systems.md) and as data (/visual-systems/index.json). The
+    page is made by the Visual systems page build outside this repository; this build only places it. Fonts (/fonts/)
+    and Paperf (/paperf/) sit under it in the breadcrumb. Linked from the footer (Project). Not part of the language, and
+    kept out of the specification's menus."""
+    shutil.copytree(VISUAL / "visual-systems", site.out / "visual-systems", dirs_exist_ok=True)
+    shutil.copyfile(VISUAL / "visual-systems.md", site.out / "visual-systems.md")
+    style, main, scripts = L.fragment("visual-systems")
+    title = "Visual systems | How a Universal Paper agreement is shown"
+    desc = ("Optional systems for how an agreement is shown to a person: type, character forms, icons, color and time. "
+            "None is part of the Universal Paper language.")
+    require_links("visual-systems", main, ["/fonts/", "/paperf/", "/visual-systems.md", "/visual-systems/index.json"])
+    data = json.loads((VISUAL / "visual-systems/index.json").read_text(encoding="utf-8"))
+    url = site.url("/visual-systems/")
+    items = [{"@type": "ListItem", "position": i, "url": f"{url}#{s['id']}", "name": s["name"]} for i, s in enumerate(data["systems"], 1)]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
+           "inLanguage": "en", "dateModified": data["updated"],
+           "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": site.url("/")},
+           "publisher": {"@type": "Organization", "name": "Uppercentile LLC", "url": "https://uppercentile.com"},
+           "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}]
+    links = [("alternate", "application/json", "/visual-systems/index.json", "The visual systems as data"),
+             ("alternate", "text/markdown", "/visual-systems.md", "Visual systems (Markdown)")]
+    site.write("visual-systems/index.html", site.page("/visual-systems/", title, desc, main, style=style, scripts=scripts, ld=ld, links=links))
+    site.add_page("/visual-systems/", "0.5", "monthly", src=VISUAL_SRC)
+    site.add_search("/visual-systems/", "Visual systems", "Optional systems for the presentation of an agreement to a person: type, "
+                    "character forms, icons, color and time.", "page", main, rank=9)
 
 
 CHANGELOG_SRC = ("CHANGELOG.md", "site/build_changelog.py")
@@ -2000,6 +2035,7 @@ def build_agent_json(site):
             "downloads": u("/downloads/index.json"),
             "paperf": u("/paperf/index.json"),
             "fonts": u("/fonts/index.json"),
+            "visualSystems": u("/visual-systems/index.json"),
             "changelog": u("/changelog/index.json"),
             "glossary": u("/glossary/index.json"),
             "changeProcess": u("/change-process/"),
@@ -2145,6 +2181,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [Licenses]({site.url('/license/')}): what is licensed how, and how to credit it
 - [Downloads]({site.url('/downloads/')}): the logo, the "Built with", "Speaks", "Reads" and "Writes" Universal Paper badges, animated marks and print sheets, with the rules for using the name and the logo. As Markdown: {site.url('/downloads.md')}. As data, with a SHA-256 for every file: {site.url('/downloads/index.json')}
 - [Paperf]({site.url('/paperf/')}): the typeface made to express Universal Paper agreements, with codes, amounts and fingerprints drawn so that each character reads as itself. It is optional. It is not part of the language, and no agreement depends on it. As Markdown: {site.url('/paperf.md')}. As data, with a SHA-256 for every file: {site.url('/paperf/index.json')}
+- [Visual systems]({site.url('/visual-systems/')}): optional systems for the presentation of an agreement to a person: type, character forms, icons, color and time. None is part of the language, and none changes a character. As Markdown: {site.url('/visual-systems.md')}. As data: {site.url('/visual-systems/index.json')}
 - [Fonts]({site.url('/fonts/')}): the optional typefaces for Universal Paper agreements. None is part of the language, and no agreement depends on one. As Markdown: {site.url('/fonts.md')}. As data: {site.url('/fonts/index.json')}
 - [Glossary]({site.url('/glossary/')}): the words used in Universal Paper and around it, one plain description each: what the language defines (each linked to the section that defines it), the standards it uses, and the GPO and supply-chain words it does or does not express. It explains words and defines nothing; where it and the specification differ, the specification is right. As Markdown: {site.url('/glossary.md')}. As data: {site.url('/glossary/index.json')}
 - [Changelog]({site.url('/changelog/')}): every change to the specification, Term library and reference implementations by release, with changes that affect validity marked. As Markdown: {site.url('/changelog.md')}. As data: {site.url('/changelog/index.json')}. Feed: {site.url('/changelog/feed.xml')}
@@ -2340,6 +2377,7 @@ def main():
     build_downloads(site)
     build_paperf(site)
     build_fonts(site)
+    build_visual_systems(site)
     build_changelog(site)
     build_glossary(site)
     build_affiliations(site)
