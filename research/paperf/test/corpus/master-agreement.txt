@@ -1,0 +1,50 @@
+# Master X (agent-run cooperative, hypothetical)
+
+Spec version: UP/0.1-draft
+Agreement hash: sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a
+
+## Parties
+
+- Hypothetical Agent-Run Purchasing Cooperative, as the Aggregator (key ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5)
+- Example Medical Supply Co., as the Supplier (key ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678)
+
+## Terms
+
+### 1. Term of agreement with renewal (UP:Renewing-Term, clause "term")
+
+This Agreement is in force from 1 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC. It then renews for successive periods of 1 year, up to 2 times, unless the Aggregator or the Supplier gives notice of non-renewal at least 90 days before the end of the then-current term.
+
+### 2. Tiered price schedule (UP:Tiers, clause "tiers")
+
+The following tiers apply. Tier A: Hypothetical: the Member's annual category purchases are at or above level A. Tier B: Hypothetical: the Member's annual category purchases are at or above level B. Tier C: Hypothetical: any participating Member. The price of each Item in each tier is: GTIN 00000000000017: A: USD 9.10; B: USD 9.40; C: USD 9.80. GTIN 00000000000024: A: USD 21.00; B: USD 21.75; C: USD 22.50. GTIN 00000000000031: A: USD 3.05; B: USD 3.15; C: USD 3.30. Whether a Member meets a tier's conditions is established by that Member's attestation and the Supplier's acknowledgment, as set out in the tier selection clause of the Member's participation.
+
+### 3. Sales reporting (UP:Sales-Reporting, clause "reporting")
+
+The Supplier reports to the Aggregator the sales made under this Agreement in each reporting period of 1 calendar month, by Member participation and Item, within 15 days after the period ends.
+
+### 4. Administrative fee (UP:Admin-Fee, clause "fee")
+
+For each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to 2.5% of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends. The fee is fixed at that rate for the term of this Agreement unless the Agreement is amended.
+
+### 5. Audit right (UP:Audit, clause "audit")
+
+The Aggregator may request an audit of the records of the Supplier relating to this Agreement. The number of audit requests may not exceed 1 in any period of 1 year. The Supplier makes the requested records available within 30 days of each request.
+
+### 6. Termination for convenience (UP:Termination-Convenience, clause "exit")
+
+The Aggregator or the Supplier may terminate this Agreement without cause by notice. Termination takes effect 90 days after the notice is given.
+
+### 7. Notices (UP:Notices, clause "notices")
+
+Any notice under this Agreement is given by a signed attestation recorded on this Agreement's chain of events, and is given at the time stated in that attestation.
+
+### 8. Governing law (UP:Governing-Law, clause "law")
+
+This Agreement is governed by the law of [hypothetical jurisdiction]. Disputes are resolved in [hypothetical forum].
+
+## Signatures
+
+Each party below signs the agreement identified by sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a. The signed text above is generated from that agreement and the Term definitions it pins by hash, so the text and the data cannot differ.
+
+- Hypothetical Agent-Run Purchasing Cooperative (the Aggregator): signature over sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a
+- Example Medical Supply Co. (the Supplier): signature over sha256:e4175fa94d9835f2c6c5f97e7a837c9b4d638940f5239e020f04d38ae609745a

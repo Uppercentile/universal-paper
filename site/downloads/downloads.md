@@ -196,6 +196,8 @@ The one-sheet guide is for people. Agents will find the same ground covered in [
 | Funnel Sans | Text and buttons | https://github.com/Dicotype/Funnel |
 | Recursive Mono | Labels and code | https://github.com/arrowtype/recursive |
 
+For setting agreements themselves there is also [Paperf](https://universalpaper.org/paperf/), a typeface drawn so that codes, amounts and fingerprints read correctly. It is optional.
+
 ---
 
 Universal Paper was created by Uppercentile and is free for everyone. Updated 2026-11-30.

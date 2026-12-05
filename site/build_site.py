@@ -601,6 +601,45 @@ def build_downloads(site):
     site.add_page("/downloads/", "0.5", "monthly", src=DOWNLOADS_SRC)
     site.add_search("/downloads/", "Downloads", "Logos, badges, animated marks and print sheets", "page", rank=8)
 
+PAPERF = HERE / "paperf"  # served byte for byte: paperf/ at the site root, plus paperf.md
+PAPERF_SRC = ("site/theme/pages/paperf.html", "site/paperf")
+
+
+def build_paperf(site):
+    """/paperf/: Paperf, the optional typeface for setting agreements and their values (codes, amounts, fingerprints),
+    with the same content as Markdown (/paperf.md) and as data (/paperf/index.json, a SHA-256 for every file). The
+    fonts, zip and data are made by the Paperf build outside this repository; this build only copies them. The site's
+    own text stays in its own type: Paperf is for the artifacts of the language, through the --paperf token in site.css.
+    tests/test_site_pages.py checks every stated size and SHA-256 against the served bytes."""
+    shutil.copytree(PAPERF / "paperf", site.out / "paperf", dirs_exist_ok=True)
+    shutil.copyfile(PAPERF / "paperf.md", site.out / "paperf.md")
+    style, main, scripts = L.fragment("paperf")
+    title = "Paperf | The typeface made for Universal Paper agreements"
+    desc = ("The open typeface made to express Universal Paper agreements. Optional and free: "
+            "six weights and a variable font, tested against seven other typefaces.")
+    require_links("paperf", main, ["/paperf/Paperf-0.410.zip", "/paperf/index.json", "/paperf.md"])
+    data = json.loads((PAPERF / "paperf/index.json").read_text(encoding="utf-8"))
+    url = site.url("/paperf/")
+    enc = [{"@type": "MediaObject", "name": data["archive"]["url"].rsplit("/", 1)[1], "contentUrl": data["archive"]["url"],
+            "encodingFormat": "application/zip", "contentSize": str(data["archive"]["bytes"]), "sha256": data["archive"]["sha256"]}]
+    enc += [{"@type": "MediaObject", "name": f["url"].rsplit("/", 1)[1], "contentUrl": f["url"], "encodingFormat": "font/woff2",
+             "sha256": f["sha256"]} for f in data["files"] if f["url"].endswith("/Paperf-wght.woff2")]
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
+           "inLanguage": "en", "dateModified": data["updated"],
+           "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": site.url("/")},
+           "publisher": {"@type": "Organization", "name": "Uppercentile LLC", "url": "https://uppercentile.com"},
+           "mainEntity": {"@type": "CreativeWork", "name": "Paperf", "additionalType": "Typeface", "version": data["version"],
+                          "description": f'{data["what"]} {data["standing"]}', "license": "https://openfontlicense.org",
+                          "isBasedOn": {"@type": "CreativeWork", "name": "Funnel Sans", "url": "https://github.com/Dicotype/Funnel"},
+                          "encoding": enc}}]
+    links = [("alternate", "application/json", "/paperf/index.json", "Paperf as data, with a SHA-256 for every file"),
+             ("alternate", "text/markdown", "/paperf.md", "Paperf (Markdown)")]
+    site.write("paperf/index.html", site.page("/paperf/", title, desc, main, style=style, scripts=scripts, ld=ld, links=links))
+    site.add_page("/paperf/", "0.5", "monthly", src=PAPERF_SRC)
+    site.add_search("/paperf/", "Paperf", "The typeface made to express Universal Paper agreements, Term by Term. Optional and free: "
+                    "six weights and a variable font.", "page", main, rank=9)
+
+
 CHANGELOG_SRC = ("CHANGELOG.md", "site/build_changelog.py")
 
 
@@ -657,7 +696,9 @@ TRUST_DATE, TRUST_ISO = "26 November 2026", "2026-11-26"
 PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the hosted server's per-call log line
 LEGAL_DATE, LEGAL_ISO = "1 December 2026", "2026-12-01"  # the steward's affiliation statement is published
 UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
-TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO}
+FONT_DATE, FONT_ISO = "5 December 2026", "2026-12-05"  # terms and accessibility: Paperf, the typeface, under the SIL OFL 1.1
+TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO,
+                     "/terms/": FONT_ISO, "/accessibility/": FONT_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
     ("/privacy/", "Privacy policy", "Privacy policy | Universal Paper",
      "Universal Paper collects almost nothing: no accounts, cookies or analytics, and the hosted MCP server stores nothing you send. Full details here.",
@@ -667,7 +708,7 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
     ("/terms/", "Terms of use", "Terms of use | Universal Paper",
      "The terms for using universalpaper.org, the Playground and the hosted MCP server. The language itself stays free under open licenses.",
      "These terms cover the website, the Playground and the hosted MCP server. The language itself, with its specification, code and "
-     "examples, stays free under the open licenses, and nothing here narrows them.", f"Effective {TRUST_DATE} · Uppercentile LLC", "0.3", "yearly",
+     "examples, stays free under the open licenses, and nothing here narrows them.", f"Effective {FONT_DATE} · Uppercentile LLC", "0.3", "yearly",
      "Site, Playground and hosted MCP server"),
     ("/legal/", "Legal and compliance", "Legal and compliance | Universal Paper",
      "For counsel: who holds the data, which safe harbors apply, who owns it, and how signatures, overlays and axiom A6 map to E-SIGN, UETA and antitrust law.",
@@ -686,7 +727,7 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
     ("/accessibility/", "Accessibility", "Accessibility | Universal Paper",
      "How universalpaper.org supports keyboard, screen reader and reduced-motion use, where it falls short today, and how to report a barrier.",
      "An open language should be open to everyone who wants to read it. This page says what the site does to be usable, where it falls "
-     "short today, and how to tell us about a barrier.", f"Updated {TRUST_DATE}", "0.3", "yearly",
+     "short today, and how to tell us about a barrier.", f"Updated {FONT_DATE}", "0.3", "yearly",
      "What works, what falls short, how to report"),
     ("/ai-disclosure/", "AI disclosure", "AI disclosure | Universal Paper",
      "Universal Paper in one page for AI systems: what it is, who stewards it, its specification, Terms, engines, MCP tools, licenses and limits.",
@@ -1924,6 +1965,7 @@ def build_agent_json(site):
             "accessibility": u("/accessibility/"),
             "aiDisclosure": u("/ai-disclosure/"),
             "downloads": u("/downloads/index.json"),
+            "paperf": u("/paperf/index.json"),
             "changelog": u("/changelog/index.json"),
             "glossary": u("/glossary/index.json"),
             "changeProcess": u("/change-process/"),
@@ -2068,6 +2110,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [FAQ]({site.url('/faq/')}): plain-language answers for GPOs, suppliers, members and developers
 - [Licenses]({site.url('/license/')}): what is licensed how, and how to credit it
 - [Downloads]({site.url('/downloads/')}): the logo, the "Built with", "Speaks", "Reads" and "Writes" Universal Paper badges, animated marks and print sheets, with the rules for using the name and the logo. As Markdown: {site.url('/downloads.md')}. As data, with a SHA-256 for every file: {site.url('/downloads/index.json')}
+- [Paperf]({site.url('/paperf/')}): the typeface made to express Universal Paper agreements, with codes, amounts and fingerprints drawn so that each character reads as itself. It is optional. It is not part of the language, and no agreement depends on it. As Markdown: {site.url('/paperf.md')}. As data, with a SHA-256 for every file: {site.url('/paperf/index.json')}
 - [Glossary]({site.url('/glossary/')}): the words used in Universal Paper and around it, one plain description each: what the language defines (each linked to the section that defines it), the standards it uses, and the GPO and supply-chain words it does or does not express. It explains words and defines nothing; where it and the specification differ, the specification is right. As Markdown: {site.url('/glossary.md')}. As data: {site.url('/glossary/index.json')}
 - [Changelog]({site.url('/changelog/')}): every change to the specification, Term library and reference implementations by release, with changes that affect validity marked. As Markdown: {site.url('/changelog.md')}. As data: {site.url('/changelog/index.json')}. Feed: {site.url('/changelog/feed.xml')}
 - [How a change is made]({site.url('/change-process/')}): how to suggest a change, with examples, and how it is checked and decided. The steward decides and records each decision in its pull request. Agents may propose changes. As Markdown: {site.url('/change-process.md')}
@@ -2260,6 +2303,7 @@ def main():
     build_faq(site)
     build_license(site)
     build_downloads(site)
+    build_paperf(site)
     build_changelog(site)
     build_glossary(site)
     build_affiliations(site)

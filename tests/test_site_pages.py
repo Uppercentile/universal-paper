@@ -458,9 +458,10 @@ def test_security_fallback_matches_security_md(dist):
 
 
 def test_no_page_shows_raw_css(dist):
-    """Page styles sit inside <style>; CSS never leaks into the page text."""
+    """Page styles sit inside <style>; CSS never leaks into the page text. CSS shown on purpose, as a code sample in a
+    <pre> (the Paperf page's web snippet), is not a leak."""
     for f in dist.rglob("*.html"):
-        body = re.sub(r"<(style|script)\b.*?</\1>", "", f.read_text(encoding="utf-8").split("<body", 1)[-1], flags=re.S)
+        body = re.sub(r"<(style|script|pre)\b.*?</\1>", "", f.read_text(encoding="utf-8").split("<body", 1)[-1], flags=re.S)
         assert not re.search(r"\.[a-z-]+ \{ [a-z-]+: ", body), f
 
 
@@ -777,9 +778,10 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-six entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-seven entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 27)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 28)) and by[2]["outcome"] == "held_in_part"
+    assert by[27]["outcome"] == "held_in_part" and "parent" not in by[27] and by[27]["date"] == "2026-12-04"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
     assert [by[n]["parent"] for n in range(11, 18)] == [10] * 7 and all(by[n]["date"] == "2026-11-28" for n in range(10, 18))
@@ -889,9 +891,9 @@ def test_research_answered_question_links_its_answer(dist):
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
     assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
-    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-03"
-    assert "<updated>2026-12-03T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part"}
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-04"
+    assert "<updated>2026-12-04T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
@@ -1144,6 +1146,55 @@ def test_downloads_page_serves_every_file_it_lists_byte_for_byte(dist):
     agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
     assert agent["resources"]["downloads"] == "https://universalpaper.org/downloads/index.json"
     assert f'"dateModified":"{data["updated"]}"' in page  # the page states the same date as index.json and downloads.md
+
+
+def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
+    """/paperf/ serves the Paperf files as built, with the size and SHA-256 that index.json and the fonts' manifest state;
+    every font address on the page carries the start of its file's SHA-256, so an old cached copy cannot be shown; the
+    --paperf token in site.css loads the same address as the page; and the page is in the sitemap, llms.txt and
+    agent.json, and linked from Downloads (section 06), the Licenses page, the Terms of use and the Accessibility page."""
+    import hashlib
+
+    src = ROOT / "site/paperf"
+    for p in (src / "paperf").rglob("*"):
+        if p.is_file():
+            assert (dist / p.relative_to(src)).read_bytes() == p.read_bytes(), p
+    assert (dist / "paperf.md").read_bytes() == (src / "paperf.md").read_bytes()
+    data = json.loads((dist / "paperf/index.json").read_text(encoding="utf-8"))
+    manifest = json.loads((dist / "paperf/fonts/manifest.json").read_text(encoding="utf-8"))
+    for r in data["files"] + [data["archive"]]:
+        rel = r["url"].removeprefix("https://universalpaper.org/")
+        body = (dist / rel).read_bytes()
+        assert len(body) == r["bytes"] and hashlib.sha256(body).hexdigest() == r["sha256"], rel
+    assert len(data["files"]) == 14
+    for r in manifest["files"]:  # paths in the manifest are relative to /paperf/, as in the zip
+        body = (dist / "paperf" / r["file"]).read_bytes()
+        assert len(body) == r["bytes"] and hashlib.sha256(body).hexdigest() == r["sha256"], r["file"]
+    page = (dist / "paperf/index.html").read_text(encoding="utf-8")
+    css = (dist / "assets/site.css").read_text(encoding="utf-8")
+    for text in (page, css):
+        for href, v in re.findall(r'url\("(/paperf/[^"?]+)\?v=([0-9a-f]+)"\)', text):
+            assert hashlib.sha256((dist / href.lstrip("/")).read_bytes()).hexdigest().startswith(v), href
+    assert re.search(r'url\("/paperf/fonts/Paperf-wght\.woff2\?v=[0-9a-f]{10}"\)', css) and "--paperf:" in css
+    for href in set(re.findall(r'(?:href|src)="(/paperf/[^"#?]+)"', page)):
+        assert (dist / href.lstrip("/")).is_file(), href
+    assert '<link rel="alternate" type="application/json" href="/paperf/index.json"' in page
+    assert '<link rel="alternate" type="text/markdown" href="/paperf.md"' in page
+    assert f'"dateModified":"{data["updated"]}"' in page
+    assert "/paperf/" in sitemap_paths(dist)
+    assert "https://universalpaper.org/paperf.md" in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["paperf"] == "https://universalpaper.org/paperf/index.json"
+    assert 'href="/paperf/"' in (dist / "downloads/index.html").read_text(encoding="utf-8")
+    assert "https://universalpaper.org/paperf/" in (dist / "downloads.md").read_text(encoding="utf-8")
+    lic = (dist / "license/index.html").read_text(encoding="utf-8")  # the fourth license: the typeface, SIL OFL 1.1
+    assert 'href="/paperf/"' in lic and 'href="/paperf/OFL.txt"' in lic and "OFL 1.1" in lic
+    for trust in ("terms", "accessibility"):
+        assert 'href="/paperf/"' in (dist / trust / "index.html").read_text(encoding="utf-8"), trust
+    exp = (dist / "research/a-typeface-for-agreements/index.html").read_text(encoding="utf-8")  # Experiment 027 and the page link each other
+    assert 'href="/paperf/' in exp and 'href="/research/a-typeface-for-agreements/"' in page
+    assert 'href="/paperf/"' in (dist / "faq/index.html").read_text(encoding="utf-8") and 'id="what-is-paperf"' in (dist / "faq/index.html").read_text(encoding="utf-8")
+    assert "/paperf/" in (dist / "changelog/index.html").read_text(encoding="utf-8")
 
 
 def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):

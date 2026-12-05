@@ -2,6 +2,9 @@
 @font-face { font-family: "Hedvig Serif"; src: url("/assets/fonts/hedvig-brand-serif-variable-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Funnel Sans"; src: url("/assets/fonts/funnel-product-sans-roman-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: "Recursive"; src: url("/assets/fonts/recursive-interface-variable-latin.woff2") format("woff2"); font-weight: 300 1000; font-display: swap; }
+/* Paperf: the typeface for agreements and their values (codes, amounts, fingerprints), never the site's own text. Same
+   address as on /paperf/, so the file is fetched once; a browser only fetches it where var(--paperf) is used. */
+@font-face { font-family: "Paperf"; src: url("/paperf/fonts/Paperf-wght.woff2?v=15419cdb8d") format("woff2"); font-weight: 300 800; font-display: swap; }
 
 :root {
   --canvas: #F5F2EC; --canvas-2: #ECE7DD; --paper: #FFFFFF;
@@ -17,6 +20,7 @@
   --serif: "Hedvig Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Funnel Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Recursive", ui-monospace, "SF Mono", Menlo, monospace;
+  --paperf: "Paperf", var(--sans);
   --r-xl: 32px; --r-lg: 20px; --r-md: 14px; --r-sm: 10px;
   --ease: cubic-bezier(.2,.7,.1,1);
   --gutter: clamp(16px, 4vw, 56px);

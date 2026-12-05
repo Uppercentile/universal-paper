@@ -1,7 +1,7 @@
 <style>
-.lic { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.lic { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
 @media (max-width: 980px) { .lic { grid-template-columns: minmax(0,1fr); } }
-.lic .ccard { min-height: 380px; }
+.lic .ccard { min-height: 320px; }
 .lic .ccard .lname { font: 400 clamp(44px, 4.6vw, 64px)/1 var(--serif); letter-spacing: -.035em; margin-top: 18px; }
 .lic .ccard h3 { margin-top: auto; font-size: 24px; }
 .lic .ccard a.lk { margin-top: 18px; font-weight: 600; font-size: 14.5px; color: inherit; text-underline-offset: 4px; }
@@ -25,11 +25,12 @@
     <h1 class="display">Open by design. Free for everyone.</h1>
     <p class="lede">Universal Paper was created by <a href="https://uppercentile.com" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">Uppercentile</a>. Uppercentile offers it to the market for free, under open licenses that let anyone use, implement, extend, fork and sell products built on it, without permission or payment.</p>
   </div>
-  <section class="band tight" aria-label="The three licenses">
+  <section class="band tight" aria-label="The four licenses">
     <div class="wrap lic">
       <div class="ccard c-lilac rv"><span class="fn">The language</span><span class="lname">CC BY 4.0</span><h3>Specification and documentation</h3><p>The specification, the Term library (prose and JSON definitions), the design notes, the mapping guide, the neutrality charter and the text of this website.</p><a class="lk" href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International ↗</a></div>
       <div class="ccard c-coral rv" style="transition-delay:.06s"><span class="fn">The code</span><span class="lname">Apache-2.0</span><h3>Code and schemas</h3><p>The Python reference interpreter and <code class="mono">up</code> CLI, the JavaScript engine, the Playground page, the JSON Schemas, build tools, tests and test vectors. Includes an express patent license from every contributor.</p><a class="lk" href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0 ↗</a></div>
       <div class="ccard c-mint rv" style="transition-delay:.12s"><span class="fn">The examples</span><span class="lname">CC0 1.0</span><h3>Example agreements and traces</h3><p>The example agreements, bundles and traces in <code class="mono">examples/</code> are dedicated to the public domain, so any implementation, product or test suite can copy them freely, with no conditions.</p><a class="lk" href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0 Universal ↗</a></div>
+      <div class="ccard c-sun rv" style="transition-delay:.18s"><span class="fn">The typeface</span><span class="lname">OFL 1.1</span><h3>Paperf</h3><p><a href="/paperf/">Paperf</a>, the optional typeface for setting agreements, codes and fingerprints: six weights and a variable font, in TrueType and WOFF2. It is based on Funnel Sans, which is under the same license.</p><a class="lk" href="https://openfontlicense.org" rel="license">SIL Open Font License 1.1 ↗</a></div>
     </div>
   </section>
   <section class="band tight" aria-labelledby="what-you-can-do">
@@ -51,6 +52,7 @@
           <li><div><b>CC BY 4.0</b><p>Give credit, link to the license, and say if you made changes. You may not suggest that Uppercentile endorses your version.</p></div></li>
           <li><div><b>Apache-2.0</b><p>Keep the license and the NOTICE file with copies of the code, and mark files you changed.</p></div></li>
           <li><div><b>CC0 1.0</b><p>Nothing at all.</p></div></li>
+          <li><div><b>OFL 1.1</b><p>Keep the copyright notice and the license with copies of the fonts. You may embed them in pages and documents and bundle or sell them with software, but not sell the fonts on their own. Modified versions stay under the same license.</p></div></li>
         </ul>
       </div>
       <div class="rv">
@@ -58,6 +60,7 @@
         <p style="color:var(--ink-2);margin:12px 0 18px">A line like this satisfies CC BY 4.0 for the specification or the Term library:</p>
         <div class="credit"><p id="creditLine">"Universal Paper" specification by Uppercentile, https://universalpaper.org, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: [describe, or "none"].</p><button class="cbtn" type="button" data-copy="#creditLine"><svg class="ico" style="width:14px;height:14px"><use href="#i-copy"/></svg>Copy</button></div>
         <p style="color:var(--ink-2);margin:18px 0 0">For the code, keep the <code class="mono">LICENSE</code> and <code class="mono">NOTICE</code> files. The full license texts ship with the source in <a href="https://github.com/Uppercentile/universal-paper" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">the repository</a>.</p>
+        <p style="color:var(--ink-2);margin:12px 0 0">For Paperf, keep <a href="/paperf/OFL.txt" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px"><code class="mono">OFL.txt</code></a> with the fonts. It is in the zip on the <a href="/paperf/" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">Paperf page</a>.</p>
         <p style="color:var(--ink-2);margin:12px 0 0">Logos and badges are on the <a href="/downloads/" style="color:var(--ink);text-decoration-color:var(--coral);text-underline-offset:4px">downloads page</a>.</p>
       </div>
     </div>
@@ -68,6 +71,7 @@
       <div class="sect rv"><h2 class="h3" id="stewardship" style="font-size:34px">Stewardship, not ownership</h2><div class="prose" style="margin-top:14px"><p>Uppercentile created Universal Paper and is its current steward. The steward maintains the specification for everyone who uses it and does not own the language. Products built on Universal Paper, including any Uppercentile offers, are separate from it and may not claim to be required. The steward has committed to hand stewardship to a neutral body once the language has users across segments. See the <a href="/spec/neutrality-charter/">neutrality charter</a>.</p></div></div>
       <div class="sect rv"><h2 class="h3" id="third-party" style="font-size:34px">Third-party material</h2><div class="prose" style="margin-top:14px"><ul>
         <li>The web fonts Hedvig Letters Serif, Funnel Sans and Recursive are served from this site under the SIL Open Font License 1.1 (license texts: <a href="/licenses/HedvigLetters-OFL.txt">Hedvig Letters</a>, <a href="/licenses/Funnel-OFL.txt">Funnel</a>, <a href="/licenses/Recursive-OFL.txt">Recursive</a>). The JavaScript engine page in the repository (<code>explorer/</code>) may also load Inter, Inter Tight, JetBrains Mono and Source Serif 4 from Google Fonts, under the same license.</li>
+        <li>Paperf is a modified version of Funnel Sans, Copyright 2023 The Funnel Project Authors, under the SIL Open Font License 1.1 (<a href="/paperf/OFL.txt">license text</a>). Paperf is not endorsed by the authors of Funnel Sans. The Paperf page also serves a copy of Funnel Sans for its before-and-after comparisons.</li>
         <li>Some interface icons are adapted from <a href="https://lucide.dev">Lucide</a>, under the ISC License (<a href="/licenses/Lucide-LICENSE.txt">license text</a>).</li>
         <li>The Claude and ChatGPT marks beside &ldquo;Listed in&rdquo; come from <a href="https://simpleicons.org">Simple Icons</a> (CC0 1.0). They are trademarks of Anthropic and OpenAI, used only to point to those listings.</li>
         <li>Standards the language references (RFC 8785, RFC 8032, RFC 3339, ISO 4217, GS1, HIBCC, NDC and ASC X12) belong to their publishers. Universal Paper reuses their identifiers and does not redistribute their documents.</li>
