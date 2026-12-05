@@ -1195,6 +1195,8 @@ def test_paperf_page_serves_the_typeface_byte_for_byte(dist):
     assert 'href="/paperf/' in exp and 'href="/research/a-typeface-for-agreements/"' in page
     assert 'href="/paperf/"' in (dist / "faq/index.html").read_text(encoding="utf-8") and 'id="what-is-paperf"' in (dist / "faq/index.html").read_text(encoding="utf-8")
     assert "/paperf/" in (dist / "changelog/index.html").read_text(encoding="utf-8")
+    home = (dist / "index.html").read_text(encoding="utf-8")
+    assert 'href="/paperf/">Paperf<' in home[home.rindex("<footer"):]  # footer, Project column, every page
 
 
 def test_changelog_page_is_made_from_changelog_md_on_every_build(dist):
