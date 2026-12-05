@@ -1,0 +1,16 @@
+q01: Yes, May 20, 2027 falls within the first term, which runs January 1, 2027 to January 1, 2028.
+q02: Three: the April 2027 sales report, the March 2027 fee, and the Clinic's first fee disclosure.
+q03: The fee for March 2027, which was due May 1, 2027.
+q04: not stated
+q05: The fee for April 2027, due May 31, 2027.
+q06: not stated (the text only marks it Done, with a due date of April 16, 2027).
+q07: July 16, 2027.
+q08: March 3, 2027.
+q09: It covers April 5, 2027 to July 5, 2027 and is due August 4, 2027.
+q10: The Aggregator owes it to the Member (the Hospital and the Clinic each have their own).
+q11: January 1, 2028.
+q12: not stated
+q13: October 3, 2027.
+q14: not stated
+q15: not stated
+q16: not stated

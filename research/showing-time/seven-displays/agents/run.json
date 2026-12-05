@@ -1,0 +1,29 @@
+{
+ "model": "Claude Fable 5.2",
+ "date": "2026-12-04",
+ "runs": "Twenty-two agents in all. First, one for each of the nine forms, then four more each for the words and for the rules table: seventeen. After the second test, on the edges of a deadline, the labels on five forms were changed to show the time of day of each deadline, and those five were run once more on the new papers. Each agent started with no knowledge of the agreement or of this test, read its one text and the questions, and made no other call.",
+ "prompt": "You are taking a short reading test. Read exactly two files and no others: [the text] and [the questions]. Do not open, list or search any other file or folder. Do not use the network. Do not run code. Do not use memory or any outside knowledge of this agreement. Answer the sixteen questions from the text alone, following the instructions at the top of the questions file. Reply with exactly sixteen lines and nothing else, in this form: q01: <answer> ... q16: <answer>. Keep each answer to one short sentence. Where the instructions tell you to, write: not stated",
+ "note": "The first prompt for the words carried one extra clause, a slip in writing it: it named a second address for the questions and said that address was not the file. No file was at that address. The other twenty-one prompts were the same as each other, and the four later runs of the words gave the same answers as the first.",
+ "by_hand": {
+  "first-labels.today.q10": {
+   "as": "not_stated",
+   "reason": "The agent said the disclosure is owed to the Clinic, which is true of the overdue one, and that who owes it is not stated. It was counted as not stated."
+  },
+  "today.q10": {
+   "as": "not_stated",
+   "reason": "The agent said the disclosure is owed to the Clinic, which is true of the overdue one, and that who owes it is not stated. It was counted as not stated."
+  }
+ },
+ "relabel": {
+  "date": "2026-12-04",
+  "forms": [
+   "line",
+   "lanes",
+   "docket",
+   "calendar",
+   "today"
+  ],
+  "what": "Each due date now carries its time of day, 00:00 UTC, and the notice deadline carries the last whole day as well. The questions and the key were not changed.",
+  "first": "The first papers and the first answers for these five forms are kept in first-labels/."
+ }
+}

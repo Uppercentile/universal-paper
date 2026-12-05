@@ -1,0 +1,16 @@
+q01: Yes, the master agreement's status is active on May 20, 2027.
+q02: Three duties are overdue: the April 2027 sales report, the March 2027 fee, and the fee disclosure to Sample Regional Clinic.
+q03: The Supplier's fee for March 2027, which was due May 1, 2027.
+q04: 66.43 USD.
+q05: The Supplier's fee for April 2027, due May 31, 2027, is the next duty shown.
+q06: Yes, it was filed April 10, 2027, ahead of the April 16, 2027 due date.
+q07: not stated
+q08: March 3, 2027.
+q09: not stated
+q10: The aggregator owes it to the member.
+q11: The current term's window ends January 1, 2028 (at 00:00 UTC).
+q12: not stated
+q13: not stated
+q14: not stated
+q15: not stated
+q16: not stated

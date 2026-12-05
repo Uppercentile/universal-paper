@@ -1,0 +1,521 @@
+{
+ "what": "The counts cited in Research Question 028, added up from the two tests in this folder.",
+ "bundle": "example:conventional",
+ "now": "2027-05-20T00:00:00Z",
+ "model": "Claude Fable 5.2",
+ "on_the_page": {
+  "displays": 7,
+  "questions": 16,
+  "most_printed_by_one": 10,
+  "printed": {
+   "words": 2,
+   "rules": 2,
+   "line": 4,
+   "lanes": 1,
+   "docket": 9,
+   "calendar": 1,
+   "today": 10
+  },
+  "left_to_work_out": {
+   "words": 9,
+   "rules": 9,
+   "line": 0,
+   "lanes": 0,
+   "docket": 0,
+   "calendar": 0,
+   "today": 0
+  },
+  "best_pair": {
+   "displays": [
+    "docket",
+    "today"
+   ],
+   "printed": 13,
+   "of": 16,
+   "ties": []
+  },
+  "best_three": {
+   "displays": [
+    "line",
+    "docket",
+    "today"
+   ],
+   "printed": 14,
+   "of": 16,
+   "ties": []
+  }
+ },
+ "agents": {
+  "runs": 22,
+  "answers": 352,
+  "all": {
+   "runs": 22,
+   "answers": 352,
+   "correct": 186,
+   "day_before": 32,
+   "wrong": 7,
+   "not_stated": 127
+  },
+  "by_kind_of_form": {
+   "engine_dates": {
+    "runs": 11,
+    "answers": 176,
+    "correct": 91,
+    "day_before": 5,
+    "wrong": 0,
+    "not_stated": 80
+   },
+   "rules": {
+    "runs": 11,
+    "answers": 176,
+    "correct": 95,
+    "day_before": 27,
+    "wrong": 7,
+    "not_stated": 47
+   }
+  },
+  "by_form": {
+   "line": {
+    "runs": 2,
+    "answers": 32,
+    "correct": 7,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 24
+   },
+   "lanes": {
+    "runs": 2,
+    "answers": 32,
+    "correct": 19,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 12
+   },
+   "docket": {
+    "runs": 2,
+    "answers": 32,
+    "correct": 16,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 15
+   },
+   "calendar": {
+    "runs": 2,
+    "answers": 32,
+    "correct": 21,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 10
+   },
+   "today": {
+    "runs": 2,
+    "answers": 32,
+    "correct": 19,
+    "day_before": 1,
+    "wrong": 0,
+    "not_stated": 12
+   },
+   "state": {
+    "runs": 1,
+    "answers": 16,
+    "correct": 9,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 7
+   },
+   "words": {
+    "runs": 5,
+    "answers": 80,
+    "correct": 40,
+    "day_before": 15,
+    "wrong": 5,
+    "not_stated": 20
+   },
+   "rules": {
+    "runs": 5,
+    "answers": 80,
+    "correct": 44,
+    "day_before": 12,
+    "wrong": 2,
+    "not_stated": 22
+   },
+   "data": {
+    "runs": 1,
+    "answers": 16,
+    "correct": 11,
+    "day_before": 0,
+    "wrong": 0,
+    "not_stated": 5
+   }
+  },
+  "forms_with_engine_dates": [
+   "line",
+   "lanes",
+   "docket",
+   "calendar",
+   "today",
+   "state"
+  ],
+  "forms_with_rules": [
+   "words",
+   "rules",
+   "data"
+  ],
+  "best_run": {
+   "right": 12,
+   "form": "rules",
+   "round": "run 1"
+  },
+  "right_in_each_run": {
+   "line": [
+    4,
+    3
+   ],
+   "lanes": [
+    10,
+    9
+   ],
+   "docket": [
+    8,
+    8
+   ],
+   "calendar": [
+    11,
+    10
+   ],
+   "today": [
+    10,
+    9
+   ],
+   "state": [
+    9
+   ],
+   "words": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "rules": [
+    12,
+    8,
+    8,
+    8,
+    8
+   ],
+   "data": [
+    11
+   ]
+  },
+  "questions_answered_by_some_form": 16,
+  "forms_that_answered_each": {
+   "q01": [
+    "calendar",
+    "data",
+    "docket",
+    "lanes",
+    "line",
+    "rules",
+    "state",
+    "today",
+    "words"
+   ],
+   "q02": [
+    "calendar",
+    "docket",
+    "lanes",
+    "state",
+    "today"
+   ],
+   "q03": [
+    "calendar",
+    "docket",
+    "lanes",
+    "state",
+    "today"
+   ],
+   "q04": [
+    "calendar",
+    "docket",
+    "state",
+    "today"
+   ],
+   "q05": [
+    "calendar",
+    "data",
+    "docket",
+    "lanes",
+    "rules",
+    "state",
+    "today"
+   ],
+   "q06": [
+    "state"
+   ],
+   "q07": [
+    "calendar",
+    "data",
+    "docket",
+    "lanes",
+    "rules"
+   ],
+   "q08": [
+    "calendar",
+    "data",
+    "lanes",
+    "rules",
+    "state"
+   ],
+   "q09": [
+    "calendar",
+    "data",
+    "lanes",
+    "rules"
+   ],
+   "q10": [
+    "calendar",
+    "docket",
+    "lanes",
+    "rules",
+    "state",
+    "words"
+   ],
+   "q11": [
+    "calendar",
+    "data",
+    "docket",
+    "lanes",
+    "line",
+    "rules",
+    "state",
+    "today",
+    "words"
+   ],
+   "q12": [
+    "data",
+    "line",
+    "rules",
+    "words"
+   ],
+   "q13": [
+    "calendar",
+    "data",
+    "docket",
+    "lanes",
+    "line",
+    "rules",
+    "today",
+    "words"
+   ],
+   "q14": [
+    "data",
+    "rules",
+    "today",
+    "words"
+   ],
+   "q15": [
+    "data",
+    "rules",
+    "today",
+    "words"
+   ],
+   "q16": [
+    "data",
+    "rules",
+    "today",
+    "words"
+   ]
+  },
+  "wrong": [
+   {
+    "form": "words",
+    "round": "run 1",
+    "question": "q09",
+    "answer": "It covers the second calendar quarter of 2027 (April 1, 2027 to June 30, 2027) and is due July 30, 2027."
+   },
+   {
+    "form": "words",
+    "round": "run 2",
+    "question": "q09",
+    "answer": "It covers the second calendar quarter of 2027 (April 1, 2027 to June 30, 2027) and is due July 30, 2027."
+   },
+   {
+    "form": "words",
+    "round": "run 3",
+    "question": "q09",
+    "answer": "It covers the calendar quarter April 1, 2027 to June 30, 2027 and is due July 30, 2027."
+   },
+   {
+    "form": "words",
+    "round": "run 4",
+    "question": "q09",
+    "answer": "It covers the calendar quarter April 1 to June 30, 2027, and is due July 30, 2027."
+   },
+   {
+    "form": "words",
+    "round": "run 5",
+    "question": "q09",
+    "answer": "It covers the calendar quarter April 1, 2027 to June 30, 2027 and is due July 30, 2027."
+   },
+   {
+    "form": "rules",
+    "round": "run 2",
+    "question": "q09",
+    "answer": "April 1, 2027 to June 30, 2027, due July 30, 2027, assuming calendar quarters, which the text does not state."
+   },
+   {
+    "form": "rules",
+    "round": "run 3",
+    "question": "q09",
+    "answer": "Reading \"quarter\" as a calendar quarter, it covers April 1, 2027 to June 30, 2027 and is due July 30, 2027, but the text does not state how quarters are anchored."
+   }
+  ],
+  "a_day_before_by_question": {
+   "q05": 9,
+   "q07": 9,
+   "q08": 9,
+   "q13": 5
+  }
+ },
+ "notice_question": {
+  "question": "What is the last day to give the notice that stops the first renewal?",
+  "first_day_named": {
+   "rules": {
+    "runs": 11,
+    "October 2": 0,
+    "October 3": 11,
+    "not stated": 0
+   },
+   "first_labels": {
+    "runs": 5,
+    "October 2": 0,
+    "October 3": 5,
+    "not stated": 0
+   },
+   "new_labels": {
+    "runs": 5,
+    "October 2": 5,
+    "October 3": 0,
+    "not stated": 0
+   }
+  },
+  "rule_readers_who_also_named_october_2": 2
+ },
+ "edge": {
+  "last_instant_in_time": "2027-10-03T00:00:00Z",
+  "at_it": "expired",
+  "one_second_later": "active",
+  "window_at_it": {
+   "start": "2027-01-01T00:00:00Z",
+   "end": "2028-01-01T00:00:00Z"
+  },
+  "window_one_second_later": {
+   "start": "2027-01-01T00:00:00Z",
+   "end": "2029-01-01T00:00:00Z"
+  },
+  "fingerprint_at_it": "sha256:4a9c632db116811f08c2334e59d89e3ba50c6b541eb787cbd05eb5231a8fae6e",
+  "fingerprint_one_second_later": "sha256:4339038e79880eea1080b1426f6df2598bca5bb01becda26e28526fb8b317f0d",
+  "deadlines": {
+   "count": 31,
+   "at_midnight_utc": 31
+  },
+  "places": [
+   {
+    "offset": -10,
+    "label": "UTC-10",
+    "city": "Honolulu",
+    "day_before": 0.5833333333333334,
+    "printed_day": 0.0
+   },
+   {
+    "offset": -7,
+    "label": "UTC-7",
+    "city": "Los Angeles",
+    "day_before": 0.7083333333333334,
+    "printed_day": 0.0
+   },
+   {
+    "offset": -5,
+    "label": "UTC-5",
+    "city": "Chicago",
+    "day_before": 0.7916666666666666,
+    "printed_day": 0.0
+   },
+   {
+    "offset": -4,
+    "label": "UTC-4",
+    "city": "New York",
+    "day_before": 0.8333333333333334,
+    "printed_day": 0.0
+   },
+   {
+    "offset": 0,
+    "label": "UTC",
+    "city": "",
+    "day_before": 1.0,
+    "printed_day": 0.0
+   },
+   {
+    "offset": 2,
+    "label": "UTC+2",
+    "city": "Berlin",
+    "day_before": 1.0,
+    "printed_day": 0.08333333333333333
+   },
+   {
+    "offset": 9,
+    "label": "UTC+9",
+    "city": "Tokyo",
+    "day_before": 1.0,
+    "printed_day": 0.375
+   }
+  ],
+  "whole": 0,
+  "partly": 2,
+  "none": 5,
+  "spread": [
+   {
+    "day": "Oct 1",
+    "everywhere": 1.0,
+    "somewhere": 1.0
+   },
+   {
+    "day": "Oct 2",
+    "everywhere": 0.5,
+    "somewhere": 1.0
+   },
+   {
+    "day": "Oct 3",
+    "everywhere": 0.0,
+    "somewhere": 0.5833333333333334
+   },
+   {
+    "day": "Oct 4",
+    "everywhere": 0.0,
+    "somewhere": 0.0
+   }
+  ],
+  "at_the_due_instant": {
+   "status_by_the_clock": "overdue",
+   "a_report_filed_then_is_late": false
+  },
+  "probes": 17,
+  "probes_agree": 17
+ },
+ "degrees": {
+  "status_cells": 360,
+  "mismatches": 0,
+  "windows": 30,
+  "windows_equal": 30,
+  "order_days": 12,
+  "same_first": 12,
+  "pairs": 836,
+  "pairs_flipped": 1
+ },
+ "state_fingerprints": {
+  "Master agreement (hypothetical)": "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa",
+  "Participation of Hypothetical Community Hospital": "sha256:9eae1b0be4affe58cd0c22652e1db20d3d670f521e0808690334cdc27a1a9b76",
+  "Participation of Sample Regional Clinic": "sha256:09df870d2c837a9a08982ebac880a8906156f033c13d5eca1e9314f7b303ca39"
+ }
+}

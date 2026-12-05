@@ -778,9 +778,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-nine entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-eight entries keep Joe's wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 30)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 29)) and by[2]["outcome"] == "held_in_part"
     assert by[27]["outcome"] == "held_in_part" and "parent" not in by[27] and by[27]["date"] == "2026-12-04"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
@@ -845,6 +845,27 @@ def test_research_question_026_figure_and_app(dist):
     assert results["app_checks_held"] == "12 of 12" and results["tally"]["ask"]["right"] == 7
 
 
+def test_research_question_028_figure_tests_and_fingerprints(dist):
+    """Question 028 has no parent note, one figure and one Markdown-style link to the two tests behind it, which live in
+    this repository at the path the link names. Its Markdown keeps a blank line before the first heading, and the master
+    agreement's state fingerprint it names is the one the reference engine derives from the public bundle."""
+    e = next(x for x in research_library.ENTRIES if x["n"] == 28)
+    assert e["kind"] == "question" and e["figure"] == "_one-deadline.html" and "parent" not in e and e["status"] == "open" and e["date"] == "2026-12-05"
+    page = (dist / "research/how-an-agreement-shows-time/index.html").read_text(encoding="utf-8")
+    main = page.split('<main id="main"', 1)[1].split("</main>", 1)[0]
+    tests = "https://github.com/Uppercentile/universal-paper/tree/main/research/showing-time"
+    assert main.count(f'<a href="{tests}">the test folder</a>') == 1 and "](https://" not in main
+    assert main.index('<ol class="rs-qs rs-opts">') < main.index('<figure class="rs-dl"') < main.index('id="what-would-settle-it"')
+    md = (dist / "research/how-an-agreement-shows-time.md").read_text(encoding="utf-8")
+    assert f"[the test folder]({tests})" in md and "rs-dl" not in md and f"{e['summary']}\n\n## Why it matters" in md
+    folder = ROOT / "research/showing-time"
+    assert all((folder / f).is_file() for f in ["README.md", "summary.json", "seven-displays/facts.json", "seven-displays/agents/run.json", "edges-and-degrees/results.json"])
+    facts = json.loads((folder / "seven-displays/facts.json").read_text(encoding="utf-8"))
+    bundle = json.loads((ROOT / "examples/conventional/bundle.json").read_text(encoding="utf-8"))
+    master = mcp_server.derive_state(bundle, facts["now"])["chains"][0]["state_hash"]
+    assert facts["now"] == "2027-05-20T00:00:00Z" and master == "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa" and master in e["known"][-3]
+
+
 def test_research_discovery_files(dist):
     llms = (dist / "llms.txt").read_text(encoding="utf-8")
     assert "## Research (not part of the language)\n\n" + RESEARCH_NOTICE in llms
@@ -891,9 +912,9 @@ def test_research_answered_question_links_its_answer(dist):
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
     assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
-    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-04"
-    assert "<updated>2026-12-04T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part", 28: "did_not_hold", 29: "did_not_hold"}
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-05"
+    assert "<updated>2026-12-05T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")
@@ -1098,30 +1119,6 @@ def test_research_experiment_023_serves_the_replication_files(dist):
     assert 'href="/research/cited-answers-second-model/"' in (dist / "research/cited-answers/index.html").read_text(encoding="utf-8")
     note = (dist / "research/cited-explanations/index.html").read_text(encoding="utf-8")
     assert 'href="/research/cited-answers-second-model/"' in note
-
-
-def test_research_experiments_028_and_029_serve_their_files_and_the_engines_answers(dist):
-    """Experiments 028 and 029 stand without a parent note, serve their numbers beside the page byte for byte, count
-    reading time without their drawn displays, render code in the checks table, and name state fingerprints the
-    reference engine derives from the public bundle. 029 links 028."""
-    by = {e["n"]: e for e in research_library.ENTRIES}
-    for n, slug, names in ((28, "seven-ways-to-show-time", ["results.json", "facts.json", "agents.json", "replicate.md"]),
-                           (29, "a-timeline-in-degrees", ["results.json", "facts.json", "replicate.md"])):
-        e = by[n]
-        assert e["slug"] == slug and e["outcome"] == "did_not_hold" and e["status"] == "concluded" and "parent" not in e and e["date"] == "2026-12-04"
-        assert [a for a, _ in e["attach"]] == names and e["reading_skips_figures"] is True
-        for name, src in e["attach"]:
-            assert (dist / "research" / slug / name).read_bytes() == (ROOT / "site/theme/research/example" / src).read_bytes()
-        page = (dist / "research" / slug / "index.html").read_text(encoding="utf-8")
-        assert f'href="/research/{slug}/results.json"' in page and ">The numbers<" in page and "{{" not in page
-        assert ">A notice of non-renewal at <code>2027-10-03T00:00:00Z</code> and one second later" in page
-        rec = json.loads((dist / "research" / slug / "entry.json").read_text(encoding="utf-8"))
-        assert rec["reading_minutes"] == {28: 23, 29: 16}[n]
-    assert 'href="/research/seven-ways-to-show-time/"' in (dist / "research/a-timeline-in-degrees/index.html").read_text(encoding="utf-8")
-    bundle = json.loads((ROOT / "examples/conventional/bundle.json").read_text(encoding="utf-8"))
-    states = [c["state_hash"] for c in mcp_server.derive_state(bundle, "2027-05-20T00:00:00Z")["chains"]]
-    for n in (28, 29):
-        assert [v for _, v in by[n]["ids"][:3]] == states
 
 
 def test_downloads_page_serves_every_file_it_lists_byte_for_byte(dist):

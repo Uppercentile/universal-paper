@@ -83,8 +83,8 @@
     "q15": "absent",
     "q16": "absent"
    },
-   "words": 144,
-   "text_twin_characters": 535,
+   "words": 153,
+   "text_twin_characters": 585,
    "count": {
     "printed": 4,
     "placed": 0,
@@ -113,8 +113,8 @@
     "q15": "absent",
     "q16": "absent"
    },
-   "words": 98,
-   "text_twin_characters": 1974,
+   "words": 119,
+   "text_twin_characters": 2177,
    "count": {
     "printed": 1,
     "placed": 10,
@@ -143,8 +143,8 @@
     "q15": "absent",
     "q16": "absent"
    },
-   "words": 423,
-   "text_twin_characters": 2387,
+   "words": 452,
+   "text_twin_characters": 2523,
    "count": {
     "printed": 9,
     "placed": 0,
@@ -173,8 +173,8 @@
     "q15": "absent",
     "q16": "absent"
    },
-   "words": 459,
-   "text_twin_characters": 7947,
+   "words": 480,
+   "text_twin_characters": 8387,
    "count": {
     "printed": 1,
     "placed": 9,
@@ -203,8 +203,8 @@
     "q15": "printed",
     "q16": "printed"
    },
-   "words": 203,
-   "text_twin_characters": 938,
+   "words": 249,
+   "text_twin_characters": 1153,
    "count": {
     "printed": 10,
     "placed": 0,
@@ -356,27 +356,27 @@
   {
    "name": "line",
    "file": "agents/line.md",
-   "characters": 535
+   "characters": 585
   },
   {
    "name": "lanes",
    "file": "agents/lanes.md",
-   "characters": 1974
+   "characters": 2177
   },
   {
    "name": "docket",
    "file": "agents/docket.md",
-   "characters": 2387
+   "characters": 2523
   },
   {
    "name": "calendar",
    "file": "agents/calendar.ics",
-   "characters": 7947
+   "characters": 8387
   },
   {
    "name": "today",
    "file": "agents/today.md",
-   "characters": 938
+   "characters": 1153
   },
   {
    "name": "data",

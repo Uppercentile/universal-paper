@@ -1,0 +1,16 @@
+q01: Yes, May 20, 2027 falls within the first term, which does not end until January 1, 2028.
+q02: Three duties are overdue.
+q03: The fee for March 2027, due by 00:00 UTC on May 1, 2027 (last whole day April 30, 2027).
+q04: USD 66.43.
+q05: The fee for April 2027, due by 00:00 UTC on May 31, 2027 (last whole day May 30, 2027).
+q06: not stated
+q07: By 00:00 UTC on July 16, 2027 (last whole day July 15, 2027).
+q08: By 00:00 UTC on March 3, 2027 (last whole day March 2, 2027).
+q09: It covers April 5, 2027 to July 5, 2027 and is due by 00:00 UTC on August 4, 2027 (last whole day August 3, 2027).
+q10: The Aggregator owes it to the Member (the Hospital or the Clinic).
+q11: The first term ends at 00:00 UTC on January 1, 2028 (last whole day December 31, 2027).
+q12: not stated
+q13: October 2, 2027 is the last whole day, the deadline being 00:00 UTC on October 3, 2027.
+q14: not stated
+q15: not stated
+q16: not stated

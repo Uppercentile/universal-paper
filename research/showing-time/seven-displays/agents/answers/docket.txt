@@ -1,0 +1,16 @@
+q01: Yes, by inference only: the docket never says so outright, but duties are running and the first term does not end until January 1, 2028.
+q02: Three duties are overdue.
+q03: The fee for March 2027, which was due May 1, 2027.
+q04: USD 66.43.
+q05: The fee for April 2027, due May 31, 2027.
+q06: not stated
+q07: July 16, 2027.
+q08: not stated
+q09: not stated
+q10: The Aggregator owes it to the Member (the Clinic or the Hospital).
+q11: January 1, 2028, when the first term ends or renews.
+q12: not stated
+q13: October 2, 2027 is the last whole day, because the deadline is October 3, 2027 at 00:00 UTC.
+q14: not stated
+q15: not stated
+q16: not stated

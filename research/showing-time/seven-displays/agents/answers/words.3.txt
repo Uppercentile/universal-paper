@@ -1,0 +1,16 @@
+q01: Yes, it is in force from January 1, 2027 until January 1, 2028.
+q02: not stated
+q03: not stated
+q04: not stated
+q05: The Supplier's administrative fee for April 2027, due May 30, 2027.
+q06: not stated
+q07: July 15, 2027.
+q08: March 2, 2027.
+q09: It covers the calendar quarter April 1, 2027 to June 30, 2027 and is due July 30, 2027.
+q10: The Aggregator owes it to the Member (the Hospital).
+q11: January 1, 2028 (00:00 UTC).
+q12: January 1, 2030, after two one-year renewals.
+q13: October 3, 2027, which is 90 days before January 1, 2028 (strictly by 00:00 UTC, so October 2, 2027 is the last full day).
+q14: August 18, 2027.
+q15: June 19, 2027.
+q16: June 19, 2027.
