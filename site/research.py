@@ -612,7 +612,7 @@ class Research:
                        f'<p class="rs-result-v">{L.OUTCOME[e["outcome"]]}</p><p>{rich(e["result"])}</p></aside>'),
             "METHOD": '<ol class="rs-steps">' + "".join(f"<li>{rich(x)}</li>" for x in e["method"]) + "</ol>",
             "CHECKS": ('<div class="tablewrap"><table><thead><tr><th>What was compared</th><th>Computed by</th><th>Result</th></tr></thead><tbody>'
-                       + "".join(f"<tr><td>{esc(w)}</td><td>{rich(by)}</td><td>{word[r]}</td></tr>" for w, by, r in e["checks"]) + "</tbody></table></div>"),
+                       + "".join(f"<tr><td>{rich(w)}</td><td>{rich(by)}</td><td>{word[r]}</td></tr>" for w, by, r in e["checks"]) + "</tbody></table></div>"),
             "LIMITS": "<ul>" + "".join(f"<li>{rich(x)}</li>" for x in e["limits"]) + "</ul>",
             "IDS": "\n".join(f'<p class="fp"><span>{esc(lab)}</span><code>{v}</code></p>' for lab, v in e.get("ids") or []),
             "EXPLORER": self.explain_explorer() if e.get("explorer") == "explanations" else read("content/_explorer.html"), "WAYS": read("content/_ways.html"),
@@ -734,7 +734,9 @@ class Research:
         for a in set(re.findall(r'aria-controls="([^"]+)"', top + body)):
             if a not in ids:
                 raise SystemExit(f"research entry {e['n']}: broken tab panel {a}")
-        words = len(plain(re.sub(r"<pre\b.*?</pre>", " ", top + body, flags=re.S)).split())
+        # code is not read as prose; an entry whose figures are drawn displays (reading_skips_figures) leaves those out too
+        skip = r"<pre\b.*?</pre>|<figure\b.*?</figure>" if e.get("reading_skips_figures") else r"<pre\b.*?</pre>"
+        words = len(plain(re.sub(skip, " ", top + body, flags=re.S)).split())
         minutes = max(math.ceil(words / 220), 1)
         if k in ("note", "experiment"):
             self.minutes[e["n"]] = minutes
