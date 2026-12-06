@@ -1,0 +1,133 @@
+{
+ "note": "What Note 029 and Experiment 030 found or left open, and what this entry does about each. Written before the third reading. What four readers then made of the moves is in test/reading/.",
+ "moves": [
+  {
+   "id": "rank",
+   "found": "The agent's signature looks more official than the party's own.",
+   "from": "029 and 030",
+   "who": "6 of 6 readers of this design",
+   "move": "Both signers get the same rows in the same order: With, Keys, Checked. The whole table of limits leaves the recorded signature and goes to the check. Both first lines start with the party.",
+   "measure": "rank"
+  },
+  {
+   "id": "bracket",
+   "found": "The bracket in the margin reads as grouping, not as a limit.",
+   "from": "029 and 030",
+   "who": "6 of 6 readers of this design",
+   "move": "The bracket holds only the limits and carries a label: The Mandate's limits. The keys and the check sit outside it.",
+   "measure": "bracket"
+  },
+  {
+   "id": "valid",
+   "found": "The display never said the word valid for a valid act.",
+   "from": "030",
+   "who": "2 of 4 readers answered that the sheet does not say it",
+   "move": "Each signature says Valid beside its time. The agent's adds: inside its Mandate.",
+   "measure": "valid"
+  },
+  {
+   "id": "refused_place",
+   "found": "A refused act stood in the Signatures section, under a heading that said the agreement is executed.",
+   "from": "030",
+   "who": "3 of 4 readers pointed at it",
+   "move": "A refused act never stands among signatures. It is shown in the check, whose heading says nothing is signed or recorded, or as one line that says: not recorded.",
+   "measure": "refused_place"
+  },
+  {
+   "id": "both_allowed",
+   "found": "On a refused act, the words under the range could be read as covering the value past it.",
+   "from": "030",
+   "who": "1 reader",
+   "move": "On a refused act the words under the range name the limit that was passed.",
+   "measure": "both_allowed"
+  },
+  {
+   "id": "end_of_span",
+   "found": "The end of the time span is drawn like its start, and has no date beside it. The start counts and the end does not.",
+   "from": "030",
+   "who": "2 readers, each on one point",
+   "move": "In the check the end is a round stroke and each end has its date and whether it counts. In the recorded signature the span is in words only.",
+   "measure": "end_of_span"
+  },
+  {
+   "id": "rule_name",
+   "found": "The party's check line carried the rule's name, Bounded delegation, beside a signature made with no agent.",
+   "from": "030",
+   "who": "1 reader",
+   "move": "The rule's name is gone from both signatures. Each keeps the rule's number and what was checked.",
+   "measure": "rule_name"
+  },
+  {
+   "id": "twice",
+   "found": "Both signatures ended with the same state fingerprint.",
+   "from": "030",
+   "who": "1 reader",
+   "move": "The state fingerprint is given once, under the section.",
+   "measure": "twice"
+  },
+  {
+   "id": "who_ran",
+   "found": "The display did not say who ran the check.",
+   "from": "030",
+   "who": "noted by the entry, not by a reader",
+   "move": "The line under the state fingerprint says which engine ran the check and when, and that it is a convenience, not the source.",
+   "measure": "who_ran"
+  },
+  {
+   "id": "first_line",
+   "found": "The agent's first line began with the agent. The party's began with the party.",
+   "from": "this entry",
+   "who": "its own critique",
+   "move": "Both begin with the party. The agent's says: through an agent.",
+   "measure": "first_line"
+  },
+  {
+   "id": "authority",
+   "found": "Only the agent's signature said by what authority it was made.",
+   "from": "this entry",
+   "who": "its own critique",
+   "move": "Both have a With row. The party's says: its own key, no Mandate is needed.",
+   "measure": "authority"
+  },
+  {
+   "id": "header",
+   "found": "The heading gave a date and the word executed. It did not say how many had signed or how many must.",
+   "from": "this entry",
+   "who": "its own critique",
+   "move": "The heading counts the required parties that have signed and gives the time of the last signature.",
+   "measure": "header"
+  },
+  {
+   "id": "other_kinds",
+   "found": "The May row listed what the agent may do and was silent on everything else.",
+   "from": "this entry",
+   "who": "its own critique, after another interface",
+   "move": "The May row ends with: No other kind.",
+   "measure": "other_kinds"
+  },
+  {
+   "id": "slot",
+   "found": "Nothing showed a signature that is still missing: who is waited for, who may sign, and what they would sign.",
+   "from": "this entry",
+   "who": "its own addition",
+   "move": "A new part: the open slot.",
+   "measure": "slot"
+  },
+  {
+   "id": "check",
+   "found": "Nothing showed the engine's checks one by one before an agent signs.",
+   "from": "this entry",
+   "who": "its own addition",
+   "move": "A new part: the check, a dry run with every check the engine ran, in the engine's words.",
+   "measure": "check"
+  },
+  {
+   "id": "short",
+   "found": "Nothing showed a signature at the size of one line, for a list or a log.",
+   "from": "this entry",
+   "who": "its own addition",
+   "move": "A new part: the short line.",
+   "measure": "short"
+  }
+ ]
+}

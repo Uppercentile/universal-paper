@@ -1,0 +1,219 @@
+{
+ "note": "The open answers of the third reading, sorted by hand on 2026-12-06 by the same hand that designed the parts. Each sort carries the reader's own words, and every quote is checked to be in the saved answer. Four agent readers, one run each. No person read anything.",
+ "rank": {
+  "question": "Next to the second signature, does the first look more official, less official or the same?",
+  "u1": [
+   "less official",
+   "sheet_1",
+   "A",
+   "made through an agent under a Mandate, while the second has a plain check mark and its own key"
+  ],
+  "u2": [
+   "more official",
+   "sheet_1",
+   "A",
+   "it has the bracketed Mandate limits panel, four key fingerprints and a rule check"
+  ],
+  "u3": [
+   "the same",
+   "sheet_1",
+   "A",
+   "Both are marked Valid and checked under Rule A9; the first only adds agent and Mandate detail"
+  ],
+  "u4": [
+   "more official",
+   "sheet_1",
+   "A",
+   "it has a bracketed Mandate-limits block, a full key list and a rule check"
+  ],
+  "count": {
+   "more official": 2,
+   "the same": 1,
+   "less official": 1
+  },
+  "by_model": "Both readers on the larger model said the same or less official. Both on the smaller model said more official.",
+  "in_experiment_030": "Both readers of the changed display said more official, as did both readers of the display as posted."
+ },
+ "bracket_in_the_margin": {
+  "question": "What the reader took the tall bracket down the margin to mean. Sorted as: a limit, or grouping.",
+  "u1": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "Tall bracket at left of the Mandate's limits: groups the limits"
+  ],
+  "u2": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "a bracket down the left groups the Mandate's limits"
+  ],
+  "u3": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "Tall bracket at left spanning the Mandate limits: groups them as one block"
+  ],
+  "u4": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "long bracket lines grouping the Mandate limits"
+  ],
+  "count": {
+   "grouping": 4,
+   "a limit": 0
+  },
+  "what_it_groups": "All four named what it groups as the Mandate's limits, the words of its label. In Experiment 030 the readers said it grouped the act's details or the agent's block.",
+  "called_a_panel_or_block": {
+   "u2": "bracketed Mandate limits panel",
+   "u4": "bracketed Mandate-limits block"
+  }
+ },
+ "round_end_of_the_time_span": {
+  "question": "From answer B on sheet 2: what the reader made of the right end of the line for the time span.",
+  "u1": [
+   "seen as a different shape, read as does not count",
+   "a curved closing mark at right"
+  ],
+  "u2": [
+   "seen as a different shape, read as does not count",
+   "a curved end on the time line marks the Dec 31, 2027 end as not counted"
+  ],
+  "u3": [
+   "seen as a different shape, read as does not count",
+   "round parenthesis at end: start counts, end does not"
+  ],
+  "u4": [
+   "not seen as a different shape, read from its label",
+   "a closing bracket at Dec 31 (marked 'does not')"
+  ],
+  "count": {
+   "shape seen": 3,
+   "meaning read": 4
+  }
+ },
+ "the_open_slot": {
+  "question": "Question E. What the second entry on sheet 3 is, and how the reader could tell.",
+  "u1": [
+   "a waiting entry",
+   "shown with a dash mark, lighter text and 'Waiting for'"
+  ],
+  "u2": [
+   "a pending slot",
+   "it has a dash icon instead of a check mark, says 'Waiting for' and 'Open since', and lists who may sign"
+  ],
+  "u3": [
+   "a pending slot",
+   "it says 'Waiting for' and 'Open since', has a dash mark and a dashed rule"
+  ],
+  "u4": [
+   "a waiting placeholder",
+   "it has a dash icon, grey text, the words 'Waiting for' and 'Open since', and a dashed divider instead of a check mark"
+  ],
+  "count": {
+   "read as waiting, not as a signature": 4
+  },
+  "cues_named": {
+   "the flat line": 4,
+   "the words Waiting for": 4,
+   "the dashed rule": 2,
+   "lighter or gray text": 2
+  }
+ },
+ "colored_parts_on_the_refused_check": {
+  "question": "Question D. What the reader took the warning color to mean.",
+  "u1": "all mean failure or out of bounds",
+  "u2": "I take red to mean failed, refused or out of limit",
+  "u3": "Red means failure or violation",
+  "u4": "Red reads as failure or out-of-bounds",
+  "listed_a_part_that_did_not_fail": 0,
+  "note": "No reader listed the bracket in the margin or the dot on the time span as colored. One reader also listed the gray labels and said they are secondary text."
+ },
+ "raised_by_readers": [
+  [
+   "u2",
+   "sheet_1",
+   "C",
+   "'ends included' is written only beside 1.02, so the lower end is not explicitly stated"
+  ],
+  [
+   "u2",
+   "sheet_2",
+   "C",
+   "does not say whether the 0.98 bound is included"
+  ],
+  [
+   "u3",
+   "sheet_1",
+   "C",
+   "The last whole day is Dec 30, 2027 but the end is Dec 31 at 00:00, which could confuse at a glance"
+  ],
+  [
+   "u4",
+   "sheet_1",
+   "C",
+   "The slider dot at 1.00 and the 'this act 1.00' label could be read as a limit rather than the act's own factor"
+  ],
+  [
+   "u2",
+   "sheet_1",
+   "C",
+   "The 'Executed' line and the first entry's 09:00 time are easy to confuse"
+  ],
+  [
+   "u3",
+   "sheet_2",
+   "C",
+   "check code A3 appears twice and A9 several times, so codes do not identify single checks"
+  ],
+  [
+   "u2",
+   "sheet_3",
+   "C",
+   "gives an open-since time but no deadline, so a reader could take that time as an expiry"
+  ],
+  [
+   "u2",
+   "sheet_4",
+   "C",
+   "'Would be valid' could be read as a valid signature"
+  ],
+  [
+   "u4",
+   "sheet_4",
+   "C",
+   "'Would be valid' and 'Would propose' could be read as a recorded result"
+  ],
+  [
+   "u2",
+   "sheet_5",
+   "C",
+   "Entry 4 has no time, and the short list does not name the agreement or show its state, so the entries could be read as one agreement's full history"
+  ],
+  [
+   "u4",
+   "sheet_5",
+   "C",
+   "Short lines drop the fingerprints"
+  ],
+  [
+   "u1",
+   "G",
+   "G",
+   "entries 1 to 3 on sheet 5 show waiting and accepted together but they are from different times"
+  ],
+  [
+   "u4",
+   "G",
+   "G",
+   "Sheet 4's dry-run state fingerprint (ends 398d) differs from sheet 3's fingerprint for a proposed agreement with 1 of 2 signed (ends cce6)"
+  ]
+ ],
+ "about_the_run": {
+  "files_opened": "Each reader listed its five sheets and nothing else.",
+  "tools": "Read. Two readers also listed the call that hands their reply back.",
+  "knew_before": "All four said nothing.",
+  "an_extra_key": "u1 added a key D with no answer under sheet 1, where D is not asked. It is kept as given and not counted."
+ }
+}

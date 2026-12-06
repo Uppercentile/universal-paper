@@ -754,3 +754,16 @@ article.prose figure.rs-ag.rs-ag a.rs-ag-full { display: block; border: 0; backg
 .rs-ag-nums tr.dif td:not(:first-child) { font-weight: 600; }                                                              /* figure 5: the answers that differ between the two displays */
 .rs-ag-nums tr.grp td { padding-top: 16px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--ag-ink3); border-bottom: 1.5px solid var(--ag-ink); }
 @media (max-width: 760px) { .rs-ag-chk { padding-left: 18px; } .rs-ag-w .top { padding-top: 0; } }
+
+
+/* Experiment 031: an agent's signature, in four parts. Add to research.css, after the rules of Experiment 030.
+   It uses the rs-ag classes that are already there and adds only these. Every class starts with rs-ag. */
+.rs-ag-mv col:nth-child(1) { width: 37%; } .rs-ag-mv col:nth-child(2) { width: 19%; } .rs-ag-mv col:nth-child(3) { width: 44%; }
+.rs-ag-mv td { vertical-align: top; font-size: 13px; line-height: 1.5; } .rs-ag-mv td:nth-child(2) { color: var(--ag-ink2); }
+.rs-ag-mv tr.grp td { padding-top: 16px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--ag-ink3); border-bottom: 1.5px solid var(--ag-ink); }
+.rs-ag-wide .rs-ag-img { border-radius: 4px; }
+.rs-ag-r4 col:nth-child(1) { width: 32%; } .rs-ag-r4 col:nth-child(n+2) { width: 17%; }
+.rs-ag-r4 td { font-size: 13px; vertical-align: top; } .rs-ag-r4 td:last-child { font-weight: 600; }
+.rs-ag-rd col:nth-child(1) { width: 21%; } .rs-ag-rd col:nth-child(2) { width: 29%; } .rs-ag-rd col:nth-child(3) { width: 15%; } .rs-ag-rd col:nth-child(4) { width: 35%; }
+.rs-ag-rd td { vertical-align: top; font-size: 13px; line-height: 1.5; } .rs-ag-rd td:first-child { font-weight: 600; }
+.rs-ag-r4 tr.grp td, .rs-ag-rd tr.grp td { padding-top: 16px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--ag-ink3); border-bottom: 1.5px solid var(--ag-ink); }

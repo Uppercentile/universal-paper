@@ -1,0 +1,32 @@
+{
+ "note": "Who read what. All four readers got the same five sheets, in the same order, under file names that say nothing, each in a folder of its own outside this project. Fixed before the run. There is no fresh control: the four readers of the third reading (u1 to u4, the same two models, earlier the same day) read round two under the same questions and are the comparison.",
+ "sheets": {
+  "sheet-1.png": "../sheets/round-3-executed.png",
+  "sheet-2.png": "../sheets/round-3-refused.png",
+  "sheet-3.png": "../sheets/round-3-proposed.png",
+  "sheet-4.png": "../sheets/round-3-dry.png",
+  "sheet-5.png": "../sheets/round-3-short.png"
+ },
+ "readers": [
+  {
+   "reader": "w1",
+   "model": "sonnet",
+   "folder": "b7"
+  },
+  {
+   "reader": "w2",
+   "model": "haiku",
+   "folder": "k2"
+  },
+  {
+   "reader": "w3",
+   "model": "sonnet",
+   "folder": "m9"
+  },
+  {
+   "reader": "w4",
+   "model": "haiku",
+   "folder": "t4"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "note": "Who read what. All four readers got the same five sheets, in the same order, under file names that say nothing, each in a folder of its own outside this project. Fixed before the run. There is no fresh control: sheets 1 and 2 use Experiment 030's questions word for word, and its two readers of the changed display (s1 and s2, the same two models, one day earlier) are the comparison.",
+ "sheets": {
+  "sheet-1.png": "../sheets/round-2-executed.png",
+  "sheet-2.png": "../sheets/round-2-refused.png",
+  "sheet-3.png": "../sheets/round-2-proposed.png",
+  "sheet-4.png": "../sheets/round-2-dry.png",
+  "sheet-5.png": "../sheets/round-2-short.png"
+ },
+ "readers": [
+  {
+   "reader": "u1",
+   "model": "sonnet",
+   "folder": "h3"
+  },
+  {
+   "reader": "u2",
+   "model": "haiku",
+   "folder": "q8"
+  },
+  {
+   "reader": "u3",
+   "model": "sonnet",
+   "folder": "v5"
+  },
+  {
+   "reader": "u4",
+   "model": "haiku",
+   "folder": "z1"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "note": "Answers from the hosted engine (the Universal Paper MCP), asked on 2026-12-06 for Experiment 031 and carried here unchanged, with one addition (proposal_expiry). The hosted engine is a convenience, not the source. No local engine was run. Every party and value is made up.",
+ "example": "example:mandate-cap",
+ "parties": {
+  "aggregator": {
+   "name": "Hypothetical Agent-Run Purchasing Cooperative",
+   "key": "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5"
+  },
+  "supplier": {
+   "name": "Example Medical Supply Co.",
+   "key": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678"
+  }
+ },
+ "mandate": {
+  "hash": "sha256:5d4fc6e676e83a98ba065c013a6f14ac196e14de6a0e92479b1bc28fd7ef47b0",
+  "agent": "ed25519:400f7fb3f58d643715aae7320ffdbae3d2a4a0bdc67077ea56ba5ec04369b89f",
+  "not_before": "2026-11-01T00:00:00Z",
+  "expires": "2027-12-31T00:00:00Z",
+  "kinds": [
+   "propose",
+   "accept"
+  ],
+  "roles": [
+   "aggregator"
+  ],
+  "bounds": {
+   "UP:Price-Reference": {
+    "factor": {
+     "min": 0.98,
+     "max": 1.02
+    },
+    "list_role": {
+     "in": [
+      "supplier"
+     ]
+    },
+    "items": "any",
+    "rounding": "any"
+   },
+   "UP:Fixed-Term": {
+    "start": "any",
+    "end": "any"
+   },
+   "UP:Notices": {}
+  }
+ },
+ "agreement_hash": "sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d",
+ "events": [
+  {
+   "kind": "propose",
+   "at": "2026-12-01T09:00:00Z",
+   "hash": "sha256:99505e2aeee229a20ff506180530193c9740ac7ed1d966d2a07ba02cc801fc42",
+   "signed_by": "the agent, for the Aggregator"
+  },
+  {
+   "kind": "accept",
+   "at": "2026-12-01T10:00:00Z",
+   "hash": "sha256:4d4813d593f7db3e1e5a16db97c96ba2e486ce054dac32ca90df092fd2f5d79d",
+   "signed_by": "the Supplier, with its own key"
+  }
+ ],
+ "state": {
+  "after_both": {
+   "tool": "validate_bundle",
+   "status": "executed",
+   "state_hash": "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815",
+   "events_accepted": 2,
+   "events_rejected": 0
+  },
+  "after_the_first": {
+   "tool": "derive_state",
+   "at": "2026-12-01T09:30:00Z",
+   "status": "proposed",
+   "state_hash": "sha256:e43a46759e3265e8df5a61ad7ac8a97f020cbefe8546e5b7f1cd07e792e2cce6",
+   "note": "The open slot is drawn for this state. The same value is the prev of the Supplier's acceptance."
+  }
+ },
+ "the_check": {
+  "note": "validate_bundle gives no list of checks for the example's own first event. The list of checks in the check view comes from simulate_events: two hypothetical proposals by the same agent for the Aggregator, each starting a new chain, the same agreement as the example except for the factor. Nothing was signed or recorded. The recorded signature in this entry does not claim a count of checks; it keeps the one line Experiment 030 gave it.",
+  "tool": "simulate_events",
+  "passes": {
+   "at": "2026-12-06T00:00:00Z",
+   "factor": 1.01,
+   "accepted": true,
+   "status": "proposed",
+   "state_hash": "sha256:03f4b8266e31a2eeea00ba9b054f4aad867a76d6109d3bbc1b233308bbae398d",
+   "checks": [
+    {
+     "id": "envelope",
+     "rule": "A1",
+     "passed": true,
+     "text": "The record is a well-formed Universal Paper event."
+    },
+    {
+     "id": "linkage",
+     "rule": "A3",
+     "passed": true,
+     "text": "This is a genesis event: it starts a new chain."
+    },
+    {
+     "id": "genesis-kind",
+     "rule": "A3",
+     "passed": true,
+     "text": "The genesis event is a proposal."
+    },
+    {
+     "id": "sigs-present",
+     "rule": "A9",
+     "passed": true,
+     "text": "The event carries signatures."
+    },
+    {
+     "id": "mandate-400f7fb3",
+     "rule": "A9",
+     "passed": true,
+     "text": "The agent's Mandate is in the bundle."
+    },
+    {
+     "id": "mandate-cover-400f7fb3",
+     "rule": "A9",
+     "passed": true,
+     "text": "Agent ed25519:400f7fb3… acts for ed25519:f2c6a409…: the Mandate covers this event."
+    },
+    {
+     "id": "author",
+     "rule": "A9",
+     "passed": true,
+     "text": "A valid signature speaks for the event's author."
+    },
+    {
+     "id": "signers-known",
+     "rule": "A9",
+     "passed": true,
+     "text": "Every signer is a party to this agreement (directly or through a Mandate)."
+    },
+    {
+     "id": "propose-author",
+     "rule": "R-propose",
+     "passed": true,
+     "text": "The proposer is a party to the proposed agreement."
+    },
+    {
+     "id": "valid",
+     "rule": "A1",
+     "passed": true,
+     "text": "The proposed agreement is well formed and uses one spec version (A1, A6)."
+    },
+    {
+     "id": "precedence",
+     "rule": "A13",
+     "passed": true,
+     "text": "Every conflict between clauses is resolved by explicit precedence or specificity."
+    },
+    {
+     "id": "unanimity",
+     "rule": "A2",
+     "passed": true,
+     "text": "Signatures recorded: 1 of 2 required parties have signed."
+    }
+   ]
+  },
+  "refused": {
+   "at": "2026-12-06T00:00:01Z",
+   "factor": 1.05,
+   "accepted": false,
+   "status": "none",
+   "state_hash": null,
+   "reason": "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition.",
+   "checks": [
+    {
+     "id": "envelope",
+     "rule": "A1",
+     "passed": true,
+     "text": "The record is a well-formed Universal Paper event."
+    },
+    {
+     "id": "linkage",
+     "rule": "A3",
+     "passed": true,
+     "text": "This is a genesis event: it starts a new chain."
+    },
+    {
+     "id": "genesis-kind",
+     "rule": "A3",
+     "passed": true,
+     "text": "The genesis event is a proposal."
+    },
+    {
+     "id": "sigs-present",
+     "rule": "A9",
+     "passed": true,
+     "text": "The event carries signatures."
+    },
+    {
+     "id": "mandate-400f7fb3",
+     "rule": "A9",
+     "passed": true,
+     "text": "The agent's Mandate is in the bundle."
+    },
+    {
+     "id": "mandate-cover-400f7fb3",
+     "rule": "A9",
+     "passed": false,
+     "text": "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition."
+    }
+   ],
+   "note": "The engine returned six checks and stopped at the one that failed."
+  }
+ },
+ "a_party_own_signature": {
+  "from": "Experiment 030, test/facts.json",
+  "tool": "check_event",
+  "checks": 12,
+  "passed": 12,
+  "the_check_shown": "Signature by ed25519:316f1ea9… verifies over the event's hash.",
+  "rule": "A9"
+ },
+ "not_asked": [
+  "A dry run of an acceptance by an agent for the Supplier: the example has no Mandate from the Supplier.",
+  "The other five kinds of refusal from Note 029. They are in research-note-029/test/facts.json and were not drawn again.",
+  "Any local engine."
+ ],
+ "proposal_expiry": {
+  "value": null,
+  "read_from": "example:mandate-cap, as returned by get_example on 2026-12-06: the proposal event has the fields at, body, by, kind, sigs, spec and type, and no expiry.",
+  "shown_as": "The proposal carries no expiry"
+ }
+}

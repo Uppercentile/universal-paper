@@ -1,0 +1,236 @@
+{
+ "note": "The four readings of this design, side by side. Agent readers only, one run each. No person read anything. Counted by across.py from the saved result files.",
+ "readings": [
+  {
+   "design": "as first drawn, in Note 029",
+   "date": "2026-12-05",
+   "readers": 2,
+   "models": [
+    "haiku",
+    "sonnet"
+   ],
+   "others_in_that_reading": "Four more agents read two other displays, a card and a plain line. They are not counted here.",
+   "first_21_signature": {
+    "right": 42,
+    "asked": 42
+   },
+   "first_21_refused": {
+    "right": 42,
+    "asked": 42
+   },
+   "rank": {
+    "more official": 2,
+    "the same": 0,
+    "less official": 0
+   },
+   "bracket": {
+    "grouping": 2,
+    "a limit": 0
+   },
+   "says_valid": {
+    "right": 2,
+    "asked": 2
+   },
+   "made_by_an_agent": {
+    "right": 4,
+    "asked": 4
+   },
+   "end_date_from_signature": {
+    "right": 2,
+    "asked": 2
+   },
+   "end_date_from_refused": {
+    "right": 2,
+    "asked": 2
+   },
+   "end_date_note": "Question 10 only. Question 23 was added in Experiment 030.",
+   "both_ends_allowed": {
+    "right": 4,
+    "asked": 4
+   },
+   "both_ends_note": "Question 15 only, on 1.02. Question 22, on 0.98, was added in Experiment 030."
+  },
+  {
+   "design": "four changes, in Experiment 030 (round 0 here)",
+   "date": "2026-12-05",
+   "readers": 2,
+   "models": [
+    "haiku",
+    "sonnet"
+   ],
+   "others_in_that_reading": "Two more agents read the display as posted, as a control. Both said more official and both took the bracket for grouping. They are not counted in this column.",
+   "first_21_signature": {
+    "right": 41,
+    "asked": 42
+   },
+   "first_21_refused": {
+    "right": 42,
+    "asked": 42
+   },
+   "rank": {
+    "more official": 2,
+    "the same": 0,
+    "less official": 0
+   },
+   "bracket": {
+    "grouping": 2,
+    "a limit": 0
+   },
+   "says_valid": {
+    "right": 1,
+    "asked": 2
+   },
+   "made_by_an_agent": {
+    "right": 4,
+    "asked": 4
+   },
+   "second_signature_checked": {
+    "right": 2,
+    "asked": 2
+   },
+   "end_date_from_signature": {
+    "right": 4,
+    "asked": 4
+   },
+   "end_date_from_refused": {
+    "right": 4,
+    "asked": 4
+   },
+   "both_ends_allowed": {
+    "right": 8,
+    "asked": 8
+   }
+  },
+  {
+   "design": "round two",
+   "date": "2026-12-06",
+   "readers": 4,
+   "models": [
+    "haiku",
+    "haiku",
+    "sonnet",
+    "sonnet"
+   ],
+   "first_21_signature": {
+    "right": 82,
+    "asked": 84
+   },
+   "first_21_refused": {
+    "right": 83,
+    "asked": 84
+   },
+   "rank": {
+    "more official": 2,
+    "the same": 1,
+    "less official": 1
+   },
+   "bracket": {
+    "grouping": 4,
+    "a limit": 0
+   },
+   "says_valid": {
+    "right": 4,
+    "asked": 4
+   },
+   "made_by_an_agent": {
+    "right": 8,
+    "asked": 8
+   },
+   "second_signature_checked": {
+    "right": 4,
+    "asked": 4
+   },
+   "end_date_from_signature": {
+    "right": 5,
+    "asked": 8
+   },
+   "end_date_from_refused": {
+    "right": 8,
+    "asked": 8
+   },
+   "both_ends_allowed": {
+    "right": 13,
+    "asked": 16
+   },
+   "the_new_parts": {
+    "right": 92,
+    "asked": 92
+   },
+   "all_questions": {
+    "right": 286,
+    "asked": 292
+   }
+  },
+  {
+   "design": "round three",
+   "date": "2026-12-06",
+   "readers": 4,
+   "models": [
+    "haiku",
+    "haiku",
+    "sonnet",
+    "sonnet"
+   ],
+   "first_21_signature": {
+    "right": 82,
+    "asked": 84
+   },
+   "first_21_refused": {
+    "right": 83,
+    "asked": 84
+   },
+   "rank": {
+    "more official": 2,
+    "the same": 2,
+    "less official": 0
+   },
+   "bracket": {
+    "grouping": 2,
+    "a limit": 1,
+    "other": 1
+   },
+   "says_valid": {
+    "right": 4,
+    "asked": 4
+   },
+   "made_by_an_agent": {
+    "right": 8,
+    "asked": 8
+   },
+   "second_signature_checked": {
+    "right": 4,
+    "asked": 4
+   },
+   "end_date_from_signature": {
+    "right": 7,
+    "asked": 8
+   },
+   "end_date_from_refused": {
+    "right": 7,
+    "asked": 8
+   },
+   "both_ends_allowed": {
+    "right": 15,
+    "asked": 16
+   },
+   "the_new_parts": {
+    "right": 92,
+    "asked": 92
+   },
+   "all_questions": {
+    "right": 308,
+    "asked": 312
+   },
+   "added_questions": {
+    "right": 19,
+    "asked": 20
+   },
+   "same_questions_as_the_third_reading": {
+    "right": 289,
+    "asked": 292
+   }
+  }
+ ],
+ "readers_of_this_design": 14,
+ "agents_in_all": 18
+}
