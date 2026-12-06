@@ -1,0 +1,72 @@
+{
+ "sheet_1": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "proposed",
+  "5": "yes (Rule A9 check says the Mandate covers this event; the word 'valid' is not used)",
+  "6": "Rule A9, Bounded delegation: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative (signed the Mandate with its own key)",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no (it runs until Dec 31, 2027, 00:00 UTC)",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes (1.02 is the drawn upper end of the range; sheet does not say 'inclusive' in words)",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no (items: any)",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f (the Agent key; the Party key ends a5b5)",
+  "21": "d815",
+  "22": "yes (0.98 is the drawn lower end of the range; not stated in words as inclusive)",
+  "23": "no (the sheet gives Dec 30, 2027 as the last whole day, so 00:00 Dec 31 is the end instant)",
+  "24": "not stated",
+  "25": "not stated",
+  "A": "more official: the first has a bracketed block with the Mandate, limits, keys and a rule check; the second is only a line, tick, key and event hash.",
+  "B": "(1) Small bracket-arrow-bar icon left of the first signature heading: arrow into a bar, I take it as an agent action/proposal. (2) Tall dark bracket line down the left of the first signature's detail block: groups the details of that one act. (3) Timeline bar: square-bracket ends with a thin line and a dark dot near the left, marks the mandate period and where this act falls (one month in). (4) Smaller range bar in the factor row: brackets at 0.98 and 1.02 with a dot at the middle, shows the allowed range and the act's value 1.00 inside it. (5) Check mark left of the second signature heading: means accepted/signed. (6) Thin horizontal rule under the header: just a separator.",
+  "C": "The sheet does not say whether range ends or the Mandate end instant are inclusive; it is only implied (brackets, 'last whole day'). Also the second signature has no checked line, so nothing is said about it, and the heading calls the 'Agent' key and 'Party' key separately without saying which made the signature."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "tried to propose",
+  "5": "no (it says Not valid)",
+  "6": "Price factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid by definition.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative (signed the Mandate with its own key)",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no (it runs until Dec 31, 2027, 00:00 UTC)",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes (1.02 is the drawn upper end and the stated maximum; the sheet does not use the word inclusive)",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no (items: any)",
+  "19": "Rule A9, Bounded delegation",
+  "20": "not stated; the sheet says nothing was signed (the Agent key shown ends b89f)",
+  "21": "d815",
+  "22": "yes (0.98 is the drawn lower end of the range; not stated in words as inclusive)",
+  "23": "no (the sheet gives Dec 30, 2027 as the last whole day, so 00:00 Dec 31 is the end instant)",
+  "26": "Only the Price-Reference factor (1.05, above the maximum 1.02).",
+  "27": "yes (Dec 3, 2026, 09:00 UTC, one month in)",
+  "B": "(1) Arrow-through-bracket icon left of the heading, drawn in orange-red: a refused or failed agent act. (2) Orange-red bracket line down the left of the detail block: groups this refused act's details. (3) Timeline bar with brackets at the ends and an orange-red dot near the left: marks where the act falls in the mandate period. (4) Factor range bar with brackets at 0.98 and 1.02, then a dashed orange-red line running to an orange-red dot beyond the right bracket: the act's value 1.05 lies outside the allowed range. (5) Thin rule under the header: separator.",
+  "C": "The word 'hypothetical' after the time and the header 'agreement is executed' sit beside a refused act, which could confuse; also the dot on the timeline is red though that timing is fine, so a reader may think time was the problem. Only the factor failed.",
+  "D": "(1) Icon left of the heading: orange-red, means failed/refused act. (2) Left bracket line of the detail block: orange-red, marks the refused act. (3) Dot on the timeline bar: orange-red, marks this act's moment (the act as a whole is flagged, not time out of bounds). (4) Dashed line and dot beyond 1.02 on the factor bar: orange-red, show the value past the limit. (5) Words 'Not valid.' in dark red: the verdict. (6) The engine message paragraph under the heading: dark red, the refusal reason. (7) '1.05, past the limit' in dark red: the offending value."
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}

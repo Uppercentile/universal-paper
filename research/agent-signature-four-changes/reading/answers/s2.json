@@ -1,0 +1,72 @@
+{
+ "sheet_1": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "proposed",
+  "5": "not stated; the Rule A9 check only says the Mandate covers the event",
+  "6": "Rule A9: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, through a Mandate it signed with its own key",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "proposing and accepting acts, as the Aggregator only",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9 (Bounded delegation)",
+  "20": "b89f",
+  "21": "d815",
+  "22": "yes",
+  "23": "no",
+  "24": "yes",
+  "25": "Rule A9: the signature verifies over the event's hash.",
+  "A": "more official. The first has a full bordered block with keys, Mandate terms and checks; the second is a plain check mark with one key.",
+  "B": "Bracket icon beside the agent heading: marks an agent act. Vertical bracket line on the left: groups the agent's block. Time bar with dot: act sits one month into the term. Price bar with dot at 1.00: factor within the 0.98 to 1.02 range. Check mark beside Example Medical Supply Co.: completed acceptance.",
+  "C": "'Valid' is never stated for this act, only that the Mandate covers it. The time bar shows position, not the exact end instant, so the 00:00 Dec 31, 2027 boundary is read from the text."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "Attempted proposal",
+  "5": "no",
+  "6": "Price factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid by definition.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, through a Mandate it signed with its own key",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "proposing and accepting acts, as the Aggregator only",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9 (Bounded delegation)",
+  "20": "b89f",
+  "21": "d815",
+  "22": "yes",
+  "23": "no",
+  "26": "The price-reference factor limit: 1.05 is above the 1.02 maximum. No other limit was exceeded.",
+  "27": "yes",
+  "B": "Red dashed arrow icon beside the heading: marks a refused agent act. Vertical bracket line on the left: groups the act's block. Time bar with dot: act sits one month into the term. Price bar with red dashed line and red dot past 1.02: factor beyond the limit. Brackets and bars elsewhere: range markers.",
+  "C": "The heading says 'tried to propose' and 'Not valid', yet the agreement is shown as executed on Dec 2, 2026 before this Dec 3 act. The sheet says nothing was signed or recorded, so the agreement state is unchanged.",
+  "D": "Red-orange items: the arrow icon beside the heading, the 'Not valid.' heading text, the engine message in dark red, the dashed line and dot on the price bar, and the '1.05, past the limit' value. I take the red to mark the refused, out-of-bounds act. Grey labels are secondary text, not a separate color."
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}

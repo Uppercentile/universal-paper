@@ -740,3 +740,17 @@ article.prose figure.rs-ag.rs-ag a.rs-ag-full { display: block; border: 0; backg
 .rs-ag-six .mk { font-size: 36px; line-height: 1; height: 30px; display: flex; align-items: center; color: var(--ag-navy); }
 .rs-ag-six .say { grid-column: 1 / -1; margin-top: 9px; font-size: 12.5px; line-height: 1.4; color: var(--ag-ink2); }
 @media (max-width: 760px) { .rs-ag-six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Experiment 030: four changes to an agent's signature. It uses the rs-ag classes of Note 029 and adds only these. */
+.rs-ag-chk { grid-column: 1 / -1; margin: 11px 0 0; padding-left: 34px; border-left: 1.8px solid transparent; }            /* a party's own check line: the row an agent's check gets, with no bracket */
+.rs-ag-w .inc { display: block; white-space: normal; margin-top: 1px; font-size: 12.5px; line-height: 1.4; color: var(--ag-ink2); }   /* both ends of a range, in words */
+.rs-ag-w .top { align-self: start; padding-top: 2px; }
+.rs-ag .rs-ag-bad { color: var(--ag-bad-ink); font-weight: 600; }
+.rs-ag-ba col:nth-child(1) { width: 22%; } .rs-ag-ba col:nth-child(2) { width: 39%; } .rs-ag-ba col:nth-child(3) { width: 39%; }
+.rs-ag-ba td { vertical-align: top; font-size: 13px; line-height: 1.5; } .rs-ag-ba td:first-child { font-weight: 600; }
+.rs-ag-ba td.none { color: var(--ag-ink3); }
+.rs-ag-nums col:nth-child(1) { width: 46%; } .rs-ag-nums col:nth-child(2) { width: 27%; } .rs-ag-nums col:nth-child(3) { width: 27%; }
+.rs-ag-nums td { font-size: 13px; } .rs-ag-nums tr.chg td:last-child { font-weight: 600; }
+.rs-ag-nums tr.dif td:not(:first-child) { font-weight: 600; }                                                              /* figure 5: the answers that differ between the two displays */
+.rs-ag-nums tr.grp td { padding-top: 16px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--ag-ink3); border-bottom: 1.5px solid var(--ag-ink); }
+@media (max-width: 760px) { .rs-ag-chk { padding-left: 18px; } .rs-ag-w .top { padding-top: 0; } }

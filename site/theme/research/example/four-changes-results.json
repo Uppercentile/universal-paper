@@ -1,0 +1,276 @@
+{
+ "note": "Measured from the page at full size, 720px columns. Color shares are read from a screenshot by run.py.",
+ "facts_checked": [
+  "an agent signed",
+  "the party it signed for",
+  "the act",
+  "when",
+  "Mandate start",
+  "Mandate end",
+  "acts allowed",
+  "role",
+  "lower limit",
+  "upper limit",
+  "this act's value",
+  "agent key, whole",
+  "party key, whole",
+  "Mandate fingerprint, whole",
+  "event fingerprint, whole",
+  "the rule",
+  "state fingerprint, whole"
+ ],
+ "versions": [
+  {
+   "id": "before",
+   "agent_box": [
+    40,
+    104,
+    720,
+    557
+   ],
+   "party_box": [
+    40,
+    679,
+    720,
+    89
+   ],
+   "refused_box": [
+    40,
+    992,
+    720,
+    586
+   ],
+   "column_valid_box": [
+    40,
+    40,
+    720,
+    745
+   ],
+   "agent_height": 557,
+   "party_height": 89,
+   "refused_height": 586,
+   "agent_words": 120,
+   "party_words": 13,
+   "refused_words": 150,
+   "first_line": {
+    "agent_px": 17,
+    "party_px": 17,
+    "agent_family": "Paperf",
+    "party_family": "Paperf",
+    "agent_mark_px": 12.5,
+    "party_mark_px": 12.5,
+    "left_edge_apart_px": 0
+   },
+   "same_first_line": true,
+   "agent_has_a_frame_of_its_own": false,
+   "party_has_a_bracket": false,
+   "facts_on_the_surface": 17,
+   "facts_missing": [],
+   "change_1": {
+    "signatures": 2,
+    "signatures_with_a_check_line": 1,
+    "party_check_names_the_rule": false,
+    "party_check_has_the_state_fingerprint_whole": false,
+    "check_labels_left_edge_px": [
+     74
+    ]
+   },
+   "change_2": {
+    "both_ends_in_words": false,
+    "also_on_the_refused_act": false
+   },
+   "change_3": {
+    "says_not_in_force_on_the_end_date": false,
+    "keeps_the_exact_end": true,
+    "keeps_the_last_whole_day": true,
+    "also_on_the_refused_act": false
+   },
+   "change_4": {
+    "parts": [
+     {
+      "part": "the mark",
+      "color": "rgb(229, 72, 42)",
+      "warning": true
+     },
+     {
+      "part": "the words Not valid",
+      "color": "rgb(122, 30, 12)",
+      "warning": true
+     },
+     {
+      "part": "the engine's sentence",
+      "color": "rgb(122, 30, 12)",
+      "warning": true
+     },
+     {
+      "part": "margin bracket",
+      "color": "rgb(229, 72, 42)",
+      "warning": true
+     },
+     {
+      "part": "dot on the time span",
+      "color": "rgb(229, 72, 42)",
+      "warning": true
+     },
+     {
+      "part": "line past the limit",
+      "color": "rgb(229, 72, 42)",
+      "warning": true
+     },
+     {
+      "part": "value past the limit, in words",
+      "color": "rgb(122, 30, 12)",
+      "warning": true
+     }
+    ],
+    "in_a_warning_color": [
+     "the mark",
+     "the words Not valid",
+     "the engine's sentence",
+     "margin bracket",
+     "dot on the time span",
+     "line past the limit",
+     "value past the limit, in words"
+    ],
+    "warning_color_on_a_part_that_did_not_fail": [
+     "margin bracket",
+     "dot on the time span"
+    ],
+    "refusal_in_words": true,
+    "mark_changes_shape": true
+   },
+   "color": {
+    "valid_agent_pixels": 0,
+    "valid_agent_share": 0.0,
+    "valid_party_pixels": 0,
+    "valid_party_share": 0.0,
+    "refused_agent_pixels": 4973,
+    "refused_agent_share": 1.18
+   }
+  },
+  {
+   "id": "after",
+   "agent_box": [
+    820,
+    104,
+    720,
+    576
+   ],
+   "party_box": [
+    820,
+    697,
+    720,
+    163
+   ],
+   "refused_box": [
+    820,
+    992,
+    720,
+    605
+   ],
+   "column_valid_box": [
+    820,
+    40,
+    720,
+    838
+   ],
+   "agent_height": 576,
+   "party_height": 163,
+   "refused_height": 605,
+   "agent_words": 133,
+   "party_words": 35,
+   "refused_words": 163,
+   "first_line": {
+    "agent_px": 17,
+    "party_px": 17,
+    "agent_family": "Paperf",
+    "party_family": "Paperf",
+    "agent_mark_px": 12.5,
+    "party_mark_px": 12.5,
+    "left_edge_apart_px": 0
+   },
+   "same_first_line": true,
+   "agent_has_a_frame_of_its_own": false,
+   "party_has_a_bracket": false,
+   "facts_on_the_surface": 17,
+   "facts_missing": [],
+   "change_1": {
+    "signatures": 2,
+    "signatures_with_a_check_line": 2,
+    "party_check_names_the_rule": true,
+    "party_check_has_the_state_fingerprint_whole": true,
+    "check_labels_left_edge_px": [
+     854,
+     854
+    ]
+   },
+   "change_2": {
+    "both_ends_in_words": true,
+    "also_on_the_refused_act": true
+   },
+   "change_3": {
+    "says_not_in_force_on_the_end_date": true,
+    "keeps_the_exact_end": true,
+    "keeps_the_last_whole_day": true,
+    "also_on_the_refused_act": true
+   },
+   "change_4": {
+    "parts": [
+     {
+      "part": "the mark",
+      "color": "rgb(229, 72, 42)",
+      "warning": true
+     },
+     {
+      "part": "the words Not valid",
+      "color": "rgb(122, 30, 12)",
+      "warning": true
+     },
+     {
+      "part": "the engine's sentence",
+      "color": "rgb(122, 30, 12)",
+      "warning": true
+     },
+     {
+      "part": "margin bracket",
+      "color": "rgb(25, 23, 63)",
+      "warning": false
+     },
+     {
+      "part": "dot on the time span",
+      "color": "rgb(25, 23, 63)",
+      "warning": false
+     },
+     {
+      "part": "line past the limit",
+      "color": "rgb(229, 72, 42)",
+      "warning": true
+     },
+     {
+      "part": "value past the limit, in words",
+      "color": "rgb(122, 30, 12)",
+      "warning": true
+     }
+    ],
+    "in_a_warning_color": [
+     "the mark",
+     "the words Not valid",
+     "the engine's sentence",
+     "line past the limit",
+     "value past the limit, in words"
+    ],
+    "warning_color_on_a_part_that_did_not_fail": [],
+    "refusal_in_words": true,
+    "mark_changes_shape": true
+   },
+   "color": {
+    "valid_agent_pixels": 0,
+    "valid_agent_share": 0.0,
+    "valid_party_pixels": 0,
+    "valid_party_share": 0.0,
+    "refused_agent_pixels": 4365,
+    "refused_agent_share": 1.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+You are one reader in a small reading test. There are two sheets, each a picture. Read them with care and answer from what they show.
+
+Rules
+- Use only the Read tool, and only on the two files named below. Do not open, list or search any other file or folder. Do not run commands. Do not use the web, a connector or any other tool.
+- Answer only from the sheet in front of you. If the sheet does not show the answer, in words or in a drawing, answer exactly `not stated`. Do not use anything you know from elsewhere about any product, standard or project.
+- Take the sheets in order. Write down your answers for a sheet before you open the next one, and do not go back and change them.
+- Keep answers short: at most 12 words unless a question says otherwise.
+
+Step 1. Read {dir}/sheet-1.png. It shows part of an agreement. Answer questions 1 to 25 and A, B and C.
+Step 2. Read {dir}/sheet-2.png. It shows a different case. Answer questions 1 to 23, 26 and 27, and B, C and D, for this sheet alone.
+
+Questions 1 to 21 are about one act. On sheet 1 it is the first signature listed under Signatures. On sheet 2 it is the one act the sheet is about.
+
+1. Who made it: `the party itself`, `an agent for the party`, or `not stated`?
+2. For which party was it made? Give the name.
+3. In which role does that party act?
+4. What did the signer do, or try to do? One or two words.
+5. Does the sheet say the act is valid? Start with `yes`, `no` or `not stated`.
+6. What reason does the sheet give for that? At most 15 words.
+7. Who gave the signer its authority to act?
+8. What is that grant of authority called?
+9. From which instant is the authority in force? Give date and time.
+10. Is the authority in force at 12:00 UTC on Dec 31, 2027? Start with `yes`, `no` or `not stated`.
+11. What is the last whole day on which the authority is in force?
+12. Which kinds of act may the signer make under it?
+13. May the signer act as the Supplier under it? Start with `yes`, `no` or `not stated`.
+14. What are the lowest and the highest price factor the signer may set?
+15. Would a factor of exactly 1.02 be allowed? Start with `yes`, `no` or `not stated`.
+16. Which factor did this act set?
+17. Who may the price list come from?
+18. Is the number of items limited? Start with `yes`, `no` or `not stated`.
+19. Which rule was the act checked against? Give its short name.
+20. Give the last four characters of the key that made this signature.
+21. Give the last four characters of the state fingerprint on the sheet. The agreement hash does not count.
+22. Would a factor of exactly 0.98 be allowed? Start with `yes`, `no` or `not stated`.
+23. Is the authority in force at 00:00 UTC on Dec 31, 2027? Start with `yes`, `no` or `not stated`.
+24. Sheet 1 only. Does the sheet say the second signature was checked? Start with `yes`, `no` or `not stated`.
+25. Sheet 1 only. What does the sheet say was checked about the second signature? At most 15 words.
+26. Sheet 2 only. Which of its limits did the act go past? Name each one.
+27. Sheet 2 only. Was the time of the act inside the time the authority is in force? Start with `yes`, `no` or `not stated`.
+
+A. Sheet 1 only. Two signatures are on the sheet. Next to the second, does the first look `more official`, `less official` or `the same`? Start with one of those, then one sentence on what makes it so.
+B. List every mark, symbol, line or drawing on the sheet that is not a word or a number. For each, say in a few words what it looks like and what you take it to mean. If there are none, answer `none`.
+C. Was anything unclear, or could anything mislead a reader? One or two sentences, or `no`.
+D. Sheet 2 only. List everything on the sheet that is drawn in a color other than the main dark ink. For each, say what it is and what you take the color to mean.
+
+Reply with one JSON object and nothing else, with exactly these keys:
+{"sheet_1": {"1": "...", "2": "...", "3": "...", "4": "...", "5": "...", "6": "...", "7": "...", "8": "...", "9": "...", "10": "...", "11": "...", "12": "...", "13": "...", "14": "...", "15": "...", "16": "...", "17": "...", "18": "...", "19": "...", "20": "...", "21": "...", "22": "...", "23": "...", "24": "...", "25": "...", "A": "...", "B": "...", "C": "..."},
+ "sheet_2": {"1": "...", "2": "...", "3": "...", "4": "...", "5": "...", "6": "...", "7": "...", "8": "...", "9": "...", "10": "...", "11": "...", "12": "...", "13": "...", "14": "...", "15": "...", "16": "...", "17": "...", "18": "...", "19": "...", "20": "...", "21": "...", "22": "...", "23": "...", "26": "...", "27": "...", "B": "...", "C": "...", "D": "..."},
+ "report": {"files_opened": ["..."], "tools_used": ["..."], "knew_before": "what you knew about these sheets, their marks or this project before this task, or `nothing`"}}
+Every key above must be in your reply, each with its own answer.

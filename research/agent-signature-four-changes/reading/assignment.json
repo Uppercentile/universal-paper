@@ -1,0 +1,37 @@
+{
+ "note": "Who read what. Each reader got the valid sheet first, then the refused sheet, under file names that say nothing, in a folder outside this project. Fixed before the run. Two readers got the changed display. Two got the display as posted in Note 029, as a fresh control with the same prompt.",
+ "readers": [
+  {
+   "reader": "s1",
+   "display": "after",
+   "model": "sonnet",
+   "folder": "k7",
+   "sheet_1": "after-valid.png",
+   "sheet_2": "after-refused.png"
+  },
+  {
+   "reader": "s2",
+   "display": "after",
+   "model": "haiku",
+   "folder": "m2",
+   "sheet_1": "after-valid.png",
+   "sheet_2": "after-refused.png"
+  },
+  {
+   "reader": "s3",
+   "display": "before",
+   "model": "sonnet",
+   "folder": "p4",
+   "sheet_1": "before-valid.png",
+   "sheet_2": "before-refused.png"
+  },
+  {
+   "reader": "s4",
+   "display": "before",
+   "model": "haiku",
+   "folder": "t9",
+   "sheet_1": "before-valid.png",
+   "sheet_2": "before-refused.png"
+  }
+ ]
+}

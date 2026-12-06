@@ -1,0 +1,72 @@
+{
+ "sheet_1": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "proposed (the agreement)",
+  "5": "yes",
+  "6": "Rule A9 check: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, the party itself",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "22": "yes",
+  "23": "no",
+  "24": "yes",
+  "25": "The signature verifies over the event's hash.",
+  "A": "more official: it has a bracket frame, a mandate with limits and a Mandate hash, while the second is a plain line with a check.",
+  "B": "1) Arrow-into-bracket icon [->|] left of first signature: marks a proposal. 2) Checkmark left of second signature: accepted. 3) Tall bracket line along left of first block: groups its details. 4) Horizontal bar with end brackets and dot: the mandate's time span, dot is the act, one month in. 5) Short bar with brackets and dot between 0.98 and 1.02: allowed range, dot is 1.00 inside it. 6) Thin rule under the header: separator.",
+  "C": "Nothing seriously misleading, but the timeline's right bracket has no date label. Also the second signature cites Rule A9 Bounded delegation though the Supplier acted for itself, and both checks show the same fingerprint."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "tried to propose",
+  "5": "no",
+  "6": "Factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, the party itself",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f (agent key that tried; nothing was signed)",
+  "21": "d815",
+  "22": "yes",
+  "23": "no",
+  "26": "Price-Reference factor (UP:Price-Reference), 1.05 above max 1.02",
+  "27": "yes",
+  "B": "1) Orange-red arrow-into-bracket icon left of heading: a proposal that was refused. 2) Tall bracket line along left of the block: groups the details. 3) Time bar with end brackets and dot: mandate span, dot is the act one month in, inside it. 4) Short bracketed bar for 0.98 to 1.02: allowed range. 5) Dashed orange line from range bar to an orange dot: the act's value 1.05 lies beyond the range. 6) Thin rule under header.",
+  "C": "Little is unclear. The Agent key shown is the key that tried the act, though nothing was signed; the text 'both allowed' beside the range could be misread as covering 1.05.",
+  "D": "Orange-red arrow icon: refused proposal. Dark red 'Not valid.' and the engine's quoted message: the failure and its reason. Dashed orange line and orange dot beyond the range bar: the act's factor past the limit. Dark red '1.05, past the limit': the out-of-bounds value."
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}

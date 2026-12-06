@@ -778,9 +778,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-nine entries keep the packaged wording; a few phrases the README singles out are pinned here."""
+    """The thirty entries keep the packaged wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 30)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 31)) and by[2]["outcome"] == "held_in_part"
     assert by[27]["outcome"] == "held_in_part" and "parent" not in by[27] and by[27]["date"] == "2026-12-04"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
@@ -869,7 +869,7 @@ def test_research_question_028_figure_tests_and_fingerprints(dist):
 
 def test_research_note_029_agent_signature(dist):
     """Note 029 is a note with no example reusable: it links its test folder in place of a source bundle, serves its
-    picture byte for byte, keeps the short section id it was written with, and lists no parts. The state fingerprint
+    picture byte for byte, keeps the short section id it was written with, and lists Experiment 030 as its part. The state fingerprint
     it names is the one the reference engine derives from the public mandate-cap bundle."""
     e = next(x for x in research_library.ENTRIES if x["n"] == 29)
     assert e["kind"] == "note" and e["status"] == "exploring" and e["date"] == "2026-12-05" and "parent" not in e
@@ -882,12 +882,37 @@ def test_research_note_029_agent_signature(dist):
     png = (dist / "research/agent-signature/environments.png").read_bytes()
     assert png == (ROOT / "research/agent-signature/environments.png").read_bytes() and png.startswith(b"\x89PNG")
     record = json.loads((dist / "research/agent-signature/entry.json").read_text(encoding="utf-8"))
-    assert record["parts"] == [] and record["reading_minutes"] == 15 and len(record["detail"]["sections"]) == 9
+    assert record["parts"] == [30] and record["reading_minutes"] == 15 and len(record["detail"]["sections"]) == 9
     folder = ROOT / "research/agent-signature"
     assert all((folder / f).is_file() for f in ["run.py", "facts.json", "marks-results.json", "environments-results.json", "reading/README.md", "reading/reading-results.json"])
     facts = json.loads((folder / "facts.json").read_text(encoding="utf-8"))
     state = mcp_server.derive_state("example:mandate-cap", facts["state"]["at"])["chains"][0]["state_hash"]
     assert state == facts["state"]["fingerprint"] == "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815" and state in page
+
+def test_research_experiment_030_four_changes(dist):
+    """Experiment 030 comes out of Note 029 and gives its own Markdown. Its numbers and its picture are served byte for
+    byte, it links its test folder, and the state fingerprint it names is the one the reference engine derives."""
+    e = next(x for x in research_library.ENTRIES if x["n"] == 30)
+    assert e["kind"] == "experiment" and e["parent"] == 29 and e["related"] == [28] and e["outcome"] == "held_in_part" and e["date"] == "2026-12-05"
+    page = (dist / "research/agent-signature-four-changes/index.html").read_text(encoding="utf-8")
+    main = page.split('<main id="main"', 1)[1].split("</main>", 1)[0]
+    tests = "https://github.com/Uppercentile/universal-paper/tree/main/research/agent-signature-four-changes"
+    assert main.count(f'<a href="{tests}">the test folder</a>') == 1 and main.count('class="rs-filed"') == 1
+    assert '<a href="/research/agent-signature-four-changes/changes-results.json"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>The numbers</a>' in main
+    assert '<a href="/examples/mandate-cap/bundle.json">' in main and '<h2 id="a-second-reading" class="sec">' in main
+    folder = ROOT / "research/agent-signature-four-changes"
+    for name in ["changes-results.json", "refused-before-after.png"]:
+        served = (dist / "research/agent-signature-four-changes" / name).read_bytes()
+        assert served == (folder / name).read_bytes()
+    md = (dist / "research/agent-signature-four-changes.md").read_text(encoding="utf-8")
+    assert md == (ROOT / "site/theme/research/content/agent-signature-four-changes.md").read_text(encoding="utf-8") and RESEARCH_NOTICE in md
+    record = json.loads((dist / "research/agent-signature-four-changes/entry.json").read_text(encoding="utf-8"))
+    assert record["parent"] == 29 and record["reading_minutes"] == 11 and len(record["detail"]["checks"]) == 9
+    assert all((folder / f).is_file() for f in ["run.py", "changes.html", "facts.json", "from-note-029.json", "reading/README.md", "reading/score.py", "reading/reading-results.json"])
+    facts = json.loads((folder / "facts.json").read_text(encoding="utf-8"))
+    state = mcp_server.derive_state("example:mandate-cap", facts["state"]["at"])["chains"][0]["state_hash"]
+    assert state == facts["state"]["fingerprint"] == facts["change_1_party_check"]["state_hash"] and state in page
+
 
 def test_research_discovery_files(dist):
     llms = (dist / "llms.txt").read_text(encoding="utf-8")
@@ -937,7 +962,7 @@ def test_research_answered_question_links_its_answer(dist):
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
     assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-05"
     assert "<updated>2026-12-05T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part"}
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part", 30: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")

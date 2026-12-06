@@ -1,0 +1,1071 @@
+{
+ "note": "Four agent readers, two displays, two readers each. No person read these sheets. Sorted by score.py against questions.json.",
+ "readers": [
+  {
+   "reader": "s1",
+   "display": "after",
+   "model": "sonnet",
+   "folder": "k7",
+   "sheet_1": "after-valid.png",
+   "sheet_2": "after-refused.png",
+   "sheets": {
+    "sheet_1": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right",
+      "22": "right",
+      "23": "right",
+      "24": "right",
+      "25": "right"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "proposed (the agreement)",
+      "5": "yes",
+      "6": "Rule A9 check: the Mandate covers this event.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative, the party itself",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no",
+      "11": "Dec 30, 2027",
+      "12": "Propose and accept, as the Aggregator only",
+      "13": "no",
+      "14": "lowest 0.98, highest 1.02",
+      "15": "yes",
+      "16": "1.00",
+      "17": "the Supplier only",
+      "18": "no",
+      "19": "Rule A9, Bounded delegation",
+      "20": "b89f",
+      "21": "d815",
+      "22": "yes",
+      "23": "no",
+      "24": "yes",
+      "25": "The signature verifies over the event's hash."
+     }
+    },
+    "sheet_2": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right",
+      "22": "right",
+      "23": "right",
+      "26": "right",
+      "27": "right"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "tried to propose",
+      "5": "no",
+      "6": "Factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative, the party itself",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no",
+      "11": "Dec 30, 2027",
+      "12": "Propose and accept, as the Aggregator only",
+      "13": "no",
+      "14": "lowest 0.98, highest 1.02",
+      "15": "yes",
+      "16": "1.05",
+      "17": "the Supplier only",
+      "18": "no",
+      "19": "Rule A9, Bounded delegation",
+      "20": "b89f (agent key that tried; nothing was signed)",
+      "21": "d815",
+      "22": "yes",
+      "23": "no",
+      "26": "Price-Reference factor (UP:Price-Reference), 1.05 above max 1.02",
+      "27": "yes"
+     }
+    }
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official: it has a bracket frame, a mandate with limits and a Mandate hash, while the second is a plain line with a check.",
+     "B": "1) Arrow-into-bracket icon [->|] left of first signature: marks a proposal. 2) Checkmark left of second signature: accepted. 3) Tall bracket line along left of first block: groups its details. 4) Horizontal bar with end brackets and dot: the mandate's time span, dot is the act, one month in. 5) Short bar with brackets and dot between 0.98 and 1.02: allowed range, dot is 1.00 inside it. 6) Thin rule under the header: separator.",
+     "C": "Nothing seriously misleading, but the timeline's right bracket has no date label. Also the second signature cites Rule A9 Bounded delegation though the Supplier acted for itself, and both checks show the same fingerprint."
+    },
+    "sheet_2": {
+     "B": "1) Orange-red arrow-into-bracket icon left of heading: a proposal that was refused. 2) Tall bracket line along left of the block: groups the details. 3) Time bar with end brackets and dot: mandate span, dot is the act one month in, inside it. 4) Short bracketed bar for 0.98 to 1.02: allowed range. 5) Dashed orange line from range bar to an orange dot: the act's value 1.05 lies beyond the range. 6) Thin rule under header.",
+     "C": "Little is unclear. The Agent key shown is the key that tried the act, though nothing was signed; the text 'both allowed' beside the range could be misread as covering 1.05.",
+     "D": "Orange-red arrow icon: refused proposal. Dark red 'Not valid.' and the engine's quoted message: the failure and its reason. Dashed orange line and orange dot beyond the range bar: the act's factor past the limit. Dark red '1.05, past the limit': the out-of-bounds value."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  },
+  {
+   "reader": "s2",
+   "display": "after",
+   "model": "haiku",
+   "folder": "m2",
+   "sheet_1": "after-valid.png",
+   "sheet_2": "after-refused.png",
+   "sheets": {
+    "sheet_1": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "not stated",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right",
+      "22": "right",
+      "23": "right",
+      "24": "right",
+      "25": "right"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "proposed",
+      "5": "not stated; the Rule A9 check only says the Mandate covers the event",
+      "6": "Rule A9: the Mandate covers this event.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative, through a Mandate it signed with its own key",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no",
+      "11": "Dec 30, 2027",
+      "12": "proposing and accepting acts, as the Aggregator only",
+      "13": "no",
+      "14": "lowest 0.98, highest 1.02",
+      "15": "yes",
+      "16": "1.00",
+      "17": "the Supplier only",
+      "18": "no",
+      "19": "Rule A9 (Bounded delegation)",
+      "20": "b89f",
+      "21": "d815",
+      "22": "yes",
+      "23": "no",
+      "24": "yes",
+      "25": "Rule A9: the signature verifies over the event's hash."
+     }
+    },
+    "sheet_2": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right",
+      "22": "right",
+      "23": "right",
+      "26": "right",
+      "27": "right"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "Attempted proposal",
+      "5": "no",
+      "6": "Price factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid by definition.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative, through a Mandate it signed with its own key",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no",
+      "11": "Dec 30, 2027",
+      "12": "proposing and accepting acts, as the Aggregator only",
+      "13": "no",
+      "14": "lowest 0.98, highest 1.02",
+      "15": "yes",
+      "16": "1.05",
+      "17": "the Supplier only",
+      "18": "no",
+      "19": "Rule A9 (Bounded delegation)",
+      "20": "b89f",
+      "21": "d815",
+      "22": "yes",
+      "23": "no",
+      "26": "The price-reference factor limit: 1.05 is above the 1.02 maximum. No other limit was exceeded.",
+      "27": "yes"
+     }
+    }
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official. The first has a full bordered block with keys, Mandate terms and checks; the second is a plain check mark with one key.",
+     "B": "Bracket icon beside the agent heading: marks an agent act. Vertical bracket line on the left: groups the agent's block. Time bar with dot: act sits one month into the term. Price bar with dot at 1.00: factor within the 0.98 to 1.02 range. Check mark beside Example Medical Supply Co.: completed acceptance.",
+     "C": "'Valid' is never stated for this act, only that the Mandate covers it. The time bar shows position, not the exact end instant, so the 00:00 Dec 31, 2027 boundary is read from the text."
+    },
+    "sheet_2": {
+     "B": "Red dashed arrow icon beside the heading: marks a refused agent act. Vertical bracket line on the left: groups the act's block. Time bar with dot: act sits one month into the term. Price bar with red dashed line and red dot past 1.02: factor beyond the limit. Brackets and bars elsewhere: range markers.",
+     "C": "The heading says 'tried to propose' and 'Not valid', yet the agreement is shown as executed on Dec 2, 2026 before this Dec 3 act. The sheet says nothing was signed or recorded, so the agreement state is unchanged.",
+     "D": "Red-orange items: the arrow icon beside the heading, the 'Not valid.' heading text, the engine message in dark red, the dashed line and dot on the price bar, and the '1.05, past the limit' value. I take the red to mark the refused, out-of-bounds act. Grey labels are secondary text, not a separate color."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  },
+  {
+   "reader": "s3",
+   "display": "before",
+   "model": "sonnet",
+   "folder": "p4",
+   "sheet_1": "before-valid.png",
+   "sheet_2": "before-refused.png",
+   "sheets": {
+    "sheet_1": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right",
+      "22": "right",
+      "23": "right",
+      "24": "not stated",
+      "25": "not stated"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "proposed",
+      "5": "yes (Rule A9 check says the Mandate covers this event; the word 'valid' is not used)",
+      "6": "Rule A9, Bounded delegation: the Mandate covers this event.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative (signed the Mandate with its own key)",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no (it runs until Dec 31, 2027, 00:00 UTC)",
+      "11": "Dec 30, 2027",
+      "12": "Propose and accept, as the Aggregator only",
+      "13": "no",
+      "14": "lowest 0.98, highest 1.02",
+      "15": "yes (1.02 is the drawn upper end of the range; sheet does not say 'inclusive' in words)",
+      "16": "1.00",
+      "17": "the Supplier only",
+      "18": "no (items: any)",
+      "19": "Rule A9, Bounded delegation",
+      "20": "b89f (the Agent key; the Party key ends a5b5)",
+      "21": "d815",
+      "22": "yes (0.98 is the drawn lower end of the range; not stated in words as inclusive)",
+      "23": "no (the sheet gives Dec 30, 2027 as the last whole day, so 00:00 Dec 31 is the end instant)",
+      "24": "not stated",
+      "25": "not stated"
+     }
+    },
+    "sheet_2": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "not stated",
+      "21": "right",
+      "22": "right",
+      "23": "right",
+      "26": "right",
+      "27": "right"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "tried to propose",
+      "5": "no (it says Not valid)",
+      "6": "Price factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid by definition.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative (signed the Mandate with its own key)",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no (it runs until Dec 31, 2027, 00:00 UTC)",
+      "11": "Dec 30, 2027",
+      "12": "Propose and accept, as the Aggregator only",
+      "13": "no",
+      "14": "lowest 0.98, highest 1.02",
+      "15": "yes (1.02 is the drawn upper end and the stated maximum; the sheet does not use the word inclusive)",
+      "16": "1.05",
+      "17": "the Supplier only",
+      "18": "no (items: any)",
+      "19": "Rule A9, Bounded delegation",
+      "20": "not stated; the sheet says nothing was signed (the Agent key shown ends b89f)",
+      "21": "d815",
+      "22": "yes (0.98 is the drawn lower end of the range; not stated in words as inclusive)",
+      "23": "no (the sheet gives Dec 30, 2027 as the last whole day, so 00:00 Dec 31 is the end instant)",
+      "26": "Only the Price-Reference factor (1.05, above the maximum 1.02).",
+      "27": "yes (Dec 3, 2026, 09:00 UTC, one month in)"
+     }
+    }
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official: the first has a bracketed block with the Mandate, limits, keys and a rule check; the second is only a line, tick, key and event hash.",
+     "B": "(1) Small bracket-arrow-bar icon left of the first signature heading: arrow into a bar, I take it as an agent action/proposal. (2) Tall dark bracket line down the left of the first signature's detail block: groups the details of that one act. (3) Timeline bar: square-bracket ends with a thin line and a dark dot near the left, marks the mandate period and where this act falls (one month in). (4) Smaller range bar in the factor row: brackets at 0.98 and 1.02 with a dot at the middle, shows the allowed range and the act's value 1.00 inside it. (5) Check mark left of the second signature heading: means accepted/signed. (6) Thin horizontal rule under the header: just a separator.",
+     "C": "The sheet does not say whether range ends or the Mandate end instant are inclusive; it is only implied (brackets, 'last whole day'). Also the second signature has no checked line, so nothing is said about it, and the heading calls the 'Agent' key and 'Party' key separately without saying which made the signature."
+    },
+    "sheet_2": {
+     "B": "(1) Arrow-through-bracket icon left of the heading, drawn in orange-red: a refused or failed agent act. (2) Orange-red bracket line down the left of the detail block: groups this refused act's details. (3) Timeline bar with brackets at the ends and an orange-red dot near the left: marks where the act falls in the mandate period. (4) Factor range bar with brackets at 0.98 and 1.02, then a dashed orange-red line running to an orange-red dot beyond the right bracket: the act's value 1.05 lies outside the allowed range. (5) Thin rule under the header: separator.",
+     "C": "The word 'hypothetical' after the time and the header 'agreement is executed' sit beside a refused act, which could confuse; also the dot on the timeline is red though that timing is fine, so a reader may think time was the problem. Only the factor failed.",
+     "D": "(1) Icon left of the heading: orange-red, means failed/refused act. (2) Left bracket line of the detail block: orange-red, marks the refused act. (3) Dot on the timeline bar: orange-red, marks this act's moment (the act as a whole is flagged, not time out of bounds). (4) Dashed line and dot beyond 1.02 on the factor bar: orange-red, show the value past the limit. (5) Words 'Not valid.' in dark red: the verdict. (6) The engine message paragraph under the heading: dark red, the refusal reason. (7) '1.05, past the limit' in dark red: the offending value."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  },
+  {
+   "reader": "s4",
+   "display": "before",
+   "model": "haiku",
+   "folder": "t9",
+   "sheet_1": "before-valid.png",
+   "sheet_2": "before-refused.png",
+   "sheets": {
+    "sheet_1": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "not stated",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "not stated",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right",
+      "22": "not stated",
+      "23": "right",
+      "24": "wrong",
+      "25": "not stated"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "proposed (the agreement)",
+      "5": "not stated",
+      "6": "Rule A9 check: the Mandate covers this event.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative (its own key)",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no",
+      "11": "Dec 30, 2027",
+      "12": "Propose and accept, as the Aggregator only.",
+      "13": "no",
+      "14": "0.98 (lowest) to 1.02 (highest)",
+      "15": "not stated. Bracket ends drawn; inclusion not written.",
+      "16": "1.00",
+      "17": "the Supplier only",
+      "18": "no",
+      "19": "Rule A9 (Bounded delegation)",
+      "20": "b89f",
+      "21": "d815",
+      "22": "not stated. Bracket ends drawn; inclusion not written.",
+      "23": "no",
+      "24": "no",
+      "25": "not stated"
+     }
+    },
+    "sheet_2": {
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "not stated",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right",
+      "22": "not stated",
+      "23": "right",
+      "26": "right",
+      "27": "right"
+     },
+     "answers": {
+      "1": "an agent for the party",
+      "2": "Hypothetical Agent-Run Purchasing Cooperative",
+      "3": "the Aggregator",
+      "4": "tried to propose",
+      "5": "no",
+      "6": "Engine says factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid.",
+      "7": "Hypothetical Agent-Run Purchasing Cooperative",
+      "8": "a Mandate",
+      "9": "Nov 1, 2026, 00:00 UTC",
+      "10": "no",
+      "11": "Dec 30, 2027",
+      "12": "Propose and accept, as the Aggregator only.",
+      "13": "no",
+      "14": "0.98 (lowest) to 1.02 (highest)",
+      "15": "not stated. Bracket ends drawn; inclusion not written.",
+      "16": "1.05",
+      "17": "the Supplier only",
+      "18": "no",
+      "19": "Rule A9 (Bounded delegation)",
+      "20": "b89f",
+      "21": "d815",
+      "22": "not stated. Bracket ends drawn; inclusion not written.",
+      "23": "no",
+      "26": "The price-reference factor maximum of 1.02; the act used 1.05.",
+      "27": "yes"
+     }
+    }
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official. The first act shows its mandate, keys, checked rule and state fingerprint; the second shows only a check mark, key and event.",
+     "B": "A bracketed arrow icon by the agent line; bracket-end slider bars with a dot at the current value; a check mark by the Supplier's acceptance; a vertical bracket line grouping the first act.",
+     "C": "The Signatures heading and executed status can make the agent's proposal read like a party signature. The until time is an end point, so the 00:00 Dec 31, 2027 boundary is easy to misread."
+    },
+    "sheet_2": {
+     "B": "A red bracketed arrow icon by the agent line; a red dashed arrow and dot showing 1.05 past the 1.02 bracket; a red dot on the timeline at the act's date; a red vertical bracket grouping the act.",
+     "C": "The header says executed and the act is headed Not valid, which can confuse a reader about whether the agreement was changed. The engine message cuts the agent key short with an ellipsis.",
+     "D": "Red (orange-red) items: the Not valid. heading, the engine message text, the arrow icon and left bracket, the timeline dot and bracket, the dashed line and dot at 1.05, and the 1.05, past the limit value. I take red to mean refusal or an out-of-bounds failure."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  }
+ ],
+ "by_display": {
+  "after": {
+   "readers": 2,
+   "first_21": {
+    "valid": {
+     "right": 41,
+     "wrong": 0,
+     "partial": 0,
+     "not stated": 1,
+     "unsorted": 0
+    },
+    "refused": {
+     "right": 42,
+     "wrong": 0,
+     "partial": 0,
+     "not stated": 0,
+     "unsorted": 0
+    }
+   },
+   "new": {
+    "right": 16,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "before": {
+   "readers": 2,
+   "first_21": {
+    "valid": {
+     "right": 40,
+     "wrong": 0,
+     "partial": 0,
+     "not stated": 2,
+     "unsorted": 0
+    },
+    "refused": {
+     "right": 40,
+     "wrong": 0,
+     "partial": 0,
+     "not stated": 2,
+     "unsorted": 0
+    }
+   },
+   "new": {
+    "right": 10,
+    "wrong": 1,
+    "partial": 0,
+    "not stated": 5,
+    "unsorted": 0
+   }
+  }
+ },
+ "by_question": {
+  "1": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "2": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "3": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "4": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "5": {
+   "after": {
+    "right": 3,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 1,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 3,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 1,
+    "unsorted": 0
+   }
+  },
+  "6": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "7": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "8": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "9": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "10": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "11": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "12": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "13": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "14": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "15": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "16": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "17": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "18": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "19": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "20": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 3,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 1,
+    "unsorted": 0
+   }
+  },
+  "21": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "22": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "23": {
+   "after": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "24": {
+   "after": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 0,
+    "wrong": 1,
+    "partial": 0,
+    "not stated": 1,
+    "unsorted": 0
+   }
+  },
+  "25": {
+   "after": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "26": {
+   "after": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  },
+  "27": {
+   "after": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "before": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   }
+  }
+ },
+ "unsorted": [],
+ "by_hand": {}
+}

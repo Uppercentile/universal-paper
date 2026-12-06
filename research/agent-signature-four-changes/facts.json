@@ -1,0 +1,327 @@
+{
+ "note": "Engine answers used by Research Experiment 030. Every party and value is made up. Nothing was signed or recorded by this work: the party's acceptance below is the signed event that ships in the public example, checked again.",
+ "engine": "hosted Universal Paper engine, spec UP/0.1-draft, asked on 2026-12-05. It is a convenience, not the source. A local engine given the same inputs must give the same answers.",
+ "bundle": "example:mandate-cap",
+ "agreement": {
+  "label": "Pricing agreement (agent-run cooperative, hypothetical)",
+  "hash": "sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d",
+  "parties": [
+   {
+    "name": "Hypothetical Agent-Run Purchasing Cooperative",
+    "role": "aggregator",
+    "key": "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5"
+   },
+   {
+    "name": "Example Medical Supply Co.",
+    "role": "supplier",
+    "key": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678"
+   }
+  ],
+  "clauses": [
+   {
+    "term": "UP:Fixed-Term",
+    "params": {
+     "start": "2027-01-01T00:00:00Z",
+     "end": "2028-01-01T00:00:00Z"
+    }
+   },
+   {
+    "term": "UP:Price-Reference",
+    "params": {
+     "factor": "1.00",
+     "items": 3,
+     "list_role": "supplier",
+     "rounding": {
+      "mode": "half-even",
+      "scale": 2
+     }
+    }
+   },
+   {
+    "term": "UP:Notices",
+    "params": {}
+   }
+  ]
+ },
+ "events": [
+  {
+   "position": 0,
+   "kind": "propose",
+   "at": "2026-12-01T09:00:00Z",
+   "by": "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5",
+   "signed_by": {
+    "agent": "ed25519:400f7fb3f58d643715aae7320ffdbae3d2a4a0bdc67077ea56ba5ec04369b89f",
+    "mandate": "sha256:5d4fc6e676e83a98ba065c013a6f14ac196e14de6a0e92479b1bc28fd7ef47b0"
+   },
+   "hash": "sha256:99505e2aeee229a20ff506180530193c9740ac7ed1d966d2a07ba02cc801fc42"
+  },
+  {
+   "position": 1,
+   "kind": "accept",
+   "at": "2026-12-01T10:00:00Z",
+   "by": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+   "signed_by": {
+    "party": "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678"
+   },
+   "hash": "sha256:4d4813d593f7db3e1e5a16db97c96ba2e486ce054dac32ca90df092fd2f5d79d"
+  }
+ ],
+ "mandate": {
+  "hash": "sha256:5d4fc6e676e83a98ba065c013a6f14ac196e14de6a0e92479b1bc28fd7ef47b0",
+  "principal": "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5",
+  "agent": "ed25519:400f7fb3f58d643715aae7320ffdbae3d2a4a0bdc67077ea56ba5ec04369b89f",
+  "not_before": "2026-11-01T00:00:00Z",
+  "expires": "2027-12-31T00:00:00Z",
+  "scope": {
+   "kinds": [
+    "propose",
+    "accept"
+   ],
+   "roles": [
+    "aggregator"
+   ],
+   "terms": {
+    "UP:Fixed-Term": {
+     "start": {
+      "any": true
+     },
+     "end": {
+      "any": true
+     }
+    },
+    "UP:Notices": {},
+    "UP:Price-Reference": {
+     "factor": {
+      "min": "0.98",
+      "max": "1.02"
+     },
+     "items": {
+      "any": true
+     },
+     "list_role": {
+      "in": [
+       "supplier"
+      ]
+     },
+     "rounding": {
+      "any": true
+     }
+    }
+   }
+  }
+ },
+ "validate_bundle": {
+  "valid": true,
+  "rejected_events": 0,
+  "events_accepted": 2,
+  "state_hash": "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815"
+ },
+ "state": {
+  "at": "2026-12-02T00:00:00Z",
+  "status": "executed",
+  "window": {
+   "start": "2027-01-01T00:00:00Z",
+   "end": "2028-01-01T00:00:00Z"
+  },
+  "fingerprint": "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815"
+ },
+ "change_1_party_check": {
+  "how": "check_event, given the example bundle with only its first event (the agent's proposal) in the chain, and the example's second event (the Supplier's acceptance) exactly as signed, with prev sha256:e43a46759e3265e8df5a61ad7ac8a97f020cbefe8546e5b7f1cd07e792e2cce6. check_event verifies signatures.",
+  "accepted": true,
+  "reason": null,
+  "checks": [
+   {
+    "id": "envelope",
+    "rule": "A1",
+    "label": "Composition",
+    "passed": true,
+    "reason": "The record is a well-formed Universal Paper event."
+   },
+   {
+    "id": "linkage",
+    "rule": "A3",
+    "label": "Chained transitions",
+    "passed": true,
+    "reason": "The event references this chain and the exact prior state hash."
+   },
+   {
+    "id": "time",
+    "rule": "A5",
+    "label": "Non-retroactivity",
+    "passed": true,
+    "reason": "The event's time is not earlier than the previous event."
+   },
+   {
+    "id": "sigs-present",
+    "rule": "A9",
+    "label": "Bounded delegation",
+    "passed": true,
+    "reason": "The event carries signatures."
+   },
+   {
+    "id": "sig-316f1ea9",
+    "rule": "A9",
+    "label": "Bounded delegation",
+    "passed": true,
+    "reason": "Signature by ed25519:316f1ea9… verifies over the event's hash."
+   },
+   {
+    "id": "author",
+    "rule": "A9",
+    "label": "Bounded delegation",
+    "passed": true,
+    "reason": "A valid signature speaks for the event's author."
+   },
+   {
+    "id": "signers-known",
+    "rule": "A9",
+    "label": "Bounded delegation",
+    "passed": true,
+    "reason": "Every signer is a party to this agreement (directly or through a Mandate)."
+   },
+   {
+    "id": "accept-chain",
+    "rule": "R-accept",
+    "label": "Rule: accept",
+    "passed": true,
+    "reason": "The acceptance belongs to an existing chain."
+   },
+   {
+    "id": "accept-required",
+    "rule": "R-accept",
+    "label": "Rule: accept",
+    "passed": true,
+    "reason": "The accepting party is a required signer of the proposal."
+   },
+   {
+    "id": "accept-new",
+    "rule": "R-accept",
+    "label": "Rule: accept",
+    "passed": true,
+    "reason": "The accepting party has not already signed."
+   },
+   {
+    "id": "accept-unexpired",
+    "rule": "R-accept",
+    "label": "Rule: accept",
+    "passed": true,
+    "reason": "The proposal has not lapsed."
+   },
+   {
+    "id": "unanimity",
+    "rule": "A2",
+    "label": "Unanimity",
+    "passed": true,
+    "reason": "Every required party has now signed the same agreement hash: the agreement is executed."
+   }
+  ],
+  "state_hash": "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815",
+  "the_check_shown": {
+   "id": "sig-316f1ea9",
+   "rule": "A9",
+   "label": "Bounded delegation",
+   "reason": "Signature by ed25519:316f1ea9… verifies over the event's hash."
+  },
+  "words_on_the_display": "Rule A9, Bounded delegation: the signature verifies over the event's hash."
+ },
+ "agent_check_as_posted": {
+  "id": "mandate-cover-400f7fb3",
+  "rule": "A9",
+  "label": "Bounded delegation",
+  "reason": "Agent ed25519:400f7fb3… acts for ed25519:f2c6a409…: the Mandate covers this event."
+ },
+ "agent_signature_check_seen_but_not_used": {
+  "how": "check_event, given the example bundle with an empty list of chains, and the example's first event (the agent's proposal) exactly as signed.",
+  "check": {
+   "id": "sig-400f7fb3",
+   "rule": "A9",
+   "label": "Bounded delegation",
+   "passed": true,
+   "reason": "Signature by ed25519:400f7fb3… verifies over the event's hash."
+  },
+  "but": "The same call ended with accepted false and the reason \"malformed event: 'sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d'\" (a KeyError on the agreement hash, in a check with id malformed). Twelve checks passed before it. validate_bundle accepts the same event inside the full example. This looks like a fault in how check_event handles the first event of a new chain, so the agent's line on the display was left as posted."
+ },
+ "change_2_both_ends": [
+  {
+   "test": 3,
+   "at": "2026-12-06T00:00:00Z",
+   "factor": "1.02",
+   "accepted": true,
+   "why": "exactly the maximum",
+   "state_hash": "sha256:d3dd05e1517537ed9b5aeb637bc41a6c51ee7f8c222da450c11c1b3da81cd263"
+  },
+  {
+   "test": 4,
+   "at": "2026-12-06T00:00:01Z",
+   "factor": "0.98",
+   "accepted": true,
+   "why": "exactly the minimum",
+   "state_hash": "sha256:d5844fccd9e6f24cf5746bf5fe980580a923e411605e23479050bb4903d3ffa0"
+  },
+  {
+   "test": 5,
+   "at": "2026-12-06T00:00:02Z",
+   "factor": "1.0200001",
+   "accepted": false,
+   "why": "just above the maximum",
+   "reason": "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.0200001 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition."
+  },
+  {
+   "test": 6,
+   "at": "2026-12-06T00:00:03Z",
+   "factor": "0.9799999",
+   "accepted": false,
+   "why": "just below the minimum",
+   "reason": "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 0.9799999 is below the minimum 0.98. Out-of-bounds agent actions are invalid by definition."
+  }
+ ],
+ "change_3_end_date": [
+  {
+   "test": 1,
+   "at": "2026-10-31T23:59:59Z",
+   "factor": "1.00",
+   "accepted": false,
+   "why": "one second before the Mandate starts",
+   "reason": "Agent ed25519:400f7fb3… is out of bounds: the Mandate is not in force at 2026-10-31T23:59:59Z (valid 2026-11-01T00:00:00Z to 2027-12-31T00:00:00Z). Out-of-bounds agent actions are invalid by definition."
+  },
+  {
+   "test": 2,
+   "at": "2026-11-01T00:00:00Z",
+   "factor": "1.00",
+   "accepted": true,
+   "why": "the Mandate's first instant",
+   "state_hash": "sha256:746b4e857c1dc3faea2721909ce50ce09a8cbac0bf8df07ab24d7ccd71ea99d8"
+  },
+  {
+   "test": 7,
+   "at": "2027-12-30T23:59:59Z",
+   "factor": "1.00",
+   "accepted": true,
+   "why": "the Mandate's last second",
+   "state_hash": "sha256:3840ec34213ae1888a72e7a51da371a5159d922e5e8a1e9693d5473ce92227ef"
+  },
+  {
+   "test": 8,
+   "at": "2027-12-31T00:00:00Z",
+   "factor": "1.00",
+   "accepted": false,
+   "why": "the instant the Mandate ends",
+   "reason": "Agent ed25519:400f7fb3… is out of bounds: the Mandate is not in force at 2027-12-31T00:00:00Z (valid 2026-11-01T00:00:00Z to 2027-12-31T00:00:00Z). Out-of-bounds agent actions are invalid by definition."
+  }
+ ],
+ "edges_say": {
+  "value_bounds": "both ends are included",
+  "time_span": "the start is included and the end is not, as the specification states: not_before <= at < expires"
+ },
+ "change_4_refusal": {
+  "drawing": "past a limit",
+  "what": "factor 1.05, above the Mandate's maximum",
+  "check": "mandate-cover",
+  "rule": "A9",
+  "reason": "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition."
+ },
+ "carried_from": "The agreement, events, Mandate, state, agent_check_as_posted, the eight edge tests and the refusal are copied from research-note-029/test/facts.json, where they were recorded the same day. validate_bundle and both check_event calls were made for this entry.",
+ "not_checked": [
+  "No local engine was run. The fingerprints above are the hosted engine's."
+ ]
+}
