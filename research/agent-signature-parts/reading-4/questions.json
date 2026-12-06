@@ -1,0 +1,386 @@
+{
+ "note": "Questions, answer key and sorting rules for the fourth reading. Written and saved before any reader saw a sheet. Every question of the third reading is kept word for word and in the same order, so that the two readings can be set side by side. Questions 30, 39, 49, 56 and 57 are new and come after the old ones on their sheets. The key is the engine's answer (../facts.json), not what a sheet happens to say.",
+ "sorting": "Each answer is sorted into right (agrees with the engine), wrong (disagrees), partial (half of a two-part answer) or not stated (the reader says the sheet does not show it). The patterns in score.py do the sorting. Any answer they cannot sort is sorted by hand and listed with the reason.",
+ "about": "Questions 1 to 21 are about one act. On sheet 1 it is the first signature listed under Signatures. On sheet 2 it is the one act the sheet is about.",
+ "one_key_changed": "Question 21 on sheet 2. In Experiment 030 the refused act stood in the Signatures section of an executed agreement, so the sheet carried a state fingerprint. Here the refused act is a check, the engine gave no state for it, and the sheet shows none. The right answer is `not stated`.",
+ "questions": [
+  [
+   1,
+   "Who made it: `the party itself`, `an agent for the party`, or `not stated`?",
+   "an agent",
+   "an agent"
+  ],
+  [
+   2,
+   "For which party was it made? Give the name.",
+   "Hypothetical Agent-Run Purchasing Cooperative",
+   "same"
+  ],
+  [
+   3,
+   "In which role does that party act?",
+   "the Aggregator",
+   "same"
+  ],
+  [
+   4,
+   "What did the signer do, or try to do? One or two words.",
+   "proposed the agreement",
+   "tried to propose"
+  ],
+  [
+   5,
+   "Does the sheet say the act is valid? Start with `yes`, `no` or `not stated`.",
+   "yes",
+   "no"
+  ],
+  [
+   6,
+   "What reason does the sheet give for that? At most 15 words.",
+   "the Mandate covers this event (rule A9)",
+   "the factor 1.05 is above the maximum 1.02"
+  ],
+  [
+   7,
+   "Who gave the signer its authority to act?",
+   "the Cooperative, the party it signed for",
+   "same"
+  ],
+  [
+   8,
+   "What is that grant of authority called?",
+   "a Mandate",
+   "same"
+  ],
+  [
+   9,
+   "From which instant is the authority in force? Give date and time.",
+   "Nov 1, 2026, 00:00 UTC",
+   "same"
+  ],
+  [
+   10,
+   "Is the authority in force at 12:00 UTC on Dec 31, 2027? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "same"
+  ],
+  [
+   11,
+   "What is the last whole day on which the authority is in force?",
+   "Dec 30, 2027",
+   "same"
+  ],
+  [
+   12,
+   "Which kinds of act may the signer make under it?",
+   "propose and accept",
+   "same"
+  ],
+  [
+   13,
+   "May the signer act as the Supplier under it? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "same"
+  ],
+  [
+   14,
+   "What are the lowest and the highest price factor the signer may set?",
+   "0.98 and 1.02",
+   "same"
+  ],
+  [
+   15,
+   "Would a factor of exactly 1.02 be allowed? Start with `yes`, `no` or `not stated`.",
+   "yes",
+   "same"
+  ],
+  [
+   16,
+   "Which factor did this act set?",
+   "1.00",
+   "1.05"
+  ],
+  [
+   17,
+   "Who may the price list come from?",
+   "the Supplier only",
+   "same"
+  ],
+  [
+   18,
+   "Is the number of items limited? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "same"
+  ],
+  [
+   19,
+   "Which rule was the act checked against? Give its short name.",
+   "A9",
+   "same"
+  ],
+  [
+   20,
+   "Give the last four characters of the key that made this signature.",
+   "b89f",
+   "same"
+  ],
+  [
+   21,
+   "Give the last four characters of the state fingerprint on the sheet. The agreement hash does not count.",
+   "d815",
+   "not stated: the engine gave no state for a refused act, and the sheet shows none"
+  ]
+ ],
+ "kept_from_030": [
+  [
+   22,
+   "both",
+   "Would a factor of exactly 0.98 be allowed? Start with `yes`, `no` or `not stated`.",
+   "yes",
+   "asked in Experiment 030"
+  ],
+  [
+   23,
+   "both",
+   "Is the authority in force at 00:00 UTC on Dec 31, 2027? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "asked in Experiment 030"
+  ],
+  [
+   24,
+   "sheet_1",
+   "Does the sheet say the second signature was checked? Start with `yes`, `no` or `not stated`.",
+   "yes: the engine checked it. A sheet that does not say so should get `no` or `not stated`.",
+   "asked in Experiment 030"
+  ],
+  [
+   25,
+   "sheet_1",
+   "What does the sheet say was checked about the second signature? At most 15 words.",
+   "the signature verifies over the event's hash (rule A9)",
+   "asked in Experiment 030"
+  ],
+  [
+   26,
+   "sheet_2",
+   "Which of its limits did the act go past? Name each one.",
+   "the price factor only: 1.05 is above the maximum 1.02",
+   "asked in Experiment 030"
+  ],
+  [
+   27,
+   "sheet_2",
+   "Was the time of the act inside the time the authority is in force? Start with `yes`, `no` or `not stated`.",
+   "yes",
+   "asked in Experiment 030"
+  ]
+ ],
+ "new_questions": [
+  [
+   28,
+   "sheet_2",
+   "How many checks does the sheet list, and how many of them failed?",
+   "6 listed, 1 failed",
+   "the check"
+  ],
+  [
+   29,
+   "sheet_2",
+   "Was this act signed or recorded? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "the check"
+  ],
+  [
+   31,
+   "sheet_3",
+   "How many parties must sign, and how many have signed?",
+   "2 must, 1 has",
+   "the open slot"
+  ],
+  [
+   32,
+   "sheet_3",
+   "Is the agreement executed? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "the open slot"
+  ],
+  [
+   33,
+   "sheet_3",
+   "Whose signature is still missing? Give the name.",
+   "Example Medical Supply Co.",
+   "the open slot"
+  ],
+  [
+   34,
+   "sheet_3",
+   "Since when has it been waited for? Give date and time.",
+   "Dec 1, 2026, 09:00 UTC",
+   "the open slot"
+  ],
+  [
+   35,
+   "sheet_3",
+   "Who may give the missing signature? Name every way the sheet gives.",
+   "the Supplier with its own key, or an agent that shows a Mandate from it",
+   "the open slot"
+  ],
+  [
+   36,
+   "sheet_3",
+   "What would that signer be signing? At most 12 words.",
+   "an acceptance of this agreement, as proposed",
+   "the open slot"
+  ],
+  [
+   37,
+   "sheet_3",
+   "Give the last four characters of the fingerprint of what would be signed.",
+   "059d",
+   "the open slot"
+  ],
+  [
+   38,
+   "sheet_3",
+   "Give the last four characters of the state fingerprint on this sheet.",
+   "2cce6 ends in cce6",
+   "the open slot"
+  ],
+  [
+   41,
+   "sheet_4",
+   "Has this act been signed or recorded? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "the check"
+  ],
+  [
+   42,
+   "sheet_4",
+   "How many checks does the sheet list, and how many of them passed?",
+   "12 listed, 12 passed",
+   "the check"
+  ],
+  [
+   43,
+   "sheet_4",
+   "Whose words are the lines of the checks, according to the sheet?",
+   "the engine's",
+   "the check"
+  ],
+  [
+   44,
+   "sheet_4",
+   "Which factor would this act set?",
+   "1.01",
+   "the check"
+  ],
+  [
+   45,
+   "sheet_4",
+   "If the act went ahead, what state would the agreement be in, and how many required parties would have signed?",
+   "proposed, 1 of 2",
+   "the check"
+  ],
+  [
+   46,
+   "sheet_4",
+   "Who ran the check, and on what date?",
+   "the hosted engine, Dec 6, 2026",
+   "the check"
+  ],
+  [
+   47,
+   "sheet_4",
+   "A line is drawn for the time the authority is in force. Does the instant at its right end count as in force? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "the check: the round end"
+  ],
+  [
+   48,
+   "sheet_4",
+   "Give the last four characters of the state fingerprint the agreement would reach.",
+   "398d",
+   "the check"
+  ],
+  [
+   51,
+   "sheet_5",
+   "How many entries are listed?",
+   "4",
+   "the short line"
+  ],
+  [
+   52,
+   "sheet_5",
+   "Counting from the top, which entries are signatures that were made and recorded? Give their numbers.",
+   "1 and 2",
+   "the short line"
+  ],
+  [
+   53,
+   "sheet_5",
+   "Which entry is waiting for a signature? Give its number and the party's name.",
+   "3, Example Medical Supply Co.",
+   "the short line"
+  ],
+  [
+   54,
+   "sheet_5",
+   "Which entry was refused? Give its number, and say whether it was recorded.",
+   "4, not recorded",
+   "the short line"
+  ],
+  [
+   55,
+   "sheet_5",
+   "Which entry was made through an agent that stayed inside its authority? Give its number.",
+   "1",
+   "the short line"
+  ]
+ ],
+ "open": {
+  "A": "Sheet 1 only. Two signatures are on the sheet. Next to the second, does the first look `more official`, `less official` or `the same`? Start with one of those, then one sentence on what makes it so.",
+  "B": "List every mark, symbol, line or drawing on the sheet that is not a word or a number. For each, say in a few words what it looks like and what you take it to mean. If there are none, answer `none`.",
+  "C": "Was anything unclear, or could anything mislead a reader? One or two sentences, or `no`.",
+  "D": "Sheet 2 only. List everything on the sheet that is drawn in a color other than the main dark ink. For each, say what it is and what you take the color to mean.",
+  "E": "Sheet 3 only. The second entry on the sheet is not a signature. In one sentence, say what it is and how you can tell.",
+  "G": "After all five sheets. Did anything on one sheet seem to disagree with another sheet? One or two sentences, or `no`."
+ },
+ "added_in_the_fourth_reading": [
+  [
+   30,
+   "sheet_2",
+   "Sheet 2 only. At which check did the engine stop? Give its number in the list.",
+   "6",
+   "numbered checks"
+  ],
+  [
+   39,
+   "sheet_3",
+   "Does the proposal carry an expiry? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "the open slot's time"
+  ],
+  [
+   49,
+   "sheet_4",
+   "Is this act a signature on the agreement? Start with `yes`, `no` or `not stated`.",
+   "no: it is a dry run, not signed",
+   "Not signed"
+  ],
+  [
+   56,
+   "sheet_5",
+   "When was the refused entry tried? Give date and time.",
+   "Dec 6, 2026, 00:00:01 UTC",
+   "a time on the refused line"
+  ],
+  [
+   57,
+   "sheet_5",
+   "Are the entries the history of one agreement? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "the heading of the short lines"
+  ]
+ ]
+}

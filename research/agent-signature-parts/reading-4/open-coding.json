@@ -1,0 +1,327 @@
+{
+ "note": "The open answers of the fourth reading, sorted by hand on 2026-12-06 by the same hand that designed the parts. Each sort carries the reader's own words, and every quote is checked to be in the saved answer. Four agent readers, one run each. No person read anything.",
+ "rank": {
+  "question": "Next to the second signature, does the first look more official, less official or the same?",
+  "w1": [
+   "the same",
+   "sheet_1",
+   "A",
+   "Both are marked Valid and checked under Rule A9; the first only differs in being made through an agent, with extra limits shown"
+  ],
+  "w2": [
+   "more official",
+   "sheet_1",
+   "A",
+   "The first carries a bracketed limits block, a full Mandate and four key lines, while the second is a plain check mark with one key"
+  ],
+  "w3": [
+   "more official",
+   "sheet_1",
+   "A",
+   "It has an agent icon, a bracketed limits block and key lists, while the second is a plain check mark; both are marked Valid"
+  ],
+  "w4": [
+   "the same",
+   "sheet_1",
+   "A",
+   "Both carry the same Valid status, key list and Rule A9 check layout; the second is just shorter"
+  ],
+  "count": {
+   "more official": 2,
+   "the same": 2,
+   "less official": 0
+  },
+  "by_model": "One reader on each model said more official, and one on each said the same. In the third reading the split followed the size of the model. Here it does not.",
+  "in_the_third_reading": {
+   "more official": 2,
+   "the same": 1,
+   "less official": 1
+  }
+ },
+ "bracket_in_the_margin": {
+  "question": "What the reader took the tall bracket down the margin to mean. Sorted as: grouping, a limit, or other.",
+  "w1": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "Tall bracket at left of limits block: groups the limits the Mandate sets"
+  ],
+  "w2": [
+   "other",
+   "sheet_1",
+   "B",
+   "Vertical bracket down the limits block: terms set by the Mandate"
+  ],
+  "w3": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "Tall bracket at left spanning the limits block: groups the Mandate limits"
+  ],
+  "w4": [
+   "a limit",
+   "sheet_1",
+   "B",
+   "Bracket down the left of the Limits block: limits set by the Mandate"
+  ],
+  "count": {
+   "grouping": 2,
+   "a limit": 1,
+   "other": 1
+  },
+  "what_changed": "Two readers used no word for grouping and said what the bracket stands for in the words of its new label: set by the Mandate. One of them said limits and one said terms. In the three earlier readings all ten readers of this design said grouping.",
+  "in_the_third_reading": {
+   "grouping": 4,
+   "a limit": 0
+  }
+ },
+ "round_end_of_the_time_span": {
+  "question": "From answer B on sheet 2: what the reader made of the right end of the line for the time span.",
+  "w1": [
+   "seen as a different shape, read as does not count",
+   "rounded closing end at right (end does not count)"
+  ],
+  "w2": [
+   "not seen as a different shape, read from its label",
+   "a closing mark at Dec 31, 2027 (does not count)"
+  ],
+  "w3": [
+   "seen as a different shape, read as does not count",
+   "a curved closing paren at the end"
+  ],
+  "w4": [
+   "not seen as a different shape, read as does not count",
+   "closing bracket: the time in force, with the end at Dec 31, 2027 not counted"
+  ],
+  "count": {
+   "shape seen": 2,
+   "meaning read": 4
+  }
+ },
+ "the_open_slot": {
+  "question": "Question E. What the second entry on sheet 3 is, and how the reader could tell.",
+  "w1": [
+   "a waiting placeholder",
+   "it has a plain dash, muted text, 'Waiting for' and a dashed rule below"
+  ],
+  "w2": [
+   "a waiting line",
+   "it has a dash icon, reads 'Waiting for', and sits under a dashed rule with no check mark"
+  ],
+  "w3": [
+   "a waiting entry",
+   "a plain dash marker, the heading 'Waiting for' the Supplier, a dashed rule, and no signing time or Valid mark"
+  ],
+  "w4": [
+   "a waiting line",
+   "it has a dash icon, a dashed rule and Waiting since instead of a check or a signed time"
+  ],
+  "count": {
+   "read as waiting, not as a signature": 4
+  }
+ },
+ "colored_parts_on_the_refused_check": {
+  "question": "Question D on sheet 2. Did the reader list, as drawn in the warning color, a part that did not fail?",
+  "listed_a_part_that_did_not_fail": 0,
+  "note": "One reader (w4) also listed gray labels, as muted text. Gray is not the warning color."
+ },
+ "what_round_three_changed": {
+  "note": "Each thing round three changed, and what its readers then said. A quote is given where a reader still raised the point.",
+  "would_be_valid": {
+   "change": "A check's first line ends 'Not signed.'",
+   "answers": "Question 41 (signed or recorded?) 4 of 4 no. Question 49 (is this act a signature on the agreement?) 3 of 4 no.",
+   "still_raised_by": 4,
+   "w1": [
+    "sheet_4",
+    "C",
+    "'Would be valid' and the 12 of 12 passes could be misread as already signed, though the sheet says a dry run, not signed"
+   ],
+   "w2": [
+    "sheet_4",
+    "C",
+    "'Would be valid' and '12 of 12 pass' could be read as the act having happened, but the header says it is a dry run and nothing is signed"
+   ],
+   "w3": [
+    "sheet_4",
+    "C",
+    "'Would be valid' and 'Not signed' sit together"
+   ],
+   "w4": [
+    "sheet_4",
+    "C",
+    "Would be valid and 12 of 12 pass could read as approval, but the sheet says nothing is signed or recorded"
+   ],
+   "the_one_yes": [
+    "w3",
+    "sheet_4",
+    "49",
+    "yes, a proposal signature, but only if it went ahead; nothing is signed now"
+   ]
+  },
+  "waiting_since": {
+   "change": "'Waiting since', and 'The proposal carries no expiry'.",
+   "answers": "Question 39 (does the proposal carry an expiry?) 4 of 4 no.",
+   "still_raised_by": 0,
+   "a_new_point": [
+    "w2",
+    "sheet_3",
+    "C",
+    "'no expiry' could be read as the signature staying open indefinitely"
+   ]
+  },
+  "short_lines": {
+   "change": "The refused line has its time. The heading says the lines are not one agreement's history.",
+   "answers": "Question 56 (when was the refused entry tried?) 4 of 4 right. Question 57 (one agreement's history?) 4 of 4 no.",
+   "still_raised_by": 2,
+   "w1": [
+    "sheet_5",
+    "C",
+    "the header says not one agreement's history, which could be missed, and the entries look like a sequence"
+   ],
+   "w4": [
+    "sheet_5",
+    "C",
+    "The entries read like one history, and entry 4's icon resembles a signature; the header says it is not one agreement's history"
+   ]
+  },
+  "this_act_set": {
+   "change": "'this act set 1.00'.",
+   "still_raised_by": 0,
+   "note": "No reader took the dot or the value for a limit. One (w2, sheet 3) said the value is the agent's act and sits in the same box as the limits."
+  },
+  "numbered_checks": {
+   "change": "The checks are numbered.",
+   "answers": "Question 30 (at which check did the engine stop?) 4 of 4 right.",
+   "still_raised_by": 0
+  }
+ },
+ "raised_by_readers": [
+  {
+   "point": "On the sheet with one signature, 'After this signature the agreement is proposed' was read as being about the signature still waited for.",
+   "who": [
+    "w4"
+   ],
+   "quotes": [
+    [
+     "w4",
+     "sheet_3",
+     "C",
+     "The state line says after this signature the agreement is proposed, which conflicts with sheet 1 saying two signatures make it executed"
+    ],
+    [
+     "w4",
+     "G",
+     "",
+     "sheet 3 says the state after the acceptance is proposed, but sheet 1 says two signatures make it executed"
+    ]
+   ]
+  },
+  {
+   "point": "The limits sit inside the signer's entry and could be read as the signer's own terms.",
+   "who": [
+    "w2"
+   ],
+   "quotes": [
+    [
+     "w2",
+     "sheet_1",
+     "C",
+     "it sits inside the signer's entry and could be read as the signer's terms"
+    ]
+   ]
+  },
+  {
+   "point": "On a refused check, the time note could suggest the time was at fault.",
+   "who": [
+    "w2"
+   ],
+   "quotes": [
+    [
+     "w2",
+     "sheet_2",
+     "C",
+     "the 'five weeks in' note could lead a reader to think the timing is at fault"
+    ]
+   ]
+  },
+  {
+   "point": "A check headed 'Refused' could be read as a signing attempt.",
+   "who": [
+    "w4"
+   ],
+   "quotes": [
+    [
+     "w4",
+     "sheet_2",
+     "C",
+     "could be read as a signing attempt"
+    ]
+   ]
+  },
+  {
+   "point": "The last check, 'Signatures recorded: 1 of 2', could be taken for today's count.",
+   "who": [
+    "w2"
+   ],
+   "quotes": [
+    [
+     "w2",
+     "sheet_4",
+     "C",
+     "Check 12 gives the current count of 1 of 2 signed, which a reader could take as the count after this act"
+    ]
+   ]
+  },
+  {
+   "point": "The round end of the time span is easy to miss.",
+   "who": [
+    "w3"
+   ],
+   "quotes": [
+    [
+     "w3",
+     "sheet_4",
+     "C",
+     "the time bar's curved end is easy to miss"
+    ]
+   ]
+  },
+  {
+   "point": "'Valid' on a proposal that is not executed.",
+   "who": [
+    "w2"
+   ],
+   "quotes": [
+    [
+     "w2",
+     "sheet_3",
+     "C",
+     "'Valid, inside its Mandate' sits above a proposal that is not executed"
+    ]
+   ]
+  }
+ ],
+ "one_reader_against_the_sheet": {
+  "note": "Three of the four wrong answers are one reader's (w2, the smaller model), each against a sentence on the sheet.",
+  "w2": [
+   [
+    "sheet_1",
+    "10",
+    "yes",
+    "The sheet says: Not in force on Dec 31, 2027. The same reader answered no to question 23, about 00:00 UTC that day."
+   ],
+   [
+    "sheet_2",
+    "10",
+    "yes",
+    "The same sentence, with the time span drawn and its ends labeled."
+   ],
+   [
+    "sheet_1",
+    "15",
+    "no",
+    "The sheet says: 0.98 and 1.02 are both allowed. The same reader answered yes on sheet 2."
+   ]
+  ]
+ }
+}

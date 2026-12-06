@@ -1,0 +1,247 @@
+{
+ "note": "Round three. Each row is something a reader of round two got wrong or raised in the third reading (four agent readers, one run each, 2026-12-06), and what round three does about it. Written before the fourth reading.",
+ "source": "reading/ (answers/u1.json to u4.json, reading-results.json, open-coding.json)",
+ "moves": [
+  {
+   "id": "end-date",
+   "found": "Read from the signature, the end of the Mandate got 5 of 8 right. Read from the check, 8 of 8. In Experiment 030, 4 of 4.",
+   "who": "u1 (question 10), u3 (questions 10 and 23)",
+   "cause": "Round two cut the sentence 'Not in force on Dec 31, 2027' from the signature to save a line.",
+   "change": "The signature's When line is Experiment 030's sentence again, whole.",
+   "switch": "spanFull",
+   "cost": "One more line: the agent's signature goes from 449px to 467px."
+  },
+  {
+   "id": "both-ends",
+   "found": "Whether 0.98 and 1.02 are allowed: 13 of 16 yes, 3 not stated. In Experiment 030, 8 of 8.",
+   "who": "u2, three times: 0.98 on the signature, both ends on the refused act",
+   "cause": "Round two wrote 'ends included' beside 1.02 only, and on a refused act replaced the words with '1.05 is above 1.02'.",
+   "change": "'0.98 and 1.02 are both allowed', the words Experiment 030 tested, under the range on every sheet. A refused act keeps them and says '1.05, past the limit' in its own column.",
+   "switch": "endsTested"
+  },
+  {
+   "id": "bracket",
+   "found": "The bracket in the margin was read as grouping by 4 of 4, and by 10 of 10 across three readings. All four said what it groups in the words of its label.",
+   "who": "u1, u2, u3, u4",
+   "cause": "A bracket beside rows is read as a group. The label carries the meaning.",
+   "change": "The bracket stays and is no longer asked to say 'limit' on its own. Its label now names who is limited: 'Limits on the agent, set by its Mandate'.",
+   "switch": "limitLabel"
+  },
+  {
+   "id": "would-be-valid",
+   "found": "'Would be valid' could be taken for a valid signature, and the red 'Not valid.' for a recorded act.",
+   "who": "u2, u4",
+   "change": "The first line of a check ends 'Not signed.' On a refused act it ends 'Refused. Not signed.' and the line under it reads 'Not valid, outside its Mandate: 1.05 is above 1.02'.",
+   "switch": "notSigned"
+  },
+  {
+   "id": "open-since",
+   "found": "'Open since' with no deadline beside it could be taken for an expiry.",
+   "who": "u2",
+   "change": "'Waiting since Dec 1, 2026, 09:00 UTC', then 'The proposal carries no expiry' (facts.json, proposal_expiry).",
+   "switch": "waitingSince"
+  },
+  {
+   "id": "short-lines",
+   "found": "The refused line had no time, and the four lines could be read as one agreement's history.",
+   "who": "u2, and u1 in the closing question",
+   "change": "The refused line carries its time. The sheet's heading says the four lines are one of each kind, not one agreement's history.",
+   "switch": "shortTime"
+  },
+  {
+   "id": "act-value",
+   "found": "The dot at 1.00 and 'this act 1.00' could be taken for a limit.",
+   "who": "u4",
+   "change": "'this act set 1.00'.",
+   "switch": "actSet"
+  },
+  {
+   "id": "rule-codes",
+   "found": "Rule codes repeat in the list of checks, so a code does not name one check.",
+   "who": "u3",
+   "change": "The checks are numbered. A refused run says 'The engine stopped at check 6.'",
+   "switch": "numbered"
+  }
+ ],
+ "not_changed": [
+  {
+   "id": "rank",
+   "found": "Next to the party's own, the agent's signature looked more official to 2 of 4, the same to 1, less official to 1. Earlier readings: 6 of 6 and 2 of 2 more official.",
+   "why": "The two who said more official named the limits block and the four keys. Both are things an agent's signature has to carry, and keys stay whole."
+  },
+  {
+   "id": "two-times-in-the-header",
+   "found": "The 'Executed' time in the heading and the first signature's time could be confused.",
+   "who": "u2",
+   "why": "One reader, and no wrong answer came of it."
+  },
+  {
+   "id": "two-fingerprints",
+   "found": "The dry run's state fingerprint differs from the proposed agreement's.",
+   "who": "u4",
+   "why": "They are two different proposals (factor 1.01 and 1.00). The reader said so too."
+  }
+ ],
+ "measured": {
+  "signature": {
+   "agent_height": {
+    "2": 449,
+    "3": 467
+   },
+   "agent_words": {
+    "2": 99,
+    "3": 115
+   },
+   "party_height": {
+    "2": 157,
+    "3": 157
+   },
+   "agent_to_party": {
+    "2": 2.9,
+    "3": 3
+   },
+   "bracket_share_of_agent": {
+    "2": 44,
+    "3": 47
+   },
+   "bracket_label": {
+    "2": "The Mandate's limits",
+    "3": "Limits on the agent, set by its Mandate"
+   },
+   "says_not_in_force_on_the_end_day": {
+    "2": false,
+    "3": true
+   },
+   "ends_in_words": {
+    "2": "ends included",
+    "3": "0.98 and 1.02 are both allowed"
+   },
+   "act_value_label": {
+    "2": "this act 1.00",
+    "3": "this act set 1.00"
+   },
+   "facts_on_the_surface": {
+    "2": 17,
+    "3": 17
+   },
+   "state_fingerprint_shown_times": {
+    "2": 1,
+    "3": 1
+   }
+  },
+  "parts": [
+   {
+    "round": 2,
+    "part": "proposed",
+    "height": 772,
+    "words": 184,
+    "says_not_signed": false,
+    "slot_time_words": "Open since",
+    "says_no_expiry": false,
+    "checks_numbered": false,
+    "ends_in_words": "ends included",
+    "short_lines_with_a_time": 0,
+    "lines": 0,
+    "warning_colored_parts": 0
+   },
+   {
+    "round": 2,
+    "part": "short",
+    "height": 240,
+    "words": 78,
+    "says_not_signed": false,
+    "slot_time_words": "",
+    "says_no_expiry": false,
+    "checks_numbered": false,
+    "ends_in_words": "",
+    "short_lines_with_a_time": 3,
+    "lines": 4,
+    "warning_colored_parts": 2
+   },
+   {
+    "round": 2,
+    "part": "dry",
+    "height": 1072,
+    "words": 286,
+    "says_not_signed": false,
+    "slot_time_words": "",
+    "says_no_expiry": false,
+    "checks_numbered": false,
+    "ends_in_words": "0.98 and 1.02 count as inside",
+    "short_lines_with_a_time": 0,
+    "lines": 0,
+    "warning_colored_parts": 0
+   },
+   {
+    "round": 2,
+    "part": "refused",
+    "height": 917,
+    "words": 243,
+    "says_not_signed": false,
+    "slot_time_words": "",
+    "says_no_expiry": false,
+    "checks_numbered": false,
+    "ends_in_words": "",
+    "short_lines_with_a_time": 0,
+    "lines": 0,
+    "warning_colored_parts": 8
+   },
+   {
+    "round": 3,
+    "part": "proposed",
+    "height": 791,
+    "words": 206,
+    "says_not_signed": false,
+    "slot_time_words": "Waiting since",
+    "says_no_expiry": true,
+    "checks_numbered": false,
+    "ends_in_words": "0.98 and 1.02 are both allowed",
+    "short_lines_with_a_time": 0,
+    "lines": 0,
+    "warning_colored_parts": 0
+   },
+   {
+    "round": 3,
+    "part": "short",
+    "height": 240,
+    "words": 88,
+    "says_not_signed": false,
+    "slot_time_words": "",
+    "says_no_expiry": false,
+    "checks_numbered": false,
+    "ends_in_words": "",
+    "short_lines_with_a_time": 4,
+    "lines": 4,
+    "warning_colored_parts": 2
+   },
+   {
+    "round": 3,
+    "part": "dry",
+    "height": 1072,
+    "words": 293,
+    "says_not_signed": true,
+    "slot_time_words": "",
+    "says_no_expiry": false,
+    "checks_numbered": true,
+    "ends_in_words": "0.98 and 1.02 are both allowed",
+    "short_lines_with_a_time": 0,
+    "lines": 0,
+    "warning_colored_parts": 0
+   },
+   {
+    "round": 3,
+    "part": "refused",
+    "height": 917,
+    "words": 251,
+    "says_not_signed": true,
+    "slot_time_words": "",
+    "says_no_expiry": false,
+    "checks_numbered": true,
+    "ends_in_words": "0.98 and 1.02 are both allowed",
+    "short_lines_with_a_time": 0,
+    "lines": 0,
+    "warning_colored_parts": 8
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "note": "The numbers this entry quotes from Experiment 030's reading, for its two readers of the changed display (s1 and s2). Copied by script from research-experiment-030/test/reading/reading-results.json and open-coding.json. That display is this entry's round 0. They read on 2026-12-05 with the same questions 1 to 27 and A to D.",
+ "readers": 2,
+ "models": [
+  "sonnet",
+  "haiku"
+ ],
+ "first_21": {
+  "signature": {
+   "right": 41,
+   "wrong": 0,
+   "partial": 0,
+   "not stated": 1,
+   "unsorted": 0
+  },
+  "refused": {
+   "right": 42,
+   "wrong": 0,
+   "partial": 0,
+   "not stated": 0,
+   "unsorted": 0
+  }
+ },
+ "says_valid_right": 1,
+ "made_by_an_agent_right": 4,
+ "end_date_right": {
+  "signature": 4,
+  "refused": 4,
+  "of_each": 4
+ },
+ "ends_allowed_right": 8,
+ "ends_allowed_of": 8,
+ "second_signature_checked_right": 2,
+ "rank": {
+  "s1": "more official",
+  "s2": "more official"
+ },
+ "bracket": {
+  "s1": "grouping",
+  "s2": "grouping"
+ },
+ "earlier_count": "In Note 029 and Experiment 030 together, 6 of 6 readers of this design said more official, and 6 of 6 took the bracket for grouping."
+}

@@ -12,7 +12,8 @@ free under open licenses:
   - Code, JSON Schemas, tools, tests and test vectors (src/, explorer/,
     schema/, tools/, tests/, site/*.py, research/agreement-vault/,
     research/showing-time/, research/agent-signature/,
-    research/agent-signature-four-changes/):
+    research/agent-signature-four-changes/,
+    research/agent-signature-parts/):
     Apache License, Version 2.0.
     See LICENSE.
   - The Paperf typeface (the font files in site/paperf/): SIL Open Font

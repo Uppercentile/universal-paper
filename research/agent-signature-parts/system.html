@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A signature system for agents, round three</title>
+<!--
+  Round 0 is the changed display of Research Experiment 030, drawn again with the same code path.
+  Rounds 1 and 2 were drawn before the third reading. Round 3 is what four readers made of round 2, turned into
+  changes (moves-round-3.json). Each round is drawn at 720px wide. The page measures itself.
+    ?one=2-executed     one column alone, 800px page, with none of this page's own labels (a sheet a reader could be given)
+    ?one=3-executed | 3-proposed | 3-dry | 3-refused | 3-short
+    ?one=2-executed&fig=1   the same with a 14px edge, for a figure
+    ?row=0-executed,1-executed,2-executed   those columns side by side, with their labels
+  Values are engine output for example:mandate-cap and for two hypothetical acts (facts.json). Every party and value is made up.
+-->
+<style>
+  @font-face { font-family: "Paperf"; src: url("../../paperf/site/paperf/fonts/Paperf-wght.woff2") format("woff2"), url("https://universalpaper.org/paperf/fonts/Paperf-wght.woff2") format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Funnel"; src: url("../../assets5/fonts/funnel-product-sans-roman-latin.woff2") format("woff2"); font-weight: 300 800; }
+  :root { --ink: #16143A; --ink2: #4B4968; --ink3: #77758F; --navy: #19173F; --coral: #E5482A; --coral-ink: #7A1E0C; --line: rgba(22,20,58,.14); --paper: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #fff; color: var(--ink); font: 400 15px/1.5 "Funnel", system-ui, sans-serif; width: 2420px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 720px); gap: 50px 70px; align-items: start; }
+  .col { width: 720px; background: var(--paper); }
+  .state { font: 600 11px/1 "Funnel"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin: 0 0 10px; }
+
+  /* carried from Note 029 and Experiment 030 */
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
+  .sec-h b { font: 600 13px/1 "Funnel"; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; } .sec-h span { font-size: 13px; color: var(--ink2); text-align: right; }
+  .s { display: grid; grid-template-columns: 34px 1fr; margin-bottom: 18px; }
+  .mk { height: 25.5px; display: flex; align-items: center; } .mk svg { height: 12.5px; display: block; fill: none; stroke: var(--navy); stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .line { margin: 0; font: 400 17px/1.5 "Paperf", monospace; font-feature-settings: "calt" 1; } .line b { font-weight: 640; }
+  .when { grid-column: 2; margin: 1px 0 0; font: 400 13.5px/1.5 "Paperf", monospace; color: var(--ink2); }
+  .keys { grid-column: 2; margin: 6px 0 0; font: 400 11.2px/1.6 "Paperf", monospace; color: var(--ink2); } .keys i { font: 500 11px/1 "Funnel"; font-style: normal; color: var(--ink3); display: inline-block; width: 58px; }
+  .rail { grid-column: 1 / -1; position: relative; margin: 9px 0 0 0; padding: 9px 0 9px 33px; border-left: 1.8px solid var(--navy); display: grid; gap: 11px; }
+  .rail::before, .rail::after { content: ""; position: absolute; left: -1.8px; width: 10px; height: 1.8px; background: var(--navy); border-radius: 1px; } .rail::before { top: 0; } .rail::after { bottom: 0; }
+  .r { display: grid; grid-template-columns: 74px 1fr; column-gap: 12px; } .r > .k { font: 600 12px/1.75 "Funnel"; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); }
+  .r > div, .s > * { min-width: 0; } .r p { margin: 0; font-size: 14.5px; line-height: 1.5; } .r p + p { margin-top: 3px; } .r .q { color: var(--ink2); font-size: 13px; }
+  .pf { font-family: "Paperf", monospace; font-size: .94em; }
+  .g { position: relative; height: 20px; margin: 7px 0 2px; max-width: 420px; }
+  .g .trk { position: absolute; left: 0; right: 0; top: 2px; height: 16px; border-left: 2px solid var(--navy); border-right: 2px solid var(--navy); }
+  .g .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; margin-top: -.75px; height: 1.5px; background: rgba(22,20,58,.22); }
+  .g .trk i { position: absolute; top: 0; width: 7px; height: 100%; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); } .g .trk i.l { left: 0; } .g .trk i.r { right: 0; }
+  .g .dot { position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 2.5px #fff; }
+  .g.narrow { max-width: 100px; display: inline-block; width: 100px; vertical-align: middle; margin: 0 8px; } .w > span { white-space: nowrap; } .w .t, .w .a { white-space: normal; }
+  .past { display: inline-block; vertical-align: middle; width: 46px; height: 12px; margin-left: 8px; position: relative; } .past::before { content: ""; position: absolute; left: 0; right: 12px; top: 5.25px; border-top: 1.5px dashed var(--coral); } .past::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+  .w { display: grid; grid-template-columns: 180px 1fr 146px; gap: 5px 12px; font-size: 13.5px; align-items: center; } .w .h { font: 600 10.5px/1.4 "Funnel"; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); }
+  .w .t { font-family: "Paperf", monospace; font-size: 12.8px; } .w .a { font-family: "Paperf", monospace; font-size: 13px; font-weight: 600; }
+  .r p.hash { font: 400 11.2px/1.6 "Paperf", monospace; word-break: break-all; color: var(--ink2); }
+  .x .mk svg { stroke: var(--coral); } .bad { color: var(--coral-ink); font-weight: 600; }
+  .reason { grid-column: 2; margin: 5px 0 0; font-size: 14px; color: var(--coral-ink); } .reason q { quotes: "\201C" "\201D"; }
+  .chk { grid-column: 1 / -1; margin: 10px 0 0; padding-left: 33px; border-left: 1.8px solid transparent; }
+  .w .inc { display: block; white-space: normal; margin-top: 1px; font-size: 12.5px; line-height: 1.4; color: var(--ink2); }
+  .w .t1, .w .a1 { align-self: start; padding-top: 2px; }
+
+  /* this entry */
+  .rows { grid-column: 1 / -1; margin: 9px 0 0; padding-left: 33px; border-left: 1.8px solid transparent; display: grid; gap: 11px; }   /* rows that sit outside the bracket, on the same left edge */
+  .rail + .rows { margin-top: 11px; }
+  .rail-h { margin: 0 0 -3px; font: 600 10.5px/1.4 "Funnel"; letter-spacing: .07em; text-transform: uppercase; color: var(--navy); }
+  .ok { color: var(--ink); font-weight: 600; }
+  .w.sw { grid-template-columns: 180px 1fr 110px; } .kinds .q { color: var(--ink2); font-size: 13px; }
+  .g.half .trk { border-right: 0; } .g.half .trk i.r { right: -1px; width: 8px; border: 0; border-right: 2px solid var(--navy); border-radius: 0 100% 100% 0 / 0 50% 50% 0; }      /* a time span: the start counts, the end does not */
+  .ends { display: flex; justify-content: space-between; max-width: 420px; margin: 0 !important; font: 400 11.5px/1.4 "Paperf", monospace !important; color: var(--ink3); }
+  .kinds { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; }
+  .kinds span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; } .kinds svg { height: 9px; fill: none; stroke: var(--navy); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+  .kinds .no { color: var(--ink3); } .kinds .no svg { stroke: var(--ink3); } .kinds .now { font-weight: 600; }
+  .slot .line { color: var(--ink2); } .slot .when { padding-bottom: 8px; border-bottom: 1.5px dashed rgba(22,20,58,.38); }       /* the line to sign on, under the whole first block */ .slot .line b { color: var(--ink); } .slot .mk svg { stroke: var(--ink3); }
+  .lad { display: grid; gap: 3px; } .lad .c { display: grid; grid-template-columns: 16px 64px 1fr; column-gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.45; }
+  .lad .c svg { height: 8.5px; fill: none; stroke: var(--navy); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; } .lad .c .rl { font: 400 11.5px/1.45 "Paperf", monospace; color: var(--ink3); }
+  .lad .c.no svg { stroke: var(--coral); } .lad .c.no .ct { color: var(--coral-ink); font-weight: 600; }
+  .short { display: grid; gap: 0; } .short .cm { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .short .cm .mk { height: 14px; align-self: center; } .short .cl { font: 400 14px/1.45 "Paperf", monospace; } .short .cl b { font-weight: 640; } .short .cl span { color: var(--ink2); } .short .cm.x .cl .bad { color: var(--coral-ink); } .short .cm.wait .cl { color: var(--ink2); } .short .cm.wait .mk svg { stroke: var(--ink3); }
+
+  /* round three */
+  .w.sw3 { grid-template-columns: 180px 1fr 146px; }
+  .lad.num .c { grid-template-columns: 16px 16px 64px 1fr; } .lad .c .n { font: 400 11.5px/1.45 "Paperf", monospace; color: var(--ink3); text-align: right; }
+
+  pre { display: none; } [hidden] { display: none !important; }
+  body.one { width: 800px; } body.fig { padding: 14px; width: 720px; } body.row { width: auto; padding: 24px; } body.row .grid { display: flex; gap: 70px; align-items: flex-start; width: max-content; } body.row .state { font-size: 22px; margin-bottom: 18px; } body.one .grid { display: block; } body.one .state { display: none; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<pre id="out">running</pre>
+<script>
+const Q = new URLSearchParams(location.search), ONE = Q.get("one");
+const ROW = Q.get("row"), FIG = Q.get("fig");
+if (ONE) document.body.classList.add("one"); if (FIG) document.body.classList.add("fig"); if (ROW) document.body.classList.add("row");
+const SU = 3.43, COOP = "Hypothetical Agent-Run Purchasing Cooperative", SUPP = "Example Medical Supply Co.";
+const K = { agent: "ed25519:400f7fb3f58d643715aae7320ffdbae3d2a4a0bdc67077ea56ba5ec04369b89f", party: "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5", supp: "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+  mandate: "sha256:5d4fc6e676e83a98ba065c013a6f14ac196e14de6a0e92479b1bc28fd7ef47b0", event: "sha256:99505e2aeee229a20ff506180530193c9740ac7ed1d966d2a07ba02cc801fc42", accept: "sha256:4d4813d593f7db3e1e5a16db97c96ba2e486ce054dac32ca90df092fd2f5d79d",
+  agreement: "sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d", proposed: "sha256:e43a46759e3265e8df5a61ad7ac8a97f020cbefe8546e5b7f1cd07e792e2cce6",
+  state: "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815", dry: "sha256:03f4b8266e31a2eeea00ba9b054f4aad867a76d6109d3bbc1b233308bbae398d" };
+const svg = (w, paths) => `<svg viewBox="0 0 ${w} 24" style="aspect-ratio:${w}/24" stroke-width="${SU}" aria-hidden="true">${paths.map(d => `<path d="${d}"/>`).join("")}</svg>`;
+const M = {   // the first three marks are unchanged from Note 029
+  ok: svg(40.8, ["M5.5 1.7H1.7v20.6h3.8", "M12.3 12h9.3", "M16.6 7l5 5-5 5", "M28.5 5v14", "M35.3 1.7H39.1v20.6h-3.8"]),
+  over: svg(53.7, ["M5.5 1.7H1.7v20.6h3.8", "M35.3 1.7H39.1v3.3", "M39.1 19v3.3h-3.8", "M12.3 12H52", "M47 7l5 5-5 5"]),
+  accept: svg(21, ["M1.7 12.8l6.2 6.2L19.3 5.5"]),
+  wait: svg(40.8, ["M1.7 21H39.1"]),            // a line to sign on, nothing on it yet
+  tick: `<svg viewBox="0 0 21 24" aria-hidden="true"><path d="M1.7 12.8l6.2 6.2L19.3 5.5"/></svg>`, dash: `<svg viewBox="0 0 21 24" aria-hidden="true"><path d="M3 12h15"/></svg>`, cross: `<svg viewBox="0 0 21 24" aria-hidden="true"><path d="M3 4l15 16M18 4L3 20"/></svg>`,
+};
+// the engine's own words (facts.json)
+const REASON = "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition.";
+const CHECKS = [["A1", "The record is a well-formed Universal Paper event."], ["A3", "This is a genesis event: it starts a new chain."], ["A3", "The genesis event is a proposal."], ["A9", "The event carries signatures."], ["A9", "The agent's Mandate is in the bundle."],
+  ["A9", "Agent ed25519:400f7fb3… acts for ed25519:f2c6a409…: the Mandate covers this event."], ["A9", "A valid signature speaks for the event's author."], ["A9", "Every signer is a party to this agreement (directly or through a Mandate)."], ["R-propose", "The proposer is a party to the proposed agreement."],
+  ["A1", "The proposed agreement is well formed and uses one spec version (A1, A6)."], ["A13", "Every conflict between clauses is resolved by explicit precedence or specificity."], ["A2", "Signatures recorded: 1 of 2 required parties have signed."]];
+const T = {
+  span030: `In force from <b>Nov 1, 2026, 00:00 UTC</b>. The last whole day is <b>Dec 30, 2027</b>. Not in force on Dec 31, 2027: it ends at 00:00 UTC that day.`,
+  ends030: `0.98 and 1.02 are both allowed`,
+  check030: `Rule A9, Bounded delegation: the signature verifies over the event's hash. Any engine can repeat the check and must reach this state fingerprint:`,
+};
+// what each round turns on. Round 0 is Experiment 030's changed display.
+const OPT = { 0: {}, 1: { partyFirst: 1, authority: 1, verdict: 1, limitsOnly: 1, railLabel: 1, kinds: 1, half: 1, endLabels: 1, endsWords: 1, noRuleLabel: 1, stateOnce: 1, headCounts: 1, checkedBy: 1 } };
+OPT[2] = Object.assign({}, OPT[1], { withLabel: 1, shortLimits: 1 });
+// Round 3: each switch answers one thing a reader of round 2 got wrong or raised (moves.json).
+OPT[3] = Object.assign({}, OPT[2], { spanFull: 1, endsTested: 1, limitLabel: 1, notSigned: 1, waitingSince: 1, shortTime: 1, numbered: 1, actSet: 1 });
+const gauge = (pos, narrow, half) => `<span class="g${narrow ? " narrow" : ""}${half ? " half" : ""}" style="${narrow ? "" : "display:block"}"><span class="trk"><i class="l"></i><i class="r"></i></span>${pos === null ? "" : `<span class="dot" style="left:${pos}%"></span>`}</span>`;
+const ACT = {   // the three acts an agent's block is drawn for
+  signed: { when: "Dec 1, 2026, 09:00 UTC", pos: 7.1, in: "one month in", f: "1.00", dot: 50 },
+  dry: { when: "Dec 6, 2026, 00:00:00 UTC", pos: 8.2, in: "five weeks in", f: "1.01", dot: 75 },
+  refused: { when: "Dec 6, 2026, 00:00:01 UTC", pos: 8.2, in: "five weeks in", f: "1.05", dot: null },
+};
+function limits(o, mode) {
+  const a = ACT[mode], x = mode === "refused";
+  const span = `<div class="r"><span class="k">${o.limitsOnly ? "When" : "Under"}</span><div><p>${o.limitsOnly ? "" : `A Mandate signed by ${COOP}, with its own key. `}${T.span030}</p>${gauge(a.pos, false, o.half)}${o.endLabels ? `<p class="ends"><span>Nov 1, 2026, counts</span><span>Dec 31, 2027, 00:00 UTC, does not</span></p>` : ""}<p class="q">This act: ${a.when}, ${a.in}.</p></div></div>`;
+  const may = o.kinds ? `<div class="r"><span class="k">May</span><div><p class="kinds"><span class="${mode ? "now" : ""}">${M.tick}Propose</span><span>${M.tick}Accept</span><span class="no">${M.dash}No other kind</span></p><p class="q">As the Aggregator only. This act is a proposal.</p></div></div>`
+                      : `<div class="r"><span class="k">May</span><div><p>Propose and accept, as the Aggregator only. This act is a proposal.</p></div></div>`;
+  const ends = o.endsWords && !o.endsTested ? (x ? `1.05 is above 1.02` : `0.98 and 1.02 count as inside`) : T.ends030;
+  const within = `<div class="r"><span class="k">Within</span><div class="w"><span class="h">Term and value</span><span class="h">The Mandate allows</span><span class="h">This act</span>
+      <span class="t t1">UP:Price-Reference factor</span><span><span class="pf">0.98</span>${gauge(a.dot, true)}<span class="pf">1.02</span>${x ? `<span class="past" title="past the limit"></span>` : ""}<span class="inc${x && o.endsWords && !o.endsTested ? " bad" : ""}">${ends}</span></span><span class="a a1${x ? " bad" : ""}">${a.f}${x ? ", past the limit" : ""}</span>
+      <span class="t">price list from</span><span>the Supplier only</span><span class="a">the Supplier</span>
+      <span class="t">items, rounding</span><span>any</span><span class="a">3 items, 2 places</span>
+      <span class="t">UP:Fixed-Term start, end</span><span>any</span><span class="a">2027</span>
+      <span class="t">UP:Notices</span><span>as written, nothing to set</span><span class="a">used</span></div></div>`;
+  return [span, may, within].join("\n");
+}
+const shortLimits = o => [`<div class="r"><span class="k">When</span><div><p>${o.spanFull ? T.span030 : `From <b>Nov 1, 2026, 00:00 UTC</b>. The last whole day is <b>Dec 30, 2027</b>: it ends at 00:00 UTC on Dec 31, 2027.`}</p></div></div>`,
+  `<div class="r"><span class="k">May</span><div><p class="kinds"><span class="now">${M.tick}Propose</span><span>${M.tick}Accept</span><span class="no">${M.dash}No other kind</span><span class="q">as the Aggregator only</span></p></div></div>`,
+  `<div class="r"><span class="k">Within</span><div><div class="w ${o.actSet ? "sw3" : "sw"}"><span class="t${o.endsTested ? " t1" : ""}">UP:Price-Reference factor</span><span><span class="pf">0.98</span>${gauge(50, true)}<span class="pf">1.02</span>${o.endsTested ? `<span class="inc">${T.ends030}</span>` : ", ends included"}</span><span class="a${o.endsTested ? " a1" : ""}">${o.actSet ? "this act set 1.00" : "this act 1.00"}</span>
+      <span class="t">price list from</span><span>the Supplier only</span><span class="a">the Supplier</span></div><p class="q" style="margin-top:5px">No limit on items, rounding, or the UP:Fixed-Term start and end.</p></div></div>`].join("\n");
+const keysRow = mode => `<div class="r"><span class="k">Keys</span><div class="keys" style="margin:0"><div><i>Agent</i>${K.agent}</div><div><i>Party</i>${K.party}</div><div><i>Mandate</i>${K.mandate}</div>${mode === "signed" ? `<div><i>Event</i>${K.event}</div>` : ""}</div></div>`;
+function ladder(o, mode) {
+  const rows = mode === "refused" ? CHECKS.slice(0, 5).concat([["A9", REASON, 1]]) : CHECKS;
+  return `<div class="r" data-check="1"><span class="k">Checks</span><div><p>${mode === "refused" ? `<span class="bad">5 pass, 1 fails.</span> The engine stopped at ${o.numbered ? "check 6" : "the check that failed"}.` : `<span class="ok">12 of 12 pass.</span> Each line is the engine's own.`}</p>
+    <div class="lad${o.numbered ? " num" : ""}" style="margin-top:6px">${rows.map(([rule, why, no], i) => `<div class="c${no ? " no" : ""}">${no ? M.cross : M.tick}${o.numbered ? `<span class="n">${i + 1}</span>` : ""}<span class="rl">${rule}</span><span class="ct">${why}</span></div>`).join("")}</div></div></div>`;
+}
+function agentBlock(o, mode) {
+  const a = ACT[mode], x = mode === "refused", verb = mode === "signed" ? "proposed" : "would propose";
+  const line = !o.partyFirst ? `<p class="line"><b>An agent</b> proposed this agreement for <b>${COOP}</b>, the Aggregator.</p>`
+    : `<p class="line"><b>${COOP}</b>, the Aggregator, ${verb} this agreement <b>through an agent</b>.${o.notSigned && mode !== "signed" ? (x ? ` <span class="bad">Refused. Not signed.</span>` : ` <span class="ok">Not signed.</span>`) : x ? ` <span class="bad">Not valid.</span>` : ""}</p>`;
+  const verdict = !o.verdict ? "" : mode === "signed" ? ` · <span class="ok">Valid</span>, inside its Mandate` : mode === "dry" ? ` · <span class="ok">Would be valid</span>, inside its Mandate` : o.notSigned ? ` · <span class="bad">Not valid, outside its Mandate: 1.05 is above 1.02</span>` : ` · <span class="bad">Outside its Mandate: 1.05 is above 1.02</span>`;
+  const when = `<p class="when">${a.when}${verdict}</p>`;
+  if (!o.limitsOnly) return `<div class="s agent" data-b="agent"><span class="mk">${M.ok}</span>${line}${when}
+<div class="rail">${limits(o, mode)}
+${keysRow(mode)}
+    <div class="r" data-check="1"><span class="k">Checked</span><div><p>Rule A9, Bounded delegation: the Mandate covers this event. Any engine can repeat the check and must reach this state fingerprint:</p><p class="hash">${K.state}</p></div></div></div></div>`;
+  const auth = `<div class="rows"><div class="r" data-auth="1"><span class="k">${o.withLabel ? "With" : "By"}</span><div><p>${o.withLabel ? `An agent's key, under a Mandate that ${COOP} signed with its own key.` : `A Mandate from ${COOP}, signed with its own key.`}</p></div></div></div>`;
+  const checked = mode === "signed" ? `<div class="r" data-check="1"><span class="k">Checked</span><div><p>Rule A9: the Mandate covers this event.</p></div></div>` : ladder(o, mode);
+  const after = mode === "signed" ? "" : `<div class="r"><span class="k">Then</span><div>${x ? `<p>Nothing would be signed or recorded. The agreement's state does not change.</p>` : `<p>The agreement would be <span class="pf">proposed</span>, with 1 of 2 required parties signed, at this state fingerprint:</p><p class="hash">${K.dry}</p>`}<p class="q">Run on the hosted engine, Dec 6, 2026. It is a convenience, not the source: any engine can repeat the run.</p></div></div>`;
+  return `<div class="s agent${x ? " x" : ""}" data-b="agent"><span class="mk">${x ? M.over : M.ok}</span>${line}${when}
+${auth}
+
+    <div class="rail">${o.railLabel ? `<p class="rail-h">${o.limitLabel ? "Limits on the agent, set by its Mandate" : "The Mandate's limits"}</p>
+` : ""}${o.shortLimits && mode === "signed" ? shortLimits(o) : limits(o, mode)}</div>
+<div class="rows">${[keysRow(mode), checked, after].join("\n")}</div></div>`;
+}
+function partyBlock(o) {
+  const top = `<span class="mk">${M.accept}</span><p class="line"><b>${SUPP}</b>, the Supplier, accepted this agreement.</p><p class="when">Dec 1, 2026, 10:00 UTC${o.verdict ? ` · <span class="ok">Valid</span>` : ""}</p>`;
+  if (!o.limitsOnly) return `<div class="s party" data-b="party">${top}<div class="keys"><div><i>Key</i>${K.supp}</div><div><i>Event</i>${K.accept}</div></div><div class="r chk" data-check="1"><span class="k">Checked</span><div><p>${T.check030}</p><p class="hash">${K.state}</p></div></div></div>`;
+  return `<div class="s party" data-b="party">${top}<div class="rows"><div class="r" data-auth="1"><span class="k">${o.withLabel ? "With" : "By"}</span><div><p>Its own key. No Mandate is needed.</p></div></div>
+    <div class="r"><span class="k">Keys</span><div class="keys" style="margin:0"><div><i>Party</i>${K.supp}</div><div><i>Event</i>${K.accept}</div></div></div>
+    <div class="r" data-check="1"><span class="k">Checked</span><div><p>Rule A9: the signature verifies over the event's hash.</p></div></div></div></div>`;
+}
+const slotBlock = o => `<div class="s slot" data-b="slot"><span class="mk">${M.wait}</span><p class="line">Waiting for <b>${SUPP}</b>, the Supplier.</p><p class="when">${o.waitingSince ? "Waiting since Dec 1, 2026, 09:00 UTC · The proposal carries no expiry" : "Open since Dec 1, 2026, 09:00 UTC"}</p>
+  <div class="rows"><div class="r"><span class="k">May sign</span><div><p>${SUPP} with its own key, or an agent that shows a Mandate from it.</p></div></div>
+  <div class="r"><span class="k">Signs</span><div><p>An acceptance of this agreement, as proposed:</p><p class="hash">${K.agreement}</p></div></div></div></div>`;
+const stateFoot = (o, st) => `<div class="s foot" data-b="state"><span></span><span></span><div class="rows" style="margin-top:0"><div class="r"><span class="k">State</span><div><p>${st === "executed" ? `After these two signatures the agreement is <span class="pf">executed</span>.` : `After this signature the agreement is <span class="pf">proposed</span>. It is not executed.`} Any engine can repeat every check here and must reach this state fingerprint:</p><p class="hash">${st === "executed" ? K.state : K.proposed}</p>${o.checkedBy ? `<p class="q">Checked by the hosted engine on Dec 6, 2026. It is a convenience, not the source.</p>` : ""}</div></div></div></div>`;
+const head = (o, st) => !o.headCounts ? `<div class="sec-h"><b>Signatures</b><span>As of Dec 2, 2026, the agreement is <span class="pf">executed</span></span></div>`
+  : st === "executed" ? `<div class="sec-h"><b>Signatures</b><span>2 of 2 required parties have signed. <span class="pf">Executed</span> Dec 1, 2026, 10:00 UTC</span></div>`
+  : st === "proposed" ? `<div class="sec-h"><b>Signatures</b><span>1 of 2 required parties have signed. <span class="pf">Proposed</span>, not executed</span></div>`
+  : `<div class="sec-h"><b>Check before signing</b><span>A dry run. Nothing is signed or recorded</span></div>`;
+const shortList = o => `<div class="sec-h"><b>Signatures, short</b><span>${o.shortTime ? "One line of each kind, to compare. Not one agreement's history" : "A short line each, for a list"}</span></div><div class="short">
+  <div class="cm"><span class="mk">${M.ok}</span><span class="cl"><b>${COOP}</b>, the Aggregator <span>· proposed through an agent, inside its Mandate · Dec 1, 2026, 09:00 UTC</span></span></div>
+  <div class="cm"><span class="mk">${M.accept}</span><span class="cl"><b>${SUPP}</b>, the Supplier <span>· accepted with its own key · Dec 1, 2026, 10:00 UTC</span></span></div>
+  <div class="cm wait"><span class="mk">${M.wait}</span><span class="cl"><b>${SUPP}</b>, the Supplier <span>· waiting since Dec 1, 2026, 09:00 UTC</span></span></div>
+  <div class="cm x"><span class="mk">${M.over}</span><span class="cl"><b>${COOP}</b>, the Aggregator <span>· tried to propose through an agent, <span class="bad">outside its Mandate</span> · ${o.shortTime ? "Dec 6, 2026, 00:00:01 UTC · " : ""}not recorded</span></span></div></div>`;
+const NAMES = { executed: "both have signed", proposed: "one has signed, one slot is open", dry: "the check, a dry run that passes", refused: "the check, a dry run the engine refuses", short: "the short line" };
+function col(r, st) {
+  const o = OPT[r];
+  const body = st === "executed" ? head(o, st) + agentBlock(o, "signed") + partyBlock(o) + (o.stateOnce ? stateFoot(o, st) : "")
+    : st === "proposed" ? head(o, st) + agentBlock(o, "signed") + slotBlock(o) + stateFoot(o, st)
+    : st === "short" ? shortList(o) : head(o, st) + agentBlock(o, st);
+  return `<div class="col" data-r="${r}" data-s="${st}"><p class="state">Round ${r}: ${NAMES[st]}</p>${body}</div>`;
+}
+const PLAN = [[0, "executed"], [1, "executed"], [2, "executed"], [1, "proposed"], [2, "proposed"], [2, "short"], [1, "dry"], [2, "dry"], [2, "refused"],
+  [3, "executed"], [3, "proposed"], [3, "short"], [3, "dry"], [3, "refused"]];
+document.getElementById("grid").innerHTML = PLAN.map(([r, st]) => col(r, st)).join("");
+
+const FACTS = { "an agent signed": "agent", "the party it signed for": COOP, "the act": "propos", "when": "Dec 1, 2026, 09:00 UTC", "Mandate start": "Nov 1, 2026", "Mandate end": "Dec 31, 2027", "acts allowed": "ccept", "role": "Aggregator", "lower limit": "0.98", "upper limit": "1.02", "this act's value": "1.00",
+  "agent key, whole": K.agent, "party key, whole": K.party, "Mandate fingerprint, whole": K.mandate, "event fingerprint, whole": K.event, "the rule": "A9", "state fingerprint, whole": K.state };
+const WARN = ["rgb(229, 72, 42)", "rgb(122, 30, 12)"];
+function measure() {
+  const out = { note: "Measured from the page at full size, 720px columns.", facts_checked: Object.keys(FACTS), rounds: [], parts: [] };
+  const cs = (el, ps) => getComputedStyle(el, ps), text = el => el.textContent.replace(/\s+/g, " ").trim(), words = el => text(el).split(" ").length, H = el => Math.round(el.getBoundingClientRect().height);
+  const count = (hay, needle) => hay.split(needle).length - 1;
+  const warn = root => [...root.querySelectorAll("*")].filter(el => { const c = cs(el); return WARN.includes(c.color) && el.children.length === 0 && text(el) || WARN.includes(c.borderLeftColor) && parseFloat(c.borderLeftWidth) > 0 || WARN.includes(c.stroke) && el.tagName === "svg" || WARN.includes(cs(el, "::after").backgroundColor); }).length;
+  for (const r of [0, 1, 2, 3]) {
+    const c = document.querySelector(`[data-r="${r}"][data-s="executed"]`), a = c.querySelector('[data-b="agent"]'), p = c.querySelector('[data-b="party"]'), la = a.querySelector(".line"), lp = p.querySelector(".line");
+    const have = Object.entries(FACTS).filter(([, v]) => text(c).includes(v)).map(([k]) => k), rail = a.querySelector(".rail"), firstBold = el => text(el.querySelector("b"));
+    const framed = el => { const s = cs(el); return parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== "none" || (s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "rgb(255, 255, 255)"); };
+    out.rounds.push({ round: r, section_height: H(c), agent_height: H(a), party_height: H(p), agent_to_party: Math.round(H(a) / H(p) * 10) / 10, agent_words: words(a), party_words: words(p), section_words: words(c) - words(c.querySelector(".state")),
+      bracket_height: H(rail), bracket_share_of_agent: Math.round(H(rail) / H(a) * 100), rows_inside_the_bracket: [...rail.querySelectorAll(":scope > .r > .k")].map(text), bracket_has_a_label: !!rail.querySelector(".rail-h"), bracket_label: rail.querySelector(".rail-h") ? text(rail.querySelector(".rail-h")) : "",
+      says_not_in_force_on_the_end_day: /Not in force on Dec 31, 2027/.test(text(a)), act_value_label: (text(a).match(/this act (set )?1\.00/i) || [""])[0],
+      first_line_starts_with: { agent: firstBold(la), party: firstBold(lp) }, both_first_lines_start_with_the_party: firstBold(la) === COOP && firstBold(lp) === SUPP,
+      same_first_line: cs(la).fontSize === cs(lp).fontSize && cs(la).fontFamily === cs(lp).fontFamily && Math.round(la.getBoundingClientRect().left) === Math.round(lp.getBoundingClientRect().left),
+      row_labels: { agent: [...a.querySelectorAll(".r > .k")].map(text), party: [...p.querySelectorAll(".r > .k")].map(text) }, both_say_by_what_authority: !!a.querySelector("[data-auth]") && !!p.querySelector("[data-auth]"),
+      says_valid: { agent: /Valid/.test(text(a)), party: /Valid/.test(text(p)) }, agent_has_a_frame_of_its_own: framed(a) && !framed(p),
+      state_fingerprint_shown_times: count(text(c), K.state), rule_name_beside_the_party: /Bounded delegation/.test(text(p)), says_who_ran_the_check: /Checked by/.test(text(c)),
+      limits_in_the_signature: a.querySelector(".w.sw, .w.sw3") ? "short" : "whole", time_span_drawn: !!a.querySelector(".g:not(.narrow)"), range_drawn: !!a.querySelector(".g.narrow"), time_span_end_drawn_differently: !!a.querySelector(".g.half"), time_span_ends_labeled: !!a.querySelector(".ends"), says_no_other_kind_is_allowed: /No other kind/.test(text(a)), ends_in_words: (text(a).match(/0\.98 and 1\.02[^.]*?(allowed|inside)|ends included/) || [""])[0],
+      header: text(c.querySelector(".sec-h span")), facts_on_the_surface: have.length, facts_missing: Object.keys(FACTS).filter(k => !have.includes(k)), warning_colored_parts: warn(c) });
+  }
+  for (const el of document.querySelectorAll('.col:not([data-s="executed"])')) {
+    const t = text(el), ladder = el.querySelectorAll(".lad .c");
+    out.parts.push({ round: +el.dataset.r, part: el.dataset.s, height: H(el) - H(el.querySelector(".state")) - 10, words: words(el) - words(el.querySelector(".state")), warning_colored_parts: warn(el), checks_listed: ladder.length, checks_failed: el.querySelectorAll(".lad .c.no").length,
+      engine_sentence_shown_times: count(t, "is out of bounds"), says_who_ran_it: /hosted engine/.test(t), says_nothing_is_recorded: /Nothing (is|would be) signed or recorded/.test(t), names_who_it_waits_for: /Waiting for/.test(t) && t.includes(SUPP), says_who_may_sign: /May sign/i.test(t), keeps_executed_out_of_the_header: !/[Ee]xecuted (Dec|as)/.test(text(el.querySelector(".sec-h span"))),
+      says_not_signed: /Not signed/.test(t), verdict_words: (t.match(/Would be valid|Not valid|Valid/) || [""])[0], slot_time_words: (t.match(/(Open|Waiting) since/) || [""])[0], says_no_expiry: /no expiry/.test(t), checks_numbered: !!el.querySelector(".lad.num"),
+      ends_in_words: (t.match(/0\.98 and 1\.02[^.]*?(allowed|inside)|ends included/) || [""])[0], short_lines_with_a_time: [...el.querySelectorAll(".short .cm")].filter(c => /UTC/.test(text(c))).length,
+      lines: el.querySelectorAll(".short .cm").length, tallest_line: Math.max(0, ...[...el.querySelectorAll(".short .cm")].map(H)) });
+  }
+  document.getElementById("out").textContent = JSON.stringify(out);
+}
+if (ONE) { const [r, st] = ONE.split("-"); document.querySelectorAll(".col").forEach(c => { c.hidden = !(c.dataset.r === r && c.dataset.s === st); }); }
+if (ROW) { const keep = ROW.split(","); document.querySelectorAll(".col").forEach(c => { c.hidden = !keep.includes(c.dataset.r + "-" + c.dataset.s); }); }
+document.fonts.ready.then(() => {
+  if (ROW) { const cs = [...document.querySelectorAll(".col:not([hidden])")]; document.getElementById("out").textContent = JSON.stringify({ row: ROW, width: Math.ceil(Math.max(...cs.map(c => c.getBoundingClientRect().right))) + 24, height: Math.ceil(Math.max(...cs.map(c => c.getBoundingClientRect().bottom)) + scrollY) + 24 }); return; }
+  if (ONE) { document.getElementById("out").textContent = JSON.stringify({ one: ONE, height: Math.ceil(document.querySelector(".col:not([hidden])").getBoundingClientRect().bottom + scrollY) + (FIG ? 14 : 40) }); return; }
+  measure();
+});
+</script>
+</body>
+</html>
