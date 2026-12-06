@@ -1,0 +1,68 @@
+{
+ "hypothetical": true,
+ "chain": 0,
+ "at": "2026-12-03T09:00:00Z",
+ "kind": "propose",
+ "accepted": false,
+ "reason": "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition.",
+ "checks": [
+  {
+   "id": "envelope",
+   "rule": "A1",
+   "label": "Composition",
+   "passed": true,
+   "reason": "The record is a well-formed Universal Paper event."
+  },
+  {
+   "id": "linkage",
+   "rule": "A3",
+   "label": "Chained transitions",
+   "passed": true,
+   "reason": "The event references this chain and the exact prior state hash."
+  },
+  {
+   "id": "time",
+   "rule": "A5",
+   "label": "Non-retroactivity",
+   "passed": true,
+   "reason": "The event's time is not earlier than the previous event."
+  },
+  {
+   "id": "sigs-present",
+   "rule": "A9",
+   "label": "Bounded delegation",
+   "passed": true,
+   "reason": "The event carries signatures."
+  },
+  {
+   "id": "mandate-400f7fb3",
+   "rule": "A9",
+   "label": "Bounded delegation",
+   "passed": true,
+   "reason": "The agent's Mandate is in the bundle."
+  },
+  {
+   "id": "mandate-cover-400f7fb3",
+   "rule": "A9",
+   "label": "Bounded delegation",
+   "passed": false,
+   "reason": "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition."
+  }
+ ],
+ "state_hash": "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815",
+ "derived": {
+  "at": "2026-12-03T09:00:00Z",
+  "chains": [
+   {
+    "chain": 0,
+    "label": "Pricing agreement (agent-run cooperative, hypothetical)",
+    "status": "executed",
+    "state_hash": "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815",
+    "window": {
+     "start": "2027-01-01T00:00:00Z",
+     "end": "2028-01-01T00:00:00Z"
+    }
+   }
+  ]
+ }
+}

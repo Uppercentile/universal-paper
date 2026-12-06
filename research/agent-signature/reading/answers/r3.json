@@ -1,0 +1,90 @@
+{
+ "sheet_1": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "Aggregator",
+  "4": "Proposed",
+  "5": "yes - marked Checked; the Mandate covers this event",
+  "6": "Rule A9, Bounded delegation: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, the party itself",
+  "8": "A Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "yes",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "A": "more official - it sits in a framed card with a header, icon, CHECKED tag and details, while the second is a plain line with a checkmark.",
+  "B": "Dark rounded square with bracket, arrow and bar icon: seems to mean an agent act inside its limits. Timeline line with end brackets and a dot: where the act falls in the Mandate's period (one month in). Range bar with brackets and a dot: the factor 1.00 lies inside 0.98 to 1.02. Check mark before the Supplier line: accepted/done. Lavender CHECKED header band: passed the check.",
+  "C": "No. A small point: the second signature is the Supplier's own acceptance, and the first card is a proposal, not an acceptance."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "Aggregator",
+  "4": "Tried to propose",
+  "5": "no - marked Not valid and Refused",
+  "6": "Factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid by definition.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, the party itself",
+  "8": "A Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "yes",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "B": "Orange-red rounded square with bracket and arrow passing out through the bracket's right gap: the act goes past a limit. Timeline with brackets and an orange dot: the act's time is inside the Mandate period. Range bar with brackets, then a dashed orange line to a dot beyond the right bracket: factor 1.05 is outside the allowed range. Pink REFUSED header band: act refused.",
+  "C": "No. The word 'hypothetical' after the date and 'Nothing was signed or recorded' make clear this is a refused attempt."
+ },
+ "marks": {
+  "1": {
+   "sees": "Empty brackets on the left, then arrow-to-bar outside them",
+   "means": "A"
+  },
+  "2": {
+   "sees": "Arrow-to-bar inside brackets",
+   "means": "C"
+  },
+  "3": {
+   "sees": "Arrow-to-bar alone, no brackets",
+   "means": "B"
+  },
+  "4": {
+   "sees": "Large X inside brackets",
+   "means": "D"
+  },
+  "5": {
+   "sees": "Long arrow leaving the brackets through a gap on the right",
+   "means": "F"
+  },
+  "6": {
+   "sees": "Arrow-to-bar on the left, empty brackets to the right",
+   "means": "E"
+  }
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png",
+   "sheet-3.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}

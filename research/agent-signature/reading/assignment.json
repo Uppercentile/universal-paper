@@ -1,0 +1,53 @@
+{
+ "note": "Who read what. Each reader got the valid sheet first, then the refused sheet, then the marks sheet, under file names that say nothing. Fixed before the run.",
+ "readers": [
+  {
+   "reader": "r1",
+   "display": "pick",
+   "model": "sonnet",
+   "sheet_1": "pick-valid.png",
+   "sheet_2": "pick-refused.png",
+   "sheet_3": "marks.png"
+  },
+  {
+   "reader": "r2",
+   "display": "pick",
+   "model": "haiku",
+   "sheet_1": "pick-valid.png",
+   "sheet_2": "pick-refused.png",
+   "sheet_3": "marks.png"
+  },
+  {
+   "reader": "r3",
+   "display": "card",
+   "model": "sonnet",
+   "sheet_1": "card-valid.png",
+   "sheet_2": "card-refused.png",
+   "sheet_3": "marks.png"
+  },
+  {
+   "reader": "r4",
+   "display": "card",
+   "model": "haiku",
+   "sheet_1": "card-valid.png",
+   "sheet_2": "card-refused.png",
+   "sheet_3": "marks.png"
+  },
+  {
+   "reader": "r5",
+   "display": "plain",
+   "model": "sonnet",
+   "sheet_1": "plain-valid.png",
+   "sheet_2": "plain-refused.png",
+   "sheet_3": "marks.png"
+  },
+  {
+   "reader": "r6",
+   "display": "plain",
+   "model": "haiku",
+   "sheet_1": "plain-valid.png",
+   "sheet_2": "plain-refused.png",
+   "sheet_3": "marks.png"
+  }
+ ]
+}

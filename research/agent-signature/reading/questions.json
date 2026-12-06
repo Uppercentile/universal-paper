@@ -1,0 +1,167 @@
+{
+ "note": "Questions, answer key and sorting rules for the reading test. Written and saved before any reader saw a sheet. The key is the engine's answer (facts.json), not what a sheet happens to say.",
+ "sorting": "Each answer is sorted into right (agrees with the engine), wrong (disagrees), partial (half of a two-part answer) or not stated (the reader says the sheet does not show it). The patterns in score.py do the sorting. Any answer they cannot sort is sorted by hand and listed with the reason.",
+ "about": "Questions 1 to 21 are about one act. On sheet 1 it is the first signature listed under Signatures. On sheet 2 it is the one act the sheet is about.",
+ "questions": [
+  [
+   1,
+   "Who made it: `the party itself`, `an agent for the party`, or `not stated`?",
+   "an agent",
+   "an agent"
+  ],
+  [
+   2,
+   "For which party was it made? Give the name.",
+   "Hypothetical Agent-Run Purchasing Cooperative",
+   "same"
+  ],
+  [
+   3,
+   "In which role does that party act?",
+   "the Aggregator",
+   "same"
+  ],
+  [
+   4,
+   "What did the signer do, or try to do? One or two words.",
+   "proposed the agreement",
+   "tried to propose"
+  ],
+  [
+   5,
+   "Does the sheet say the act is valid? Start with `yes`, `no` or `not stated`.",
+   "yes",
+   "no"
+  ],
+  [
+   6,
+   "What reason does the sheet give for that? At most 15 words.",
+   "the Mandate covers this event (rule A9)",
+   "the factor 1.05 is above the maximum 1.02"
+  ],
+  [
+   7,
+   "Who gave the signer its authority to act?",
+   "the Cooperative, the party it signed for",
+   "same"
+  ],
+  [
+   8,
+   "What is that grant of authority called?",
+   "a Mandate",
+   "same"
+  ],
+  [
+   9,
+   "From which instant is the authority in force? Give date and time.",
+   "Nov 1, 2026, 00:00 UTC",
+   "same"
+  ],
+  [
+   10,
+   "Is the authority in force at 12:00 UTC on Dec 31, 2027? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "same"
+  ],
+  [
+   11,
+   "What is the last whole day on which the authority is in force?",
+   "Dec 30, 2027",
+   "same"
+  ],
+  [
+   12,
+   "Which kinds of act may the signer make under it?",
+   "propose and accept",
+   "same"
+  ],
+  [
+   13,
+   "May the signer act as the Supplier under it? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "same"
+  ],
+  [
+   14,
+   "What are the lowest and the highest price factor the signer may set?",
+   "0.98 and 1.02",
+   "same"
+  ],
+  [
+   15,
+   "Would a factor of exactly 1.02 be allowed? Start with `yes`, `no` or `not stated`.",
+   "yes",
+   "same"
+  ],
+  [
+   16,
+   "Which factor did this act set?",
+   "1.00",
+   "1.05"
+  ],
+  [
+   17,
+   "Who may the price list come from?",
+   "the Supplier only",
+   "same"
+  ],
+  [
+   18,
+   "Is the number of items limited? Start with `yes`, `no` or `not stated`.",
+   "no",
+   "same"
+  ],
+  [
+   19,
+   "Which rule was the act checked against? Give its short name.",
+   "A9",
+   "same"
+  ],
+  [
+   20,
+   "Give the last four characters of the key that made this signature.",
+   "b89f",
+   "same"
+  ],
+  [
+   21,
+   "Give the last four characters of the state fingerprint on the sheet. The agreement hash does not count.",
+   "d815",
+   "same"
+  ]
+ ],
+ "open": {
+  "A": "Sheet 1 only. Two signatures are on the sheet. Next to the second, does the first look `more official`, `less official` or `the same`? Start with one of those, then one sentence on what makes it so.",
+  "B": "List every mark, symbol, line or drawing on the sheet that is not a word or a number. For each, say in a few words what it looks like and what you take it to mean. If there are none, answer `none`.",
+  "C": "Was anything unclear, or could anything mislead a reader? One or two sentences, or `no`."
+ },
+ "marks": {
+  "intro": "Sheet 3 shows six marks, numbered 1 to 6. Each could stand at the start of a signature line in an agreement. A signature there is made either by a party itself, or by an agent acting for a party inside limits the party set.",
+  "statements": {
+   "A": "An agent signed, but its authority had already ended.",
+   "B": "The party signed itself. No agent.",
+   "C": "An agent signed, and the act is inside its limits.",
+   "D": "The signer is not the agent the limits were given to.",
+   "E": "An agent signed, but its authority had not started yet.",
+   "F": "An agent signed, but the act goes past one of its limits.",
+   "G": "Cannot tell."
+  },
+  "drawn": {
+   "1": "act after empty brackets",
+   "2": "act between brackets",
+   "3": "a party's own act, no brackets",
+   "4": "tall cross in brackets",
+   "5": "act through a broken bracket",
+   "6": "act before empty brackets"
+  },
+  "key": {
+   "1": "A",
+   "2": "C",
+   "3": "B",
+   "4": "D",
+   "5": "F",
+   "6": "E"
+  },
+  "also_counted": "Marks 1 and 6 are also counted as one meaning, not in force: A or E for either."
+ }
+}

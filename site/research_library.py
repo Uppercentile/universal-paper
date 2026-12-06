@@ -856,7 +856,24 @@ ENTRIES: list[dict] = [
                   ("Leave the dates to the reader", "Give the words or the rules and let the reader work the dates out. It is what the text of an agreement does today. Readers who had to work the dates out were the only ones who got anything wrong. The words still say why a date is what it is. They should not be the only place a date can be found.")],
          figure="_one-deadline.html",
          options_note="These are candidates. None of them is a decision. B, D and E could hold together.",
-         settle="Build option E by rule and not by hand: every field the engine returns for every duty and every right, with each deadline printed as in option B. Rewrite the questions so each one says which edge it means, and add questions written after the sheet is fixed. Then run it five times. Five runs of sixteen questions make 80 answers, and 77 right would put a reader above 95 in 100. If agents clear that, put the same sheet in front of people, and repeat it on a second agreement, a second model and a local engine. If they do not, the misses will show whether the trouble is the sheet, the questions or the reader.")
+         settle="Build option E by rule and not by hand: every field the engine returns for every duty and every right, with each deadline printed as in option B. Rewrite the questions so each one says which edge it means, and add questions written after the sheet is fixed. Then run it five times. Five runs of sixteen questions make 80 answers, and 77 right would put a reader above 95 in 100. If agents clear that, put the same sheet in front of people, and repeat it on a second agreement, a second model and a local engine. If they do not, the misses will show whether the trouble is the sheet, the questions or the reader."),
+    dict(n=29,
+         kind="note",
+         slug="agent-signature",
+         title="An agent's signature that shows its Mandate",
+         short="An agent's signature",
+         desc="Research note: a way to show a signature made by an agent, with its Mandate and limits in view. Marks and settings were measured, and six agents read it.",
+         summary="A display for a signature made by an agent: the same line every signer gets, a bracket mark, and the Mandate set out beneath it. Nine drawings and five settings were measured, 14 test acts went through the engine, and six agents read it. No person has read it yet.",
+         lede="When an agent signs for a party, the text of the agreement does not say so today. This note works out a display that does: who signed, for whom, under which Mandate, and where the act falls inside its limits.",
+         topics=["mandates", "fingerprints", "engines"],
+         status="exploring",
+         impact="none",
+         date=DAY9,
+         built_on=["A9", "Mandate", "validate_bundle", "simulate_events", "derive_state", "render_text", "UP:Price-Reference"],
+         claim="A signature made by an agent can be shown with what the bundle already holds: one sentence written from the signed Event, the Mandate's limits set out beneath it, this act placed against each limit, and the rule and state fingerprint that let any engine repeat the check. One sign, a square bracket, is used for a limit at three sizes. In a first reading by six agents the words carried every fact and every mark was matched to its meaning, and the bracket in the margin was read as grouping, not as a limit. Nothing is added to the language.",
+         minutes=15,
+         tests="https://github.com/Uppercentile/universal-paper/tree/main/research/agent-signature",
+         attach=[("environments.png", "agent-signature-environments.png")]),
 ]
 
 # Sample entries for checking the layout at scale (build_site.py --research-sample N). Never published: that build is

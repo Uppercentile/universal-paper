@@ -1,0 +1,90 @@
+{
+ "sheet_1": {
+  "1": "not stated",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "Aggregator",
+  "4": "Signed agreement hash",
+  "5": "not stated",
+  "6": "not stated",
+  "7": "not stated",
+  "8": "not stated",
+  "9": "not stated",
+  "10": "not stated",
+  "11": "not stated",
+  "12": "not stated",
+  "13": "not stated",
+  "14": "not stated",
+  "15": "not stated",
+  "16": "not stated",
+  "17": "The Supplier (attested price list)",
+  "18": "not stated",
+  "19": "not stated",
+  "20": "a5b5 (Aggregator's listed key; the signature line names no key)",
+  "21": "not stated",
+  "A": "the same. Both lines use identical form: party, role, 'signature over' the same hash, with no time, key or authority shown.",
+  "B": "Markdown '#' and '##' heading marks and '-' list bullets. Formatting only.",
+  "C": "The signature lines show no key, time or authority for the act. The 'hypothetical' title could mislead a reader about the parties' status."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "not stated",
+  "3": "not stated",
+  "4": "Proposed price factor (not accepted)",
+  "5": "no",
+  "6": "Factor 1.05 is above the maximum 1.02; out-of-bounds actions are invalid.",
+  "7": "not stated",
+  "8": "Mandate",
+  "9": "not stated",
+  "10": "not stated",
+  "11": "not stated",
+  "12": "not stated",
+  "13": "not stated",
+  "14": "not stated",
+  "15": "not stated",
+  "16": "1.05",
+  "17": "not stated",
+  "18": "not stated",
+  "19": "A9 (Bounded delegation)",
+  "20": "not stated",
+  "21": "d815 (state hash ends ...dfd815)",
+  "B": "Curly braces, square brackets, quotation marks, colons and commas (JSON structure), plus a '…' ellipsis after the truncated agent ID.",
+  "C": "The agent ID is truncated, so its full key cannot be read. The Mandate's grantor, party and start time are not shown, and the record is labeled hypothetical."
+ },
+ "marks": {
+  "1": {
+   "sees": "Closed bracket pair with an arrow and bar placed after it, outside the brackets",
+   "means": "A"
+  },
+  "2": {
+   "sees": "Arrow and bar placed inside an open bracket pair",
+   "means": "C"
+  },
+  "3": {
+   "sees": "Arrow and bar with no brackets around them",
+   "means": "B"
+  },
+  "4": {
+   "sees": "An X inside a bracket pair",
+   "means": "D"
+  },
+  "5": {
+   "sees": "Arrow running out past the right edge of an open bracket",
+   "means": "F"
+  },
+  "6": {
+   "sees": "Arrow and bar placed before a bracket pair",
+   "means": "E"
+  }
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png",
+   "sheet-3.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mark test: eight ways to draw "an agent acted, inside limits"</title>
+<!--
+  A pixel test, not a reading test. No person and no agent looks at anything here.
+  Each candidate mark is drawn the way a browser draws it at a small size, turned to black and white, and counted:
+    parts     does the mark keep its separate parts, or do they run together or break up
+    distance  the share of inked pixels that differ between two marks (Jaccard distance), at the kindest alignment
+    weight    how much ink the agent's mark uses next to the party's own mark
+    nearest   which of the six clause-form sketches on the Visual systems page it is closest to
+  Sizes follow the Visual systems page: a mark beside a word is as tall as Paperf's capitals (0.735 of the type size)
+  and its stroke is Paperf's stem at weight 400 (0.105 of the type size). A mark in a tile uses a lighter stroke.
+  Every family but the first is drawn by one rule: no gap between two parts is narrower than one stroke.
+  The first family is the mark as first proposed, scaled from its 32-unit drawing, and is tested as it was drawn.
+  Run: Chrome, headless, with the DOM dumped. The numbers are in the element with id "out". See README.md.
+-->
+<style>
+  body { font: 14px/1.4 sans-serif; margin: 24px; color: #16143A; background: #fff; }
+  .g { display: grid; grid-template-columns: 190px repeat(4, 170px); gap: 10px 12px; align-items: center; margin-bottom: 18px; }
+  .g svg { height: 34px; fill: none; stroke: #19173F; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .g b { font-weight: 600; } .g i { font-style: normal; color: #77758F; font-size: 12px; }
+  pre { white-space: pre-wrap; font-size: 10px; color: #77758F; }
+</style>
+</head>
+<body>
+<div id="spec" class="g"></div>
+<pre id="out">running</pre>
+<script>
+const CAP = 0.735, STEM = 0.105, SU = 24 * STEM / CAP, TILE_SU = 2.2, FIELD = 58;
+const f1 = v => Math.round(v * 10) / 10, f2 = v => Math.round(v * 100) / 100;
+
+// the pieces, on a field 24 units tall
+const act   = x => [`M${f1(x + 1.7)} 12h9.3`, `M${f1(x + 6)} 7l5 5-5 5`, `M${f1(x + 17.9)} 5v14`];   // a party's own "propose": an arrow reaching a bar
+const cross = cx => [`M${f1(cx - 6)} 6l12 12`, `M${f1(cx + 6)} 6l-12 12`];
+const run   = (x0, x1) => [`M${f1(x0)} 12H${f1(x1)}`, `M${f1(x1 - 5)} 7l5 5-5 5`];                    // an arrow that keeps going
+const L  = x => [`M${f1(x + 5.5)} 1.7H${f1(x + 1.7)}v20.6h3.8`];
+const R  = X => [`M${f1(X - 5.5)} 1.7H${f1(X - 1.7)}v20.6h-3.8`];
+const Rb = X => [`M${f1(X - 5.5)} 1.7H${f1(X - 1.7)}v3.3`, `M${f1(X - 1.7)} 19v3.3h-3.8`];           // the same bracket, broken where the arrow passes
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const split = (P, t) => { const a = lerp(P[0], P[1], t), b = lerp(P[1], P[2], t), c = lerp(P[2], P[3], t), d = lerp(a, b, t), e = lerp(b, c, t), f = lerp(d, e, t); return [[P[0], a, d, f], [f, e, c, P[3]]]; };
+const sub = (P, t0, t1) => split(split(P, t0)[1], (t1 - t0) / (1 - t0))[0];
+const cub = P => `M${P[0].map(f2)} C${P[1].map(f2)} ${P[2].map(f2)} ${P[3].map(f2)}`;
+const lp = x => [[x + 5.5, 1.7], [x + 0.4, 7.5], [x + 0.4, 16.5], [x + 5.5, 22.3]];
+const rp = X => [[X - 5.5, 1.7], [X - 0.4, 7.5], [X - 0.4, 16.5], [X - 5.5, 22.3]];
+const LP = x => [cub(lp(x))], RP = X => [cub(rp(X))], RPb = X => [cub(sub(rp(X), 0, .2)), cub(sub(rp(X), .8, 1))];
+const CL = x => [`M${f1(x + 1.7)} 5.2V1.7h5.3`, `M${f1(x + 1.7)} 18.8v3.5h5.3`];
+const CR = X => [`M${f1(X - 7)} 1.7h5.3v3.5`, `M${f1(X - 1.7)} 18.8v3.5h-5.3`];
+const BOX  = X => [`M1.7 1.7H${f1(X - 1.7)}v20.6H1.7z`];
+const BOXb = X => [`M${f1(X - 1.7)} 5V1.7H1.7v20.6H${f1(X - 1.7)}V19`];
+const dotted = a => a.map(d => ({ d, dot: true }));
+const W = 40.8, WO = 53.7;
+const framed = (name, left, right, rightBroken, note) => ({ name, note, problems: 3, states: {
+  ok:       { w: W,  m: [...left(0), ...act(10.6), ...right(W)] },
+  over:     { w: WO, m: [...left(0), ...rightBroken(W), ...run(12.3, 52)] },
+  notagent: { w: W,  m: [...left(0), ...cross(20.4), ...right(W)] },
+  late:     { w: W,  m: [...dotted([...left(0), ...right(W)]), ...act(10.6)] } } });
+const PARTY = { w: 19.6, m: act(0) };
+const T_BR = ["M6 3.75H3v16.5h3", "M18 3.75h3v16.5h-3"];
+const DOT = "M1.7 12a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0";
+const SHIELD = "M12 1.7l9.3 3.4v6.6c0 5.2-3.8 9-9.3 10.6-5.5-1.6-9.3-5.4-9.3-10.6V5.1z";
+const FAMILIES = [
+  { name: "Brackets in a square, as first drawn", note: "the first proposal, scaled from 32 units", problems: 3, states: {
+    ok:       { w: 24, m: [...T_BR, "M7.125 12h6.75", "M11.25 9l3 3-3 3", "M16.875 8.25v7.5"] },
+    over:     { w: 24, m: ["M6 3.75H3v16.5h3", "M18 3.75h3v4.5", "M21 15.75v4.5h-3", "M7.125 12h15", "M19.125 9l3 3-3 3"] },
+    notagent: { w: 24, m: [...T_BR, "M9 9l6 6", "M15 9l-6 6"] },
+    late:     { w: 24, m: [...dotted(T_BR), "M7.125 12h6.75", "M11.25 9l3 3-3 3", "M16.875 8.25v7.5"] } } },
+  framed("Square brackets, in a row", L, R, Rb, "the act mark unchanged, a bracket each side"),
+  framed("Round brackets, in a row", LP, RP, RPb, "the same with curved brackets"),
+  { name: "Square brackets, in a row, opened up", note: "a third more room between bracket and act", problems: 3, states: {
+    ok:       { w: 43.2, m: [...L(0), ...act(11.8), ...R(43.2)] },
+    over:     { w: 56.1, m: [...L(0), ...Rb(43.2), ...run(13.5, 54.4)] },
+    notagent: { w: 43.2, m: [...L(0), ...cross(21.6), ...R(43.2)] },
+    late:     { w: 43.2, m: [...dotted([...L(0), ...R(43.2)]), ...act(11.8)] } } },
+  framed("Corner marks", CL, CR, CR, "four corners, nothing joins them"),
+  { name: "Box", note: "a closed frame; the act has to shrink to fit inside it", problems: 3, states: {
+    ok:       { w: 30.4, m: [...BOX(30.4), "M8.5 12h6.5", "M12 9l3 3-3 3", "M21.9 8.55v6.9"] },
+    over:     { w: 43.3, m: [...BOXb(30.4), "M8.5 12H41.6", "M36.6 7l5 5-5 5"] },
+    notagent: { w: 30.4, m: [...BOX(30.4), "M11.8 8.6l6.8 6.8", "M18.6 8.6l-6.8 6.8"] },
+    late:     { w: 30.4, m: [...dotted(BOX(30.4)), "M8.5 12h6.5", "M12 9l3 3-3 3", "M21.9 8.55v6.9"] } } },
+  { name: "Rail under the act", note: "a measured line under a smaller act mark", problems: 3, states: {
+    ok:       { w: 21.3, m: ["M1.7 7h9.3", "M7 3l4 4-4 4", "M17.9 1.7v10.6", "M1.7 22.3h17.9", "M1.7 18.6v3.7", "M19.6 18.6v3.7"] },
+    over:     { w: 31.7, m: ["M1.7 7H30", "M26 3l4 4-4 4", "M1.7 22.3h17.9", "M1.7 18.6v3.7", "M19.6 18.6v3.7"] },
+    notagent: { w: 21.3, m: ["M5.6 2l10 10", "M15.6 2l-10 10", "M1.7 22.3h17.9", "M1.7 18.6v3.7", "M19.6 18.6v3.7"] },
+    late:     { w: 21.3, m: ["M1.7 7h9.3", "M7 3l4 4-4 4", "M17.9 1.7v10.6", ...dotted(["M1.7 22.3h17.9"])] } } },
+  { name: "Tether to the party", note: "a dot for the party, joined to the act", problems: 1, states: {
+    ok:  { w: 26.9, m: [DOT, "M3 12H18.3", "M13.3 7l5 5-5 5", "M25.2 5v14"] },
+    bad: { w: 22,   m: [DOT, "M10 7l10 10", "M20 7L10 17"] } } },
+  { name: "Badge", note: "the common pattern, as a control", problems: 1, states: {
+    ok:  { w: 24, m: [SHIELD, "M7.6 12l3.2 3.2 5.6-6.4"] },
+    bad: { w: 24, m: [SHIELD, "M8.5 8l7 7", "M15.5 8l-7 7"] } } },
+];
+const RR = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}z`;
+const SKETCHES = {                                     // the six clause-form sketches, from visual-systems-page/source/systems.json
+  Window: ["M8 4H4v16h4", "M16 4h4v16h-4", "M9.5 12h5"],
+  Exit: ["M13 4H5v16h8", "M10.5 12H21", "M17 8l4 4-4 4"],
+  Selection: ["M5.5 5h.01", "M5.5 19h.01", "M3.5 12l2 2 3.5-4.2", "M12 5h8", "M12 12h8", "M12 19h8"],
+  Valuation: [RR(4, 4, 16, 16, 2), "M4 9.5h16", "M10 4v16", "M15 14.8h.01"],
+  Duty: [RR(4, 4, 16, 16, 3), "M8.5 12.3l2.5 2.5 4.6-5.4"],
+  Link: [RR(3, 8, 11, 8, 4), RR(10, 8, 11, 8, 4)],
+};
+const OFFS = [[0, 0], [.25, .5], [.5, .25], [.75, .75]], ALIGN = ["left", "center", "right"];
+
+function gray(st, hpx, su, off, align) {               // ink coverage, 0 to 1, of one mark on a field 58 units wide
+  const s = hpx / 24, cw = Math.ceil(FIELD * s) + 8, ch = Math.ceil(hpx) + 8;
+  const c = document.createElement("canvas"); c.width = cw; c.height = ch;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.fillStyle = "#fff"; x.fillRect(0, 0, cw, ch);
+  const shift = align === "left" ? 0 : align === "center" ? (FIELD - st.w) / 2 * s : (FIELD - st.w) * s;
+  x.setTransform(s, 0, 0, s, 4 + off[0] + shift, 4 + off[1]);
+  x.strokeStyle = "#000"; x.lineWidth = su; x.lineCap = "round"; x.lineJoin = "round";
+  for (const m of st.m) { x.setLineDash(m.dot ? [0.01, 2 * su] : []); x.stroke(new Path2D(m.d || m)); }
+  const px = x.getImageData(0, 0, cw, ch).data, g = new Float32Array(cw * ch);
+  for (let i = 0; i < g.length; i++) g[i] = 1 - px[i * 4] / 255;
+  return { g, cw, ch };
+}
+function blur({ g, cw, ch }, sigma) {                   // a plain Gaussian blur, to stand in for a scan or a copy
+  const r = Math.ceil(sigma * 3), k = []; let sum = 0;
+  for (let i = -r; i <= r; i++) { const v = Math.exp(-i * i / (2 * sigma * sigma)); k.push(v); sum += v; }
+  const t = new Float32Array(g.length), o = new Float32Array(g.length);
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { let a = 0; for (let i = -r; i <= r; i++) { const xx = Math.min(cw - 1, Math.max(0, x + i)); a += g[y * cw + xx] * k[i + r]; } t[y * cw + x] = a / sum; }
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { let a = 0; for (let i = -r; i <= r; i++) { const yy = Math.min(ch - 1, Math.max(0, y + i)); a += t[yy * cw + x] * k[i + r]; } o[y * cw + x] = a / sum; }
+  return { g: o, cw, ch };
+}
+function bin({ g, cw, ch }, thr) { const b = new Uint8Array(g.length); for (let i = 0; i < g.length; i++) b[i] = g[i] > thr ? 1 : 0; return { bin: b, cw, ch }; }
+const MODES = { clean: g => bin(g, .5), spread: g => bin(blur(g, .7), .3), loss: g => bin(blur(g, .7), .6) };
+function parts({ bin, cw, ch }) {                      // separate inked parts, counting diagonal touches as joined
+  const seen = new Uint8Array(bin.length); let n = 0;
+  for (let i = 0; i < bin.length; i++) if (bin[i] && !seen[i]) { n++; const st = [i]; seen[i] = 1;
+    while (st.length) { const p = st.pop(), py = Math.floor(p / cw), pxx = p % cw;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = py + dy, xx = pxx + dx;
+        if (yy < 0 || xx < 0 || yy >= ch || xx >= cw) continue; const q = yy * cw + xx; if (bin[q] && !seen[q]) { seen[q] = 1; st.push(q); } } } }
+  return n;
+}
+const ink = b => { let n = 0; for (let i = 0; i < b.bin.length; i++) n += b.bin[i]; return n; };
+function jac(a, b) { let and = 0, or = 0; for (let i = 0; i < a.bin.length; i++) { and += a.bin[i] & b.bin[i]; or += a.bin[i] | b.bin[i]; } return or ? 1 - and / or : 0; }
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const px = (st, hpx, su, off, align, mode) => MODES[mode](gray(st, hpx, su, off, align));
+const intended = st => parts(bin(gray(st, 240, 0.6, [0, 0], "left"), .5));
+const kept = (st, hpx, su, mode) => { const want = intended(st); return OFFS.filter(o => parts(px(st, hpx, su, o, "left", mode)) === want).length; };
+const dist = (a, b, hpx, su, mode) => f2(Math.min(...ALIGN.map(al => mean(OFFS.map(o => jac(px(a, hpx, su, o, al, mode), px(b, hpx, su, o, al, mode)))))));
+
+const CONDS = [];
+for (const t of [13, 14, 16, 20]) CONDS.push({ id: `beside ${t}px type`, type_px: t, hpx: f2(t * CAP), su: SU });
+for (const t of [24, 32, 48]) CONDS.push({ id: `tile ${t}px`, hpx: t, su: TILE_SU });
+const res = { note: "Pixel counts only. Nobody read these marks.", paperf: { cap_height_em: CAP, stem_em: STEM }, stroke_units_beside_type: f2(SU), stroke_units_in_a_tile: TILE_SU,
+  scan_model: "Gaussian blur of 0.7px, then ink where coverage is over 30% (spread) or over 60% (loss)", placements_per_mark: OFFS.length, alignments_tried: ALIGN, families: [], not_in_force_variants: [], end_marks: [] };
+for (const f of FAMILIES) {
+  const st = f.states, probs = Object.keys(st).filter(k => k !== "ok");
+  const row = { name: f.name, note: f.note, problems_it_can_tell_apart: f.problems, width_units: st.ok.w, intended_parts: {}, by_size: [] };
+  for (const k of Object.keys(st)) if (k !== "late") row.intended_parts[k] = intended(st[k]);
+  for (const c of CONDS) {
+    const o = { size: c.id, mark_px: [f2(st.ok.w * c.hpx / 24), c.hpx], stroke_px: f2(c.su * c.hpx / 24) };
+    o.parts_kept = {}; for (const m of Object.keys(MODES)) o.parts_kept[m] = kept(st.ok, c.hpx, c.su, m);
+    o.problem_parts_kept_clean = {}; for (const k of probs) if (k !== "late") o.problem_parts_kept_clean[k] = kept(st[k], c.hpx, c.su, "clean");
+    o.ink_against_the_partys_own = f2(mean(OFFS.map(of => ink(px(st.ok, c.hpx, c.su, of, "left", "clean")))) / mean(OFFS.map(of => ink(px(PARTY, c.hpx, c.su, of, "left", "clean")))));
+    for (const m of ["clean", "spread"]) { const d = { partys_own: dist(st.ok, PARTY, c.hpx, c.su, m) }; for (const k of probs) d[k] = dist(st.ok, st[k], c.hpx, c.su, m); o["distance_" + m] = d; }
+    o.weakest_pair = Object.entries(o.distance_spread).sort((a, b) => a[1] - b[1])[0];
+    const near = Object.entries(SKETCHES).map(([n, m]) => [n, dist(st.ok, { w: 24, m }, c.hpx, c.su, "clean")]).sort((a, b) => a[1] - b[1]);
+    o.nearest_sketch = near[0]; o.distance_to_window = near.find(n => n[0] === "Window")[1];
+    row.by_size.push(o);
+  }
+  res.families.push(row);
+}
+res.partys_own_mark = CONDS.map(c => ({ size: c.id, mark_px: [f2(PARTY.w * c.hpx / 24), c.hpx], parts_kept: Object.fromEntries(Object.keys(MODES).map(m => [m, kept(PARTY, c.hpx, c.su, m)])) }));
+// "the Mandate was not in force": four ways to say it with square brackets in a row
+const OK = FAMILIES[1].states.ok, WINDOW = { w: 24, m: SKETCHES.Window };
+const NIF = {
+  "dotted brackets": FAMILIES[1].states.late,
+  "act before empty brackets": { w: W, m: [...act(0), ...L(23), ...R(W)] },
+  "act after empty brackets":  { w: W, m: [...L(0), ...R(17.8), ...act(21.2)] },
+  "brackets turned away":      { w: W, m: [...R(7.2), ...act(10.6), ...L(33.6)] },
+};
+for (const c of CONDS.filter(c => c.type_px)) for (const [n, st] of Object.entries(NIF))
+  res.not_in_force_variants.push({ variant: n, size: c.id, from_inside_limits: dist(OK, st, c.hpx, c.su, "clean"), from_inside_limits_spread: dist(OK, st, c.hpx, c.su, "spread"),
+    from_the_partys_own: dist(PARTY, st, c.hpx, c.su, "clean"), from_the_window_sketch: dist(WINDOW, st, c.hpx, c.su, "clean") });
+// "the signing key is not the Mandate's agent": three ways to say it with square brackets in a row
+const NTA = {
+  "small cross in brackets": FAMILIES[1].states.notagent,
+  "tall cross in brackets":  { w: W, m: [...L(0), "M12.4 1.7l16 20.6", "M28.4 1.7l-16 20.6", ...R(W)] },
+  "empty brackets":          { w: 17.8, m: [...L(0), ...R(17.8)] },
+};
+res.not_the_agent_variants = [];
+for (const c of CONDS.filter(c => c.type_px)) for (const [n, st] of Object.entries(NTA))
+  res.not_the_agent_variants.push({ variant: n, size: c.id, from_inside_limits: dist(OK, st, c.hpx, c.su, "clean"), from_inside_limits_spread: dist(OK, st, c.hpx, c.su, "spread"),
+    from_the_partys_own: dist(PARTY, st, c.hpx, c.su, "clean"), from_the_window_sketch: dist(WINDOW, st, c.hpx, c.su, "clean"), parts_kept: { clean: kept(st, c.hpx, c.su, "clean"), spread: kept(st, c.hpx, c.su, "spread") } });
+// the end of a span that is not included: what could stand in for a closing square bracket
+const ENDS = { square: ["M1.7 1.7h3.8v20.6H1.7"], round: [cub([[1.7, 1.7], [6.8, 7.5], [6.8, 16.5], [1.7, 22.3]])], turned: ["M5.5 1.7H1.7v20.6h3.8"], "no wall": ["M1.7 12h3.8"], arrow: ["M0 12h5.5", "M2 8l4 4-4 4"] };
+for (const h of [12, 16, 20, 26]) for (const [n, m] of Object.entries(ENDS)) if (n !== "square")
+  res.end_marks.push({ height_px: h, square_against: n, distance: dist({ w: 7.2, m: ENDS.square }, { w: 7.2, m }, h, SU, "clean"), distance_spread: dist({ w: 7.2, m: ENDS.square }, { w: 7.2, m }, h, SU, "spread") });
+
+const svg = st => `<svg viewBox="-0.5 -0.5 ${st.w + 1} 25" style="aspect-ratio:${st.w + 1}/25" stroke-width="${f2(SU)}">${st.m.map(m => `<path d="${m.d || m}"${m.dot ? ` stroke-dasharray="0.01 ${f2(2 * SU)}"` : ""}/>`).join("")}</svg>`;
+document.getElementById("spec").innerHTML = `<b>Family</b><i>inside limits</i><i>past a limit</i><i>not the Mandate's agent</i><i>Mandate not in force</i>` +
+  FAMILIES.map(f => `<b>${f.name}</b>` + (f.problems === 3 ? ["ok", "over", "notagent", "late"].map(k => svg(f.states[k])).join("") : svg(f.states.ok) + svg(f.states.bad) + "<i>same mark</i><i>same mark</i>")).join("") +
+  `<b>A party's own act</b>${svg(PARTY)}<i></i><i></i><i></i>` + Object.entries(NIF).slice(1).map(([n, st]) => `<b>Not in force: ${n}</b>${svg(st)}<i></i><i></i><i></i>`).join("") + Object.entries(NTA).slice(1).map(([n, st]) => `<b>Not the agent: ${n}</b>${svg(st)}<i></i><i></i><i></i>`).join("") +
+  Object.entries(SKETCHES).map(([n, m]) => `<b>Sketch: ${n}</b>${svg({ w: 24, m })}<i></i><i></i><i></i>`).join("");
+const draw = st => ({ w: st.w, paths: st.m.map(m => m.d || m), dotted: st.m.map(m => !!m.dot) }), drawAll = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, draw(v)]));
+res.drawings = { stroke_units: f2(SU), height_units: 24, families: Object.fromEntries(FAMILIES.map(f => [f.name, drawAll(f.states)])), partys_own: draw(PARTY), not_in_force: drawAll(NIF), not_the_agent: drawAll(NTA),
+  sketches: Object.fromEntries(Object.entries(SKETCHES).map(([n, m]) => [n, draw({ w: 24, m })])) };
+document.getElementById("out").textContent = JSON.stringify(res);
+</script>
+</body>
+</html>

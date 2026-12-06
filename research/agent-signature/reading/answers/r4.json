@@ -1,0 +1,91 @@
+{
+ "sheet_1": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "proposed the agreement",
+  "5": "yes",
+  "6": "Rule A9: the Mandate covers this event",
+  "7": "the party itself, via a Mandate signed with its own key",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "propose and accept (proposal only)",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "A9 Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "A": "more official: the first has a bordered card with a CHECKED label, a rule reference, a key list and a state fingerprint, while the second is a plain check-marked line with one key and one event hash.",
+  "B": "(a) Dark square icon with an arrow-into-bracket symbol: marks an agent as the actor. (b) Bracket slider under UNDER with a dot: this act's place in the term, one month in. (c) Bracket slider beside 0.98 and 1.02 with a dot: factor 1.00 placed inside the allowed range. (d) Check mark beside Example Medical Supply Co.: the party accepted the agreement.",
+  "C": "Rule A9 and the UP: terms are never explained, and the sheet does not say whether 0.98 and 1.02 are inclusive limits. The Checked label does not say who checked, or what beyond the rule name was tested."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "tried to propose",
+  "5": "no",
+  "6": "Price factor 1.05 is above the maximum 1.02; out-of-bounds actions are invalid.",
+  "7": "the party itself, via a Mandate signed with its own key",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "propose and accept (proposal only)",
+  "13": "no",
+  "14": "lowest 0.98, highest 1.02",
+  "15": "yes",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "A9 Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "B": "(a) Dark red square with an arrow-into-bracket symbol: marks an agent as the actor, here refused. (b) Bracket slider under UNDER with a red dot: this act's place in the term, one month in. (c) Range bar 0.98 to 1.02 with a red dashed line to a red dot at 1.05: the factor sits past the maximum. (d) Red REFUSED banner: the engine rejected the act.",
+  "C": "The header says the agreement is executed as of Dec 2, which could suggest this Dec 3 refused act is part of it; the sheet says nothing was signed or recorded. Rule A9 and the UP: terms are not explained."
+ },
+ "marks": {
+  "1": {
+   "sees": "closed brackets, then an arrow, then a bar: the act lies outside after a closed window",
+   "means": "A"
+  },
+  "2": {
+   "sees": "open bracket, arrow and bar inside a closing bracket: the act sits inside a window",
+   "means": "C"
+  },
+  "3": {
+   "sees": "an arrow into a bar with no brackets: no window at all",
+   "means": "B"
+  },
+  "4": {
+   "sees": "brackets with a cross inside: the act inside a window is marked wrong, so the signer does not match the window",
+   "means": "D"
+  },
+  "5": {
+   "sees": "an open-ended bracket with a long arrow running past the right bracket: the act exits the window",
+   "means": "F"
+  },
+  "6": {
+   "sees": "an arrow then a bar, then closed brackets: the act comes before the window opens",
+   "means": "E"
+  }
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png",
+   "sheet-3.png"
+  ],
+  "tools_used": [
+   "Read",
+   "SubagentHandback"
+  ],
+  "knew_before": "nothing"
+ }
+}

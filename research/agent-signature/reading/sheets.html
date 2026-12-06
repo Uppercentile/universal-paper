@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reading test: the plain text sheets and the marks sheet</title>
+<!--
+  Three sheets for the reading test, each 800px wide like the one-column view of ../environments.html.
+    ?s=plain-0   the text the engine renders for the example agreement today, word for word (plain-valid.txt)
+    ?s=plain-1   the engine's reply to the refused act, word for word (plain-refused.json)
+    ?s=marks     six marks, numbered, in one ink, with no words
+  Nothing on these sheets says what the test is about. Every party and value is made up.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; width: 800px; background: #fff; color: #16143A; }
+  pre.t { margin: 0; white-space: pre-wrap; word-break: break-word; font: 400 13.5px/1.55 Menlo, Monaco, Consolas, monospace; }
+  .marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 20px; padding: 10px 0; }
+  .m { display: grid; grid-template-columns: 40px 1fr; align-items: center; }
+  .m b { font: 600 26px/1 Helvetica, Arial, sans-serif; color: #77758F; }
+  .m svg { height: 62px; display: block; fill: none; stroke: #19173F; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  #out { display: none; }
+</style>
+</head>
+<body>
+<div id="sheet"></div>
+<pre id="out">running</pre>
+<script>
+const S = new URLSearchParams(location.search).get("s"), el = document.getElementById("sheet");
+const done = () => { document.getElementById("out").textContent = JSON.stringify({ s: S, height: Math.ceil(el.getBoundingClientRect().bottom + scrollY) + 40 }); };
+// The order of the marks was fixed before any reader saw them. See questions.json.
+const ORDER = [["not_in_force", "act after empty brackets"], ["families", "Square brackets, in a row", "ok"], ["partys_own"], ["not_the_agent", "tall cross in brackets"], ["families", "Square brackets, in a row", "over"], ["not_in_force", "act before empty brackets"]];
+if (S === "plain-0") fetch("plain-valid.txt").then(r => r.text()).then(t => { el.innerHTML = '<pre class="t"></pre>'; el.firstChild.textContent = t; done(); });
+else if (S === "plain-1") fetch("plain-refused.json").then(r => r.text()).then(t => { el.innerHTML = '<pre class="t"></pre>'; el.firstChild.textContent = t; done(); });
+else fetch("../marks-results.json").then(r => r.json()).then(R => { const D = R.drawings;
+  el.innerHTML = '<div class="marks">' + ORDER.map((path, i) => { const d = path.reduce((o, k) => o[k], D);
+    return `<div class="m"><b>${i + 1}</b><svg viewBox="0 0 ${d.w} 24" style="aspect-ratio:${d.w}/24" stroke-width="${D.stroke_units}">${d.paths.map(p => `<path d="${p}"/>`).join("")}</svg></div>`; }).join("") + "</div>"; done(); });
+</script>
+</body>
+</html>

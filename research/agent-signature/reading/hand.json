@@ -1,0 +1,12 @@
+{
+ "r5/sheet_1/4": {
+  "answer": "signed",
+  "sort": "not stated",
+  "reason": "The question asks what the signer did. The engine's answer is that it proposed. The reader names no kind of act, and the plain text does not say whether this was a proposal or an acceptance. It neither agrees nor disagrees with the engine."
+ },
+ "r6/sheet_1/4": {
+  "answer": "Signed agreement hash",
+  "sort": "not stated",
+  "reason": "The same as r5: no kind of act is named, and the plain text does not give one."
+ }
+}

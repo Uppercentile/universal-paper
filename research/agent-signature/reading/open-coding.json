@@ -1,0 +1,202 @@
+{
+ "note": "The open answers, sorted by hand after the run. Each sort stands on the reader's own words, quoted here from answers/. The sorts are a judgment by the same hand that drew the display.",
+ "rank": {
+  "question": "Next to the second signature, does the first look more official, less official or the same?",
+  "r1": [
+   "more official",
+   "sheet_1",
+   "A",
+   "it has a frame, a mandate, limits, keys and a check"
+  ],
+  "r2": [
+   "more official",
+   "sheet_1",
+   "A",
+   "The first signature carries a Mandate, a Rule A9 check and a state fingerprint"
+  ],
+  "r3": [
+   "more official",
+   "sheet_1",
+   "A",
+   "it sits in a framed card with a header, icon, CHECKED tag and details"
+  ],
+  "r4": [
+   "more official",
+   "sheet_1",
+   "A",
+   "the first has a bordered card with a CHECKED label"
+  ],
+  "r5": [
+   "the same",
+   "sheet_1",
+   "A",
+   "Both lines use identical wording and layout"
+  ],
+  "r6": [
+   "the same",
+   "sheet_1",
+   "A",
+   "Both lines use identical form"
+  ]
+ },
+ "mark_on_the_valid_sheet": {
+  "question": "What the reader took the mark at the start of the agent's line to mean. Sorted as: inside limits, or an agent acted.",
+  "r1": [
+   "an agent acted",
+   "sheet_1",
+   "B",
+   "marks an agent act"
+  ],
+  "r2": [
+   "inside limits",
+   "sheet_1",
+   "B",
+   "the act sits inside its limits"
+  ],
+  "r3": [
+   "inside limits",
+   "sheet_1",
+   "B",
+   "seems to mean an agent act inside its limits"
+  ],
+  "r4": [
+   "an agent acted",
+   "sheet_1",
+   "B",
+   "marks an agent as the actor"
+  ]
+ },
+ "mark_on_the_refused_sheet": {
+  "question": "What the reader took the mark on the refused sheet to mean. Sorted as: past a limit, or other.",
+  "r1": [
+   "past a limit",
+   "sheet_2",
+   "B",
+   "act that went past a limit, refused"
+  ],
+  "r2": [
+   "past a limit",
+   "sheet_2",
+   "B",
+   "an act that goes outside its limits"
+  ],
+  "r3": [
+   "past a limit",
+   "sheet_2",
+   "B",
+   "the act goes past a limit"
+  ],
+  "r4": [
+   "other",
+   "sheet_2",
+   "B",
+   "marks an agent as the actor, here refused"
+  ]
+ },
+ "bracket_in_the_margin": {
+  "question": "The pick only. What the reader took the tall bracket down the margin to mean. Sorted as: a limit, or grouping.",
+  "r1": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "groups what belongs to that act"
+  ],
+  "r2": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "groups the agent's entry"
+  ]
+ },
+ "brackets_on_a_range": {
+  "question": "What the reader took the bar with a bracket at each end to mean. Sorted as: a range with the act placed in it, or other.",
+  "r1": [
+   "a range",
+   "sheet_1",
+   "B",
+   "allowed factor range, act at 1.00"
+  ],
+  "r2": [
+   "a range",
+   "sheet_1",
+   "B",
+   "the 0.98 to 1.02 factor range"
+  ],
+  "r3": [
+   "a range",
+   "sheet_1",
+   "B",
+   "the factor 1.00 lies inside 0.98 to 1.02"
+  ],
+  "r4": [
+   "a range",
+   "sheet_1",
+   "B",
+   "factor 1.00 placed inside the allowed range"
+  ]
+ },
+ "time_dot_on_the_refused_sheet": {
+  "question": "On the refused sheet the dot on the time span is drawn in the warning color, though the time was inside its limit. Did the reader take the time to be at fault?",
+  "r1": [
+   "no",
+   "sheet_2",
+   "C",
+   "Dec 3 is inside the mandate period, so only the factor is the fault"
+  ],
+  "r3": [
+   "no",
+   "sheet_2",
+   "B",
+   "the act's time is inside the Mandate period"
+  ]
+ },
+ "raised_by_readers": [
+  [
+   "r1",
+   "sheet_1",
+   "C",
+   "The word 'valid' is never stated for the accepted proposal"
+  ],
+  [
+   "r4",
+   "sheet_1",
+   "C",
+   "the sheet does not say whether 0.98 and 1.02 are inclusive limits"
+  ],
+  [
+   "r4",
+   "sheet_1",
+   "C",
+   "The Checked label does not say who checked"
+  ],
+  [
+   "r2",
+   "sheet_2",
+   "C",
+   "a reader could still take the 'executed' status as covering this act"
+  ],
+  [
+   "r4",
+   "sheet_2",
+   "C",
+   "The header says the agreement is executed as of Dec 2, which could suggest this Dec 3 refused act is part of it"
+  ],
+  [
+   "r5",
+   "sheet_1",
+   "C",
+   "Sheet says 'each party signs', which I read as the party itself"
+  ],
+  [
+   "r6",
+   "sheet_1",
+   "C",
+   "The signature lines show no key, time or authority for the act"
+  ]
+ ],
+ "about_the_run": {
+  "r2": "The first reply gave 3 of 21 answers for each sheet, because the reply shape in the prompt showed only those numbers. Asked again, the same reader gave the other 18 for each sheet. See answers/r2.json.",
+  "r5": "Reported that a line of this project's own notes about an agent signature direction was in its context, and that it did not use it. The line named this work and Note 029 and said nothing about the display or its marks.",
+  "paths": "The folder path in each reader's list of files opened is cut to the file name. Nothing else in a reply is changed."
+ }
+}
