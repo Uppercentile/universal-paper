@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Environment test: five places to put an agent's signature</title>
+<!--
+  The same two signatures, set five ways, each 720px wide: an agent's proposal for one party, and the other party's own acceptance.
+  Each way is drawn twice: the valid act, and a hypothetical act past the Mandate's limit (factor 1.05), which the engine refuses.
+  The page measures itself: sizes, whether the two signers get the same line, how much frame each gets, and which of 17 facts are on the surface.
+  run.py then reads a screenshot of this page for color. See README.md. Open with ?sheet for the half-size overview.
+  Values are engine output for example:mandate-cap (facts.json). Every party and value is made up.
+-->
+<style>
+  @font-face { font-family: "Paperf"; src: url("../../paperf/site/paperf/fonts/Paperf-wght.woff2") format("woff2"), url("https://universalpaper.org/paperf/fonts/Paperf-wght.woff2") format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Funnel"; src: url("../../assets5/fonts/funnel-product-sans-roman-latin.woff2") format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Hedvig"; src: url("../../assets7/fonts/hedvig-brand-serif-variable-latin.woff2") format("woff2"); font-weight: 400; }
+  :root { --ink: #16143A; --ink2: #4B4968; --ink3: #77758F; --navy: #19173F; --coral: #E5482A; --coral-ink: #7A1E0C; --line: rgba(22,20,58,.14); --paper: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #fff; color: var(--ink); font: 400 15px/1.5 "Funnel", system-ui, sans-serif; width: 1600px; }
+  body.sheet { width: 1920px; padding: 44px 30px 30px; background: #F5F2EC; }
+  h1 { font: 400 40px/1.1 "Hedvig", serif; margin: 0 0 6px; letter-spacing: -.01em; }
+  .sub { color: var(--ink2); margin: 0 0 26px; max-width: 1100px; font-size: 17px; }
+  .envs { display: grid; gap: 44px; }
+  .env > h2 { font: 600 17px/1.3 "Funnel"; margin: 0 0 2px; } .env > .why { margin: 0 0 12px; color: var(--ink2); font-size: 14px; }
+  .pair { display: grid; grid-template-columns: 720px 720px; gap: 60px; align-items: start; }
+  .col { width: 720px; background: var(--paper); }
+  body.sheet .envs { grid-template-columns: repeat(5, 360px); gap: 15px; align-items: start; }
+  body.sheet .pair { display: block; zoom: .5; } body.sheet .col { margin-bottom: 30px; padding: 18px; width: 720px; border-radius: 8px; }
+  body.sheet .env > h2 { font-size: 16px; } body.sheet .env > .why { font-size: 12.5px; min-height: 58px; }
+  .nums { display: none; } body.sheet .nums { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 2px 0 0; font-size: 12.5px; color: var(--ink2); border-top: 1px solid var(--line); padding-top: 9px; }
+  .nums b { font-weight: 600; color: var(--ink); text-align: right; } .nums .bad { color: var(--coral-ink); } .nums .good { color: #0F4D33; }
+  body.sheet .env.pick { outline: 2px solid var(--navy); outline-offset: 7px; border-radius: 6px; }
+  .tag { display: none; } body.sheet .tag { display: inline-block; font: 600 10.5px/1 "Funnel"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 6px; } body.sheet .pick .tag { color: var(--navy); }
+  .state { font: 600 11px/1 "Funnel"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin: 0 0 10px; }
+  .foot { display: none; } body.sheet .foot { display: block; margin-top: 26px; font: 400 12px/1.4 "Paperf", monospace; color: var(--ink3); }
+
+  /* the shared signature pieces */
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
+  .sec-h b { font: 600 13px/1 "Funnel"; letter-spacing: .08em; text-transform: uppercase; } .sec-h span { font-size: 13px; color: var(--ink2); }
+  .s { display: grid; grid-template-columns: 34px 1fr; margin-bottom: 18px; }
+  .mk { height: 25.5px; display: flex; align-items: center; } .mk svg { height: 12.5px; display: block; fill: none; stroke: var(--navy); stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .line { margin: 0; font: 400 17px/1.5 "Paperf", monospace; font-feature-settings: "calt" 1; } .line b { font-weight: 640; }
+  .when { grid-column: 2; margin: 1px 0 0; font: 400 13.5px/1.5 "Paperf", monospace; color: var(--ink2); }
+  .keys { grid-column: 2; margin: 6px 0 0; font: 400 11.2px/1.6 "Paperf", monospace; color: var(--ink2); } .keys i { font: 500 11px/1 "Funnel"; font-style: normal; color: var(--ink3); display: inline-block; width: 58px; }
+  .rail { grid-column: 1 / -1; position: relative; margin: 9px 0 0 0; padding: 9px 0 9px 33px; border-left: 1.8px solid var(--navy); display: grid; gap: 11px; }
+  .rail::before, .rail::after { content: ""; position: absolute; left: -1.8px; width: 10px; height: 1.8px; background: var(--navy); border-radius: 1px; } .rail::before { top: 0; } .rail::after { bottom: 0; }
+  .r { display: grid; grid-template-columns: 74px 1fr; column-gap: 12px; } .r > .k { font: 600 12px/1.75 "Funnel"; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); }
+  .r > div, .s > * { min-width: 0; } .r p { margin: 0; font-size: 14.5px; line-height: 1.5; } .r p + p { margin-top: 3px; } .r .q { color: var(--ink2); font-size: 13px; }
+  .pf { font-family: "Paperf", monospace; font-size: .94em; }
+  .g { position: relative; height: 20px; margin: 7px 0 2px; max-width: 420px; }
+  .g .trk { position: absolute; left: 0; right: 0; top: 2px; height: 16px; border-left: 2px solid var(--navy); border-right: 2px solid var(--navy); }
+  .g .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; margin-top: -.75px; height: 1.5px; background: rgba(22,20,58,.22); }
+  .g .trk i { position: absolute; top: 0; width: 7px; height: 100%; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); } .g .trk i.l { left: 0; } .g .trk i.r { right: 0; }
+  .g .dot { position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 2.5px #fff; }
+  .g.narrow { max-width: 100px; display: inline-block; width: 100px; vertical-align: middle; margin: 0 8px; } .w > span { white-space: nowrap; } .w .t, .w .a { white-space: normal; }
+  .past { display: inline-block; vertical-align: middle; width: 46px; height: 12px; margin-left: 8px; position: relative; } .past::before { content: ""; position: absolute; left: 0; right: 12px; top: 5.25px; border-top: 1.5px dashed var(--coral); } .past::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+  .w { display: grid; grid-template-columns: 180px 1fr 146px; gap: 5px 12px; font-size: 13.5px; align-items: center; } .w .h { font: 600 10.5px/1.4 "Funnel"; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); }
+  .w .t { font-family: "Paperf", monospace; font-size: 12.8px; } .w .a { font-family: "Paperf", monospace; font-size: 13px; font-weight: 600; }
+  .r p.hash { font: 400 11.2px/1.6 "Paperf", monospace; word-break: break-all; color: var(--ink2); }
+  .x .mk svg { stroke: var(--coral); } .x .rail { border-left-color: var(--coral); } .x .rail::before, .x .rail::after { background: var(--coral); }
+  .x .dot { background: var(--coral); } .x .bad { color: var(--coral-ink); font-weight: 600; }
+  .reason { grid-column: 2; margin: 5px 0 0; font-size: 14px; color: var(--coral-ink); } .reason q { quotes: "\201C" "\201D"; }
+
+  /* A: the card, as first proposed */
+  .card { border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(22,20,58,.10); background: #fff; overflow: hidden; margin-bottom: 18px; }
+  .card .ch { background: #F1EEF9; padding: 11px 18px; display: flex; justify-content: space-between; font: 600 12px/1 "Funnel"; letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); }
+  .card .cb { padding: 18px; } .card .who { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: center; margin-bottom: 4px; }
+  .card .tile { width: 58px; height: 58px; border-radius: 12px; background: var(--navy); display: grid; place-items: center; } .card .tile svg { height: 21px; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+  .card .rail { border-left: 0; padding-left: 0; margin-top: 14px; } .card .rail::before, .card .rail::after { display: none; } .card .r { border-top: 1px solid var(--line); padding-top: 10px; }
+  .x .card .ch { background: #FFE4DC; color: var(--coral-ink); } .x .card .tile { background: var(--coral); } .x .card { border-color: rgba(229,72,42,.45); }
+  /* C: the table */
+  table.led { width: 100%; border-collapse: collapse; font-size: 12.5px; } .led th { text-align: left; font: 600 10.5px/1.3 "Funnel"; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); padding: 7px 8px; border-bottom: 1.5px solid var(--ink); }
+  .led td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } .led .pf { font-size: 11.6px; } .led .okc { color: #0F4D33; font-weight: 600; } .x .led .okc { color: var(--coral-ink); }
+  /* E: the certificate */
+  .cert { border: 3px double var(--navy); padding: 22px 26px 20px; text-align: center; margin-bottom: 18px; background: #FBFAF6; }
+  .cert .seal { width: 76px; height: 76px; border-radius: 50%; border: 2px solid #0F7A52; margin: 0 auto 10px; display: grid; place-items: center; background: #E3F7EC; } .cert .seal svg { width: 38px; fill: none; stroke: #0F7A52; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cert .v { font: 700 13px/1 "Funnel"; letter-spacing: .16em; text-transform: uppercase; color: #0F7A52; } .cert .n { font: 400 25px/1.25 "Hedvig", serif; margin: 12px 0 4px; } .cert p { margin: 3px 0; font-size: 13.5px; color: var(--ink2); }
+  .x .cert .seal { border-color: var(--coral); background: #FFE4DC; } .x .cert .seal svg { stroke: var(--coral); } .x .cert .v { color: var(--coral-ink); } .x .cert { border-color: var(--coral); }
+  pre { display: none; }
+  /* ?one=text-0 shows one column alone, with none of this page's own labels: the sheets for the reading test */
+  body.one { width: 800px; } body.one .pair { display: block; } body.one .env > h2, body.one .env > .why, body.one .state { display: none; } [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1 class="tag" style="display:none"></h1>
+<div id="top"></div>
+<div class="envs" id="envs"></div>
+<p class="foot">Example data, every party and value is made up · Values are engine output for example:mandate-cap · The refused act is hypothetical and was not signed or recorded · Sizes and counts are measured from this page at full size; the drawings here are at half size</p>
+<pre id="out">running</pre>
+<script>
+const SHEET = location.search.includes("sheet"); if (SHEET) document.body.classList.add("sheet");
+const ONE = new URLSearchParams(location.search).get("one"); if (ONE) document.body.classList.add("one");
+const SU = 3.43, COOP = "Hypothetical Agent-Run Purchasing Cooperative", SUPP = "Example Medical Supply Co.";
+const K = { agent: "ed25519:400f7fb3f58d643715aae7320ffdbae3d2a4a0bdc67077ea56ba5ec04369b89f", party: "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5", supp: "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+  mandate: "sha256:5d4fc6e676e83a98ba065c013a6f14ac196e14de6a0e92479b1bc28fd7ef47b0", event: "sha256:99505e2aeee229a20ff506180530193c9740ac7ed1d966d2a07ba02cc801fc42", accept: "sha256:4d4813d593f7db3e1e5a16db97c96ba2e486ce054dac32ca90df092fd2f5d79d",
+  state: "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815" };
+const cut = k => k.slice(0, k.indexOf(":") + 5) + "…" + k.slice(-4);
+const svg = (w, paths, sw) => `<svg viewBox="0 0 ${w} 24" style="aspect-ratio:${w}/24" stroke-width="${sw || SU}" aria-hidden="true">${paths.map(d => `<path d="${d}"/>`).join("")}</svg>`;
+const M = {   // the marks, from marks.html
+  ok: svg(40.8, ["M5.5 1.7H1.7v20.6h3.8", "M12.3 12h9.3", "M16.6 7l5 5-5 5", "M28.5 5v14", "M35.3 1.7H39.1v20.6h-3.8"]),
+  over: svg(53.7, ["M5.5 1.7H1.7v20.6h3.8", "M35.3 1.7H39.1v3.3", "M39.1 19v3.3h-3.8", "M12.3 12H52", "M47 7l5 5-5 5"]),
+  accept: svg(21, ["M1.7 12.8l6.2 6.2L19.3 5.5"]),
+  tile_ok: svg(32, ["M8 5H4v22h4M24 5h4v22h-4", "M9.5 16h9M15 12l4 4-4 4M22.5 11v10"], 2.1).replace('viewBox="0 0 32 24"', 'viewBox="0 0 32 32"').replace("aspect-ratio:32/24", "aspect-ratio:1"),
+  tile_over: svg(32, ["M8 5H4v22h4M24 5h4v6M28 21v6h-4", "M9.5 16h20M25.5 12l4 4-4 4"], 2.1).replace('viewBox="0 0 32 24"', 'viewBox="0 0 32 32"').replace("aspect-ratio:32/24", "aspect-ratio:1"),
+  check: `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`, cross: `<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>`,
+};
+const REASON = "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition.";
+const gauge = (pos, x, narrow) => `<span class="g${narrow ? " narrow" : ""}" style="${narrow ? "" : "display:block"}"><span class="trk"><i class="l"></i><i class="r"></i></span>${x ? "" : `<span class="dot" style="left:${pos}%"></span>`}</span>`;
+function mandateRows(x) {
+  const f = x ? "1.05" : "1.00", when = x ? "Dec 3, 2026, 09:00 UTC" : "Dec 1, 2026, 09:00 UTC";
+  return `<div class="rail">
+    <div class="r"><span class="k">Under</span><div><p>A Mandate signed by ${COOP}, with its own key. In force from <b>Nov 1, 2026, 00:00 UTC</b> until <b>Dec 31, 2027, 00:00 UTC</b>. The last whole day is Dec 30, 2027.</p>${gauge(x ? 7.6 : 7.1).replace('class="dot"', x ? 'class="dot" data-t="1"' : 'class="dot"')}<p class="q">This act: ${when}, one month in.</p></div></div>
+    <div class="r"><span class="k">May</span><div><p>Propose and accept, as the Aggregator only. This act is a proposal.</p></div></div>
+    <div class="r"><span class="k">Within</span><div class="w"><span class="h">Term and value</span><span class="h">The Mandate allows</span><span class="h">This act</span>
+      <span class="t">UP:Price-Reference factor</span><span><span class="pf">0.98</span>${gauge(50, x, true)}<span class="pf">1.02</span>${x ? `<span class="past" title="past the limit"></span>` : ""}</span><span class="a${x ? " bad" : ""}">${f}${x ? ", past the limit" : ""}</span>
+      <span class="t">price list from</span><span>the Supplier only</span><span class="a">the Supplier</span>
+      <span class="t">items, rounding</span><span>any</span><span class="a">3 items, 2 places</span>
+      <span class="t">UP:Fixed-Term start, end</span><span>any</span><span class="a">2027</span>
+      <span class="t">UP:Notices</span><span>as written, nothing to set</span><span class="a">used</span></div></div>
+    <div class="r"><span class="k">Keys</span><div class="keys" style="margin:0"><div><i>Agent</i>${K.agent}</div><div><i>Party</i>${K.party}</div><div><i>Mandate</i>${K.mandate}</div>${x ? "" : `<div><i>Event</i>${K.event}</div>`}</div></div>
+    <div class="r"><span class="k">Checked</span><div><p>${x ? `Rule A9, Bounded delegation. The engine refuses this act. Nothing was signed or recorded, and the agreement's state fingerprint is unchanged:` : `Rule A9, Bounded delegation: the Mandate covers this event. Any engine can repeat the check and must reach this state fingerprint:`}</p><p class="hash">${K.state}</p></div></div>
+  </div>`;
+}
+const agentLine = x => x ? `<p class="line"><b>An agent</b> tried to propose for <b>${COOP}</b>, the Aggregator. <span class="bad">Not valid.</span></p><p class="when">Dec 3, 2026, 09:00 UTC, hypothetical</p><p class="reason">The engine says: <q>${REASON}</q></p>`
+                          : `<p class="line"><b>An agent</b> proposed this agreement for <b>${COOP}</b>, the Aggregator.</p><p class="when">Dec 1, 2026, 09:00 UTC</p>`;
+const partyBlock = `<div class="s party" data-b="party"><span class="mk">${M.accept}</span><p class="line"><b>${SUPP}</b>, the Supplier, accepted this agreement.</p><p class="when">Dec 1, 2026, 10:00 UTC</p><div class="keys"><div><i>Key</i>${K.supp}</div><div><i>Event</i>${K.accept}</div></div></div>`;
+const head = `<div class="sec-h"><b>Signatures</b><span>As of Dec 2, 2026, the agreement is <span class="pf">executed</span></span></div>`;
+const ENVS = [
+  { id: "card", name: "A. A card", why: "The first proposal. The agent's signature gets a card, a header, a filled tile and a shadow. The party's own signature stays a plain line.",
+    agent: x => `<div class="card" data-b="agent"><div class="ch"><span>Agent signature</span><span>${x ? "Refused" : "Checked"}</span></div><div class="cb"><div class="who"><span class="tile">${x ? M.tile_over : M.tile_ok}</span><div>${agentLine(x)}</div></div>${mandateRows(x)}</div></div>` },
+  { id: "line", name: "B. One line each", why: "Every signer gets the same single line. The Mandate is one click away, which here means it is not on the page.",
+    agent: x => `<div class="s agent" data-b="agent"><span class="mk">${x ? M.over : M.ok}</span>${agentLine(x)}</div>` },
+  { id: "table", name: "C. A table", why: "One row per signature, as a log or a ledger would show it. Keys have to be cut to fit a cell.",
+    table: true, agent: x => `<tr data-b="agent"><td>An agent<br><span class="pf">${cut(K.agent)}</span></td><td>${COOP}, the Aggregator</td><td>Propose</td><td class="pf">${x ? "Dec 3, 2026 09:00" : "Dec 1, 2026 09:00"}</td><td>Mandate <span class="pf">${cut(K.mandate)}</span><br>factor 0.98 to 1.02</td><td class="okc">${x ? "Refused, A9: factor 1.05 is above the maximum 1.02" : "Covered, A9"}</td></tr>` },
+  { id: "text", name: "D. In the agreement's own signature section", why: "No card. Every signer gets the same line. The agent's line opens into its Mandate, held by one bracket in the margin that hangs from the mark.", pick: true,
+    agent: x => `<div class="s agent" data-b="agent"><span class="mk">${x ? M.over : M.ok}</span>${agentLine(x)}${mandateRows(x)}</div>` },
+  { id: "cert", name: "E. A certificate", why: "A control: the seal and the word that most signing products show. It ranks the display above the check.",
+    agent: x => `<div class="cert" data-b="agent"><div class="seal">${x ? M.cross : M.check}</div><div class="v">${x ? "Invalid agent signature" : "Verified agent signature"}</div><div class="n">${COOP}</div><p>Signed by an authorized agent on ${x ? "Dec 3, 2026" : "Dec 1, 2026"}</p><p class="pf">${cut(K.agent)}</p></div>` },
+];
+const col = (e, x) => e.table
+  ? `<div class="col${x ? " x" : ""}" data-env="${e.id}" data-x="${x ? 1 : 0}"><p class="state">${x ? "A refused act" : "The valid act"}</p>${head}<table class="led"><thead><tr><th>Signer</th><th>For</th><th>Act</th><th>When, UTC</th><th>Authority</th><th>Check</th></tr></thead><tbody>${e.agent(x)}${x ? "" : `<tr data-b="party"><td>${SUPP}<br><span class="pf">${cut(K.supp)}</span></td><td>itself, the Supplier</td><td>Accept</td><td class="pf">Dec 1, 2026 10:00</td><td>its own key</td><td class="okc">Signed</td></tr>`}</tbody></table></div>`
+  : `<div class="col${x ? " x" : ""}" data-env="${e.id}" data-x="${x ? 1 : 0}"><p class="state">${x ? "A refused act" : "The valid act"}</p>${head}${e.agent(x)}${x ? "" : partyBlock}</div>`;
+document.getElementById("top").innerHTML = SHEET ? `<h1>Five places to put an agent's signature.</h1><p class="sub">The same two signatures, set five ways at the same width: an agent's proposal for one party, and the other party's own acceptance. Above, the valid act. Below, an act the engine refuses. The numbers under each are measured from the page.</p>` : "";
+document.getElementById("envs").innerHTML = ENVS.map(e => `<section class="env${e.pick ? " pick" : ""}" id="env-${e.id}"><span class="tag">${e.pick ? "The pick" : e.id === "cert" ? "Control" : e.id === "card" ? "First proposal" : "Alternative"}</span><h2>${e.name}</h2><p class="why">${e.why}</p><div class="pair">${col(e, false)}${col(e, true)}</div><div class="nums" id="n-${e.id}"></div></section>`).join("");
+
+const FACTS = { "an agent signed": "agent", "the party it signed for": COOP, "the act": "propos", "when": "Dec 1, 2026, 09:00 UTC", "Mandate start": "Nov 1, 2026", "Mandate end": "Dec 31, 2027", "acts allowed": "accept", "role": "Aggregator", "lower limit": "0.98", "upper limit": "1.02", "this act's value": "1.00",
+  "agent key, whole": K.agent, "party key, whole": K.party, "Mandate fingerprint, whole": K.mandate, "event fingerprint, whole": K.event, "the rule": "A9", "state fingerprint, whole": K.state };
+function measure() {
+  const out = { note: "Measured from the page at full size, 720px columns. Color is read from a screenshot by run.py.", facts_checked: Object.keys(FACTS), environments: [] };
+  for (const e of ENVS) {
+    const q = (x, b) => document.querySelector(`[data-env="${e.id}"][data-x="${x}"] [data-b="${b}"]`);
+    const a = q(0, "agent"), p = q(0, "party"), ax = q(1, "agent"), box = el => { const r = el.getBoundingClientRect(); return [Math.round(r.left + scrollX), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)]; };
+    const text = a.textContent.replace(/\s+/g, " "), have = Object.entries(FACTS).filter(([, v]) => text.includes(v)).map(([k]) => k);
+    const line = el => el.querySelector(".line") || el.querySelector("td") || el.querySelector(".n"), cs = el => getComputedStyle(el);
+    const la = line(a), lp = line(p), framed = el => { const c = cs(el); return parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== "none" || (c.backgroundColor !== "rgba(0, 0, 0, 0)" && c.backgroundColor !== "rgb(255, 255, 255)"); };
+    const mk = el => { const m = el.querySelector(".mk svg, .tile, .seal"); return m ? Math.round(m.getBoundingClientRect().height * 10) / 10 : 0; };
+    out.environments.push({ id: e.id, name: e.name, agent_box: box(a), party_box: box(p), refused_box: box(ax), agent_height: box(a)[3], party_height: box(p)[3],
+      first_line: { agent_px: parseFloat(cs(la).fontSize), party_px: parseFloat(cs(lp).fontSize), agent_family: cs(la).fontFamily.split(",")[0].replace(/"/g, ""), party_family: cs(lp).fontFamily.split(",")[0].replace(/"/g, ""), agent_mark_px: mk(a), party_mark_px: mk(p), left_edge_apart_px: Math.round(Math.abs(la.getBoundingClientRect().left - lp.getBoundingClientRect().left)) },
+      agent_has_a_frame_of_its_own: framed(a) && !framed(p), refusal_in_words: /not valid|refused|invalid/i.test(ax.textContent), mark_changes_shape: !!a.querySelector("svg") && a.querySelector("svg").innerHTML !== ax.querySelector("svg").innerHTML, facts_on_the_surface: have.length, facts_missing: Object.keys(FACTS).filter(k => !have.includes(k)), words: text.trim().split(" ").length });
+  }
+  for (const v of out.environments) { const f = v.first_line; v.same_first_line = f.agent_px === f.party_px && f.agent_family === f.party_family && f.left_edge_apart_px === 0 && Math.abs(f.agent_mark_px - f.party_mark_px) < 1; }
+  document.getElementById("out").textContent = JSON.stringify(out);
+}
+function fill() {   // sheet mode: print the numbers the measuring run saved
+  fetch("environments-results.json").then(r => r.json()).then(R => { for (const v of R.environments) { const c = v.color || {};
+    document.getElementById("n-" + v.id).innerHTML = [["Agent's signature, height", v.agent_height + "px", ""], ["Party's own, height", v.party_height + "px", ""], ["Same first line for both", v.same_first_line ? "yes" : "no", v.same_first_line ? "good" : "bad"],
+      ["A frame only the agent gets", v.agent_has_a_frame_of_its_own ? "yes" : "no", v.agent_has_a_frame_of_its_own ? "bad" : "good"], ["Facts on the surface", v.facts_on_the_surface + " of 17", v.facts_on_the_surface === 17 ? "good" : "bad"],
+      ["Strong color when valid", c.valid_color_share === undefined ? "" : c.valid_color_share + "%", c.valid_color_share > 0.05 ? "bad" : "good"], ["Strong color when refused", c.refused_color_share === undefined ? "" : c.refused_color_share + "%", ""], ["Refusal told in words", v.refusal_in_words ? "yes" : "no", v.refusal_in_words ? "good" : "bad"], ["Refusal changes the mark's shape", v.mark_changes_shape ? "yes" : "no mark", v.mark_changes_shape ? "good" : "bad"]]
+      .map(([k, val, cl]) => `<span>${k}</span><b class="${cl}">${val}</b>`).join(""); } document.body.dataset.ready = "1"; }).catch(() => { document.body.dataset.ready = "0"; });
+}
+if (ONE) { const [id, x] = ONE.split("-"); document.querySelectorAll(".col").forEach(c => { c.hidden = !(c.dataset.env === id && c.dataset.x === x); }); document.querySelectorAll(".env").forEach(e => { e.hidden = e.id !== "env-" + id; }); }
+document.fonts.ready.then(() => { if (ONE) { document.getElementById("out").textContent = JSON.stringify({ one: ONE, height: Math.ceil(document.querySelector(".col:not([hidden])").getBoundingClientRect().bottom + scrollY) + 40 }); return; } measure(); if (SHEET) fill(); });
+</script>
+</body>
+</html>

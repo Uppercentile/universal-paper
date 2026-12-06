@@ -1,0 +1,42 @@
+{
+ "sheet_1": {
+  "3": "Aggregator",
+  "4": "Proposed the agreement",
+  "5": "yes",
+  "6": "Rule A9 check: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, via a Mandate signed with its own key",
+  "8": "Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "0.98 to 1.02",
+  "15": "yes",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f"
+ },
+ "sheet_2": {
+  "3": "Aggregator",
+  "4": "Tried to propose",
+  "5": "no",
+  "6": "Price factor 1.05 is above the maximum 1.02.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, via a Mandate signed with its own key",
+  "8": "Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "0.98 to 1.02",
+  "15": "yes",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f"
+ }
+}

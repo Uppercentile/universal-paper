@@ -1,0 +1,285 @@
+{
+ "note": "Measured from the page at full size, 720px columns. Color is read from a screenshot by run.py.",
+ "facts_checked": [
+  "an agent signed",
+  "the party it signed for",
+  "the act",
+  "when",
+  "Mandate start",
+  "Mandate end",
+  "acts allowed",
+  "role",
+  "lower limit",
+  "upper limit",
+  "this act's value",
+  "agent key, whole",
+  "party key, whole",
+  "Mandate fingerprint, whole",
+  "event fingerprint, whole",
+  "the rule",
+  "state fingerprint, whole"
+ ],
+ "environments": [
+  {
+   "id": "card",
+   "name": "A. A card",
+   "agent_box": [
+    40,
+    161,
+    720,
+    689
+   ],
+   "party_box": [
+    40,
+    868,
+    720,
+    89
+   ],
+   "refused_box": [
+    820,
+    161,
+    720,
+    718
+   ],
+   "agent_height": 689,
+   "party_height": 89,
+   "first_line": {
+    "agent_px": 17,
+    "party_px": 17,
+    "agent_family": "Paperf",
+    "party_family": "Paperf",
+    "agent_mark_px": 58,
+    "party_mark_px": 12.5,
+    "left_edge_apart_px": 57
+   },
+   "agent_has_a_frame_of_its_own": true,
+   "refusal_in_words": true,
+   "mark_changes_shape": true,
+   "facts_on_the_surface": 17,
+   "facts_missing": [],
+   "words": 121,
+   "same_first_line": false,
+   "color": {
+    "valid_color_share": 0.0,
+    "refused_color_share": 2.14
+   }
+  },
+  {
+   "id": "line",
+   "name": "B. One line each",
+   "agent_box": [
+    40,
+    1139,
+    720,
+    72
+   ],
+   "party_box": [
+    40,
+    1229,
+    720,
+    89
+   ],
+   "refused_box": [
+    820,
+    1139,
+    720,
+    119
+   ],
+   "agent_height": 72,
+   "party_height": 89,
+   "first_line": {
+    "agent_px": 17,
+    "party_px": 17,
+    "agent_family": "Paperf",
+    "party_family": "Paperf",
+    "agent_mark_px": 12.5,
+    "party_mark_px": 12.5,
+    "left_edge_apart_px": 0
+   },
+   "agent_has_a_frame_of_its_own": false,
+   "refusal_in_words": true,
+   "mark_changes_shape": true,
+   "facts_on_the_surface": 5,
+   "facts_missing": [
+    "Mandate start",
+    "Mandate end",
+    "acts allowed",
+    "lower limit",
+    "upper limit",
+    "this act's value",
+    "agent key, whole",
+    "party key, whole",
+    "Mandate fingerprint, whole",
+    "event fingerprint, whole",
+    "the rule",
+    "state fingerprint, whole"
+   ],
+   "words": 16,
+   "same_first_line": true,
+   "color": {
+    "valid_color_share": 0.0,
+    "refused_color_share": 4.44
+   }
+  },
+  {
+   "id": "table",
+   "name": "C. A table",
+   "agent_box": [
+    40,
+    1529,
+    720,
+    75
+   ],
+   "party_box": [
+    40,
+    1604,
+    720,
+    75
+   ],
+   "refused_box": [
+    820,
+    1542,
+    720,
+    94
+   ],
+   "agent_height": 75,
+   "party_height": 75,
+   "first_line": {
+    "agent_px": 12.5,
+    "party_px": 12.5,
+    "agent_family": "Funnel",
+    "party_family": "Funnel",
+    "agent_mark_px": 0,
+    "party_mark_px": 0,
+    "left_edge_apart_px": 0
+   },
+   "agent_has_a_frame_of_its_own": false,
+   "refusal_in_words": true,
+   "mark_changes_shape": false,
+   "facts_on_the_surface": 6,
+   "facts_missing": [
+    "the act",
+    "when",
+    "Mandate start",
+    "Mandate end",
+    "acts allowed",
+    "this act's value",
+    "agent key, whole",
+    "party key, whole",
+    "Mandate fingerprint, whole",
+    "event fingerprint, whole",
+    "state fingerprint, whole"
+   ],
+   "words": 15,
+   "same_first_line": true,
+   "color": {
+    "valid_color_share": 0.18,
+    "refused_color_share": 1.34
+   }
+  },
+  {
+   "id": "text",
+   "name": "D. In the agreement's own signature section",
+   "agent_box": [
+    40,
+    1844,
+    720,
+    557
+   ],
+   "party_box": [
+    40,
+    2419,
+    720,
+    89
+   ],
+   "refused_box": [
+    820,
+    1844,
+    720,
+    586
+   ],
+   "agent_height": 557,
+   "party_height": 89,
+   "first_line": {
+    "agent_px": 17,
+    "party_px": 17,
+    "agent_family": "Paperf",
+    "party_family": "Paperf",
+    "agent_mark_px": 12.5,
+    "party_mark_px": 12.5,
+    "left_edge_apart_px": 0
+   },
+   "agent_has_a_frame_of_its_own": false,
+   "refusal_in_words": true,
+   "mark_changes_shape": true,
+   "facts_on_the_surface": 17,
+   "facts_missing": [],
+   "words": 120,
+   "same_first_line": true,
+   "color": {
+    "valid_color_share": 0.0,
+    "refused_color_share": 1.18
+   }
+  },
+  {
+   "id": "cert",
+   "name": "E. A certificate",
+   "agent_box": [
+    40,
+    2690,
+    720,
+    241
+   ],
+   "party_box": [
+    40,
+    2949,
+    720,
+    89
+   ],
+   "refused_box": [
+    820,
+    2690,
+    720,
+    241
+   ],
+   "agent_height": 241,
+   "party_height": 89,
+   "first_line": {
+    "agent_px": 25,
+    "party_px": 17,
+    "agent_family": "Hedvig",
+    "party_family": "Paperf",
+    "agent_mark_px": 76,
+    "party_mark_px": 12.5,
+    "left_edge_apart_px": 5
+   },
+   "agent_has_a_frame_of_its_own": true,
+   "refusal_in_words": true,
+   "mark_changes_shape": true,
+   "facts_on_the_surface": 2,
+   "facts_missing": [
+    "the act",
+    "when",
+    "Mandate start",
+    "Mandate end",
+    "acts allowed",
+    "role",
+    "lower limit",
+    "upper limit",
+    "this act's value",
+    "agent key, whole",
+    "party key, whole",
+    "Mandate fingerprint, whole",
+    "event fingerprint, whole",
+    "the rule",
+    "state fingerprint, whole"
+   ],
+   "words": 14,
+   "same_first_line": false,
+   "color": {
+    "valid_color_share": 0.73,
+    "refused_color_share": 3.08
+   }
+  }
+ ]
+}

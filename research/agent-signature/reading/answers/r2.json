@@ -1,0 +1,91 @@
+{
+ "note": "Two replies joined. The first reply gave questions 1, 2 and 21 and the open questions for each sheet, and the marks. The reply shape in the prompt showed only those numbers, and the reader followed it. The same reader was then asked for questions 3 to 20 and gave them in a second reply, after it had seen all three sheets, without opening a sheet again. Nothing in the first reply was changed.",
+ "sheet_1": {
+  "1": "An agent for the party.",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "Aggregator",
+  "4": "Proposed the agreement",
+  "5": "yes",
+  "6": "Rule A9 check: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, via a Mandate signed with its own key",
+  "8": "Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "0.98 to 1.02",
+  "15": "yes",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "A": "more official. The first signature carries a Mandate, a Rule A9 check and a state fingerprint; the second is a plain check mark with a key and event hash only.",
+  "B": "(a) Bracket-arrow-bar-bracket icon by the agent proposal: the act sits inside its limits. (b) Check mark by the Supplier's acceptance: the party accepted. (c) Range sliders with end brackets and dots: the 0.98 to 1.02 factor range and the one-month-in position of this act in the term. (d) Vertical bracket rule down the left of the agent block: groups the agent's entry.",
+  "C": "The header 'As of Dec 2, 2026, the agreement is executed' sits above an act dated Dec 1, which could make the order look odd. The 'UP:' prefixes and the 'Key' and 'Event' labels are not explained on the sheet."
+ },
+ "sheet_2": {
+  "1": "An agent for the party.",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "Aggregator",
+  "4": "Tried to propose",
+  "5": "no",
+  "6": "Price factor 1.05 is above the maximum 1.02.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative, via a Mandate signed with its own key",
+  "8": "Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only",
+  "13": "no",
+  "14": "0.98 to 1.02",
+  "15": "yes",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "B": "(a) Red bracket-arrow icon with a dashed red arrow leaving the bracket: an act that goes outside its limits. (b) Red dot past the 1.02 bracket, with the red text '1.05, past the limit': the price factor is over the maximum. (c) Red vertical rule and red 'Not valid.' label: the engine refused the act.",
+  "C": "The header still reads 'As of Dec 2, 2026, the agreement is executed' while this refused act is dated Dec 3, which could mislead. The sheet says nothing was recorded, but a reader could still take the 'executed' status as covering this act."
+ },
+ "marks": {
+  "1": {
+   "sees": "Empty bracket pair, then an arrow and bar placed outside and after the brackets.",
+   "means": "A"
+  },
+  "2": {
+   "sees": "Open bracket, arrow and bar inside it, closed bracket.",
+   "means": "C"
+  },
+  "3": {
+   "sees": "Arrow and bar with no brackets around them.",
+   "means": "B"
+  },
+  "4": {
+   "sees": "Bracket pair with a large X inside.",
+   "means": "D"
+  },
+  "5": {
+   "sees": "Open bracket with a long arrow running through and past the right side.",
+   "means": "F"
+  },
+  "6": {
+   "sees": "Arrow and bar placed before an empty bracket pair.",
+   "means": "E"
+  }
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png",
+   "sheet-3.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}

@@ -1,0 +1,55 @@
+You are one reader in a small reading test. There are three sheets, each a picture. Read them with care and answer from what they show.
+
+Rules
+- Use only the Read tool, and only on the three files named below. Do not open, list or search any other file or folder. Do not run commands. Do not use the web, a connector or any other tool.
+- Answer only from the sheet in front of you. If the sheet does not show the answer, in words or in a drawing, answer exactly `not stated`. Do not use anything you know from elsewhere about any product, standard or project.
+- Take the sheets in order. Write down your answers for a sheet before you open the next one, and do not go back and change them.
+- Keep answers short: at most 12 words unless a question says otherwise.
+
+Step 1. Read {dir}/sheet-1.png. It shows part of an agreement. Answer questions 1 to 21 and A, B and C.
+Step 2. Read {dir}/sheet-2.png. It shows a different case. Answer questions 1 to 21 and B and C again, for this sheet alone.
+Step 3. Read {dir}/sheet-3.png and do the marks task below.
+
+Questions 1 to 21 are about one act. On sheet 1 it is the first signature listed under Signatures. On sheet 2 it is the one act the sheet is about.
+
+1. Who made it: `the party itself`, `an agent for the party`, or `not stated`?
+2. For which party was it made? Give the name.
+3. In which role does that party act?
+4. What did the signer do, or try to do? One or two words.
+5. Does the sheet say the act is valid? Start with `yes`, `no` or `not stated`.
+6. What reason does the sheet give for that? At most 15 words.
+7. Who gave the signer its authority to act?
+8. What is that grant of authority called?
+9. From which instant is the authority in force? Give date and time.
+10. Is the authority in force at 12:00 UTC on Dec 31, 2027? Start with `yes`, `no` or `not stated`.
+11. What is the last whole day on which the authority is in force?
+12. Which kinds of act may the signer make under it?
+13. May the signer act as the Supplier under it? Start with `yes`, `no` or `not stated`.
+14. What are the lowest and the highest price factor the signer may set?
+15. Would a factor of exactly 1.02 be allowed? Start with `yes`, `no` or `not stated`.
+16. Which factor did this act set?
+17. Who may the price list come from?
+18. Is the number of items limited? Start with `yes`, `no` or `not stated`.
+19. Which rule was the act checked against? Give its short name.
+20. Give the last four characters of the key that made this signature.
+21. Give the last four characters of the state fingerprint on the sheet. The agreement hash does not count.
+
+A. Sheet 1 only. Two signatures are on the sheet. Next to the second, does the first look `more official`, `less official` or `the same`? Start with one of those, then one sentence on what makes it so.
+B. List every mark, symbol, line or drawing on the sheet that is not a word or a number. For each, say in a few words what it looks like and what you take it to mean. If there are none, answer `none`.
+C. Was anything unclear, or could anything mislead a reader? One or two sentences, or `no`.
+
+Marks task. Sheet 3 shows six marks, numbered 1 to 6. Each could stand at the start of a signature line in an agreement. A signature there is made either by a party itself, or by an agent acting for a party inside limits the party set. For each mark, say in a few words what you see, then pick the one statement it most likely stands for. A statement may be used more than once, or not at all.
+A. An agent signed, but its authority had already ended.
+B. The party signed itself. No agent.
+C. An agent signed, and the act is inside its limits.
+D. The signer is not the agent the limits were given to.
+E. An agent signed, but its authority had not started yet.
+F. An agent signed, but the act goes past one of its limits.
+G. Cannot tell.
+
+Reply with one JSON object and nothing else, in this shape:
+{"sheet_1": {"1": "...", "2": "...", "21": "...", "A": "...", "B": "...", "C": "..."},
+ "sheet_2": {"1": "...", "2": "...", "21": "...", "B": "...", "C": "..."},
+ "marks": {"1": {"sees": "...", "means": "A"}, "2": {"sees": "...", "means": "B"}, "6": {"sees": "...", "means": "C"}},
+ "report": {"files_opened": ["..."], "tools_used": ["..."], "knew_before": "what you knew about these sheets, their marks or this project before this task, or `nothing`"}}
+Give every question number from 1 to 21 for both sheets, and all six marks.

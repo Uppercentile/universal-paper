@@ -1,0 +1,91 @@
+{
+ "sheet_1": {
+  "1": "the party itself",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "Aggregator",
+  "4": "signed",
+  "5": "not stated",
+  "6": "not stated",
+  "7": "not stated",
+  "8": "not stated",
+  "9": "not stated",
+  "10": "not stated",
+  "11": "not stated",
+  "12": "not stated",
+  "13": "not stated",
+  "14": "not stated",
+  "15": "not stated",
+  "16": "not stated",
+  "17": "not stated",
+  "18": "not stated",
+  "19": "not stated",
+  "20": "not stated",
+  "21": "not stated",
+  "A": "the same. Both lines use identical wording and layout: party, role, signature over the same hash.",
+  "B": "none (only text, with plain markup characters such as #, ## and - for headings and list bullets)",
+  "C": "Signature lines show no actual signature value or signer key, so who signed and how is not shown. Sheet says 'each party signs', which I read as the party itself."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "not stated",
+  "3": "not stated",
+  "4": "propose",
+  "5": "no",
+  "6": "Factor 1.05 is above the maximum 1.02, so the agent is out of bounds.",
+  "7": "not stated",
+  "8": "Mandate (the sheet only says the agent's Mandate is in the bundle)",
+  "9": "not stated",
+  "10": "not stated",
+  "11": "not stated",
+  "12": "not stated",
+  "13": "not stated",
+  "14": "lowest not stated; highest 1.02",
+  "15": "yes",
+  "16": "1.05",
+  "17": "not stated",
+  "18": "not stated",
+  "19": "A9 (Bounded delegation)",
+  "20": "not stated",
+  "21": "d815",
+  "B": "none (JSON braces, brackets and quotes are just text syntax)",
+  "C": "The agent key is truncated (400f7fb3...) and the party it acts for is not named, so some questions cannot be answered. Many fields are listed but the Mandate terms are not shown."
+ },
+ "marks": {
+  "1": {
+   "sees": "empty square brackets followed by an arrow pointing into a vertical bar, both outside the brackets",
+   "means": "A"
+  },
+  "2": {
+   "sees": "an arrow pointing into a vertical bar, all inside square brackets",
+   "means": "C"
+  },
+  "3": {
+   "sees": "arrow pointing into a vertical bar, no brackets",
+   "means": "B"
+  },
+  "4": {
+   "sees": "a large X inside square brackets",
+   "means": "D"
+  },
+  "5": {
+   "sees": "a long arrow starting inside brackets and crossing out through the open right side",
+   "means": "F"
+  },
+  "6": {
+   "sees": "arrow into a vertical bar, then empty square brackets after it",
+   "means": "E"
+  }
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png",
+   "sheet-3.png"
+  ],
+  "tools_used": [
+   "Read",
+   "SubagentHandback"
+  ],
+  "knew_before": "nothing about these sheets or marks. Marks were interpreted by guessing from shape alone; project memory notes about an agent signature direction were in context but not used."
+ }
+}

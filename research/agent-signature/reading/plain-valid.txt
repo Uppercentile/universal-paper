@@ -1,0 +1,30 @@
+# Pricing agreement (agent-run cooperative, hypothetical)
+
+Spec version: UP/0.1-draft
+Agreement hash: sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d
+
+## Parties
+
+- Hypothetical Agent-Run Purchasing Cooperative, as the Aggregator (key ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5)
+- Example Medical Supply Co., as the Supplier (key ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678)
+
+## Terms
+
+### 1. Term of agreement (UP:Fixed-Term, clause "term")
+
+This Agreement is in force from 1 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC.
+
+### 2. Price by reference to a price list (UP:Price-Reference, clause "price")
+
+The price of each Item in scope is its price in the most recent reference price list attested by the Supplier that is effective at the time of purchase, multiplied by 1.00 and rounded to 2 decimal places, rounding half to even.
+
+### 3. Notices (UP:Notices, clause "notices")
+
+Any notice under this Agreement is given by a signed attestation recorded on this Agreement's chain of events, and is given at the time stated in that attestation.
+
+## Signatures
+
+Each party below signs the agreement identified by sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d. The signed text above is generated from that agreement and the Term definitions it pins by hash, so the text and the data cannot differ.
+
+- Hypothetical Agent-Run Purchasing Cooperative (the Aggregator): signature over sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d
+- Example Medical Supply Co. (the Supplier): signature over sha256:0dbddc6b20e878c5caaaf4f2aeb6b3bc498100c103863bc1c5b8887e087b059d

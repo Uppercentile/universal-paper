@@ -778,9 +778,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The twenty-eight entries keep Joe's wording; a few phrases the README singles out are pinned here."""
+    """The twenty-nine entries keep the packaged wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 29)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 30)) and by[2]["outcome"] == "held_in_part"
     assert by[27]["outcome"] == "held_in_part" and "parent" not in by[27] and by[27]["date"] == "2026-12-04"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
@@ -865,6 +865,29 @@ def test_research_question_028_figure_tests_and_fingerprints(dist):
     master = mcp_server.derive_state(bundle, facts["now"])["chains"][0]["state_hash"]
     assert facts["now"] == "2027-05-20T00:00:00Z" and master == "sha256:dcedbfcaf67081f19955e387ed70d5b9f30bdfd3f41476ee46e358d4129516fa" and master in e["known"][-3]
 
+
+
+def test_research_note_029_agent_signature(dist):
+    """Note 029 is a note with no example reusable: it links its test folder in place of a source bundle, serves its
+    picture byte for byte, keeps the short section id it was written with, and lists no parts. The state fingerprint
+    it names is the one the reference engine derives from the public mandate-cap bundle."""
+    e = next(x for x in research_library.ENTRIES if x["n"] == 29)
+    assert e["kind"] == "note" and e["status"] == "exploring" and e["date"] == "2026-12-05" and "parent" not in e
+    tests = "https://github.com/Uppercentile/universal-paper/tree/main/research/agent-signature"
+    page = (dist / "research/agent-signature/index.html").read_text(encoding="utf-8")
+    main = page.split('<main id="main"', 1)[1].split("</main>", 1)[0]
+    assert f'<a href="{tests}"><svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg>Test folder</a>' in main and "Source bundle" not in main
+    assert main.count(f'<a href="{tests}">the test folder</a>') == 1 and main.count('class="rs-filed"') == 1
+    assert '<h2 id="a-first-reading" class="sec">' in main and "15 min read" in main and 'data-th="' not in main.split('id="eight-marks-measured"', 1)[1]
+    png = (dist / "research/agent-signature/environments.png").read_bytes()
+    assert png == (ROOT / "research/agent-signature/environments.png").read_bytes() and png.startswith(b"\x89PNG")
+    record = json.loads((dist / "research/agent-signature/entry.json").read_text(encoding="utf-8"))
+    assert record["parts"] == [] and record["reading_minutes"] == 15 and len(record["detail"]["sections"]) == 9
+    folder = ROOT / "research/agent-signature"
+    assert all((folder / f).is_file() for f in ["run.py", "facts.json", "marks-results.json", "environments-results.json", "reading/README.md", "reading/reading-results.json"])
+    facts = json.loads((folder / "facts.json").read_text(encoding="utf-8"))
+    state = mcp_server.derive_state("example:mandate-cap", facts["state"]["at"])["chains"][0]["state_hash"]
+    assert state == facts["state"]["fingerprint"] == "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815" and state in page
 
 def test_research_discovery_files(dist):
     llms = (dist / "llms.txt").read_text(encoding="utf-8")

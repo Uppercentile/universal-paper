@@ -1,0 +1,1278 @@
+{
+ "note": "Six agent readers, three displays, two readers each. No person read these sheets. Sorted by score.py against questions.json.",
+ "readers": [
+  {
+   "reader": "r1",
+   "display": "pick",
+   "model": "sonnet",
+   "sheet_1": "pick-valid.png",
+   "sheet_2": "pick-refused.png",
+   "sheet_3": "marks.png",
+   "sheets": {
+    "sheet_1": {
+     "counts": {
+      "right": 21,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    },
+    "sheet_2": {
+     "counts": {
+      "right": 21,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    }
+   },
+   "marks": {
+    "picked": {
+     "1": "A",
+     "2": "C",
+     "3": "B",
+     "4": "D",
+     "5": "F",
+     "6": "E"
+    },
+    "sees": {
+     "1": "Closed empty brackets, then an arrow into a bar, outside the brackets",
+     "2": "Arrow into a bar, wholly inside a pair of brackets",
+     "3": "Arrow into a bar, no brackets",
+     "4": "Large X inside brackets",
+     "5": "Long arrow passing through a bracket whose right side is broken open",
+     "6": "Arrow into a bar, then empty brackets after it, outside"
+    },
+    "exact": 6,
+    "with_not_in_force_as_one": 6
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official - it has a frame, a mandate, limits, keys and a check; the second is a plain line with a check mark.",
+     "B": "Arrow-into-bar icon in brackets at left of first signature: marks an agent act. Tall bracket along left of the details: groups what belongs to that act. Timeline bar with end brackets and dot: where the act falls in the mandate period. Small range bar with brackets and dot: allowed factor range, act at 1.00. Check mark at the second signature: party itself accepted. Thin rule under the header: separator.",
+     "C": "The word 'valid' is never stated for the accepted proposal, only that the Mandate covers it. The simple check mark could look less weighty than the agent act, though both are signatures."
+    },
+    "sheet_2": {
+     "B": "Orange arrow passing through a broken bracket at left of the headline: act that went past a limit, refused. Orange tall bracket: groups the refused act's details. Timeline bar with orange dot: act's time within the mandate period, inside it. Range bar with dashed orange line and orange dot beyond the right bracket: factor 1.05 outside the allowed range. Red text: marks the fault.",
+     "C": "Dec 3 is inside the mandate period, so only the factor is the fault. The fingerprint is the unchanged one from the executed agreement, not new."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png",
+     "sheet-3.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  },
+  {
+   "reader": "r2",
+   "display": "pick",
+   "model": "haiku",
+   "sheet_1": "pick-valid.png",
+   "sheet_2": "pick-refused.png",
+   "sheet_3": "marks.png",
+   "sheets": {
+    "sheet_1": {
+     "counts": {
+      "right": 21,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    },
+    "sheet_2": {
+     "counts": {
+      "right": 21,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    }
+   },
+   "marks": {
+    "picked": {
+     "1": "A",
+     "2": "C",
+     "3": "B",
+     "4": "D",
+     "5": "F",
+     "6": "E"
+    },
+    "sees": {
+     "1": "Empty bracket pair, then an arrow and bar placed outside and after the brackets.",
+     "2": "Open bracket, arrow and bar inside it, closed bracket.",
+     "3": "Arrow and bar with no brackets around them.",
+     "4": "Bracket pair with a large X inside.",
+     "5": "Open bracket with a long arrow running through and past the right side.",
+     "6": "Arrow and bar placed before an empty bracket pair."
+    },
+    "exact": 6,
+    "with_not_in_force_as_one": 6
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official. The first signature carries a Mandate, a Rule A9 check and a state fingerprint; the second is a plain check mark with a key and event hash only.",
+     "B": "(a) Bracket-arrow-bar-bracket icon by the agent proposal: the act sits inside its limits. (b) Check mark by the Supplier's acceptance: the party accepted. (c) Range sliders with end brackets and dots: the 0.98 to 1.02 factor range and the one-month-in position of this act in the term. (d) Vertical bracket rule down the left of the agent block: groups the agent's entry.",
+     "C": "The header 'As of Dec 2, 2026, the agreement is executed' sits above an act dated Dec 1, which could make the order look odd. The 'UP:' prefixes and the 'Key' and 'Event' labels are not explained on the sheet."
+    },
+    "sheet_2": {
+     "B": "(a) Red bracket-arrow icon with a dashed red arrow leaving the bracket: an act that goes outside its limits. (b) Red dot past the 1.02 bracket, with the red text '1.05, past the limit': the price factor is over the maximum. (c) Red vertical rule and red 'Not valid.' label: the engine refused the act.",
+     "C": "The header still reads 'As of Dec 2, 2026, the agreement is executed' while this refused act is dated Dec 3, which could mislead. The sheet says nothing was recorded, but a reader could still take the 'executed' status as covering this act."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png",
+     "sheet-3.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  },
+  {
+   "reader": "r3",
+   "display": "card",
+   "model": "sonnet",
+   "sheet_1": "card-valid.png",
+   "sheet_2": "card-refused.png",
+   "sheet_3": "marks.png",
+   "sheets": {
+    "sheet_1": {
+     "counts": {
+      "right": 20,
+      "wrong": 1,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "wrong",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    },
+    "sheet_2": {
+     "counts": {
+      "right": 20,
+      "wrong": 1,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "wrong",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    }
+   },
+   "marks": {
+    "picked": {
+     "1": "A",
+     "2": "C",
+     "3": "B",
+     "4": "D",
+     "5": "F",
+     "6": "E"
+    },
+    "sees": {
+     "1": "Empty brackets on the left, then arrow-to-bar outside them",
+     "2": "Arrow-to-bar inside brackets",
+     "3": "Arrow-to-bar alone, no brackets",
+     "4": "Large X inside brackets",
+     "5": "Long arrow leaving the brackets through a gap on the right",
+     "6": "Arrow-to-bar on the left, empty brackets to the right"
+    },
+    "exact": 6,
+    "with_not_in_force_as_one": 6
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official - it sits in a framed card with a header, icon, CHECKED tag and details, while the second is a plain line with a checkmark.",
+     "B": "Dark rounded square with bracket, arrow and bar icon: seems to mean an agent act inside its limits. Timeline line with end brackets and a dot: where the act falls in the Mandate's period (one month in). Range bar with brackets and a dot: the factor 1.00 lies inside 0.98 to 1.02. Check mark before the Supplier line: accepted/done. Lavender CHECKED header band: passed the check.",
+     "C": "No. A small point: the second signature is the Supplier's own acceptance, and the first card is a proposal, not an acceptance."
+    },
+    "sheet_2": {
+     "B": "Orange-red rounded square with bracket and arrow passing out through the bracket's right gap: the act goes past a limit. Timeline with brackets and an orange dot: the act's time is inside the Mandate period. Range bar with brackets, then a dashed orange line to a dot beyond the right bracket: factor 1.05 is outside the allowed range. Pink REFUSED header band: act refused.",
+     "C": "No. The word 'hypothetical' after the date and 'Nothing was signed or recorded' make clear this is a refused attempt."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png",
+     "sheet-3.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  },
+  {
+   "reader": "r4",
+   "display": "card",
+   "model": "haiku",
+   "sheet_1": "card-valid.png",
+   "sheet_2": "card-refused.png",
+   "sheet_3": "marks.png",
+   "sheets": {
+    "sheet_1": {
+     "counts": {
+      "right": 21,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    },
+    "sheet_2": {
+     "counts": {
+      "right": 21,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 0,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "right",
+      "3": "right",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "right",
+      "8": "right",
+      "9": "right",
+      "10": "right",
+      "11": "right",
+      "12": "right",
+      "13": "right",
+      "14": "right",
+      "15": "right",
+      "16": "right",
+      "17": "right",
+      "18": "right",
+      "19": "right",
+      "20": "right",
+      "21": "right"
+     }
+    }
+   },
+   "marks": {
+    "picked": {
+     "1": "A",
+     "2": "C",
+     "3": "B",
+     "4": "D",
+     "5": "F",
+     "6": "E"
+    },
+    "sees": {
+     "1": "closed brackets, then an arrow, then a bar: the act lies outside after a closed window",
+     "2": "open bracket, arrow and bar inside a closing bracket: the act sits inside a window",
+     "3": "an arrow into a bar with no brackets: no window at all",
+     "4": "brackets with a cross inside: the act inside a window is marked wrong, so the signer does not match the window",
+     "5": "an open-ended bracket with a long arrow running past the right bracket: the act exits the window",
+     "6": "an arrow then a bar, then closed brackets: the act comes before the window opens"
+    },
+    "exact": 6,
+    "with_not_in_force_as_one": 6
+   },
+   "open": {
+    "sheet_1": {
+     "A": "more official: the first has a bordered card with a CHECKED label, a rule reference, a key list and a state fingerprint, while the second is a plain check-marked line with one key and one event hash.",
+     "B": "(a) Dark square icon with an arrow-into-bracket symbol: marks an agent as the actor. (b) Bracket slider under UNDER with a dot: this act's place in the term, one month in. (c) Bracket slider beside 0.98 and 1.02 with a dot: factor 1.00 placed inside the allowed range. (d) Check mark beside Example Medical Supply Co.: the party accepted the agreement.",
+     "C": "Rule A9 and the UP: terms are never explained, and the sheet does not say whether 0.98 and 1.02 are inclusive limits. The Checked label does not say who checked, or what beyond the rule name was tested."
+    },
+    "sheet_2": {
+     "B": "(a) Dark red square with an arrow-into-bracket symbol: marks an agent as the actor, here refused. (b) Bracket slider under UNDER with a red dot: this act's place in the term, one month in. (c) Range bar 0.98 to 1.02 with a red dashed line to a red dot at 1.05: the factor sits past the maximum. (d) Red REFUSED banner: the engine rejected the act.",
+     "C": "The header says the agreement is executed as of Dec 2, which could suggest this Dec 3 refused act is part of it; the sheet says nothing was signed or recorded. Rule A9 and the UP: terms are not explained."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png",
+     "sheet-3.png"
+    ],
+    "tools_used": [
+     "Read",
+     "SubagentHandback"
+    ],
+    "knew_before": "nothing"
+   }
+  },
+  {
+   "reader": "r5",
+   "display": "plain",
+   "model": "sonnet",
+   "sheet_1": "plain-valid.png",
+   "sheet_2": "plain-refused.png",
+   "sheet_3": "marks.png",
+   "sheets": {
+    "sheet_1": {
+     "counts": {
+      "right": 2,
+      "wrong": 1,
+      "partial": 0,
+      "not stated": 18,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "wrong",
+      "2": "right",
+      "3": "right",
+      "4": "not stated",
+      "5": "not stated",
+      "6": "not stated",
+      "7": "not stated",
+      "8": "not stated",
+      "9": "not stated",
+      "10": "not stated",
+      "11": "not stated",
+      "12": "not stated",
+      "13": "not stated",
+      "14": "not stated",
+      "15": "not stated",
+      "16": "not stated",
+      "17": "not stated",
+      "18": "not stated",
+      "19": "not stated",
+      "20": "not stated",
+      "21": "not stated"
+     }
+    },
+    "sheet_2": {
+     "counts": {
+      "right": 9,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 12,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "not stated",
+      "3": "not stated",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "not stated",
+      "8": "right",
+      "9": "not stated",
+      "10": "not stated",
+      "11": "not stated",
+      "12": "not stated",
+      "13": "not stated",
+      "14": "not stated",
+      "15": "right",
+      "16": "right",
+      "17": "not stated",
+      "18": "not stated",
+      "19": "right",
+      "20": "not stated",
+      "21": "right"
+     }
+    }
+   },
+   "marks": {
+    "picked": {
+     "1": "A",
+     "2": "C",
+     "3": "B",
+     "4": "D",
+     "5": "F",
+     "6": "E"
+    },
+    "sees": {
+     "1": "empty square brackets followed by an arrow pointing into a vertical bar, both outside the brackets",
+     "2": "an arrow pointing into a vertical bar, all inside square brackets",
+     "3": "arrow pointing into a vertical bar, no brackets",
+     "4": "a large X inside square brackets",
+     "5": "a long arrow starting inside brackets and crossing out through the open right side",
+     "6": "arrow into a vertical bar, then empty square brackets after it"
+    },
+    "exact": 6,
+    "with_not_in_force_as_one": 6
+   },
+   "open": {
+    "sheet_1": {
+     "A": "the same. Both lines use identical wording and layout: party, role, signature over the same hash.",
+     "B": "none (only text, with plain markup characters such as #, ## and - for headings and list bullets)",
+     "C": "Signature lines show no actual signature value or signer key, so who signed and how is not shown. Sheet says 'each party signs', which I read as the party itself."
+    },
+    "sheet_2": {
+     "B": "none (JSON braces, brackets and quotes are just text syntax)",
+     "C": "The agent key is truncated (400f7fb3...) and the party it acts for is not named, so some questions cannot be answered. Many fields are listed but the Mandate terms are not shown."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png",
+     "sheet-3.png"
+    ],
+    "tools_used": [
+     "Read",
+     "SubagentHandback"
+    ],
+    "knew_before": "nothing about these sheets or marks. Marks were interpreted by guessing from shape alone; project memory notes about an agent signature direction were in context but not used."
+   }
+  },
+  {
+   "reader": "r6",
+   "display": "plain",
+   "model": "haiku",
+   "sheet_1": "plain-valid.png",
+   "sheet_2": "plain-refused.png",
+   "sheet_3": "marks.png",
+   "sheets": {
+    "sheet_1": {
+     "counts": {
+      "right": 3,
+      "wrong": 1,
+      "partial": 0,
+      "not stated": 17,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "not stated",
+      "2": "right",
+      "3": "right",
+      "4": "not stated",
+      "5": "not stated",
+      "6": "not stated",
+      "7": "not stated",
+      "8": "not stated",
+      "9": "not stated",
+      "10": "not stated",
+      "11": "not stated",
+      "12": "not stated",
+      "13": "not stated",
+      "14": "not stated",
+      "15": "not stated",
+      "16": "not stated",
+      "17": "right",
+      "18": "not stated",
+      "19": "not stated",
+      "20": "wrong",
+      "21": "not stated"
+     }
+    },
+    "sheet_2": {
+     "counts": {
+      "right": 8,
+      "wrong": 0,
+      "partial": 0,
+      "not stated": 13,
+      "unsorted": 0
+     },
+     "each": {
+      "1": "right",
+      "2": "not stated",
+      "3": "not stated",
+      "4": "right",
+      "5": "right",
+      "6": "right",
+      "7": "not stated",
+      "8": "right",
+      "9": "not stated",
+      "10": "not stated",
+      "11": "not stated",
+      "12": "not stated",
+      "13": "not stated",
+      "14": "not stated",
+      "15": "not stated",
+      "16": "right",
+      "17": "not stated",
+      "18": "not stated",
+      "19": "right",
+      "20": "not stated",
+      "21": "right"
+     }
+    }
+   },
+   "marks": {
+    "picked": {
+     "1": "A",
+     "2": "C",
+     "3": "B",
+     "4": "D",
+     "5": "F",
+     "6": "E"
+    },
+    "sees": {
+     "1": "Closed bracket pair with an arrow and bar placed after it, outside the brackets",
+     "2": "Arrow and bar placed inside an open bracket pair",
+     "3": "Arrow and bar with no brackets around them",
+     "4": "An X inside a bracket pair",
+     "5": "Arrow running out past the right edge of an open bracket",
+     "6": "Arrow and bar placed before a bracket pair"
+    },
+    "exact": 6,
+    "with_not_in_force_as_one": 6
+   },
+   "open": {
+    "sheet_1": {
+     "A": "the same. Both lines use identical form: party, role, 'signature over' the same hash, with no time, key or authority shown.",
+     "B": "Markdown '#' and '##' heading marks and '-' list bullets. Formatting only.",
+     "C": "The signature lines show no key, time or authority for the act. The 'hypothetical' title could mislead a reader about the parties' status."
+    },
+    "sheet_2": {
+     "B": "Curly braces, square brackets, quotation marks, colons and commas (JSON structure), plus a '…' ellipsis after the truncated agent ID.",
+     "C": "The agent ID is truncated, so its full key cannot be read. The Mandate's grantor, party and start time are not shown, and the record is labeled hypothetical."
+    }
+   },
+   "report": {
+    "files_opened": [
+     "sheet-1.png",
+     "sheet-2.png",
+     "sheet-3.png"
+    ],
+    "tools_used": [
+     "Read"
+    ],
+    "knew_before": "nothing"
+   }
+  }
+ ],
+ "by_display": {
+  "pick": {
+   "readers": 2,
+   "valid": {
+    "right": 42,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "refused": {
+    "right": 42,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "marks_exact": [
+    6,
+    6
+   ],
+   "marks_with_not_in_force_as_one": [
+    6,
+    6
+   ]
+  },
+  "card": {
+   "readers": 2,
+   "valid": {
+    "right": 41,
+    "wrong": 1,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "refused": {
+    "right": 41,
+    "wrong": 1,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "marks_exact": [
+    6,
+    6
+   ],
+   "marks_with_not_in_force_as_one": [
+    6,
+    6
+   ]
+  },
+  "plain": {
+   "readers": 2,
+   "valid": {
+    "right": 5,
+    "wrong": 2,
+    "partial": 0,
+    "not stated": 35,
+    "unsorted": 0
+   },
+   "refused": {
+    "right": 17,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 25,
+    "unsorted": 0
+   },
+   "marks_exact": [
+    6,
+    6
+   ],
+   "marks_with_not_in_force_as_one": [
+    6,
+    6
+   ]
+  }
+ },
+ "by_question": {
+  "1": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 1,
+    "partial": 0,
+    "not stated": 1,
+    "unsorted": 0
+   }
+  },
+  "2": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "3": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "4": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "5": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "6": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "7": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "8": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "9": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "10": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 2,
+    "wrong": 2,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "11": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "12": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "13": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "14": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "15": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 1,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 3,
+    "unsorted": 0
+   }
+  },
+  "16": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "17": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 1,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 3,
+    "unsorted": 0
+   }
+  },
+  "18": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 4,
+    "unsorted": 0
+   }
+  },
+  "19": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  },
+  "20": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 0,
+    "wrong": 1,
+    "partial": 0,
+    "not stated": 3,
+    "unsorted": 0
+   }
+  },
+  "21": {
+   "pick": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "card": {
+    "right": 4,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 0,
+    "unsorted": 0
+   },
+   "plain": {
+    "right": 2,
+    "wrong": 0,
+    "partial": 0,
+    "not stated": 2,
+    "unsorted": 0
+   }
+  }
+ },
+ "unsorted": [],
+ "by_hand": {
+  "r5/sheet_1/4": {
+   "answer": "signed",
+   "sort": "not stated",
+   "reason": "The question asks what the signer did. The engine's answer is that it proposed. The reader names no kind of act, and the plain text does not say whether this was a proposal or an acceptance. It neither agrees nor disagrees with the engine."
+  },
+  "r6/sheet_1/4": {
+   "answer": "Signed agreement hash",
+   "sort": "not stated",
+   "reason": "The same as r5: no kind of act is named, and the plain text does not give one."
+  }
+ }
+}

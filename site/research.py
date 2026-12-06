@@ -174,16 +174,18 @@ def prose(h):
     """Numbers the h2s, builds the section list, and labels table cells for narrow screens."""
     toc = []
 
-    def h2(mt):
-        t = mt.group(1)
-        i = slugify(t)
+    def h2(mt):  # <h2 id="x"> keeps a shorter id than the title would give
+        t = mt.group(2)
+        i = mt.group(1) or slugify(t)
         toc.append((i, t, len(toc) + 1))
         return (f'<h2 id="{i}" class="sec"><span class="sn">{len(toc):02d}</span><span>{t}</span>'
                 f'<a class="anchor" href="#{i}" aria-label="Link to this section: {esc(plain(t).strip())}">#</a></h2>')
-    body = re.sub(r"<h2>(.*?)</h2>", h2, h, flags=re.S)
+    body = re.sub(r'<h2(?: id="([a-z0-9-]+)")?>(.*?)</h2>', h2, h, flags=re.S)
 
     def table(mt):
         t = mt.group(1)
+        if re.search(r"<td\s", t):  # cells with their own attributes (a figure's table) would be labeled out of order
+            return mt.group(0)
         heads = re.findall(r"<th>(.*?)</th>", t, re.S)
 
         def tr(r):
@@ -435,7 +437,7 @@ class Research:
         if e.get("parent"):
             r["parent"] = e["parent"]
         parts = [p["n"] for p in L.parts_of(self.real, e["n"])]
-        if parts:
+        if parts or e["kind"] == "note":
             r["parts"] = parts
         if e.get("related"):
             r["related"] = e["related"]
@@ -735,7 +737,7 @@ class Research:
             if a not in ids:
                 raise SystemExit(f"research entry {e['n']}: broken tab panel {a}")
         words = len(plain(re.sub(r"<pre\b.*?</pre>", " ", top + body, flags=re.S)).split())
-        minutes = max(math.ceil(words / 220), 1)
+        minutes = e.get("minutes") or max(math.ceil(words / 220), 1)  # an entry may give its own count
         if k in ("note", "experiment"):
             self.minutes[e["n"]] = minutes
 
@@ -752,10 +754,11 @@ class Research:
                 "reusable": f"Published {on(e)} · {len(self.files_of(e)) if k == 'reusable' else 0} files · CC0 1.0 · Simulated",
                 "question": f"Asked {on(e)}{' · Answered ' + on(self.by[e['answered_by']]) if e.get('answered_by') else ''} · {L.IMPACT[e['impact']]}"}[k]
         # an experiment that publishes its own files (attach) needs no reusable, so it may stand without a parent note
-        vec = self.vectors_for(e) if k != "question" and not (k == "experiment" and e.get("attach")) else None
+        vec = self.vectors_for(e) if k != "question" and not (k in ("experiment", "note") and e.get("attach")) else None
         acts = [(md_of(e), "doc", "View as Markdown"), (f"{path}entry.json", "hash", "Record (JSON)")] + {
             "note": ([(f"{path}summary.json", "hash", "Summary (JSON)")] if e.get("summary_json") else [])
-                    + [(f"{path_of(vec)}{vec['show']}" if vec else "", "link", e.get("example")), (BUNDLE_URL, "ext", "Source bundle")],
+                    + ([(f"{path_of(vec)}{vec['show']}", "link", e.get("example"))] if vec else [])
+                    + [(e["tests"], "ext", "Test folder") if e.get("tests") else (BUNDLE_URL, "ext", "Source bundle")],
             "experiment": [(f"{path}{e['attach'][0][0]}", "link", e.get("attach_label") or "The texts") if e.get("attach") else (path_of(vec) if vec else "", "link", "The files"),
                            (e.get("bundle") or BUNDLE_URL, "ext", "Source bundle")],
             "reusable": [(f"{path}{e.get('show')}", "link", e.get("show")), (BUNDLE_URL, "ext", "Source bundle")],
@@ -789,7 +792,7 @@ class Research:
                  ("collection", None, "/research/", "Universal Paper Research")]
         if parent:
             links.append(("up", None, path_of(parent), f"{L.label(parent)}: {parent['title']}"))
-        if k == "note":
+        if k == "note" and vec:
             links.append(("alternate", "application/json", f"{path_of(vec)}{vec['show']}", f"{e['example']} (JSON, simulated)"))
             if e.get("summary_json"):
                 links.append(("describedby", "application/json", f"{path}summary.json", "Machine-readable summary (JSON)"))
@@ -957,7 +960,7 @@ class Research:
                 self.out[f"{self.by[n]['slug']}/{f['name']}"] = (EX / f["name"]).read_bytes()
         for e in self.real:  # data files published beside an entry, unchanged
             for name, src in e.get("attach") or []:
-                self.out[f"{e['slug']}/{name}"] = (EX / src).read_text(encoding="utf-8")
+                self.out[f"{e['slug']}/{name}"] = (EX / src).read_bytes() if name.endswith(".png") else (EX / src).read_text(encoding="utf-8")
         for name, sch in research_schemas.all_schemas(self.schema).items():
             if not sch["$id"].startswith(f"{self.base}/research/schema/0/"):
                 raise SystemExit(f"research schema {name}: $id {sch['$id']} must be served under /research/schema/0/")

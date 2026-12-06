@@ -1,0 +1,90 @@
+{
+ "sheet_1": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "proposed",
+  "5": "yes - the sheet says the Mandate covers this event; the word 'valid' is not used",
+  "6": "Checked against Rule A9: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative (the party itself)",
+  "8": "A Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no - authority runs until Dec 31, 2027, 00:00 UTC",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept",
+  "13": "no - Aggregator only",
+  "14": "Lowest 0.98, highest 1.02",
+  "15": "yes - 1.02 is the stated upper end, drawn as a closed bracket",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no - items are 'any' (not limited)",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "A": "more official - it has a frame, a mandate, limits, keys and a check; the second is a plain line with a check mark.",
+  "B": "Arrow-into-bar icon in brackets at left of first signature: marks an agent act. Tall bracket along left of the details: groups what belongs to that act. Timeline bar with end brackets and dot: where the act falls in the mandate period. Small range bar with brackets and dot: allowed factor range, act at 1.00. Check mark at the second signature: party itself accepted. Thin rule under the header: separator.",
+  "C": "The word 'valid' is never stated for the accepted proposal, only that the Mandate covers it. The simple check mark could look less weighty than the agent act, though both are signatures."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "tried to propose",
+  "5": "no - 'Not valid'; the engine refuses it",
+  "6": "Factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative (the party itself)",
+  "8": "A Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no - authority runs until Dec 31, 2027, 00:00 UTC",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept",
+  "13": "no - Aggregator only",
+  "14": "Lowest 0.98, highest 1.02",
+  "15": "yes - 1.02 is the stated upper end, drawn as a closed bracket",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no - items are 'any' (not limited)",
+  "19": "Rule A9, Bounded delegation",
+  "20": "b89f",
+  "21": "d815",
+  "B": "Orange arrow passing through a broken bracket at left of the headline: act that went past a limit, refused. Orange tall bracket: groups the refused act's details. Timeline bar with orange dot: act's time within the mandate period, inside it. Range bar with dashed orange line and orange dot beyond the right bracket: factor 1.05 outside the allowed range. Red text: marks the fault.",
+  "C": "Dec 3 is inside the mandate period, so only the factor is the fault. The fingerprint is the unchanged one from the executed agreement, not new."
+ },
+ "marks": {
+  "1": {
+   "sees": "Closed empty brackets, then an arrow into a bar, outside the brackets",
+   "means": "A"
+  },
+  "2": {
+   "sees": "Arrow into a bar, wholly inside a pair of brackets",
+   "means": "C"
+  },
+  "3": {
+   "sees": "Arrow into a bar, no brackets",
+   "means": "B"
+  },
+  "4": {
+   "sees": "Large X inside brackets",
+   "means": "D"
+  },
+  "5": {
+   "sees": "Long arrow passing through a bracket whose right side is broken open",
+   "means": "F"
+  },
+  "6": {
+   "sees": "Arrow into a bar, then empty brackets after it, outside",
+   "means": "E"
+  }
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png",
+   "sheet-3.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}
