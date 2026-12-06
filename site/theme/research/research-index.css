@@ -350,3 +350,34 @@
   .rx-lt-c .rx-sq { flex-wrap: wrap; }
   .rs-side { flex-wrap: wrap; row-gap: 8px; }
 }
+
+/* Phones: the library's controls in three tidy rows. The kinds scroll in one line, the search has the full width,
+   then Filters, Sort and the List/Threads switch share one row. The kind is already marked in its own row, so its chip is not repeated. */
+@media (max-width: 640px) {
+  .rx-lib .rs-kinds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 24px -16px 0; padding: 2px 16px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); }
+  .rx-lib .rs-kinds::-webkit-scrollbar { display: none; }
+  .rx-lib .rs-kinds .rs-f.rs-kf { flex: none; min-height: 40px; padding: 0 14px; font-size: 14px; gap: 8px; }
+  .rx-lib .rs-kinds .rs-f.rs-kf:last-child { margin-right: 16px; }
+  .rx-lib .rx-results { margin-top: 14px; }
+  .rx-lib .rs-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .rx-lib .rs-bar .rs-search { grid-column: 1 / -1; order: 0; height: 48px; }
+  .rx-lib .rs-bar .rs-search kbd { display: none; }
+  .rx-lib .rx-fbtn { order: 1; height: 40px; padding: 0 14px; font-size: 14px; }
+  .rx-lib .rs-sort { order: 2; min-width: 0; }
+  .rx-lib .rs-sort > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .rx-lib .rs-sort select { width: 100%; height: 40px; padding: 0 30px 0 14px; font-size: 14px; background-position: right 10px center; }
+  .rx-lib .rx-view { order: 3; padding: 3px; }
+  .rx-lib .rx-view button { height: 32px; padding: 0 12px; font-size: 14px; }
+  .rx-lib .rs-active { margin: 14px 0 4px; min-height: 32px; font-size: 14px; }
+  #rs-chips .rs-chip[data-f="kind"] { display: none; }
+
+  /* A search from the hero puts its results first (research-index.js sets rx-focus while it has words in it). */
+  .rx-focus .rx-fig, .rx-focus .rx-tally, .rx-focus .rx-latest, .rx-focus #start, .rx-focus #coverage { display: none; }
+  .rx-focus .rx-quick { position: static; margin-top: 10px; }
+  .rx-focus .rx-hero { padding-bottom: 8px; }
+  .rx-focus #library { padding-top: 28px; }
+}
+@media (max-width: 374px) {
+  .rx-lib .rs-bar { grid-template-columns: auto minmax(0, 1fr); }
+  .rx-lib .rx-view { grid-column: 1 / -1; justify-self: start; }
+}
