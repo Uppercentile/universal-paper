@@ -24,6 +24,7 @@ import math
 import re
 from pathlib import Path
 
+import research_index
 import research_library as L
 import research_schemas
 
@@ -64,6 +65,8 @@ ANSWER_CHANGES = {"fee": ("rounds to $21.89", "rounds to $21.98", "One amount in
 TAB = {"fee": "A payment it accepted", "rate": "A change that did not happen", "prices": "The prices a supplier charged"}
 CTA = {"note": "Read the note", "experiment": "Open the experiment", "reusable": "Get the files", "question": "Read the question"}
 LD_TYPE = {"note": "TechArticle", "experiment": "TechArticle", "reusable": "Dataset", "question": "WebPage"}
+# The optional one-line `brief` for lists of entries, by entry number (theme/research/briefs.json). The summary is never changed.
+BRIEFS = {b["number"]: b for b in json.loads((SRC / "briefs.json").read_text(encoding="utf-8"))["entries"]}
 NOTICE_HTML = ('<div class="announce rs-notice" role="note" aria-label="Research notice"><div class="wrap"><span class="pill">Research</span>'
                f"<span>{NOTICE}</span></div></div>")
 
@@ -412,12 +415,12 @@ class Research:
         return t
 
     # ---- a whole page, with this section's notice
-    def page(self, path, title, desc, main, *, scripts="", ld=(), links=(), kind="website", crumbs):
+    def page(self, path, title, desc, main, *, scripts="", ld=(), links=(), kind="website", crumbs, style=None):
         notice = NOTICE_HTML
         if self.preview:
             notice += (f'\n<div class="rs-sample" role="note">Preview only. Entries {L.no(len(self.real) + 1)} to {len(self.all)} are samples for '
                        f"checking the layout. Only entries 001 to {L.no(len(self.real))} are real.</div>")
-        html_text = self.site.page(path, title, desc, main, style=self.style, scripts=scripts, kind=kind, ld=ld, links=links,
+        html_text = self.site.page(path, title, desc, main, style=style or self.style, scripts=scripts, kind=kind, ld=ld, links=links,
                                    robots="noindex,nofollow" if self.preview else "index,follow", announce=notice, crumbs=crumbs)
         if NOTICE not in html_text:
             raise SystemExit(f"{path}: the Research notice is missing")
@@ -433,7 +436,7 @@ class Research:
     # ---- the record: the same shape in index.json and in each entry.json
     def record(self, e):
         r = {"format": "up-research/entry/0", "number": e["n"], "kind": e["kind"], "slug": e["slug"], "title": e["title"], "summary": e["summary"],
-             "status": e["status"], "topics": e["topics"], "language_change": e["impact"], "built_on": e["built_on"], "published": e["date"], "updated": e.get("updated") or e["date"]}
+             **({"brief": BRIEFS[e["n"]]["brief"]} if e["n"] in BRIEFS else {}), "status": e["status"], "topics": e["topics"], "language_change": e["impact"], "built_on": e["built_on"], "published": e["date"], "updated": e.get("updated") or e["date"]}
         if e.get("parent"):
             r["parent"] = e["parent"]
         parts = [p["n"] for p in L.parts_of(self.real, e["n"])]
@@ -867,27 +870,18 @@ class Research:
 
     def build_index(self):
         b = self.base
-        full = len(self.all) >= FULL_AT
-        feat = next((e for e in self.all if e.get("featured")), self.all[0])
-        feat_parts = L.parts_of(self.all, feat["n"])
-        rest = [e for e in self.all if e["n"] != feat["n"] and e.get("parent") != feat["n"]]
+        for n, x in BRIEFS.items():  # a brief belongs to the entry it names, and fits in a list
+            if n not in self.by or self.by[n]["slug"] != x["slug"] or not 1 <= len(x["brief"]) <= research_index.BRIEF_MAX:
+                raise SystemExit(f"research/briefs.json: entry {n} ({x.get('slug')}) does not match an entry or its brief is not 1 to {research_index.BRIEF_MAX} characters")
+        idx_json = self.index_json()
+        records = {e["n"]: json.loads(self.out[f"{e['slug']}/entry.json"]) for e in self.real}
+        heads = {s["u"]: s["h"] for s in self.site.search if s["k"] == "research"}
         labels = "\n".join(f'<div><dt><span class="rs-status{v[2]}">{v[0]}</span></dt><dd>{v[1]}</dd></div>' for v in L.STATUS.values())
+        X = research_index.Index(idx_json, records, heads, base=b, pills={k: v[2] for k, v in L.STATUS.items()}, labels_html=labels)
         idx = self.fill(read("content/index.html"), {
-            "FEATURED": L.featured({**feat, "minutes": self.minutes.get(feat["n"], feat.get("minutes"))}, feat_parts),
-            "LATEST": L.latest(rest) if full and len(rest) >= 3 else "",
-            "LIBRARY": L.library(self.all) if full else L.short_list(self.all),
-            "KINDS": L.kind_cards(self.all, full), "TOPICS": L.topic_cards(self.all, full), "LABELS": labels})
-        acts = (f'<p class="rs-acts"><a href="#library">{ico("search")}Search the library</a><a href="#kinds">{ico("doc")}Four kinds</a>'
-                f'<a href="#topics">{ico("hash")}Topics</a><a href="#agents">{ico("bot")}For agents</a></p>') if full else ""
-        n = len(self.all)
+            "HERO": X.hero(), "START": X.start(), "COVER": X.cover(), "LIBRARY": X.library(),
+            "KINDS": X.kinds_dl(), "KINDS_H": X.kinds_h(), "LABELS": labels, "OPEN_LINE": X.open_line()})
         main = f"""<main id="main">
-  <div class="wrap phero cg-hero rs-hero rs-home">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Universal Paper</a><span aria-hidden="true">/</span><span>Research</span></nav>
-    <h1 class="display">Research</h1>
-    <p class="lede">{INDEX['lede']}</p>
-    <p class="tmeta">{n} {'entry' if n == 1 else 'entries'} · {len(L.KINDS)} kinds · {len(L.TOPICS)} topics · Not part of the language</p>
-    {acts}
-  </div>
 {idx.rstrip()}
 </main>"""
         ids = re.findall(r'\bid="([^"]+)"', main)
@@ -909,8 +903,8 @@ class Research:
              "encoding": [self.media("/research/index.json", "application/json", "Machine-readable list of research entries"),
                           self.media("/research/feed.atom", "application/atom+xml", "Feed of research entries")],
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(self.real),
-                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {**self.ld_ref(e), "additionalType": f"{b}/research/#kind-{e['kind']}"}}
-                                                for i, e in enumerate(self.real)]}},
+                            "itemListElement": X.ld_items([{"@type": "ListItem", "position": i + 1, "item": {**self.ld_ref(e), "additionalType": f"{b}/research/#kind-{e['kind']}"}}
+                                                           for i, e in enumerate(self.real)])}},
             term_set("kinds", "Kinds of research entry", [(f"kind-{k}", nm, d) for k, nm, _, d in L.KINDS]),
             term_set("topics", "Research topics", [(f"topic-{k}", t, d) for k, t, d in L.TOPICS]),
         ]
@@ -921,9 +915,10 @@ class Research:
                  ("describedby", "application/schema+json", "/research/schema/0/query-manifest.schema.json", "JSON Schema for a query manifest"),
                  ("describedby", "application/schema+json", "/research/schema/0/query-trace.schema.json", "JSON Schema for a query trace"),
                  ("describedby", "application/schema+json", "/research/schema/0/explanation.schema.json", "JSON Schema for an explanation")]
-        self.out["index.html"] = self.page("/research/", INDEX["title"], INDEX["desc"], main, scripts=js("research-library.js") if full else "", ld=ld,
+        self.out["index.html"] = self.page("/research/", INDEX["title"], INDEX["desc"], main, ld=ld, style=self.style.replace("</style>", read("research-index.css") + "</style>"),
+                                           scripts=f"<script>{X.data_js()}</script>\n" + js("research-index.js"),
                                            links=links, crumbs=[("Universal Paper", f"{b}/"), ("Research", f"{b}/research/")])
-        self.out["index.json"] = pretty(self.index_json())
+        self.out["index.json"] = pretty(idx_json)
         # GitHub Pages serves .atom as application/atom+xml, the registered type for Atom; .xml goes out as application/xml.
         # feed.xml stays, the same bytes, so links and subscriptions made before feed.atom keep working.
         self.out["feed.atom"] = self.out["feed.xml"] = self.feed()

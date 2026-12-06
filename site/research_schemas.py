@@ -90,6 +90,7 @@ def all_schemas(base):
             "kind": {"enum": kinds, "description": " ".join(f"{k}: {d}" for k, _, _, d in L.KINDS)},
             "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The last part of the address: /research/<slug>/."},
             "title": TEXT, "summary": m(TEXT, description="One or two sentences. Backticks mark code."),
+            "brief": m(TEXT, maxLength=140, description="Optional. One line for lists of entries: what a reader gets from the entry. Not shown on the entry's own page, and not a replacement for summary. Backticks mark code."),
             "status": {"enum": list(L.STATUS), "description": " ".join(f"{k}: {v[1]}" for k, v in L.STATUS.items())},
             "topics": lst({"enum": topics}, minItems=1, maxItems=3, uniqueItems=True, description="From a fixed list. The first is the primary topic."),
             "language_change": {"enum": list(L.IMPACT), "description": "none: needs no change to the language. proposes: would change it."},
