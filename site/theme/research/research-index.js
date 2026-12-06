@@ -214,7 +214,7 @@
     chips.innerHTML = '';
     function chip(f, v) {
       var c = document.createElement('button');
-      c.type = 'button'; c.className = 'rs-chip'; c.textContent = label(f, v);
+      c.type = 'button'; c.className = 'rs-chip'; c.dataset.f = f; c.textContent = label(f, v);
       c.setAttribute('aria-label', 'Remove filter: ' + c.textContent);
       c.addEventListener('click', function () { if (f === 'topic') state.topic = state.topic.filter(function (t) { return t !== v; }); else state[f] = ''; go(); });
       chips.appendChild(c);
@@ -242,7 +242,22 @@
     var lib = $('library'), fb = $('rx-fbtn');
     if (lib) lib.classList.toggle('rx-q', !!state.q);
     if (fb) { var nset = ONE.filter(function (f) { return state[f]; }).length + state.topic.length; fb.querySelector('i').textContent = nset || ''; fb.setAttribute('aria-label', nset ? 'Filters, ' + nset + ' set' : 'Filters'); }
+    if (!state.q) focusMode(false);
     drawQuick(); drawBar();
+  }
+
+  /* ---------- On a phone, a search from the hero puts its results first: the search moves up under the header and the
+     figure, counts, Start here and Evidence fold away until the search is cleared, so the library sits right under it. ---------- */
+  var phone = window.matchMedia('(max-width: 640px)'), mainEl = document.getElementById('main');
+  function focusMode(on) {
+    if (!mainEl || !hq || mainEl.classList.contains('rx-focus') === on) return;
+    var ask = hq.closest('.rx-ask'), lib = $('library');
+    var anchor = !on && lib && lib.contains(document.activeElement) ? lib : ask, y0 = anchor.getBoundingClientRect().top;
+    mainEl.classList.toggle('rx-focus', on);
+    if (on) {
+      var top = head ? head.offsetHeight : 0;  // the header sticks at the top once the notice above it has scrolled away
+      window.scrollTo({ top: window.pageYOffset + ask.getBoundingClientRect().top - top - 12, behavior: 'instant' });
+    } else window.scrollTo({ top: window.pageYOffset + anchor.getBoundingClientRect().top - y0, behavior: 'instant' });
   }
 
   /* ---------- The first results, right under the hero's search, so an answer does not need a scroll ---------- */
@@ -327,7 +342,15 @@
     q.value = state.q; if (hq) hq.value = state.q;
   }
   function go() { shown = PAGE; push(); render(); }
-  function toLibrary() { var l = $('library'); if (l) l.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  function toLibrary() {
+    var l = $('library'); if (!l) return;
+    if (mainEl && mainEl.classList.contains('rx-focus')) {  // a phone search: the results' controls go right under the header
+      var c = l.querySelector('.rs-bar') || l;
+      window.scrollTo({ top: window.pageYOffset + c.getBoundingClientRect().top - (head ? head.offsetHeight : 0) - (bar ? bar.offsetHeight : 0) - 12, behavior: 'instant' });
+      return;
+    }
+    l.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
   function set(f, v, toggle) {
     if (f === 'topic') { var i = state.topic.indexOf(v); if (i >= 0) { if (toggle) state.topic.splice(i, 1); } else state.topic.push(v); }
     else if (f === 'q') { state.q = v; q.value = v; if (hq) hq.value = v; }
@@ -339,7 +362,7 @@
   views.forEach(function (b) { b.addEventListener('click', function () { state.view = b.dataset.view; go(); }); });
   [q, hq].forEach(function (inp) {
     if (!inp) return;
-    inp.addEventListener('input', function () { state.q = inp.value.trim(); if (inp === q && hq) hq.value = inp.value; if (inp === hq) q.value = inp.value; go(); });
+    inp.addEventListener('input', function () { state.q = inp.value.trim(); if (inp === q && hq) hq.value = inp.value; if (inp === hq) q.value = inp.value; go(); if (inp === hq && state.q && phone.matches) focusMode(true); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && inp.value) { e.preventDefault(); set('q', ''); go(); }
       if (e.key === 'Enter' && inp === hq) { e.preventDefault(); qopen = false; drawQuick(); toLibrary(); }
