@@ -1,0 +1,352 @@
+/* Research index, proposed changes. Add after the research rules that are already live.
+   Every new class starts with rx-. It uses the site's own variables and declares no font.
+   The page is set to breathe: one idea to a section, a wide gap between sections, hairlines instead of boxes. */
+:root { --rx-gap: clamp(88px, 11.5vw, 176px); }
+
+/* ---------- Hero: on the page's own light ground, no panel. A statement set very large, one sentence and the search on the left;
+   a figure drawn from the results on the right. Under them, four counts on a ruled line, then the three newest results. ---------- */
+.rx-hero { padding-top: clamp(20px, 2.6vw, 40px); padding-bottom: var(--rx-gap); }
+.rx-hero .crumbs { margin: 0 0 clamp(40px, 6vw, 92px); justify-content: flex-start; }
+.rx-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.rx-copy { min-width: 0; }
+.rx-h1 { margin: 0; font: 400 clamp(48px, 8vw, 122px)/.92 var(--serif); letter-spacing: -.04em; color: var(--ink); }
+.rx-h1-b { display: block; color: var(--ink-3); }
+.rx-kick { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(22px, 2.8vw, 40px); font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+.rx-kick::before { content: ""; width: clamp(32px, 4vw, 56px); height: 1.5px; background: var(--coral); }
+.rx-copy .lede { margin: clamp(28px, 3.4vw, 48px) 0 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); }
+.rx-ask { position: relative; z-index: 3; max-width: 520px; margin-top: clamp(28px, 3.2vw, 44px); }
+.rx-ask .tsearch { height: 64px; width: 100%; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 1px 0 rgba(22,20,58,.04), 0 18px 40px -28px rgba(22,20,58,.35); }
+.rx-ask .tsearch:focus-within { border-color: var(--ink); }
+.rx-ask .tsearch input { font-size: 17px; color: var(--ink); }
+
+/* The figure: the three marks the page uses for a result, drawn large, with how many experiments ended each way */
+.rx-fig { margin: 0; justify-self: end; width: 100%; max-width: 440px; }
+.rx-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rx-fig .g { fill: var(--lilac); opacity: .34; }
+.rx-fig .d { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 1 6; stroke-linecap: round; }
+.rx-fig .full { fill: var(--navy); }
+.rx-fig .edge { fill: var(--canvas); stroke: var(--navy); stroke-width: 2; }
+.rx-fig .miss { fill: var(--canvas); stroke: var(--coral); stroke-width: 2; }
+.rx-fig .n { font: 400 54px/1 var(--serif); letter-spacing: -.03em; fill: var(--ink); }
+.rx-fig .l { font: 500 10.5px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .14em; text-transform: uppercase; fill: var(--ink-2); }
+.rx-fig .e text { text-anchor: end; }
+
+/* The first results, under the hero's search */
+.rx-quick { position: absolute; left: 0; right: 0; top: 72px; padding: 8px; border-radius: var(--r-lg); background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px -24px rgba(22,20,58,.45), 0 0 0 1px rgba(22,20,58,.1); }
+.rx-quick[hidden] { display: none; }
+.rx-quick p { margin: 0; padding: 8px 12px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.rx-quick p b { color: var(--ink); font-weight: 600; }
+.rx-quick-fix { padding-top: 0 !important; }
+.rx-quick ol { list-style: none; margin: 2px 0 0; padding: 0; }
+.rx-quick li a { display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 11px 12px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.rx-quick li a:hover, .rx-quick li a:focus-visible { background: var(--canvas); outline: none; }
+.rx-quick li span, .rx-quick li i { font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.rx-quick li span { font-weight: 600; }
+.rx-quick li b { font: 400 17px/1.25 var(--serif); letter-spacing: -.008em; }
+.rx-quick mark { background: rgba(255,106,74,.22); color: inherit; border-radius: 3px; padding: 0 1px; }
+.rx-quick-all { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px; padding: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; background: none; font: 600 14.5px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.rx-quick-all:hover, .rx-quick-all:focus-visible { background: var(--canvas); outline: none; }
+.rx-quick kbd, .rx-bar kbd { padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line-2); font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; color: var(--ink-3); }
+
+/* Small labels, shared */
+.rx-l, .rx-spot-k, .rx-spot-ev, .rx-spot-art span, .rx-cov thead th, .rx-cov-none, .rx-tally span, .rx-lt-n, .rx-lt-c, .rx-latest time {
+  font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rx-spot .h2 a, .rx-cov tbody th a, .rx-latest a { color: var(--ink); text-decoration: none; }
+.rx-cov tbody th a:hover, .rx-latest a:hover b { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.rx-sq { display: flex; flex-wrap: wrap; gap: 3px; }
+.rx-sq i { width: 10px; height: 10px; border-radius: 2px; background: var(--navy); }
+.rx-sq i.no { background: none; box-shadow: inset 0 0 0 1.5px var(--coral); }
+
+/* Four counts on a ruled line, taken from what the experiments themselves put on record. Two of them are filters. */
+.rx-tally { list-style: none; margin: clamp(56px, 7.4vw, 112px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 3vw, 48px); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line-2); }
+.rx-tally a, .rx-tally div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; padding: clamp(18px, 2vw, 26px) 0 clamp(20px, 2.2vw, 30px); color: var(--ink); text-decoration: none; }
+.rx-tally b { font: 400 clamp(34px, 3.8vw, 54px)/.9 var(--serif); letter-spacing: -.035em; }
+.rx-tally a:hover span { color: var(--ink); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 5px; }
+
+/* The three newest results, one line each: number, title, what was compared, how it came out */
+.rx-latest { padding: 0; margin-top: clamp(28px, 3.4vw, 48px); }
+.rx-latest h2 { margin: 0 0 6px; }
+.rx-latest ol { list-style: none; margin: 0; padding: 0; }
+.rx-latest li + li { border-top: 1px solid var(--line); }
+.rx-latest a { display: grid; grid-template-columns: 64px minmax(0, 1fr) 300px 150px 64px; gap: 8px 24px; align-items: center; padding: clamp(14px, 1.5vw, 20px) 0; }
+.rx-latest b { font: 400 clamp(20px, 1.9vw, 26px)/1.15 var(--serif); letter-spacing: -.014em; }
+.rx-lt-c { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.rx-lt-c .rx-sq { flex-wrap: nowrap; }
+.rx-latest time { text-align: right; white-space: nowrap; }
+
+/* The bar that follows the reader: under the site's header once the hero is out of view */
+.rx-bar { position: fixed; left: 0; right: 0; top: 77px; z-index: 40; visibility: hidden; opacity: 0; transform: translateY(-8px); background: rgba(245,242,236,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-2); transition: opacity .18s var(--ease), transform .18s var(--ease), visibility 0s .18s; }
+.rx-bar.on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.rx-bar .wrap { display: flex; align-items: center; gap: 8px 22px; height: 50px; }
+.rx-bar .wrap > b { font: 600 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.rx-bar ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.rx-bar ol::-webkit-scrollbar { display: none; }
+.rx-bar ol a { display: block; padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--ink-2); text-decoration: none; }
+.rx-bar ol a:hover { color: var(--ink); background: rgba(22,20,58,.06); }
+.rx-bar ol a[aria-current] { background: var(--navy); color: #fff; }
+.rx-bar-q { display: inline-flex; align-items: center; gap: 8px; flex: none; margin-left: auto; height: 34px; max-width: 260px; padding: 0 8px 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font: 500 13.5px/1 var(--sans); color: var(--ink-2); cursor: pointer; }
+.rx-bar-q span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rx-bar-q .ico { flex: none; width: 15px; height: 15px; }
+.rx-bar-q:hover { color: var(--ink); border-color: var(--ink-3); }
+#lines, #coverage, #questions, #library, #rules, #kinds, #status, #organized, #agents { scroll-margin-top: 150px; }
+
+/* ---------- Shared by the sections under the hero ---------- */
+.band.tight.rx-sec { padding-top: 0; padding-bottom: var(--rx-gap); }
+.rx-sec .eyebrow { margin: 0 0 clamp(16px, 1.8vw, 26px); }
+.rx-sec .h2 { margin: 0; max-width: 13ch; font-size: clamp(34px, 4.3vw, 62px); line-height: 1; letter-spacing: -.026em; }
+.rx-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px clamp(32px, 7.4vw, 116px); align-items: start; }
+.rx-split-a { position: sticky; top: 168px; }
+.rx-go { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.rx-go .ico { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+.rx-go:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.rx-go:hover .ico { transform: translateX(3px); }
+/* An experiment's result as a square: full is held, half is held in part, hollow is did not hold. */
+.rx-oc { display: inline-flex; align-items: center; gap: 9px; font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.rx-oc i, .rx-ocs i { flex: none; width: 12px; height: 12px; border-radius: 2.5px; box-shadow: inset 0 0 0 1.5px var(--navy); }
+.rx-oc.oc-held i, .rx-ocs i.oc-held { background: var(--navy); }
+.rx-oc.oc-held_in_part i, .rx-ocs i.oc-held_in_part { background: linear-gradient(90deg, var(--navy) 50%, transparent 50%); }
+.rx-oc.oc-did_not_hold i, .rx-ocs i.oc-did_not_hold { box-shadow: inset 0 0 0 1.5px var(--coral); }
+.rx-oc.oc-inconclusive i, .rx-ocs i.oc-inconclusive { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.rx-ocs { display: inline-flex; flex-wrap: wrap; gap: 5px; vertical-align: middle; }
+
+/* Start here: the first note, alone. A square of the site's moving lines on one side, the note on the other. No box around the pair. */
+.rx-spot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6.4vw, 104px); align-items: center; margin-top: clamp(28px, 3.4vw, 48px); }
+.rx-spot-art { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: var(--r-xl); overflow: hidden; background: var(--navy); isolation: isolate; }
+.rx-spot-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 1.2s var(--ease); }
+.rx-spot:hover .rx-spot-art canvas { transform: scale(1.03); }
+.rx-spot-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(16,14,43,0) 62%, rgba(16,14,43,.5)); }
+.rx-spot-art span { position: absolute; z-index: 1; left: clamp(20px, 2.2vw, 30px); bottom: clamp(18px, 2vw, 26px); color: #fff; }
+.rx-spot-body { min-width: 0; }
+.rx-spot-k { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 clamp(22px, 2.6vw, 36px); }
+.rx-spot-k span:first-child { color: var(--ink); }
+.rx-spot .h2 { margin: 0; max-width: 11ch; font-size: clamp(40px, 5.3vw, 80px); line-height: .98; letter-spacing: -.035em; }
+.rx-spot .h2 a { background: linear-gradient(var(--coral), var(--coral)) no-repeat 0 100% / 0 2px; transition: background-size .5s var(--ease); }
+.rx-spot:hover .h2 a, .rx-spot .h2 a:focus-visible { background-size: 100% 2px; }
+.rx-spot-dek { margin: clamp(22px, 2.6vw, 36px) 0 0; max-width: 42ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); }
+.rx-spot-ev { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: clamp(26px, 3vw, 42px) 0 0; padding-top: 18px; border-top: 1px solid var(--line-2); }
+.rx-spot-go { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: clamp(22px, 2.6vw, 34px) 0 0; }
+.rx-spot-go .rx-go + .rx-go { font-weight: 500; color: var(--ink-2); }
+
+/* ---------- Evidence by subject: a table. One square is one experiment. A subject with none says so. ---------- */
+.rx-cov { width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--ink); text-align: left; }
+.rx-cov thead th { padding: 14px 0 12px; border-bottom: 1px solid var(--line-2); }
+.rx-cov tbody th, .rx-cov td { padding: clamp(16px, 1.7vw, 24px) 20px clamp(16px, 1.7vw, 24px) 0; vertical-align: middle; border-bottom: 1px solid var(--line-2); font-weight: 400; }
+.rx-cov tbody th { width: 50%; }
+.rx-cov th:last-child, .rx-cov td:last-child { width: 132px; padding-right: 0; text-align: right; white-space: nowrap; }
+.rx-cov tbody th a { font: 400 clamp(20px, 1.9vw, 26px)/1.15 var(--serif); letter-spacing: -.014em; }
+.rx-cov td:last-child { font: 400 clamp(20px, 1.9vw, 26px)/1 var(--serif); color: var(--ink); }
+.rx-cov .rx-ocs i { width: 14px; height: 14px; border-radius: 3px; }
+.rx-cov-key { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: clamp(24px, 2.8vw, 40px) 0 0; }
+.rx-cov-key .rx-oc { color: var(--ink-2); }
+
+
+/* The figure's marks and the squares in the latest results arrive in order, once */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rx-rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes rx-pop { from { opacity: 0; transform: scale(.3); } }
+  .rx-fig .m, .rx-fig .t { animation: rx-rise .6s var(--ease) both; }
+  .rx-fig .m2 { animation-delay: .1s; } .rx-fig .m3 { animation-delay: .2s; }
+  .rx-fig .t { animation-delay: .32s; }
+  .rx-latest .rx-sq i { animation: rx-pop .28s var(--ease) both; animation-delay: calc(.3s + var(--i, 0) * 28ms); }
+}
+
+/* ---------- Library: one column. A row is a number, a title and a result. ---------- */
+.rx-results { margin-top: clamp(24px, 3vw, 40px); }
+.rx-lib .rs-kinds { margin-top: clamp(28px, 3.4vw, 48px); padding-bottom: 0; border-bottom: 0; }
+.rx-view { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.5); }
+.rx-view button { height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font: 500 14.5px/1 var(--sans); color: var(--ink-2); cursor: pointer; }
+.rx-view button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.rx-fbtn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.5); font: 500 14.5px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.rx-fbtn:hover { background: #fff; }
+.rx-fbtn[aria-expanded="true"] { background: var(--navy); border-color: transparent; color: #fff; }
+.rx-fbtn i { font: 600 11px/1 var(--mono); font-variation-settings: "MONO" 1; font-style: normal; color: var(--coral-ink, var(--coral)); }
+.rx-fbtn i:empty { display: none; }
+.rx-fbtn[aria-expanded="true"] i { color: var(--lilac); }
+.rx-facets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin-top: 14px; padding: clamp(18px, 2.2vw, 28px); border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); }
+.rx-facets[hidden] { display: none; }
+.rx-facets .rs-facet { margin: 0; }
+.rx-facets .rx-wide { grid-column: 1 / -1; }
+.rx-fix { margin: 0; font-size: 14px; color: var(--ink-2); }
+.rx-fix b { font-weight: 600; color: var(--ink); }
+.rx-lib:not(.rx-q) .rs-sum, .rx-lib:not(.rx-q) .rs-rowmeta { display: none; }
+/* During a search the short line gives way to the entry's own summary, where the match is marked. */
+.rx-lib.rx-q .rx-brief { display: none; }
+
+/* Facets that take more than one value, and the three kinds of code an entry is built on. */
+.rs-f[role="checkbox"]::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--line-2); margin-right: -2px; }
+.rs-f[role="checkbox"][aria-checked="true"] { background: var(--navy); color: #fff; font-weight: 600; }
+.rs-f[role="checkbox"][aria-checked="true"]::before { border-color: var(--lilac); background: var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%2319173F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 7.4l2.4 2.4 5-5.4'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.rs-f[role="checkbox"][aria-checked="true"] i { color: var(--lilac); }
+.rs-f[role="checkbox"] span { flex: 1; }
+.rs-facet ul.rx-codes { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 6px; margin: 0 0 12px; list-style: none; }
+.rx-codes + small, .rx-sub { display: block; margin: 0 0 6px 10px; font-size: 12.5px; color: var(--ink-3); }
+.rx-code { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 7px; border: 1px solid transparent; background: var(--accent-soft, rgba(205,190,255,.3)); font: 400 12px/1 var(--mono); font-variation-settings: "MONO" 1; color: var(--lilac-ink); cursor: pointer; }
+.rx-code i { font-style: normal; color: var(--ink-3); font-size: 10.5px; }
+.rx-code:hover { border-color: var(--lilac-ink); }
+.rx-code[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.rx-code[aria-pressed="true"] i { color: var(--lilac); }
+.rx-code:disabled { opacity: .35; cursor: default; }
+
+/* Rows. The title is the link and covers the row, so the codes under it can be buttons. */
+.rx-row { position: relative; border-bottom: 1px solid var(--line); }
+.rx-row[hidden], .rx-thead[hidden] { display: none; }
+.rx-in { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 6px 24px; align-items: start; padding: clamp(18px, 1.8vw, 24px) 12px; margin: 0 -12px; border-radius: 14px; }
+/* Under the pointer or the keyboard a row lifts onto white, its title gains an arrow, and the rows around it step back. */
+.rx-in { transition: background .3s, box-shadow .4s, transform .4s var(--ease), opacity .3s; }
+.rx-row:hover, .rx-row:focus-within { z-index: 2; border-bottom-color: transparent; }
+.rx-row:hover .rx-in, .rx-row:focus-within .rx-in { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 28px 56px -34px rgba(22,20,58,.5); transform: scale(1.018); }
+.rs-list:hover .rx-row:not(:hover) .rx-in { opacity: .5; }
+.rx-t::after { content: "\2192"; display: inline-block; margin-left: .4em; font: 400 .8em/1 var(--sans); color: var(--coral); opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .4s var(--ease); }
+.rx-row:hover .rx-t::after, .rx-row:focus-within .rx-t::after { opacity: 1; transform: none; }
+.rx-row .rs-no { transition: color .3s; }
+.rx-row:hover .rs-no, .rx-row:focus-within .rs-no { color: var(--ink); }
+@media (hover: none) { .rs-list:hover .rx-row:not(:hover) .rx-in { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rx-in, .rx-t::after, .rx-spot-art canvas { transition: none; } .rx-pv[open] .rx-pv-in { animation: none; } .rx-row:hover .rx-in, .rx-row:focus-within .rx-in, .rx-spot:hover .rx-spot-art canvas { transform: none; } }
+.rx-link { color: var(--ink); text-decoration: none; }
+.rx-link::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.rx-link:focus-visible { outline: none; }
+.rx-link:focus-visible::after { outline: 2px solid var(--navy); outline-offset: 0; }
+.rx-row:hover .rx-link { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.rx-row .rs-rowmeta button, .rx-row .rx-hit a, .rx-row .rx-ans { position: relative; z-index: 1; }
+.rx-row .rs-rowmeta .rx-code { height: 24px; padding: 0 7px; }
+.rx-row .rx-topic { padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font: 500 13px/1 var(--sans); color: var(--ink-2); cursor: pointer; }
+.rx-row .rx-topic:first-of-type { background: var(--canvas-2); border-color: transparent; }
+.rx-row .rx-topic:hover { border-color: var(--ink-3); }
+.rx-row mark { background: var(--sun); color: inherit; border-radius: 3px; padding: 0 1px; }
+.rx-hit { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 2px 0 0; font-size: 13.5px; color: var(--ink-3); }
+.rx-hit a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.rx-hit a:hover { color: var(--ink); text-decoration-color: var(--coral); }
+.rx-out { font: 500 11.5px/1.2 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .04em; color: var(--ink-2); }
+.rx-ans { font: 500 11.5px/1.2 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .04em; color: var(--mint-ink); text-decoration: underline; text-underline-offset: 4px; }
+/* A row's title is a heading, so the list reads as an outline to a screen reader, a crawler or an agent. */
+.rx-t { margin: 0; font: 400 clamp(21px, 1.9vw, 25px)/1.16 var(--serif); letter-spacing: -.014em; }
+/* One short line under the title: what is in the entry, in 140 characters at most. */
+.rx-brief { margin: 2px 0 0; max-width: 60ch; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+/* The preview: a line that opens in place. It holds an experiment's small squares, one for each comparison. The title stays a plain link. */
+.rx-pv { position: relative; z-index: 1; margin-top: 3px; }
+.rx-pv > summary { display: inline-flex; align-items: center; gap: 14px; padding: 4px 0; list-style: none; cursor: pointer; font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border-radius: 6px; }
+.rx-pv > summary::-webkit-details-marker { display: none; }
+.rx-pv > summary:hover, .rx-pv[open] > summary { color: var(--ink); }
+.rx-pv > summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+.rx-pv .rx-sq { gap: 2px; }
+.rx-pv .rx-sq i { width: 7px; height: 7px; border-radius: 1.5px; }
+.rx-pv-t { display: inline-flex; align-items: center; gap: 8px; }
+.rx-pv-t::after { content: ""; width: 9px; height: 9px; background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 1.5px 100% no-repeat; transition: transform .3s var(--ease); }
+.rx-pv[open] .rx-pv-t::after { transform: rotate(45deg); }
+.rx-pv-in { max-width: 76ch; margin-top: 12px; padding: 18px 0 6px; border-top: 1px solid var(--line-2); cursor: auto; }
+.rx-pv[open] .rx-pv-in { animation: rx-pv .4s var(--ease); }
+@keyframes rx-pv { from { opacity: 0; transform: translateY(-6px); } }
+.rx-pv dl { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px 24px; margin: 0; }
+.rx-pv dt { padding-top: 3px; font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rx-pv dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.rx-pv dd b { font: 600 1em/inherit var(--sans); letter-spacing: 0; color: var(--ink); }
+.rx-pv dd a, .rx-pv-go a:not(.rx-go) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.rx-pv dd a:hover, .rx-pv-go a:not(.rx-go):hover { text-decoration-color: var(--coral); }
+.rx-pv dd code { font: 400 .88em/1.4 var(--mono); font-variation-settings: "MONO" 1; color: var(--lilac-ink); overflow-wrap: anywhere; }
+.rx-pv-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: 20px 0 0; font-size: 14.5px; }
+/* A row with its preview open stays on white and does not step back when another row is under the pointer. */
+.rx-row:has(.rx-pv[open]) { border-bottom-color: transparent; }
+.rx-row:has(.rx-pv[open]) .rx-in { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.rs-list:hover .rx-row:not(:hover):has(.rx-pv[open]) .rx-in { opacity: 1; }
+
+/* Threads view: a note, then what came out of it, set in by one step for each generation. */
+.rx-thead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 36px 0 12px; border-bottom: 1.5px solid var(--ink); }
+.rx-thead b { font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; }
+.rx-thead span { font-size: 13.5px; color: var(--ink-3); }
+.rx-row[style*="--d"] .rx-in { margin-left: calc(var(--d) * 28px - 12px); }
+.rx-row[style*="--d"]::before { content: ""; position: absolute; left: calc(var(--d) * 28px - 16px); top: 0; bottom: 0; width: 1.5px; background: var(--line-2); }
+
+.rx-none { margin: 28px 0 0; padding: 28px; border-radius: var(--r-lg); background: #fff; border: 1px dashed var(--line-2); color: var(--ink-2); }
+.rx-none p { margin: 0; }
+.rx-none ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.rx-none button { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font: 500 14px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.rx-none button:hover { border-color: var(--ink); }
+
+/* ---------- Ground rules as they are live, set as lines instead of cards. Under them, the definitions, folded away until asked for. ---------- */
+.rx-ref .rs-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 60px); margin-top: 0; border-top: 1.5px solid var(--ink); }
+.rx-ref .rs-rules > div { padding: clamp(20px, 2.2vw, 28px) 0 clamp(26px, 3vw, 40px); border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; }
+.rx-more details { border-bottom: 1px solid var(--line-2); }
+.rx-more summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px, 2vw, 26px) 0; list-style: none; cursor: pointer; font: 400 clamp(20px, 1.9vw, 26px)/1.15 var(--serif); letter-spacing: -.014em; color: var(--ink); }
+.rx-more summary::-webkit-details-marker { display: none; }
+.rx-more summary::after { content: "+"; flex: none; font: 300 26px/1 var(--sans); color: var(--ink-3); transition: transform .2s var(--ease); }
+.rx-more details[open] summary::after { transform: rotate(45deg); }
+.rx-more summary:hover::after { color: var(--ink); }
+.rx-more details > :last-child { margin-bottom: clamp(24px, 2.6vw, 36px); }
+.rx-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(20px, 3vw, 40px); margin: 4px 0 0; }
+.rx-kinds dt a { display: inline-flex; align-items: baseline; gap: 8px; font: 400 20px/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.rx-kinds dt a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }
+.rx-kinds dt i { font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; font-style: normal; color: var(--ink-3); }
+.rx-kinds dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.rx-more .fine { margin: 18px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.rx-more .rs-how { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4px; }
+.rx-more .rs-how > div:nth-child(3) { border-left: 0; }
+.rx-more .rs-how > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+.rx-open { margin: clamp(24px, 2.6vw, 36px) 0 0; max-width: 56ch; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.rx-open a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.rx-open a:hover { text-decoration-color: var(--coral); }
+.rx-agents { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(28px, 6vw, 96px); align-items: start; }
+.rx-agents .rs-walk { margin-top: 20px; }
+.rx-agents .h3 { margin: 0 0 18px; }
+.band.tight.rx-last { padding-bottom: clamp(40px, 5vw, 72px); }
+
+@media (max-width: 1040px) {
+  .rx-split, .rx-agents { grid-template-columns: minmax(0, 1fr); }
+  .rx-latest a { grid-template-columns: 56px minmax(0, 1fr) 150px 56px; }
+  .rx-lt-c { grid-column: 2 / -1; grid-row: 2; }
+  .rx-split-a { position: static; }
+  .rx-sec .h2 { max-width: 18ch; }
+  .rx-bar .wrap > b { display: none; }
+}
+@media (max-width: 860px) {
+  .rx-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .rx-fig { justify-self: start; max-width: 340px; }
+  .rx-spot { grid-template-columns: minmax(0, 1fr); }
+  .rx-spot-art { aspect-ratio: 4 / 3; }
+  .rx-spot .h2 { max-width: 14ch; }
+}
+@media (max-width: 900px) {
+  .rx-in { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rx-row[style*="--d"] .rx-in { margin-left: calc(var(--d) * 14px - 12px); }
+  .rx-row[style*="--d"]::before { left: calc(var(--d) * 14px - 12px); }
+}
+@media (max-width: 640px) {
+  .rx-pv dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .rx-pv dd { margin-bottom: 12px; }
+  .rx-tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rx-tally li:nth-child(n+3) { border-top: 1px solid var(--line-2); }
+  .rx-tally a, .rx-tally div { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .rx-latest a { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px 14px; }
+  .rx-latest .rx-oc { grid-column: 2 / -1; grid-row: 3; }
+  .rx-latest time { grid-column: 3; grid-row: 1; }
+  .rx-cov tbody th { width: 44%; }
+  .rx-cov th:last-child, .rx-cov td:last-child { width: 72px; white-space: normal; }
+  .rx-cov tbody th, .rx-cov td { padding-right: 12px; }
+  .rx-cov .rx-ocs i { width: 11px; height: 11px; border-radius: 2.5px; }
+  .rx-cov .rx-ocs { gap: 4px; }
+  .rx-ref .rs-rules, .rx-kinds, .rx-more .rs-how { grid-template-columns: minmax(0, 1fr); }
+  .rx-more .rs-how > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .rx-quick li a { grid-template-columns: minmax(0, 1fr) auto; }
+  .rx-quick li b { grid-column: 1 / -1; grid-row: 2; }
+  .rx-bar-q span, .rx-bar-q kbd { display: none; }
+  .rx-bar-q { padding: 0 10px; }
+  .rx-bar .wrap { gap: 8px; }
+  .rx-view { order: 3; }
+}
+
+/* Tablets: four counts in one row leave too little room for their labels, so they go two by two, as on a phone. */
+@media (max-width: 860px) {
+  .rx-tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rx-tally li:nth-child(n+3) { border-top: 1px solid var(--line-2); }
+}
+/* Phones: the bar's four sections fit beside its search button at 390 px; narrower, the list scrolls and fades at its edge. */
+@media (max-width: 480px) {
+  .rx-bar ol { gap: 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+  .rx-bar ol li:last-child a { margin-right: 14px; }
+  .rx-bar ol a { padding: 7px 9px; font-size: 13.5px; }
+}
+/* Narrow phones (360 px and under): the comparison count and a row's date wrap instead of running past the edge. */
+@media (max-width: 380px) {
+  .rx-lt-c { flex-wrap: wrap; gap: 6px 12px; white-space: normal; }
+  .rx-lt-c .rx-sq { flex-wrap: wrap; }
+  .rs-side { flex-wrap: wrap; row-gap: 8px; }
+}

@@ -1,0 +1,222 @@
+{
+ "about": "The optional brief line for each research entry, as proposed on December 6, 2026. Add each one to its entry as \"brief\". Do not change \"summary\".",
+ "entries": [
+  {
+   "number": 1,
+   "slug": "query-surfaces",
+   "kind": "note",
+   "title": "Agreements as query surfaces",
+   "brief": "The starting idea: an agreement lists the questions it will answer, and anyone can run them and check the answer."
+  },
+  {
+   "number": 2,
+   "slug": "three-traces-recomputed",
+   "kind": "experiment",
+   "title": "Three traces, recomputed",
+   "brief": "Do separate implementations compute the same fingerprints? Every one matched. The verdicts still came from one engine."
+  },
+  {
+   "number": 3,
+   "slug": "query-test-vectors",
+   "kind": "reusable",
+   "title": "A query manifest and three traces",
+   "brief": "A manifest and three traces, each with its fingerprint. Use them to test an engine or a fingerprint routine."
+  },
+  {
+   "number": 4,
+   "slug": "who-may-name-questions",
+   "kind": "question",
+   "title": "Who may name the questions an agreement answers?",
+   "brief": "Can one party publish the list of questions for an agreement that several parties share?"
+  },
+  {
+   "number": 5,
+   "slug": "how-much-may-a-question-select",
+   "kind": "question",
+   "title": "How much may a named question select?",
+   "brief": "If a named question can filter and set conditions, the manifest turns into a query language. Where is the line?"
+  },
+  {
+   "number": 6,
+   "slug": "wording-in-the-fingerprint",
+   "kind": "question",
+   "title": "Should an engine's wording be inside a trace fingerprint?",
+   "brief": "Leaving an engine's sentences out of the fingerprint lets two engines match. It may also hide a real disagreement."
+  },
+  {
+   "number": 7,
+   "slug": "trace-freshness",
+   "kind": "question",
+   "title": "How does a reader know a trace is out of date?",
+   "brief": "Compare the trace's state fingerprint with the current one. If they differ, something was signed since."
+  },
+  {
+   "number": 8,
+   "slug": "what-a-manifest-reveals",
+   "kind": "question",
+   "title": "What does a manifest reveal by naming a question?",
+   "brief": "Naming a question shows that a clause exists. For an agreement with sealed values, that may show too much."
+  },
+  {
+   "number": 9,
+   "slug": "positions-and-chain-ids",
+   "kind": "question",
+   "title": "Should every engine call take a ChainId instead of a position?",
+   "brief": "Yes. Since release 0.1.4, engine calls take a ChainId or a position and give the same answer either way."
+  },
+  {
+   "number": 10,
+   "slug": "cited-explanations",
+   "kind": "note",
+   "title": "Explanations that cite the agreement",
+   "brief": "An agent explains what it did by citing the clause, its Mandate and a trace, so a person can check each one."
+  },
+  {
+   "number": 11,
+   "slug": "three-answers-cited",
+   "kind": "experiment",
+   "title": "Three answers, every citation checked",
+   "brief": "Three answers to \"why did you do it this way\", built from citations. Every citation checked out. No person judged them."
+  },
+  {
+   "number": 12,
+   "slug": "explanation-test-vectors",
+   "kind": "reusable",
+   "title": "Three explanations and two traces",
+   "brief": "Three example explanations and the two traces they cite. Use them to test a tool that writes or checks answers."
+  },
+  {
+   "number": 13,
+   "slug": "choices-the-agreement-leaves-open",
+   "kind": "question",
+   "title": "Where does an agent record a choice the agreement leaves open?",
+   "brief": "When an agreement allows several actions, where does an agent record why it chose one?"
+  },
+  {
+   "number": 14,
+   "slug": "paraphrase-and-drift",
+   "kind": "question",
+   "title": "Does an agent's paraphrase bring the drift back?",
+   "brief": "Not if each summary is made from the agreement. A summary of a summary loses facts for good."
+  },
+  {
+   "number": 15,
+   "slug": "explanations-after-the-fact",
+   "kind": "question",
+   "title": "Can an explanation written after the fact be trusted?",
+   "brief": "Anyone can recompute what was allowed at a past moment. No one can show the agent checked before it acted."
+  },
+  {
+   "number": 16,
+   "slug": "explanations-and-sealed-values",
+   "kind": "question",
+   "title": "What may an explanation show when a value is sealed?",
+   "brief": "If a rate or a price is sealed, how much of it may an agent's explanation show to the person asking?"
+  },
+  {
+   "number": 17,
+   "slug": "checking-without-an-engine",
+   "kind": "question",
+   "title": "Who checks a citation for a person who cannot run an engine?",
+   "brief": "Every citation can be recomputed, but a person in a chat window will not run an engine. Who checks for them?"
+  },
+  {
+   "number": 18,
+   "slug": "same-answer-by-chain-id",
+   "kind": "experiment",
+   "title": "The same answer by ChainId and by position",
+   "brief": "Six engine calls, each asked by ChainId and by position. All six pairs of answers were the same."
+  },
+  {
+   "number": 19,
+   "slug": "summary-of-a-summary",
+   "kind": "experiment",
+   "title": "A summary of a summary",
+   "brief": "Summaries made from the agreement stayed true to it. Summaries made from summaries lost facts, and one misstated a clause."
+  },
+  {
+   "number": 20,
+   "slug": "a-trace-is-dated",
+   "kind": "experiment",
+   "title": "A trace is dated, not stale",
+   "brief": "With a trace, agents knew in 9 of 9 cases whether an old answer still stood. With only a dated answer, they could not tell."
+  },
+  {
+   "number": 21,
+   "slug": "cited-answers",
+   "kind": "experiment",
+   "title": "A skill for cited answers",
+   "brief": "A short skill for cited answers, tested with 254 agents. On hard questions readers decided right from 35 of 36 replies, against 25."
+  },
+  {
+   "number": 22,
+   "slug": "one-signed-event",
+   "kind": "experiment",
+   "title": "One signed event, 96 answers",
+   "brief": "After one signed payment, records sorted 48 answers with no agent: 8 to ask again, 39 that stand, 1 not known."
+  },
+  {
+   "number": 23,
+   "slug": "cited-answers-second-model",
+   "kind": "experiment",
+   "title": "The skill on a second model",
+   "brief": "Experiment 021 run again on a model from another family. The pattern held, and one finding did not repeat."
+  },
+  {
+   "number": 24,
+   "slug": "behavior-and-predicted-terms",
+   "kind": "question",
+   "title": "Can a counterparty's behavior predict the terms it will sign?",
+   "brief": "Could the way a party behaves predict the terms it will sign? Untested, and some uses would work against the language."
+  },
+  {
+   "number": 25,
+   "slug": "scope-beyond-contracting",
+   "kind": "question",
+   "title": "Is the language scoped too tightly to contracting?",
+   "brief": "A purchasing group does more than sign contracts. Should the language cover what happens before an agreement?"
+  },
+  {
+   "number": 26,
+   "slug": "what-an-agent-remembers",
+   "kind": "question",
+   "title": "What should an agent remember about an agreement?",
+   "brief": "The engine keeps nothing. An agent that works across days needs a memory, and a remembered answer can go wrong."
+  },
+  {
+   "number": 27,
+   "slug": "a-typeface-for-agreements",
+   "kind": "experiment",
+   "title": "A typeface for agreements",
+   "brief": "Paperf, a typeface drawn for agreement text, set beside nine others. Fewest wrong characters with the accurate recognizer."
+  },
+  {
+   "number": 28,
+   "slug": "how-an-agreement-shows-time",
+   "kind": "question",
+   "title": "How should an agreement show its time?",
+   "brief": "The engine answers in instants and people read dates. In two tests, nothing got a reader past 12 of 16 questions."
+  },
+  {
+   "number": 29,
+   "slug": "agent-signature",
+   "kind": "note",
+   "title": "An agent's signature that shows its Mandate",
+   "brief": "A way to show a signature made by an agent, with its Mandate set out beneath it. Agents have read it. No person has."
+  },
+  {
+   "number": 30,
+   "slug": "agent-signature-four-changes",
+   "kind": "experiment",
+   "title": "Four changes to an agent's signature",
+   "brief": "Four fixes to the agent signature display. Two worked, one showed no difference, and it still read as more official."
+  },
+  {
+   "number": 31,
+   "slug": "agent-signature-parts",
+   "kind": "experiment",
+   "title": "An agent's signature, in four parts",
+   "brief": "The agent signature display in four parts, after three rounds of rework. 308 of 312 answers right in the last reading."
+  }
+ ]
+}

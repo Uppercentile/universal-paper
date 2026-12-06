@@ -617,7 +617,12 @@ def test_research_pages_carry_the_notice_and_files(dist):
         crumbs = [x for x in ld if x["@type"] == "BreadcrumbList"]
         assert len(crumbs) == 1 and len(crumbs[0]["itemListElement"]) == 4
     index = (dist / "research/index.html").read_text(encoding="utf-8")
-    assert "Research library: search, facets, sort and paging" in index and index.count('<li class="rs-row"') == len(research_library.ENTRIES)
+    assert "Research index: search, facets and views" in index and "window.RX_DATA=" in index and index.count('<li class="rx-row"') == len(research_library.ENTRIES)
+    # the index's library: every entry a heading, one short line (its brief, at most 140 characters) and a preview that opens in place
+    assert index.count('<h3 class="rx-t">') == index.count('<p class="rx-brief">') == index.count('<details class="rx-pv" name="rx-pv">') == len(research_library.ENTRIES)
+    for x in json.loads((dist / "research/index.json").read_text(encoding="utf-8"))["entries"]:
+        assert 1 <= len(x["brief"]) <= 140 and list(x).index("brief") == list(x).index("summary") + 1, x["number"]
+        assert f'<p class="rx-brief">{html.escape(x["brief"], quote=True)}</p>' in index, x["number"]
     exp = (dist / "research/three-traces-recomputed/index.html").read_text(encoding="utf-8")
     assert '<p class="rs-result-v">Held in part</p>' in exp and "The repository&#39;s JavaScript engine was not run for this experiment." in exp
     cited = (dist / "research/three-answers-cited/index.html").read_text(encoding="utf-8")
@@ -970,8 +975,8 @@ def test_research_index_spaces_the_library_like_every_other_section(dist):
     sits flush against it (the Library once touched the featured note)."""
     s = (dist / "research/index.html").read_text(encoding="utf-8")
     main = s.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-    assert '<section class="band tight" aria-label="Start here">' in main
-    assert "padding-bottom:0" not in main
+    assert '<section class="band tight rx-sec rx-start" id="start" aria-labelledby="start-h">' in main
+    assert "padding-bottom:0" not in main and "padding-top:0" not in main
 
 
 def test_research_answered_question_links_its_answer(dist):
