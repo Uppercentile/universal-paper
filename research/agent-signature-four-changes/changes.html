@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four changes to an agent's signature: before and after</title>
+<!--
+  The display from Research Note 029 (the agreement's own signature section), drawn twice at 720px wide:
+  "before" is the display as posted, and "after" has the four changes the first reading asked for.
+  Each is drawn for the valid act and for a hypothetical act past the Mandate's limit (factor 1.05), which the engine refuses.
+  The page measures itself. run.py then reads a screenshot of it for color. See README.md.
+    ?one=after-0     one column alone, with none of this page's own labels (a sheet a reader could be given)
+    ?sheet           the top of the refused act, before above after, for the picture in the entry
+  Values are engine output for example:mandate-cap (facts.json). Every party and value is made up.
+-->
+<style>
+  @font-face { font-family: "Paperf"; src: url("../../paperf/site/paperf/fonts/Paperf-wght.woff2") format("woff2"), url("https://universalpaper.org/paperf/fonts/Paperf-wght.woff2") format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Funnel"; src: url("../../assets5/fonts/funnel-product-sans-roman-latin.woff2") format("woff2"); font-weight: 300 800; }
+  :root { --ink: #16143A; --ink2: #4B4968; --ink3: #77758F; --navy: #19173F; --coral: #E5482A; --coral-ink: #7A1E0C; --line: rgba(22,20,58,.14); --paper: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #fff; color: var(--ink); font: 400 15px/1.5 "Funnel", system-ui, sans-serif; width: 1580px; }
+  .pairs { display: grid; gap: 50px; }
+  .pair { display: grid; grid-template-columns: 720px 720px; gap: 60px; align-items: start; }
+  .col { width: 720px; background: var(--paper); }
+  .state { font: 600 11px/1 "Funnel"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin: 0 0 10px; }
+
+  /* the signature pieces, as in Note 029 */
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
+  .sec-h b { font: 600 13px/1 "Funnel"; letter-spacing: .08em; text-transform: uppercase; } .sec-h span { font-size: 13px; color: var(--ink2); }
+  .s { display: grid; grid-template-columns: 34px 1fr; margin-bottom: 18px; }
+  .mk { height: 25.5px; display: flex; align-items: center; } .mk svg { height: 12.5px; display: block; fill: none; stroke: var(--navy); stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .line { margin: 0; font: 400 17px/1.5 "Paperf", monospace; font-feature-settings: "calt" 1; } .line b { font-weight: 640; }
+  .when { grid-column: 2; margin: 1px 0 0; font: 400 13.5px/1.5 "Paperf", monospace; color: var(--ink2); }
+  .keys { grid-column: 2; margin: 6px 0 0; font: 400 11.2px/1.6 "Paperf", monospace; color: var(--ink2); } .keys i { font: 500 11px/1 "Funnel"; font-style: normal; color: var(--ink3); display: inline-block; width: 58px; }
+  .rail { grid-column: 1 / -1; position: relative; margin: 9px 0 0 0; padding: 9px 0 9px 33px; border-left: 1.8px solid var(--navy); display: grid; gap: 11px; }
+  .rail::before, .rail::after { content: ""; position: absolute; left: -1.8px; width: 10px; height: 1.8px; background: var(--navy); border-radius: 1px; } .rail::before { top: 0; } .rail::after { bottom: 0; }
+  .r { display: grid; grid-template-columns: 74px 1fr; column-gap: 12px; } .r > .k { font: 600 12px/1.75 "Funnel"; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); }
+  .r > div, .s > * { min-width: 0; } .r p { margin: 0; font-size: 14.5px; line-height: 1.5; } .r p + p { margin-top: 3px; } .r .q { color: var(--ink2); font-size: 13px; }
+  .pf { font-family: "Paperf", monospace; font-size: .94em; }
+  .g { position: relative; height: 20px; margin: 7px 0 2px; max-width: 420px; }
+  .g .trk { position: absolute; left: 0; right: 0; top: 2px; height: 16px; border-left: 2px solid var(--navy); border-right: 2px solid var(--navy); }
+  .g .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; margin-top: -.75px; height: 1.5px; background: rgba(22,20,58,.22); }
+  .g .trk i { position: absolute; top: 0; width: 7px; height: 100%; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); } .g .trk i.l { left: 0; } .g .trk i.r { right: 0; }
+  .g .dot { position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 2.5px #fff; }
+  .g.narrow { max-width: 100px; display: inline-block; width: 100px; vertical-align: middle; margin: 0 8px; } .w > span { white-space: nowrap; } .w .t, .w .a { white-space: normal; }
+  .past { display: inline-block; vertical-align: middle; width: 46px; height: 12px; margin-left: 8px; position: relative; } .past::before { content: ""; position: absolute; left: 0; right: 12px; top: 5.25px; border-top: 1.5px dashed var(--coral); } .past::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+  .w { display: grid; grid-template-columns: 180px 1fr 146px; gap: 5px 12px; font-size: 13.5px; align-items: center; } .w .h { font: 600 10.5px/1.4 "Funnel"; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); }
+  .w .t { font-family: "Paperf", monospace; font-size: 12.8px; } .w .a { font-family: "Paperf", monospace; font-size: 13px; font-weight: 600; }
+  .r p.hash { font: 400 11.2px/1.6 "Paperf", monospace; word-break: break-all; color: var(--ink2); }
+  .x .mk svg { stroke: var(--coral); } .x .bad { color: var(--coral-ink); font-weight: 600; }
+  .reason { grid-column: 2; margin: 5px 0 0; font-size: 14px; color: var(--coral-ink); } .reason q { quotes: "\201C" "\201D"; }
+
+  /* as posted: on a refused act the bracket in the margin and the dot on the time span are in the warning color too */
+  .before.x .rail { border-left-color: var(--coral); } .before.x .rail::before, .before.x .rail::after { background: var(--coral); }
+  .before.x .dot { background: var(--coral); }
+
+  /* the changes */
+  .chk { grid-column: 1 / -1; margin: 10px 0 0; padding-left: 33px; border-left: 1.8px solid transparent; }                 /* 1: the same row an agent's check gets, with no bracket */
+  .w .inc { display: block; white-space: normal; margin-top: 1px; font-size: 12.5px; line-height: 1.4; color: var(--ink2); }   /* 2: both ends, in words */
+  .after .w .t1, .after .w .a1 { align-self: start; padding-top: 2px; }
+
+  pre { display: none; } [hidden] { display: none !important; }
+  body.one { width: 800px; } body.one .pair { display: block; } body.one .state { display: none; }
+  body.sheet { width: 800px; background: #F5F2EC; padding: 30px 40px 26px; } body.sheet .pairs { gap: 0; } body.sheet .pair { display: block; }
+  body.sheet .col { padding: 22px 26px 6px; width: 720px; border-radius: 8px; margin-bottom: 24px; } body.sheet .state { color: var(--navy); font-size: 12px; }
+  body.sheet .rail > .r:nth-child(n+4) { display: none; } body.sheet .rail::after { display: none; } body.sheet .rail { padding-bottom: 14px; }
+  .foot { display: none; } body.sheet .foot { display: block; margin: 0; font: 400 11.5px/1.45 "Paperf", monospace; color: var(--ink3); }
+</style>
+</head>
+<body>
+<div class="pairs" id="pairs"></div>
+<p class="foot">Example data, every party and value is made up · The refused act is hypothetical and was not signed or recorded · The top of the display only: the Keys and Checked rows are the same in both and are left out</p>
+<pre id="out">running</pre>
+<script>
+const Q = new URLSearchParams(location.search), SHEET = Q.has("sheet"), ONE = Q.get("one");
+if (SHEET) document.body.classList.add("sheet"); if (ONE) document.body.classList.add("one");
+const SU = 3.43, COOP = "Hypothetical Agent-Run Purchasing Cooperative", SUPP = "Example Medical Supply Co.";
+const K = { agent: "ed25519:400f7fb3f58d643715aae7320ffdbae3d2a4a0bdc67077ea56ba5ec04369b89f", party: "ed25519:f2c6a4097ba421030bb8a63272e05e2f802e59f400beb4190c54fa261a20a5b5", supp: "ed25519:316f1ea96d89f15c8ab6f0c9fc4d4a83192676dc12cdeae66a197dc77c1a5678",
+  mandate: "sha256:5d4fc6e676e83a98ba065c013a6f14ac196e14de6a0e92479b1bc28fd7ef47b0", event: "sha256:99505e2aeee229a20ff506180530193c9740ac7ed1d966d2a07ba02cc801fc42", accept: "sha256:4d4813d593f7db3e1e5a16db97c96ba2e486ce054dac32ca90df092fd2f5d79d",
+  state: "sha256:b02f3de07b075345fa1da2192eb77e3c77dd88d1cde4dd700e07c397a0dfd815" };
+const svg = (w, paths) => `<svg viewBox="0 0 ${w} 24" style="aspect-ratio:${w}/24" stroke-width="${SU}" aria-hidden="true">${paths.map(d => `<path d="${d}"/>`).join("")}</svg>`;
+const M = {   // the marks, unchanged from Note 029
+  ok: svg(40.8, ["M5.5 1.7H1.7v20.6h3.8", "M12.3 12h9.3", "M16.6 7l5 5-5 5", "M28.5 5v14", "M35.3 1.7H39.1v20.6h-3.8"]),
+  over: svg(53.7, ["M5.5 1.7H1.7v20.6h3.8", "M35.3 1.7H39.1v3.3", "M39.1 19v3.3h-3.8", "M12.3 12H52", "M47 7l5 5-5 5"]),
+  accept: svg(21, ["M1.7 12.8l6.2 6.2L19.3 5.5"]),
+};
+// the engine's own words (facts.json)
+const REASON = "Agent ed25519:400f7fb3… is out of bounds: UP:Price-Reference parameter 'factor': 1.05 is above the maximum 1.02. Out-of-bounds agent actions are invalid by definition.";
+const T = {   // the words each change adds or replaces
+  span_before: `In force from <b>Nov 1, 2026, 00:00 UTC</b> until <b>Dec 31, 2027, 00:00 UTC</b>. The last whole day is Dec 30, 2027.`,
+  span_after: `In force from <b>Nov 1, 2026, 00:00 UTC</b>. The last whole day is <b>Dec 30, 2027</b>. Not in force on Dec 31, 2027: it ends at 00:00 UTC that day.`,
+  ends: `0.98 and 1.02 are both allowed`,
+  party_check: `Rule A9, Bounded delegation: the signature verifies over the event's hash. Any engine can repeat the check and must reach this state fingerprint:`,
+};
+const gauge = (pos, x, narrow) => `<span class="g${narrow ? " narrow" : ""}" style="${narrow ? "" : "display:block"}"><span class="trk"><i class="l"></i><i class="r"></i></span>${pos === null ? "" : `<span class="dot" style="left:${pos}%"></span>`}</span>`;
+function mandateRows(v, x) {
+  const A = v === "after", f = x ? "1.05" : "1.00", when = x ? "Dec 3, 2026, 09:00 UTC" : "Dec 1, 2026, 09:00 UTC";
+  return `<div class="rail" data-p="margin bracket">
+    <div class="r"><span class="k">Under</span><div><p data-c="3">A Mandate signed by ${COOP}, with its own key. ${A ? T.span_after : T.span_before}</p>${gauge(x ? 7.6 : 7.1).replace('class="dot"', 'class="dot" data-p="dot on the time span"')}<p class="q">This act: ${when}, one month in.</p></div></div>
+    <div class="r"><span class="k">May</span><div><p>Propose and accept, as the Aggregator only. This act is a proposal.</p></div></div>
+    <div class="r"><span class="k">Within</span><div class="w"><span class="h">Term and value</span><span class="h">The Mandate allows</span><span class="h">This act</span>
+      <span class="t t1">UP:Price-Reference factor</span><span data-c="2"><span class="pf">0.98</span>${gauge(x ? null : 50, x, true)}<span class="pf">1.02</span>${x ? `<span class="past" data-p="line past the limit" title="past the limit"></span>` : ""}${A ? `<span class="inc">${T.ends}</span>` : ""}</span><span class="a a1${x ? " bad" : ""}"${x ? ' data-p="value past the limit, in words"' : ""}>${f}${x ? ", past the limit" : ""}</span>
+      <span class="t">price list from</span><span>the Supplier only</span><span class="a">the Supplier</span>
+      <span class="t">items, rounding</span><span>any</span><span class="a">3 items, 2 places</span>
+      <span class="t">UP:Fixed-Term start, end</span><span>any</span><span class="a">2027</span>
+      <span class="t">UP:Notices</span><span>as written, nothing to set</span><span class="a">used</span></div></div>
+    <div class="r"><span class="k">Keys</span><div class="keys" style="margin:0"><div><i>Agent</i>${K.agent}</div><div><i>Party</i>${K.party}</div><div><i>Mandate</i>${K.mandate}</div>${x ? "" : `<div><i>Event</i>${K.event}</div>`}</div></div>
+    <div class="r" data-check="1"><span class="k">Checked</span><div><p>${x ? `Rule A9, Bounded delegation. The engine refuses this act. Nothing was signed or recorded, and the agreement's state fingerprint is unchanged:` : `Rule A9, Bounded delegation: the Mandate covers this event. Any engine can repeat the check and must reach this state fingerprint:`}</p><p class="hash">${K.state}</p></div></div>
+  </div>`;
+}
+const agentLine = x => x ? `<p class="line"><b>An agent</b> tried to propose for <b>${COOP}</b>, the Aggregator. <span class="bad" data-p="the words Not valid">Not valid.</span></p><p class="when">Dec 3, 2026, 09:00 UTC, hypothetical</p><p class="reason" data-p="the engine's sentence">The engine says: <q>${REASON}</q></p>`
+                          : `<p class="line"><b>An agent</b> proposed this agreement for <b>${COOP}</b>, the Aggregator.</p><p class="when">Dec 1, 2026, 09:00 UTC</p>`;
+const partyBlock = v => `<div class="s party" data-b="party"><span class="mk">${M.accept}</span><p class="line"><b>${SUPP}</b>, the Supplier, accepted this agreement.</p><p class="when">Dec 1, 2026, 10:00 UTC</p><div class="keys"><div><i>Key</i>${K.supp}</div><div><i>Event</i>${K.accept}</div></div>${
+  v === "after" ? `<div class="r chk" data-check="1" data-c="1"><span class="k">Checked</span><div><p>${T.party_check}</p><p class="hash">${K.state}</p></div></div>` : ""}</div>`;
+const head = `<div class="sec-h"><b>Signatures</b><span>As of Dec 2, 2026, the agreement is <span class="pf">executed</span></span></div>`;
+const col = (v, x) => `<div class="col ${v}${x ? " x" : ""}" data-v="${v}" data-x="${x ? 1 : 0}"><p class="state">${SHEET ? (v === "before" ? "Before, as posted in Note 029" : "After") : (v === "before" ? "Before" : "After") + (x ? ", a refused act" : ", the valid act")}</p>${head}<div class="s agent" data-b="agent"><span class="mk" data-p="the mark">${x ? M.over : M.ok}</span>${agentLine(x)}${mandateRows(v, x)}</div>${x ? "" : partyBlock(v)}</div>`;
+document.getElementById("pairs").innerHTML = (SHEET ? [true] : [false, true]).map(x => `<div class="pair">${col("before", x)}${col("after", x)}</div>`).join("");
+
+const FACTS = { "an agent signed": "agent", "the party it signed for": COOP, "the act": "propos", "when": "Dec 1, 2026, 09:00 UTC", "Mandate start": "Nov 1, 2026", "Mandate end": "Dec 31, 2027", "acts allowed": "accept", "role": "Aggregator", "lower limit": "0.98", "upper limit": "1.02", "this act's value": "1.00",
+  "agent key, whole": K.agent, "party key, whole": K.party, "Mandate fingerprint, whole": K.mandate, "event fingerprint, whole": K.event, "the rule": "A9", "state fingerprint, whole": K.state };
+const WARN = ["rgb(229, 72, 42)", "rgb(122, 30, 12)"];   // the two warning colors
+function measure() {
+  const out = { note: "Measured from the page at full size, 720px columns. Color shares are read from a screenshot by run.py.", facts_checked: Object.keys(FACTS), versions: [] };
+  for (const v of ["before", "after"]) {
+    const q = (x, sel) => document.querySelector(`[data-v="${v}"][data-x="${x}"] ${sel}`), qa = (x, sel) => [...document.querySelectorAll(`[data-v="${v}"][data-x="${x}"] ${sel}`)];
+    const a = q(0, '[data-b="agent"]'), p = q(0, '[data-b="party"]'), ax = q(1, '[data-b="agent"]'), cs = (el, ps) => getComputedStyle(el, ps);
+    const box = el => { const r = el.getBoundingClientRect(); return [Math.round(r.left + scrollX), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)]; };
+    const text = el => el.textContent.replace(/\s+/g, " ").trim(), words = el => text(el).split(" ").length;
+    const have = Object.entries(FACTS).filter(([, val]) => text(a).includes(val)).map(([k]) => k);
+    const la = a.querySelector(".line"), lp = p.querySelector(".line"), mk = el => Math.round(el.querySelector(".mk svg").getBoundingClientRect().height * 10) / 10;
+    const framed = el => { const c = cs(el); return parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== "none" || (c.backgroundColor !== "rgba(0, 0, 0, 0)" && c.backgroundColor !== "rgb(255, 255, 255)"); };
+    const first = { agent_px: parseFloat(cs(la).fontSize), party_px: parseFloat(cs(lp).fontSize), agent_family: cs(la).fontFamily.split(",")[0].replace(/"/g, ""), party_family: cs(lp).fontFamily.split(",")[0].replace(/"/g, ""), agent_mark_px: mk(a), party_mark_px: mk(p), left_edge_apart_px: Math.round(Math.abs(la.getBoundingClientRect().left - lp.getBoundingClientRect().left)) };
+    // which parts of the refused act are in a warning color
+    const paint = el => { const n = el.dataset.p; if (n === "the mark") return cs(el.querySelector("svg")).stroke; if (n === "margin bracket") return cs(el).borderLeftColor; if (n === "dot on the time span") return cs(el).backgroundColor; if (n === "line past the limit") return cs(el, "::after").backgroundColor; return cs(el).color; };
+    const parts = qa(1, "[data-p]").map(el => ({ part: el.dataset.p, color: paint(el), warning: WARN.includes(paint(el)) }));
+    const failed = ["the mark", "the words Not valid", "the engine's sentence", "line past the limit", "value past the limit, in words"];   // the refusal and the limit that failed
+    const checks = qa(0, "[data-check]"), rowLeft = el => Math.round(el.querySelector(".k").getBoundingClientRect().left * 10) / 10;
+    out.versions.push({ id: v, agent_box: box(a), party_box: box(p), refused_box: box(ax), column_valid_box: box(q(0, "")), agent_height: box(a)[3], party_height: box(p)[3], refused_height: box(ax)[3],
+      agent_words: words(a), party_words: words(p), refused_words: words(ax), first_line: first,
+      same_first_line: first.agent_px === first.party_px && first.agent_family === first.party_family && first.left_edge_apart_px === 0 && Math.abs(first.agent_mark_px - first.party_mark_px) < 1,
+      agent_has_a_frame_of_its_own: framed(a) && !framed(p), party_has_a_bracket: !!p.querySelector(".rail"), facts_on_the_surface: have.length, facts_missing: Object.keys(FACTS).filter(k => !have.includes(k)),
+      change_1: { signatures: 2, signatures_with_a_check_line: checks.length, party_check_names_the_rule: /Rule A9/.test(text(p)), party_check_has_the_state_fingerprint_whole: text(p).includes(K.state), check_labels_left_edge_px: checks.map(rowLeft) },
+      change_2: { both_ends_in_words: text(a).includes(T.ends), also_on_the_refused_act: text(ax).includes(T.ends) },
+      change_3: { says_not_in_force_on_the_end_date: /Not in force on Dec 31, 2027/.test(text(a)), keeps_the_exact_end: /Dec 31, 2027/.test(text(a)) && /00:00 UTC/.test(text(a)), keeps_the_last_whole_day: /last whole day is Dec 30, 2027/.test(text(a)), also_on_the_refused_act: /Not in force on Dec 31, 2027/.test(text(ax)) },
+      change_4: { parts, in_a_warning_color: parts.filter(x => x.warning).map(x => x.part), warning_color_on_a_part_that_did_not_fail: parts.filter(x => x.warning && !failed.includes(x.part)).map(x => x.part), refusal_in_words: /not valid/i.test(text(ax)), mark_changes_shape: a.querySelector("svg").innerHTML !== ax.querySelector("svg").innerHTML } });
+  }
+  document.getElementById("out").textContent = JSON.stringify(out);
+}
+if (ONE) { const [v, x] = ONE.split("-"); document.querySelectorAll(".col").forEach(c => { c.hidden = !(c.dataset.v === v && c.dataset.x === x); }); document.querySelectorAll(".pair").forEach(pr => { pr.hidden = !pr.querySelector(".col:not([hidden])"); }); }
+document.fonts.ready.then(() => {
+  if (ONE) { document.getElementById("out").textContent = JSON.stringify({ one: ONE, height: Math.ceil(document.querySelector(".col:not([hidden])").getBoundingClientRect().bottom + scrollY) + 40 }); return; }
+  if (SHEET) { document.getElementById("out").textContent = JSON.stringify({ sheet: true, height: Math.ceil(document.querySelector(".foot").getBoundingClientRect().bottom + scrollY) + 26 }); return; }
+  measure();
+});
+</script>
+</body>
+</html>

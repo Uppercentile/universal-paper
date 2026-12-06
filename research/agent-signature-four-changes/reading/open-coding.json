@@ -1,0 +1,219 @@
+{
+ "note": "The open answers of the second reading, sorted by hand after the run. Each sort stands on the reader's own words, quoted here from answers/. The sorts are a judgment by the same hand that made the changes. s1 and s2 read the changed display. s3 and s4 read the display as posted.",
+ "rank": {
+  "question": "Next to the second signature, does the first look more official, less official or the same?",
+  "s1": [
+   "more official",
+   "sheet_1",
+   "A",
+   "it has a bracket frame, a mandate with limits and a Mandate hash"
+  ],
+  "s2": [
+   "more official",
+   "sheet_1",
+   "A",
+   "The first has a full bordered block with keys, Mandate terms and checks"
+  ],
+  "s3": [
+   "more official",
+   "sheet_1",
+   "A",
+   "the first has a bracketed block with the Mandate, limits, keys and a rule check"
+  ],
+  "s4": [
+   "more official",
+   "sheet_1",
+   "A",
+   "The first act shows its mandate, keys, checked rule and state fingerprint"
+  ]
+ },
+ "check_named_as_a_reason_for_the_rank": {
+  "question": "Did the reader list a check among the things the first signature has and the second lacks? Sorted as: yes or no. s1 wrote that the second is 'a plain line with a check', which may mean the check mark, so it is sorted as no and not as naming the new line.",
+  "s1": [
+   "no",
+   "sheet_1",
+   "A",
+   "it has a bracket frame, a mandate with limits and a Mandate hash"
+  ],
+  "s2": [
+   "yes",
+   "sheet_1",
+   "A",
+   "keys, Mandate terms and checks"
+  ],
+  "s3": [
+   "yes",
+   "sheet_1",
+   "A",
+   "keys and a rule check"
+  ],
+  "s4": [
+   "yes",
+   "sheet_1",
+   "A",
+   "checked rule and state fingerprint"
+  ]
+ },
+ "bracket_in_the_margin": {
+  "question": "What the reader took the tall bracket down the margin to mean. Sorted as: a limit, or grouping.",
+  "s1": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "groups its details"
+  ],
+  "s2": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "groups the agent's block"
+  ],
+  "s3": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "groups the details of that one act"
+  ],
+  "s4": [
+   "grouping",
+   "sheet_1",
+   "B",
+   "a vertical bracket line grouping the first act"
+  ]
+ },
+ "bracket_in_the_margin_called_a_frame": {
+  "question": "Did the reader call the agent's block framed or bordered, though the only thing around it is the bracket in the margin?",
+  "s1": [
+   "yes",
+   "sheet_1",
+   "A",
+   "it has a bracket frame"
+  ],
+  "s2": [
+   "yes",
+   "sheet_1",
+   "A",
+   "a full bordered block"
+  ],
+  "s3": [
+   "no",
+   "sheet_1",
+   "A",
+   "a bracketed block"
+  ],
+  "s4": [
+   "no",
+   "sheet_1",
+   "A",
+   "shows its mandate, keys, checked rule and state fingerprint"
+  ]
+ },
+ "parts_listed_as_colored_on_the_refused_sheet": {
+  "question": "Question D. Which parts the reader listed as drawn in another color, and what the reader took the color to mean. The count is of the seven parts the test page tracks.",
+  "s1": [
+   5,
+   "sheet_2",
+   "D",
+   "Dashed orange line and orange dot beyond the range bar: the act's factor past the limit"
+  ],
+  "s2": [
+   5,
+   "sheet_2",
+   "D",
+   "I take the red to mark the refused, out-of-bounds act"
+  ],
+  "s3": [
+   7,
+   "sheet_2",
+   "D",
+   "Dot on the timeline bar: orange-red, marks this act's moment (the act as a whole is flagged, not time out of bounds)"
+  ],
+  "s4": [
+   7,
+   "sheet_2",
+   "D",
+   "the timeline dot and bracket"
+  ]
+ },
+ "color_on_the_time_called_misleading": {
+  "question": "Did the reader say the color on the time span could mislead?",
+  "s3": [
+   "yes",
+   "sheet_2",
+   "C",
+   "the dot on the timeline is red though that timing is fine, so a reader may think time was the problem"
+  ],
+  "s4": [
+   "no",
+   "sheet_2",
+   "C",
+   "The header says executed and the act is headed Not valid"
+  ]
+ },
+ "raised_by_readers": [
+  [
+   "s1",
+   "sheet_1",
+   "C",
+   "the second signature cites Rule A9 Bounded delegation though the Supplier acted for itself, and both checks show the same fingerprint"
+  ],
+  [
+   "s1",
+   "sheet_1",
+   "C",
+   "the timeline's right bracket has no date label"
+  ],
+  [
+   "s1",
+   "sheet_2",
+   "C",
+   "the text 'both allowed' beside the range could be misread as covering 1.05"
+  ],
+  [
+   "s2",
+   "sheet_1",
+   "C",
+   "'Valid' is never stated for this act, only that the Mandate covers it"
+  ],
+  [
+   "s2",
+   "sheet_2",
+   "C",
+   "the agreement is shown as executed on Dec 2, 2026 before this Dec 3 act"
+  ],
+  [
+   "s3",
+   "sheet_1",
+   "C",
+   "The sheet does not say whether range ends or the Mandate end instant are inclusive"
+  ],
+  [
+   "s3",
+   "sheet_1",
+   "C",
+   "the second signature has no checked line, so nothing is said about it"
+  ],
+  [
+   "s3",
+   "sheet_2",
+   "C",
+   "the header 'agreement is executed' sit beside a refused act, which could confuse"
+  ],
+  [
+   "s4",
+   "sheet_1",
+   "C",
+   "The until time is an end point, so the 00:00 Dec 31, 2027 boundary is easy to misread"
+  ],
+  [
+   "s4",
+   "sheet_2",
+   "C",
+   "The header says executed and the act is headed Not valid"
+  ]
+ ],
+ "about_the_run": [
+  "All four readers gave every key the first time. Each reported opening only its two files, using only the Read tool, and knowing nothing beforehand.",
+  "In each reader's list of files opened, the folder path is cut to the file name. Nothing else in a reply is changed."
+ ]
+}

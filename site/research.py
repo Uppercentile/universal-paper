@@ -807,6 +807,8 @@ class Research:
         self.out[f"{e['slug']}/entry.json"] = pretty(record)
         if k == "note":
             self.out[f"{e['slug']}.md"] = self.fill(read(f"content/{e['slug']}.md"), self.note_md_extra(parts))
+        elif (SRC / f"content/{e['slug']}.md").is_file():  # an experiment written as a whole page may give its own Markdown
+            self.out[f"{e['slug']}.md"] = read(f"content/{e['slug']}.md")
         else:
             self.out[f"{e['slug']}.md"] = self.md_for(e)
         self.site.add_page(path, "0.6" if k == "note" else "0.5", "monthly", src=(f"site/theme/research/content/{e['slug']}.html",))

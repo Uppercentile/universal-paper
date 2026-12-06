@@ -1,0 +1,136 @@
+{
+ "note": "Numbers from the first reading, in Research Note 029, that this entry quotes. Copied from research/agent-signature/test/reading/ (reading-results.json and open-coding.json) on 2026-12-05. Nothing here was measured again.",
+ "readers": 6,
+ "readers_of_each_display": 2,
+ "right_of_84": {
+  "pick": 84,
+  "card": 82,
+  "plain": 22
+ },
+ "rank": {
+  "r1": "more official",
+  "r2": "more official",
+  "r3": "more official",
+  "r4": "more official",
+  "r5": "the same",
+  "r6": "the same"
+ },
+ "rank_in_their_words": {
+  "r1": "it has a frame, a mandate, limits, keys and a check",
+  "r2": "The first signature carries a Mandate, a Rule A9 check and a state fingerprint"
+ },
+ "bracket_in_the_margin": {
+  "r1": "grouping",
+  "r2": "grouping"
+ },
+ "brackets_on_a_range": {
+  "r1": "a range",
+  "r2": "a range",
+  "r3": "a range",
+  "r4": "a range"
+ },
+ "time_dot_on_the_refused_sheet": {
+  "r1": "no",
+  "r3": "no"
+ },
+ "question_10_in_force_at_noon_on_the_end_date": {
+  "pick": {
+   "right": 4,
+   "wrong": 0,
+   "partial": 0,
+   "not stated": 0,
+   "unsorted": 0
+  },
+  "card": {
+   "right": 2,
+   "wrong": 2,
+   "partial": 0,
+   "not stated": 0,
+   "unsorted": 0
+  }
+ },
+ "question_11_last_whole_day": {
+  "pick": {
+   "right": 4,
+   "wrong": 0,
+   "partial": 0,
+   "not stated": 0,
+   "unsorted": 0
+  },
+  "card": {
+   "right": 4,
+   "wrong": 0,
+   "partial": 0,
+   "not stated": 0,
+   "unsorted": 0
+  }
+ },
+ "question_15_exactly_1_02_allowed": {
+  "pick": {
+   "right": 4,
+   "wrong": 0,
+   "partial": 0,
+   "not stated": 0,
+   "unsorted": 0
+  },
+  "card": {
+   "right": 4,
+   "wrong": 0,
+   "partial": 0,
+   "not stated": 0,
+   "unsorted": 0
+  }
+ },
+ "who_read_what": {
+  "r1": "pick",
+  "r2": "pick",
+  "r3": "card",
+  "r4": "card",
+  "r5": "plain",
+  "r6": "plain"
+ },
+ "raised_by_readers": [
+  [
+   "r1",
+   "sheet_1",
+   "C",
+   "The word 'valid' is never stated for the accepted proposal"
+  ],
+  [
+   "r4",
+   "sheet_1",
+   "C",
+   "the sheet does not say whether 0.98 and 1.02 are inclusive limits"
+  ],
+  [
+   "r4",
+   "sheet_1",
+   "C",
+   "The Checked label does not say who checked"
+  ],
+  [
+   "r2",
+   "sheet_2",
+   "C",
+   "a reader could still take the 'executed' status as covering this act"
+  ],
+  [
+   "r4",
+   "sheet_2",
+   "C",
+   "The header says the agreement is executed as of Dec 2, which could suggest this Dec 3 refused act is part of it"
+  ],
+  [
+   "r5",
+   "sheet_1",
+   "C",
+   "Sheet says 'each party signs', which I read as the party itself"
+  ],
+  [
+   "r6",
+   "sheet_1",
+   "C",
+   "The signature lines show no key, time or authority for the act"
+  ]
+ ]
+}

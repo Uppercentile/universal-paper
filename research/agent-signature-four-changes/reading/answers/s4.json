@@ -1,0 +1,72 @@
+{
+ "sheet_1": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "proposed (the agreement)",
+  "5": "not stated",
+  "6": "Rule A9 check: the Mandate covers this event.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative (its own key)",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only.",
+  "13": "no",
+  "14": "0.98 (lowest) to 1.02 (highest)",
+  "15": "not stated. Bracket ends drawn; inclusion not written.",
+  "16": "1.00",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9 (Bounded delegation)",
+  "20": "b89f",
+  "21": "d815",
+  "22": "not stated. Bracket ends drawn; inclusion not written.",
+  "23": "no",
+  "24": "no",
+  "25": "not stated",
+  "A": "more official. The first act shows its mandate, keys, checked rule and state fingerprint; the second shows only a check mark, key and event.",
+  "B": "A bracketed arrow icon by the agent line; bracket-end slider bars with a dot at the current value; a check mark by the Supplier's acceptance; a vertical bracket line grouping the first act.",
+  "C": "The Signatures heading and executed status can make the agent's proposal read like a party signature. The until time is an end point, so the 00:00 Dec 31, 2027 boundary is easy to misread."
+ },
+ "sheet_2": {
+  "1": "an agent for the party",
+  "2": "Hypothetical Agent-Run Purchasing Cooperative",
+  "3": "the Aggregator",
+  "4": "tried to propose",
+  "5": "no",
+  "6": "Engine says factor 1.05 is above the maximum 1.02; out-of-bounds agent actions are invalid.",
+  "7": "Hypothetical Agent-Run Purchasing Cooperative",
+  "8": "a Mandate",
+  "9": "Nov 1, 2026, 00:00 UTC",
+  "10": "no",
+  "11": "Dec 30, 2027",
+  "12": "Propose and accept, as the Aggregator only.",
+  "13": "no",
+  "14": "0.98 (lowest) to 1.02 (highest)",
+  "15": "not stated. Bracket ends drawn; inclusion not written.",
+  "16": "1.05",
+  "17": "the Supplier only",
+  "18": "no",
+  "19": "Rule A9 (Bounded delegation)",
+  "20": "b89f",
+  "21": "d815",
+  "22": "not stated. Bracket ends drawn; inclusion not written.",
+  "23": "no",
+  "26": "The price-reference factor maximum of 1.02; the act used 1.05.",
+  "27": "yes",
+  "B": "A red bracketed arrow icon by the agent line; a red dashed arrow and dot showing 1.05 past the 1.02 bracket; a red dot on the timeline at the act's date; a red vertical bracket grouping the act.",
+  "C": "The header says executed and the act is headed Not valid, which can confuse a reader about whether the agreement was changed. The engine message cuts the agent key short with an ellipsis.",
+  "D": "Red (orange-red) items: the Not valid. heading, the engine message text, the arrow icon and left bracket, the timeline dot and bracket, the dashed line and dot at 1.05, and the 1.05, past the limit value. I take red to mean refusal or an out-of-bounds failure."
+ },
+ "report": {
+  "files_opened": [
+   "sheet-1.png",
+   "sheet-2.png"
+  ],
+  "tools_used": [
+   "Read"
+  ],
+  "knew_before": "nothing"
+ }
+}
