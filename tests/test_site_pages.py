@@ -600,6 +600,8 @@ def test_header_groups_on_every_page(dist):
     css, js = (ROOT / "site/theme/site.css").read_text(encoding="utf-8"), (ROOT / "site/theme/site.js").read_text(encoding="utf-8")
     assert ".hx-drop {" in css and ".fx .fgrid {" in css and "nx-" not in css and ".menu-sheet" not in css
     assert "getElementById('hx')" in js and "getElementById('fx')" in js and "menuBtn" not in js
+    # X stays beside Back to top at the right edge on every width; Back to top moves the focus only from the keyboard
+    assert ".xlink { margin-left: 0" not in css and "if (e.detail === 0 && home) home.focus(" in js
 
 
 def test_terms_protect_the_same_parties_as_the_footer(dist):
