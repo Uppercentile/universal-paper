@@ -246,7 +246,8 @@ class Site:
             'No account, fee or license key is ever required. <a href="/license/">How to use and credit it</a>.</span> '
             f'<span class="fx-note">{LEGAL_NOTE}</span> '
             f'<span class="trust">{trust} <a class="xlink" href="{L.X_URL}" aria-label="Universal Paper on X ({L.X_HANDLE})" title="{L.X_HANDLE} on X">'
-            f'{L.ico("xlogo")}</a> <a class="fx-up" href="#" data-fx-top>Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a></span></div>'
+            f'{L.ico("xlogo")}</a> <a class="xlink ytlink" href="{L.YOUTUBE_URL}" aria-label="Universal Paper on YouTube ({L.YOUTUBE_HANDLE})" title="{L.YOUTUBE_HANDLE} on YouTube">'
+            f'{L.ico("youtube")}</a> <a class="fx-up" href="#" data-fx-top>Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a></span></div>'
         )
 
 
@@ -293,7 +294,7 @@ def build_home(site):
     ld = [
         {"@context": "https://schema.org", "@type": "WebSite", "@id": site.url("/#website"), "name": "Universal Paper",
          "url": site.url("/"), "description": SITE_DESC, "inLanguage": "en", "publisher": CREATOR, "creator": CREATOR,
-         "license": LIC["ccby"][1], "sameAs": [L.X_URL] + ([site.a.repo_url] if site.a.repo_url else [])},
+         "license": LIC["ccby"][1], "sameAs": [L.X_URL, L.YOUTUBE_URL] + ([site.a.repo_url] if site.a.repo_url else [])},
         dict(CREATOR, **{"@context": "https://schema.org", "description": "Creator and current steward of Universal Paper."}),
         {"@context": "https://schema.org", "@type": "CreativeWork", "@id": site.url("/spec/#spec"), "name": "Universal Paper specification",
          "alternateName": "UP", "version": "UP/0.1-draft", "creativeWorkStatus": "Draft", "url": site.url("/spec/"),
@@ -2221,6 +2222,7 @@ Built something with Universal Paper? Uppercentile (the steward) would love to h
 
 - [How to reach us, as JSON]({site.url('/partners.json')}): message fields for people, agents and dev partners, and registry rules
 - [Community page]({PARTNERS["contact"]["page"]}): the same, for people
+- Follow: [X, {L.X_HANDLE}]({L.X_URL}) and [YouTube, {L.YOUTUBE_HANDLE}]({L.YOUTUBE_URL})
 
 ## Specification (Markdown)
 

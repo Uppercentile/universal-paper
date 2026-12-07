@@ -601,6 +601,8 @@ def test_header_groups_on_every_page(dist):
     assert ".hx-drop {" in css and ".fx .fgrid {" in css and "nx-" not in css and ".menu-sheet" not in css
     assert "getElementById('hx')" in js and "getElementById('fx')" in js and "menuBtn" not in js
     # X stays beside Back to top at the right edge on every width; Back to top moves the focus only from the keyboard
+    for page in (ROOT / "site/theme/pages").glob("*.html"):  # the old header id is gone; a script that looks for it throws on scroll
+        assert "$('#nav')" not in page.read_text(encoding="utf-8"), page
     assert ".xlink { margin-left: 0" not in css and "if (e.detail === 0 && home) home.focus(" in js
 
 
@@ -1091,14 +1093,19 @@ def test_x_account_in_footer_head_structured_data_and_contact(dist):
         assert s.count('href="https://x.com/UP__ORG"') == 1, path  # one quiet icon link in the legal row, not a column entry
         assert '<a class="xlink" href="https://x.com/UP__ORG" aria-label="Universal Paper on X (@UP__ORG)"' in s, path
         assert '<symbol id="i-xlogo"' in s, path
+        # YouTube follows X in the same row, at the same size and color
+        assert s.count('href="https://www.youtube.com/@up__org"') == 1, path
+        assert ('<use href="#i-xlogo"/></svg></a> <a class="xlink ytlink" href="https://www.youtube.com/@up__org" '
+                'aria-label="Universal Paper on YouTube (@up__org)"') in s, path
     home = (dist / "index.html").read_text(encoding="utf-8")
     sites = [o for o in (json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S))
              if o.get("@type") == "WebSite"]
-    assert len(sites) == 1 and "https://x.com/UP__ORG" in sites[0]["sameAs"]
+    assert len(sites) == 1 and sites[0]["sameAs"][:2] == ["https://x.com/UP__ORG", "https://www.youtube.com/@up__org"]
     partners = json.loads((dist / "partners.json").read_text(encoding="utf-8"))
     assert partners["tag"]["x"] == ["@UP__ORG", "@uppercentile"]
     llms = (dist / "llms.txt").read_text(encoding="utf-8")
     assert "tag Universal Paper (@UP__ORG on X) or Uppercentile (LinkedIn, or @uppercentile on X) when you post about it, or both" in llms
+    assert "- Follow: [X, @UP__ORG](https://x.com/UP__ORG) and [YouTube, @up__org](https://www.youtube.com/@up__org)" in llms
 
 
 def test_research_question_014_is_answered_by_experiment_019_and_its_data_is_served(dist):

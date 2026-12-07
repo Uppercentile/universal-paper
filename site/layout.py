@@ -20,6 +20,8 @@ CLAUDE_DIRECTORY = "https://claude.ai/directory/universal-paper"  # the connecto
 CHATGPT_DIRECTORY = "https://chatgpt.com/plugins/plugin_asdk_app_6b09c3ea78c48191a51566aae625917a"  # the plugin's listing in ChatGPT
 X_HANDLE = "@UP__ORG"  # the project's X account (handles are case-insensitive; written in capitals everywhere)
 X_URL = "https://x.com/UP__ORG"
+YOUTUBE_HANDLE = "@up__org"  # the project's YouTube channel
+YOUTUBE_URL = "https://www.youtube.com/@up__org"
 LISTINGS = ((CLAUDE_DIRECTORY, "Claude"), (CHATGPT_DIRECTORY, "ChatGPT"))  # one-step listings; the developer page shows them as pills
 
 # The header: three dropdown groups (Language, Build, Research) and one plain link (FAQ). Each group has two columns
