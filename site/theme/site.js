@@ -416,7 +416,9 @@ $$('.rv').forEach(n => io.observe(n));
     e.preventDefault();
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    // A keyboard press moves the focus to the name in the header, so the next Tab starts at the top.
+    // A click or tap does not: it would draw a focus ring around the name.
     var home = document.querySelector('.hx-brand');
-    if (home) home.focus({ preventScroll: true });
+    if (e.detail === 0 && home) home.focus({ preventScroll: true }); else top.blur();
   });
 })();

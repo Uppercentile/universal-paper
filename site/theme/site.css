@@ -1001,7 +1001,7 @@ a.hx-t[aria-current]::after { right: 14px; }
   .fx .fgrid > div:first-of-type > :nth-child(2) { margin-top: 24px !important; }
 }
 /* When the last row has to wrap, X stays with the trust pages and Back to top keeps the right edge */
-@media (max-width: 1000px) { .fx .legal .trust .xlink { margin-left: 0; } .legal .trust .fx-up { margin-left: auto; } }
+/* When the last row wraps, X and Back to top stay together at the right edge */
 @media (max-width: 620px) {
   .fx .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--r-lg); }
   .fx .fgrid ul a { min-height: 44px; }
