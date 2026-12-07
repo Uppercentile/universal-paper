@@ -417,7 +417,7 @@ section { padding-block: clamp(80px, 10vw, 150px); }
           <div class="sc sc2" data-beat="2" aria-hidden="true">
             <div class="ribbon"><pre id="stCanon"></pre></div>
             <div class="s2-arrow"><span>Canonical JSON · <b id="stBytes">{{AGREEMENT_BYTES}}</b> bytes</span><i></i><span>SHA-256</span></div>
-            <div class="bighash" id="hx">{{AGREEMENT_HEX}}</div>
+            <div class="bighash" id="bighash">{{AGREEMENT_HEX}}</div>
             <div class="seals">
               <div class="seal"><small>Aggregator’s key</small><code id="k0">ed25519:…</code><b>✓ signed this hash</b></div>
               <div class="seal"><small>Supplier’s key</small><code id="k1">ed25519:…</code><b>✓ signed this hash</b></div>
@@ -761,9 +761,9 @@ const tri = $('#story'), stage = $('#stage'), sc1 = $('.sc1'), sc2 = $('.sc2'), 
 let beat = 1, mode = 'tabs', EDITED = SIGNED, current = SIGNED;
 
 /* beat 2: the hash, large */
-const hx = $('#hx');
+const hx = $('#bighash');
 hx.innerHTML = Array.from({ length: 8 }, () => `<span class="g">${'<span class="c">·</span>'.repeat(8)}</span>`).join('');
-const cells = all('#hx .c');
+const cells = all('#bighash .c');
 function paint(h, replay) {
   cells.forEach((c, i) => {
     c.classList.toggle('chg', h !== SIGNED && h[i] !== SIGNED[i]);

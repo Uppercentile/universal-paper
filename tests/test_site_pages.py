@@ -57,7 +57,7 @@ def test_every_page_has_the_shared_chrome(dist):
     for path in paths + ["/404.html"]:
         s = page_file(dist, path).read_text(encoding="utf-8")
         assert s.count('<main id="main"') == 1, path
-        assert '<header class="nav" id="nav">' in s and '<dialog class="sd" id="search"' in s, path
+        assert '<header class="hx" id="hx">' in s and '<dialog class="sd" id="search"' in s, path
         assert "/assets/site.css" in s and "/assets/site.js" in s and "/assets/search-index.js" in s, path
         # the browser owns scroll position: new pages open at the top, Back returns to where the reader was
         assert "scrollRestoration" not in s and "up-scroll-top" not in s, path
@@ -538,7 +538,7 @@ def test_chatgpt_plugin_guide_is_served_and_linked(dist):
         s = (dist / path).read_text(encoding="utf-8")
         assert d in s and "https://claude.ai/directory/universal-paper" in s, path
     home = (dist / "index.html").read_text(encoding="utf-8")
-    foot = home.split("<footer>", 1)[1]
+    foot = home.split('<footer class="fx" id="fx">', 1)[1]
     assert "Listed in <a" in foot and 'class="lpill"' not in foot  # footer, every page: plain text links, no buttons
     assert 'class="listed on-dark"' in (dist / "developers/index.html").read_text(encoding="utf-8")  # the pills stay here
     assert 'href="/docs/chatgpt/#troubleshooting"' in (dist / "support/index.html").read_text(encoding="utf-8")
@@ -573,27 +573,43 @@ EXPLANATION_FINGERPRINTS = {
 
 
 def test_header_groups_on_every_page(dist):
-    """Three dropdown groups (Language, Build, Research) plus FAQ, each button wired to its panel, and the same groups
-    in the phone menu. Research pages mark the Research group as current."""
+    """Three dropdown groups (Language, Build, Research) plus FAQ, each button wired to its panel in one shared frame,
+    and the same groups in the small-screen sheet. Research pages mark the Research group as current. The footer marks
+    the page you are on and carries the short legal notice, which links the Terms of use."""
     for f in dist.rglob("*.html"):
         s = f.read_text(encoding="utf-8")
-        if '<header class="nav" id="nav">' not in s:
+        if '<header class="hx" id="hx">' not in s:
             continue  # redirects and the framed Playground app
-        head = s[s.index('<header class="nav" id="nav">'):s.index("</header>")]
-        assert re.findall(r'aria-controls="(nx-\w+)"', head) == ["nx-language", "nx-build", "nx-research"], f
+        head = s[s.index('<header class="hx" id="hx">'):s.index("</header>")]
+        assert s.count('id="hx"') == 1 and s.count('id="fx"') == 1, f  # the header and footer script find them by id
+        assert re.findall(r'aria-controls="(hx-\w+)"', head) == ["hx-language", "hx-build", "hx-research", "hx-sheet"], f
         for g in ("language", "build", "research"):
-            assert f'<div class="nx-panel" id="nx-{g}" role="group"' in head and f"nx-{g}\" role=\"group\" aria-label=" in head, f
-        assert '<li><a href="/faq/"' in head and head.count('<details class="nx-group"') == 3, f
-        assert 'href="/research/"' in head and 'href="https://github.com/Uppercentile/universal-paper">GitHub</a>' in head, f
-        foot = s.split("<footer>", 1)[1]
-        assert '<h4>Project</h4><ul>' in foot and '<li><a href="/research/">Research</a></li>' in foot, f
+            assert f'<div class="hx-panel" id="hx-{g}" role="group" aria-label=' in head, f
+        assert head.count('<div class="hx-drop" hidden><div class="hx-frame">') == 1 and head.count('<p class="hx-strip">') == 3, f
+        assert '<li><a class="hx-t" href="/faq/"' in head and head.count('<details class="hx-g" name="hx-g"') == 3, f
+        assert 'href="/research/"' in head and 'href="https://github.com/Uppercentile/universal-paper">GitHub' in head, f
+        foot = s.split('<footer class="fx" id="fx">', 1)[1]
+        assert '<h4>Project</h4> <ul>' in foot and 'href="/research/"' in foot and '<span class="fx-hl" aria-hidden="true">' in foot, f
+        assert '<span class="fx-note"><b>Not legal advice.</b>' in foot and 'See the <a href="/terms/">Terms of use</a>' in foot, f
+        assert "Uppercentile, the project's stewards and its contributors are not liable" in foot and "data-fx-top" in foot, f
     page = (dist / "research/trace-freshness/index.html").read_text(encoding="utf-8")
-    assert 'aria-controls="nx-research" data-current="true"' in page and '<details class="nx-group" open><summary>Research' in page
+    assert 'aria-controls="hx-research" data-current="true"' in page and '<details class="hx-g" name="hx-g" open><summary>Research' in page
     spec = (dist / "spec/axioms/index.html").read_text(encoding="utf-8")
-    assert 'aria-controls="nx-language" data-current="true"' in spec and 'class="nx-link" href="/spec/axioms/" aria-current="page"' in spec
+    assert 'aria-controls="hx-language" data-current="true"' in spec and 'class="hx-link" href="/spec/axioms/" aria-current="page"' in spec
+    assert '<li><a href="/spec/axioms/" aria-current="page">Axioms</a></li>' in spec  # footer marks the page too
     css, js = (ROOT / "site/theme/site.css").read_text(encoding="utf-8"), (ROOT / "site/theme/site.js").read_text(encoding="utf-8")
-    assert ".nx-panel {" in css and "@media (max-width: 1100px) { .nx-panel { display: none !important; } }" in css
-    assert "Header dropdowns: click or hover to open" in js
+    assert ".hx-drop {" in css and ".fx .fgrid {" in css and "nx-" not in css and ".menu-sheet" not in css
+    assert "getElementById('hx')" in js and "getElementById('fx')" in js and "menuBtn" not in js
+
+
+def test_terms_protect_the_same_parties_as_the_footer(dist):
+    """The footer notice and the Terms of use name the same parties in the warranty and liability protections."""
+    terms = (dist / "terms" / "index.html").read_text(encoding="utf-8")
+    body = terms.split("<main", 1)[1].split("</main>", 1)[0]
+    who = "Uppercentile, the project’s stewards and its contributors"
+    assert f"{who} make no warranties" in body and f"{who} are not liable to you" in body
+    assert "no attorney-client relationship with Uppercentile, the project’s stewards or its contributors" in body
+    assert "“The project’s stewards” means" in body and "“Its contributors” means" in body
 
 
 def test_research_pages_carry_the_notice_and_files(dist):
@@ -1454,9 +1470,9 @@ def test_glossary_is_made_from_its_data_on_every_build(dist):
         assert 'data-gl-v="court"' in main and main.count('<details class="gl-ns gl-ct">') == len(quoted)
         assert [d["id"] for d in js["decisions"]] == [d["id"] for d in data["decisions"]]
     assert not re.search(r"\b(?:third|second) version\b", page + md + json.dumps(js), re.I)
-    header = page[page.index('<header class="nav"'):page.index("</header>")]
-    assert '<a class="nx-link" href="/glossary/" aria-current="page"><b>Glossary</b>' in header
-    assert '<a href="/glossary/">Glossary</a><a href="/spec/neutrality-charter/">' in header  # phone menu, Language
+    header = page[page.index('<header class="hx"'):page.index("</header>")]
+    assert '<a class="hx-link" href="/glossary/" aria-current="page"><b>Glossary</b>' in header
+    assert '<a href="/glossary/" aria-current="page"><b>Glossary</b> <span>The words, one line each</span></a> <a href="/spec/neutrality-charter/">' in header  # small-screen sheet, Language
     assert "/glossary/" in sitemap_paths(dist)
     assert "https://universalpaper.org/glossary/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
     agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))

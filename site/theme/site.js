@@ -88,17 +88,6 @@ const T = TONES[c.dataset.tone] || TONES.warm;
 Field(c, { palette: T.pal, base: T.base, glows: T.glows || GLOWSETS[Math.floor(r() * GLOWSETS.length)], twist: r() * 2, density: +(c.dataset.density || 1) });
 });
 
-/* ── Nav ── */
-const nav = $('#nav');
-if (nav) addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
-const mb = $('#menuBtn'), sheet = $('#menu');
-if (mb && sheet) {
-  const set = open => { mb.setAttribute('aria-expanded', open); sheet.hidden = !open; mb.innerHTML = `<svg class="ico"><use href="#i-${open ? 'x' : 'menu'}"/></svg>`; };
-  mb.addEventListener('click', () => set(sheet.hidden));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { set(false); mb.focus(); } });
-  matchMedia("(min-width: 1101px)").addEventListener('change', e => e.matches && set(false));
-}
-
 /* ── Search (⌘K) ── */
 const sd = $('#search'), si = $('#searchInput'), sl = $('#searchList');
 if (sd && si && sl && window.UP_SEARCH) {
@@ -158,52 +147,276 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 $$('.rv').forEach(n => io.observe(n));
 })();
 
-/* Header dropdowns: click or hover to open, Escape or click outside to close, arrow down to enter a panel. */
+/* Site header (hx) and footer (fx): menus, the small-screen sheet, the traveling highlights and Back to top.
+   Comes after the art fields (it uses window.UPField). Search (data-search) and copy buttons (data-copy) are handled above. */
 (function () {
-  var nav = document.getElementById('nav');
-  if (!nav) return;
-  var btns = Array.prototype.slice.call(nav.querySelectorAll('.nx-btn'));
-  if (!btns.length) return;
-  var open = null, timer = 0, byHover = false; // byHover: the open panel was opened by hovering, not by a click
+  var hx = document.getElementById('hx');
+  if (!hx) return;
+  hx.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var nav = hx.querySelector('.hx-nav'), glide = hx.querySelector('.hx-glide');
+  var trigs = Array.prototype.slice.call(hx.querySelectorAll('.hx-nav .hx-t'));
+  var btns = trigs.filter(function (t) { return t.hasAttribute('aria-controls'); });
+  var drop = hx.querySelector('.hx-drop'), frame = hx.querySelector('.hx-frame');
+  var open = null, timer = 0, closing = 0, byHover = false;
+
+  /* The bar becomes a sheet of its own once the page has moved. */
+  function scrolled() { hx.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', scrolled, { passive: true });
+  scrolled();
+
+  /* One pill behind the groups: it goes to the pointer or the focus, and rests on the open group. */
+  function rest(t) {
+    if (!glide) return;
+    if (!t) { glide.style.opacity = 0; return; }
+    var a = t.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    glide.style.width = a.width + 'px';
+    glide.style.transform = 'translateX(' + (a.left - b.left) + 'px)';
+    glide.style.opacity = 1;
+  }
+  trigs.forEach(function (t) {
+    t.addEventListener('mouseenter', function () { rest(t); });
+    t.addEventListener('focus', function () { rest(t); });
+    t.addEventListener('blur', function () { rest(open); });
+  });
+  if (nav) nav.addEventListener('mouseleave', function () { rest(open); });
+
   function panel(b) { return document.getElementById(b.getAttribute('aria-controls')); }
-  function hide() {
+  function links(p) { return Array.prototype.slice.call(p.querySelectorAll('a[href], button:not([disabled])')); }
+
+  /* The highlight inside a panel travels to the link under the pointer or holding the focus. */
+  function light(p, a) {
+    var hl = p.querySelector('.hx-hl');
+    if (!hl) return;
+    if (!a) { hl.style.opacity = 0; return; }
+    var r = a.getBoundingClientRect(), o = p.getBoundingClientRect();
+    hl.style.width = r.width + 'px'; hl.style.height = r.height + 'px';
+    hl.style.transform = 'translate(' + (r.left - o.left) + 'px,' + (r.top - o.top) + 'px)';
+    hl.style.opacity = 1;
+  }
+  each(hx.querySelectorAll('.hx-panel'), function (p) {
+    /* When the pointer leaves a link the highlight goes too, back to a link the keyboard is on if there is one. */
+    function kept() { var f = document.activeElement; return f && f.classList.contains('hx-link') && p.contains(f) && f.matches(':focus-visible') ? f : null; }
+    each(p.querySelectorAll('.hx-link'), function (a) {
+      a.addEventListener('mouseenter', function () { light(p, a); });
+      a.addEventListener('mouseleave', function () { light(p, kept()); });
+      a.addEventListener('focus', function () { light(p, a); });
+    });
+    p.addEventListener('mouseleave', function () { light(p, kept()); });
+    p.addEventListener('focusout', function (e) { if (!p.contains(e.relatedTarget)) light(p, null); });
+    /* A soft light on the feature card follows the pointer. */
+    var card = p.querySelector('.hx-feat');
+    if (card) card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  function hide(now) {
     clearTimeout(timer);
     if (!open) return;
-    open.setAttribute('aria-expanded', 'false');
-    panel(open).hidden = true;
+    var b = open, p = panel(b);
     open = null;
+    b.setAttribute('aria-expanded', 'false');
+    hx.classList.remove('is-open');
+    rest(null);
+    light(p, null);
+    clearTimeout(closing);
+    if (now || reduce) { p.hidden = true; drop.hidden = true; return; }
+    drop.classList.add('is-closing');
+    closing = setTimeout(function () { drop.classList.remove('is-closing'); p.hidden = true; drop.hidden = true; }, 150);
   }
+
   function show(b) {
     clearTimeout(timer);
     if (open === b) return;
-    hide();
+    var was = open, p = panel(b), h0 = 0;
+    clearTimeout(closing);
+    drop.classList.remove('is-closing');
+    each(frame.children, function (q) { if (q !== p && !q.hidden) { h0 = frame.offsetHeight; q.hidden = true; } });
+    if (was) was.setAttribute('aria-expanded', 'false');
     open = b;
     b.setAttribute('aria-expanded', 'true');
-    panel(b).hidden = false;
+    p.classList.remove('from-l', 'from-r');
+    p.hidden = false;
+    drop.hidden = false;
+    hx.classList.add('is-open');
+    rest(b);
+    if (was && h0 && !reduce) {
+      /* Changing group: the frame grows or shrinks to the new contents, which come in from the side they are on. */
+      p.classList.add(btns.indexOf(b) > btns.indexOf(was) ? 'from-r' : 'from-l');
+      frame.style.height = 'auto';
+      var h1 = frame.offsetHeight;
+      frame.style.height = h0 + 'px';
+      frame.offsetHeight;
+      frame.style.height = h1 + 'px';
+    } else {
+      frame.style.height = '';
+    }
   }
-  var hover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-  btns.forEach(function (b) {
-    // A click on a panel that hovering just opened keeps it open; otherwise a click toggles it.
+  if (frame) frame.addEventListener('transitionend', function (e) { if (e.target === frame && e.propertyName === 'height') frame.style.height = ''; });
+
+  btns.forEach(function (b, i) {
+    /* A click on a panel that hovering just opened keeps it open; otherwise a click opens or closes it. */
     b.addEventListener('click', function () { if (open === b && !byHover) hide(); else show(b); byHover = false; });
-    b.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowDown') return;
-      e.preventDefault();
-      show(b);
-      var first = panel(b).querySelector('a');
-      if (first) first.focus();
+    if (fine) b.addEventListener('mouseenter', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (open !== b) { show(b); byHover = true; } }, open ? 0 : 90);
     });
-    if (hover) b.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(function () { if (open !== b) { show(b); byHover = true; } }, open ? 0 : 90); });
   });
-  if (hover) {
-    nav.addEventListener('mouseleave', function () { clearTimeout(timer); timer = setTimeout(hide, 220); });
-    nav.addEventListener('mouseenter', function () { if (open) clearTimeout(timer); });
+  /* A plain link in the bar closes whatever is open, after a moment. */
+  trigs.forEach(function (t) {
+    if (fine && !t.hasAttribute('aria-controls')) t.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(hide, 160); });
+  });
+  if (fine) {
+    hx.addEventListener('mouseleave', function () { clearTimeout(timer); timer = setTimeout(hide, 240); });
+    if (drop) drop.addEventListener('mouseenter', function () { clearTimeout(timer); });
   }
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || !open) return;
-    var b = open;
-    hide();
-    b.focus();
+
+  /* Keys. On a group: Down opens it and goes in, Left and Right move along the bar.
+     In a panel: Up and Down move through the links, Tab leaves by the next group, Escape closes. */
+  hx.addEventListener('keydown', function (e) {
+    var t = e.target, k = e.key, i = trigs.indexOf(t);
+    if (i > -1) {
+      if (k === 'ArrowRight' || k === 'ArrowLeft') {
+        e.preventDefault();
+        var n = trigs[(i + (k === 'ArrowRight' ? 1 : -1) + trigs.length) % trigs.length];
+        n.focus();
+        if (open && n.hasAttribute('aria-controls')) show(n); else if (open) hide();
+      } else if (k === 'ArrowDown' && t.hasAttribute('aria-controls')) {
+        e.preventDefault(); show(t); byHover = false; links(panel(t))[0].focus();
+      } else if (k === 'Tab' && !e.shiftKey && open === t) {
+        e.preventDefault(); links(panel(t))[0].focus();
+      }
+      return;
+    }
+    if (!open) return;
+    var p = panel(open);
+    if (!p.contains(t)) return;
+    var ls = links(p), j = ls.indexOf(t);
+    if (k === 'ArrowDown' || k === 'ArrowUp') {
+      e.preventDefault(); ls[(j + (k === 'ArrowDown' ? 1 : -1) + ls.length) % ls.length].focus();
+    } else if (k === 'Home') { e.preventDefault(); ls[0].focus();
+    } else if (k === 'End') { e.preventDefault(); ls[ls.length - 1].focus();
+    } else if (k === 'Tab') {
+      var b = open, at = trigs.indexOf(b);
+      if (e.shiftKey && j === 0) { e.preventDefault(); b.focus(); }
+      else if (!e.shiftKey && j === ls.length - 1) {
+        e.preventDefault(); hide();
+        (trigs[at + 1] || hx.querySelector('.hx-right [data-search]')).focus();
+      }
+    }
   });
-  document.addEventListener('click', function (e) { if (open && !nav.contains(e.target)) hide(); });
-  document.addEventListener('focusin', function (e) { if (open && !nav.contains(e.target)) hide(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (open) { var b = open; hide(); b.focus(); }
+    else if (sheet && !sheet.hidden) { setSheet(false); mb.focus(); }
+  });
+  document.addEventListener('click', function (e) { if (open && (!hx.contains(e.target) || e.target.classList.contains('hx-scrim'))) hide(); });
+  document.addEventListener('focusin', function (e) { if (open && !hx.contains(e.target)) hide(true); });
+  /* Following a link in a panel closes it, so coming back with the browser's Back button does not find it open. */
+  if (drop) drop.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) hide(true); });
+
+  /* The moving lines on each feature card, drawn by the site's own engine. Still when motion is turned down. */
+  var TONES = {
+    'hx-language': ['#CDBEFF', '#FF6A4A'],
+    'hx-build': ['#FF6A4A', '#CDBEFF'],
+    'hx-research': ['#CDBEFF', '#BDEFD6']
+  };
+  if (window.UPField) each(hx.querySelectorAll('canvas[data-hx-field]'), function (c, n) {
+    var p = c.closest('.hx-panel'), t = TONES[p && p.id] || TONES['hx-language'];
+    window.UPField(c, { palette: [t[0], t[0], t[0], t[0], t[1], t[0]], base: ['#19173F', '#1D1A49', '#262258'], glows: [], twist: .9 + n * .7, density: .34 });
+  });
+
+  /* Small screens: one sheet under the bar, the page behind it held still and out of reach. */
+  var mb = document.getElementById('hx-menu'), sheet = document.getElementById('hx-sheet');
+  function setSheet(on) {
+    if (!mb || !sheet) return;
+    mb.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) hx.style.setProperty('--hx-bottom', Math.max(0, hx.getBoundingClientRect().bottom) + 'px');
+    sheet.hidden = !on;
+    hx.classList.toggle('is-sheet', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    each(document.body.children, function (el) {
+      if (el === hx || el.tagName === 'DIALOG' || el.tagName === 'SCRIPT') return;
+      if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
+  }
+  if (mb && sheet) {
+    mb.addEventListener('click', function () { setSheet(sheet.hidden); });
+    sheet.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a, [data-search]')) setSheet(false); });
+    if (window.matchMedia) matchMedia('(min-width: 1101px)').addEventListener('change', function (e) { if (e.matches) setSheet(false); else hide(true); });
+  }
+})();
+
+/* Footer: the traveling highlight on the sheet, the name rising into view once, and Back to top. */
+(function () {
+  var fx = document.getElementById('fx');
+  if (!fx) return;
+  fx.classList.add('js');
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var sheet = fx.querySelector('.fgrid'), hl = fx.querySelector('.fx-hl');
+  function light(a) {
+    if (!hl) return;
+    if (!a) { hl.style.opacity = 0; return; }
+    var r = a.getBoundingClientRect(), o = sheet.getBoundingClientRect();
+    /* Coming in from nothing, it appears in place. It only travels from one link to the next. */
+    var fresh = hl.style.opacity !== '1';
+    if (fresh) hl.style.transition = 'opacity .18s';
+    hl.style.width = r.width + 'px'; hl.style.height = r.height + 'px';
+    hl.style.transform = 'translate(' + (r.left - o.left - sheet.clientLeft) + 'px,' + (r.top - o.top - sheet.clientTop) + 'px)';
+    hl.style.opacity = 1;
+    if (fresh) { hl.getBoundingClientRect(); hl.style.transition = ''; }
+  }
+  function kept() { var f = document.activeElement; return f && sheet.contains(f) && f.matches('ul a:focus-visible') ? f : null; }
+  if (sheet) {
+    each(sheet.querySelectorAll('ul a'), function (a) {
+      a.addEventListener('mouseenter', function () { light(a); });
+      a.addEventListener('mouseleave', function () { light(kept()); });
+      a.addEventListener('focus', function () { light(a); });
+      a.addEventListener('blur', function () { light(null); });
+    });
+  }
+
+  /* The name. Its words are wrapped here, not in the markup, so the footer reads the same without script. */
+  var giant = fx.querySelector('.giant');
+  if (giant) {
+    var words = [], tn = giant.lastChild;
+    if (tn && tn.nodeType === 3 && tn.nodeValue.trim()) {
+      var name = document.createElement('span');
+      name.className = 'fx-name';
+      tn.nodeValue.trim().split(/\s+/).forEach(function (w, i) {
+        if (i) name.appendChild(document.createTextNode(' '));
+        var s = document.createElement('span');
+        s.className = 'fx-w'; s.setAttribute('data-t', w); s.textContent = w;
+        name.appendChild(s); words.push(s);
+      });
+      giant.replaceChild(name, tn);
+    }
+    if (!window.IntersectionObserver) giant.classList.add('is-in');
+    else new IntersectionObserver(function (es, io) {
+      if (es[0].isIntersecting) { giant.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: .35 }).observe(giant);
+    giant.addEventListener('pointermove', function (e) {
+      words.forEach(function (w) {
+        var r = w.getBoundingClientRect();
+        w.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        w.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+      giant.classList.add('is-lit');
+    });
+    giant.addEventListener('pointerleave', function () { giant.classList.remove('is-lit'); });
+  }
+
+  var top = fx.querySelector('[data-fx-top]');
+  if (top) top.addEventListener('click', function (e) {
+    e.preventDefault();
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    var home = document.querySelector('.hx-brand');
+    if (home) home.focus({ preventScroll: true });
+  });
 })();

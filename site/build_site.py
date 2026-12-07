@@ -52,6 +52,12 @@ LIC = {
     "cc0": ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"),
 }
 TAGLINE = "The open language for agreements between GPOs, suppliers and members"
+# The short legal notice in every footer. It repeats the Terms of use (sections 04 to 06) and names the same parties
+# they protect: Uppercentile, the project's stewards and its contributors. Change both together.
+LEGAL_NOTE = ('<b>Not legal advice.</b> Universal Paper is a working draft, provided as is, with no warranty. '
+              'Using it creates no attorney-client relationship. To the fullest extent the law allows, Uppercentile, the project\'s stewards '
+              'and its contributors are not liable for how it is used. Have your own counsel review any agreement before you rely on it. '
+              'See the <a href="/terms/">Terms of use</a>.')
 SITE_DESC = ("Universal Paper is a free, open language for group purchasing agreements between GPOs, suppliers and members. "
              "Every party holds the same agreement, every change is signed, and anyone can verify it offline. "
              "Created by Uppercentile, offered free under CC BY 4.0 and Apache-2.0.")
@@ -179,7 +185,7 @@ class Site:
         if len(title) > TITLE_MAX or len(desc) > DESC_MAX:
             raise SystemExit(f"{path}: title ({len(title)}) or description ({len(desc)}) is over {TITLE_MAX}/{DESC_MAX} characters")
         return L.document(title=title, head=self.head_meta(path, title, desc, kind=kind, extra_ld=ld, robots=robots, links=links, crumbs=crumbs),
-                          header_html=L.header(path, self.a.repo_url), footer_html=L.footer(self.legal_strip(path), TAGLINE, self.a.repo_url),
+                          header_html=L.header(path, self.a.repo_url), footer_html=L.footer(self.legal_strip(path), TAGLINE, self.a.repo_url, path=path),
                           main=main, style=style, scripts=scripts, announce=announce)
 
     # ---- <head> pieces shared by every page
@@ -231,15 +237,16 @@ class Site:
 
     # ---- the legal row at the foot of every page
     def legal_strip(self, path=""):
-        trust = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == path else "") + f'>{t}</a>' for u, t, *_ in TRUST_PAGES)
+        trust = " ".join(f'<a href="{u}"' + (' aria-current="page"' if u == path else "") + f'>{t}</a>' for u, t, *_ in TRUST_PAGES)
         return (
             '<div class="legal"><span><b>Created by <a href="https://uppercentile.com">Uppercentile</a>, free for everyone.</b> '
             f'Specification and docs <a href="{LIC["ccby"][1]}" rel="license">CC BY 4.0</a> · '
             f'code <a href="{LIC["apache"][1]}" rel="license">Apache-2.0</a> · '
             f'example agreements and traces <a href="{LIC["cc0"][1]}" rel="license">CC0 1.0</a>. '
-            'No account, fee or license key is ever required. <a href="/license/">How to use and credit it</a>.</span>'
-            f'<span class="trust">{trust}<a class="xlink" href="{L.X_URL}" aria-label="Universal Paper on X ({L.X_HANDLE})" title="{L.X_HANDLE} on X">'
-            f'{L.ico("xlogo")}</a></span></div>'
+            'No account, fee or license key is ever required. <a href="/license/">How to use and credit it</a>.</span> '
+            f'<span class="fx-note">{LEGAL_NOTE}</span> '
+            f'<span class="trust">{trust} <a class="xlink" href="{L.X_URL}" aria-label="Universal Paper on X ({L.X_HANDLE})" title="{L.X_HANDLE} on X">'
+            f'{L.ico("xlogo")}</a> <a class="fx-up" href="#" data-fx-top>Back to top <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a></span></div>'
         )
 
 
@@ -765,8 +772,9 @@ PRIVACY_DATE, PRIVACY_ISO = "29 November 2026", "2026-11-29"  # discloses the ho
 LEGAL_DATE, LEGAL_ISO = "1 December 2026", "2026-12-01"  # the steward's affiliation statement is published
 UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
 FONT_DATE, FONT_ISO = "5 December 2026", "2026-12-05"  # terms and accessibility: Paperf, the typeface, under the SIL OFL 1.1
+TERMS_DATE, TERMS_ISO = "7 December 2026", "2026-12-07"  # terms: the stewards and contributors share the warranty and liability protections
 TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO,
-                     "/terms/": FONT_ISO, "/accessibility/": FONT_ISO}
+                     "/terms/": TERMS_ISO, "/accessibility/": FONT_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
     ("/privacy/", "Privacy policy", "Privacy policy | Universal Paper",
      "Universal Paper collects almost nothing: no accounts, cookies or analytics, and the hosted MCP server stores nothing you send. Full details here.",
@@ -776,7 +784,7 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
     ("/terms/", "Terms of use", "Terms of use | Universal Paper",
      "The terms for using universalpaper.org, the Playground and the hosted MCP server. The language itself stays free under open licenses.",
      "These terms cover the website, the Playground and the hosted MCP server. The language itself, with its specification, code and "
-     "examples, stays free under the open licenses, and nothing here narrows them.", f"Effective {FONT_DATE} · Uppercentile LLC", "0.3", "yearly",
+     "examples, stays free under the open licenses, and nothing here narrows them.", f"Effective {TERMS_DATE} · Uppercentile LLC", "0.3", "yearly",
      "Site, Playground and hosted MCP server"),
     ("/legal/", "Legal and compliance", "Legal and compliance | Universal Paper",
      "For counsel: who holds the data, which safe harbors apply, who owns it, and how signatures, overlays and axiom A6 map to E-SIGN, UETA and antitrust law.",

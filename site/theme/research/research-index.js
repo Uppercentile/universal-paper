@@ -296,7 +296,7 @@
   }
 
   /* ---------- The bar: once the hero is out of view it stays under the site's header, names the sections and marks the one in view ---------- */
-  var bar = $('rx-bar'), panel = document.querySelector('.rx-hero'), head = document.querySelector('header.nav');
+  var bar = $('rx-bar'), panel = document.querySelector('.rx-hero'), head = document.querySelector('header.hx');
   var spots = bar ? all('a[href^="#"]', bar).map(function (a) { return [a, $(a.getAttribute('href').slice(1))]; }).filter(function (x) { return x[1]; }) : [];
   function drawBar() {
     if (!barq) return;
