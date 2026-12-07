@@ -645,9 +645,6 @@ const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', 
 const canon = o => JSON.stringify(o, Object.keys(o).sort());
 const short = h => 'sha256:' + h.slice(0, 16) + '…' + h.slice(-8);
 
-/* nav border */
-const nav = $('#nav');
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
 /* ── Generative flow field ── */
 function Field(canvas, opts = {}) {
