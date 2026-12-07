@@ -23,8 +23,9 @@ X_URL = "https://x.com/UP__ORG"
 LISTINGS = ((CLAUDE_DIRECTORY, "Claude"), (CHATGPT_DIRECTORY, "ChatGPT"))  # one-step listings; the developer page shows them as pills
 
 # The header: three dropdown groups (Language, Build, Research) and one plain link (FAQ). Each group has two columns
-# of (href, label, one-line description) and a navy card. Below 1100 pixels the panels are off and the phone menu shows
-# the same groups as collapsible sections.
+# of (href, label, one-line description), a navy feature card that is one link, and a quiet strip under the links.
+# All three menus share one frame that hangs from the bar. Below 1100 pixels the frame is off and a full sheet shows
+# the same groups as collapsible sections, one open at a time. Styles and script: the "hx" block in site.css/site.js.
 GROUPS = [
     {"id": "language", "label": "Language", "paths": ["/spec/", "/glossary/"],
      "cols": [("Read", [("/spec/", "Specification", "The UP/0.1 draft, start to finish"),
@@ -46,17 +47,18 @@ GROUPS = [
                            ("/integrations/", "Integrations", "Optional links to other standards")])],
      "feat": {"eyebrow": "Hosted MCP, no sign-in", "title": "Give your agent the engine.", "copy": MCP_URL, "href": "/developers/#mcp", "cta": "How it works"}},
     {"id": "research", "label": "Research", "paths": ["/research/"],
-     "cols": [("Kinds", [("/research/?kind=note#library", "Notes", "Ideas argued in full"),
-                         ("/research/?kind=experiment#library", "Experiments", "Claims that were run"),
-                         ("/research/?kind=reusable#library", "Reusables", "Files to build on"),
-                         ("/research/?kind=question#library", "Questions", "Open problems")]),
-              ("Find", [("/research/", "All research", "Search every entry"),
-                        ("/research/#topics", "Topics", "Nine subjects, each defined"),
-                        ("/research/#agents", "For agents", "Index, schemas and feed"),
-                        ("/research/query-surfaces/", "Agreements as query surfaces", "Note 001 · Start here")])],
+     "cols": [("Start", [("/research/query-surfaces/", "Agreements as query surfaces", "Note 001 · Start here"),
+                         ("/research/", "All research", "Search every entry")]),
+              ("Find", [("/research/#topics", "Topics", "Nine subjects, each defined"),
+                        ("/research/#agents", "For agents", "Index, schemas and feed")])],
      "feat": {"eyebrow": "Notice", "title": "Not part of the language.", "text": "Research may grow, change, or be withdrawn. Agreements do not depend on it.",
               "href": "/research/#rules", "cta": "Ground rules"}},
 ]
+STRIPS = {  # (text, [(href, label, external?)])
+    "language": ("No account, fee or license key is ever required.", [("/license/", "Licenses", False), ("{repo}", "GitHub", True)]),
+    "build": ("Or run it locally: <code>uvx universal-paper-mcp</code>", [(CLAUDE_DIRECTORY, "Claude", False), (CHATGPT_DIRECTORY, "ChatGPT", False)]),
+    "research": ("Every entry is also data.", [("/research/index.json", "Index, JSON", False), ("/research/feed.atom", "Feed, Atom", False)]),
+}
 PLAIN = [("/faq/", "FAQ")]
 # which top-level item a path belongs to
 SECTIONS = [("/spec/terms/", "/spec/terms/"), ("/spec/", "/spec/"), ("/integrations/", "/integrations/"),
@@ -97,59 +99,76 @@ def _in_group(g, path):
     return any(path.startswith(p) for p in g["paths"])
 
 
-def nav_links(path):
-    """The desktop row: one button per group, then the plain links."""
-    btns = "".join(f'<li><button class="nx-btn" type="button" aria-expanded="false" aria-controls="nx-{g["id"]}"'
-                   + (' data-current="true"' if _in_group(g, path) else "") + f'>{g["label"]}{_ico("down")}</button></li>' for g in GROUPS)
-    return btns + "".join(f'<li><a href="{h}"' + (' aria-current="page"' if path.startswith(h) else "") + f">{t}</a></li>" for h, t in PLAIN)
+def soft(url):
+    """A long address may break after "mcp." and before its path, and never inside a word."""
+    return url.replace("://mcp.", "://mcp.<wbr>").replace(".org/", ".org<wbr>/")
 
 
-def nav_panels(path):
-    out = []
-    for g in GROUPS:
-        cols = "".join('<div class="nx-col"><p class="nx-h">' + head + "</p>" + "".join(
-            f'<a class="nx-link" href="{h}"' + (' aria-current="page"' if h == path else "") + f"><b>{t}</b><span>{d}</span></a>" for h, t, d in items) + "</div>"
-            for head, items in g["cols"])
-        f = g["feat"]
-        body = (f'<div class="cmd url"><code>{f["copy"]}</code><button class="cbtn" type="button" data-copy="{f["copy"]}">Copy</button></div>'
-                if f.get("copy") else f'<p>{f["text"]}</p>')
-        feat = (f'<div class="nx-feat"><p class="nx-h">{f["eyebrow"]}</p><b>{f["title"]}</b>{body}'
-                f'<a class="nx-cta" href="{f["href"]}">{f["cta"]} {_ico("arrow")}</a></div>')
-        out.append(f'<div class="nx-panel" id="nx-{g["id"]}" role="group" aria-label="{g["label"]}" hidden><div class="wrap"><div class="nx-card">{cols}{feat}</div></div></div>')
-    return "\n".join(out)
-
-
-def nav_sheet(path, repo_url):
-    """The phone menu: one disclosure per group, then the plain links, GitHub and Licenses."""
-    sheet = "".join('<details class="nx-group"' + (" open" if _in_group(g, path) else "") + f'><summary>{g["label"]}{_ico("down")}</summary>'
-                    + "".join(f'<a href="{h}">{t}</a>' for _, items in g["cols"] for h, t, _ in items) + "</details>" for g in GROUPS)
-    sheet += "".join(f'<a href="{h}">{t}<small></small></a>' for h, t in PLAIN)
-    if repo_url:
-        sheet += f'<a href="{repo_url}">GitHub<small>Source ↗</small></a>'
-    return sheet + '<a href="/license/">Licenses<small></small></a>'
+def _strip(g, repo_url):
+    text, links = STRIPS[g["id"]]
+    links = [(h.replace("{repo}", repo_url or ""), t, x) for h, t, x in links if repo_url or h != "{repo}"]
+    lead = "Listed in " if g["id"] == "build" else ""
+    return (f'<span>{text}</span> <span class="hx-strip-l">{lead}'
+            + " ".join(f'<a href="{h}">{t}' + (f" {_ico('ext')}" if x else "") + "</a>" for h, t, x in links) + "</span>")
 
 
 def header(path, repo_url):
-    gh = f'\n      <a class="txt" href="{repo_url}">GitHub</a>' if repo_url else ""
-    return f"""<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Universal Paper home"><span class="mark" aria-hidden="true"></span>Universal Paper</a>
-    <ul class="navlinks nx">{nav_links(path)}</ul>
-    <div class="right">
-      <button class="search-btn" type="button" data-search aria-label="Search the site">{ico("search")}<span>Search</span><kbd>⌘K</kbd></button>{gh}
-      <a class="btn dark" href="/spec/">Read the spec</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">{ico("menu")}</button>
+    """The header for the page at `path`: the coral line under the current group, and the current link marked."""
+    def cur(h):
+        return ' aria-current="page"' if h == path else ""
+
+    trig, panels, groups = [], [], []
+    for g in GROUPS:
+        here = ' data-current="true"' if _in_group(g, path) else ""
+        trig.append(f'<li><button class="hx-t" type="button" aria-expanded="false" aria-controls="hx-{g["id"]}"{here}>{g["label"]}{_ico("down")}</button></li>')
+        cols = " ".join(f'<div class="hx-col"><p class="hx-h">{head}</p> '
+                        + " ".join(f'<a class="hx-link" href="{h}"{cur(h)}><b>{esc(t)}</b> <span>{esc(d)}</span>'
+                                   f'<svg class="ico hx-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>' for h, t, d in items) + "</div>"
+                        for head, items in g["cols"])
+        f = g["feat"]
+        body = (f'<div class="cmd url"><code>{soft(f["copy"])}</code> <button class="cbtn" type="button" data-copy="{f["copy"]}">Copy</button></div>'
+                if f.get("copy") else f'<p>{esc(f["text"])}</p>')
+        feat = (f'<div class="hx-feat"><canvas data-hx-field aria-hidden="true"></canvas><span class="hx-glow" aria-hidden="true"></span>'
+                f'<p class="hx-h">{esc(f["eyebrow"])}</p> <b>{esc(f["title"])}</b> {body} <a class="hx-cta" href="{f["href"]}">{esc(f["cta"])} {_ico("arrow")}</a></div>')
+        panels.append(f'<div class="hx-panel" id="hx-{g["id"]}" role="group" aria-label="{g["label"]}" hidden><span class="hx-hl" aria-hidden="true"></span>'
+                      f'{cols} {feat} <p class="hx-strip">{_strip(g, repo_url)}</p></div>')
+        rows = " ".join(f'<a href="{h}"{cur(h)}><b>{esc(t)}</b> <span>{esc(d)}</span></a>' for _, items in g["cols"] for h, t, d in items)
+        groups.append('<details class="hx-g" name="hx-g"' + (" open" if _in_group(g, path) else "")
+                      + f'><summary>{g["label"]}{_ico("down")}</summary> <div class="hx-g-in">{rows}</div></details>')
+    for h, t in PLAIN:
+        trig.append(f'<li><a class="hx-t" href="{h}"{cur(h)}>{t}</a></li>')
+    tail = [("/faq/", "FAQ", "")] + ([(repo_url, "GitHub", "ext")] if repo_url else []) + [("/license/", "Licenses", "")]
+    tail_html = " ".join(f'<a class="hx-row" href="{h}"{cur(h)}>{t}' + (f" {_ico(i)}" if i else "") + "</a>" for h, t, i in tail)
+    gh = f'\n        <a class="hx-gh" href="{repo_url}">GitHub {_ico("ext")}</a>' if repo_url else ""
+    return f"""<header class="hx" id="hx">
+  <div class="wrap hx-in">
+    <div class="hx-bar">
+      <a class="hx-brand" href="/" aria-label="Universal Paper home"><span class="mark" aria-hidden="true"></span>Universal Paper</a>
+      <nav class="hx-nav" aria-label="Site"><span class="hx-glide" aria-hidden="true"></span><ul>{" ".join(trig)}</ul></nav>
+      <div class="hx-right">
+        <button class="hx-search" type="button" data-search aria-label="Search the site">{_ico("search")}<span>Search</span> <kbd>⌘K</kbd></button>{gh}
+        <a class="btn dark" href="/spec/">Read the spec</a>
+        <button class="hx-menu" id="hx-menu" type="button" aria-expanded="false" aria-controls="hx-sheet"><span class="sr">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+      </div>
     </div>
+    <div class="hx-drop" hidden><div class="hx-frame">
+{chr(10).join(panels)}
+    </div></div>
   </div>
-  <nav class="menu-sheet" id="menu" aria-label="Site" hidden>{nav_sheet(path, repo_url)}</nav>
-{nav_panels(path)}
+  <div class="hx-sheet" id="hx-sheet" hidden>
+    <nav aria-label="Site, small screens">{" ".join(groups)} {tail_html}</nav>
+    <p class="hx-sheet-acts"><a class="btn dark" href="/spec/">Read the spec {_ico("arrow")}</a></p>
+  </div>
+  <div class="hx-scrim" aria-hidden="true"></div>
 </header>"""
 
 
-def footer(legal, tagline, repo_url, extra_build=()):
+def footer(legal, tagline, repo_url, extra_build=(), path=""):
+    """The footer: the sentence, the engine and three lists on one sheet, the name under it, then the license line,
+    the legal notice and the trust pages (`legal`, from build_site.legal_strip). The page you are on is marked."""
     mcp = MCP_URL
     cmd = ('<p class="fine" style="margin:24px 0 10px">Give your agent the reference engine. Hosted MCP, no sign-in:</p>\n'
-           f'<div class="cmd url" style="max-width:460px"><code>{mcp}</code><button class="cbtn" type="button" '
+           f'<div class="cmd url" style="max-width:460px"><code>{soft(mcp)}</code> <button class="cbtn" type="button" '
            f'data-copy="{mcp}">{ico("copy", "width:14px;height:14px")}Copy</button></div>\n'
            '<p class="fine" style="margin-top:10px">Or run it locally: <code class="mono" style="color:var(--ink)">uvx universal-paper-mcp</code></p>\n'
            + '<p class="fine" style="margin-top:6px">Listed in '
@@ -159,18 +178,18 @@ def footer(legal, tagline, repo_url, extra_build=()):
              ("/integrations/", "Integrations"), *extra_build]
     if repo_url:
         build.append((repo_url, "GitHub ↗"))
-    col = lambda items: "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)  # noqa: E731
-    return f"""<footer>
+    col = lambda items: " ".join(f'<li><a href="{h}"' + (' aria-current="page"' if h == path else "") + f'>{t}</a></li>' for h, t in items)  # noqa: E731
+    return f"""<footer class="fx" id="fx">
   <div class="wrap">
     <div class="fgrid">
       <div>
         <p class="fine" style="font:400 26px/1.22 var(--serif);color:var(--ink);max-width:20ch;letter-spacing:-.012em">{esc(tagline)}.</p>
         {cmd}
       </div>
-      <div><h4>Protocol</h4><ul>{col([("/spec/", "Specification"), ("/spec/overview/", "Overview"), ("/spec/axioms/", "Axioms"), ("/spec/terms/", "Term library"), ("/spec/mapping-guide/", "Mapping guide"), ("/spec/design-notes/", "Design notes")])}</ul></div>
-      <div><h4>Build</h4><ul>{col(build)}</ul></div>
-      <div><h4>Project</h4><ul>{col([("/faq/", "FAQ"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/license/", "Licenses"), ("/research/", "Research"), ("/visual-systems/", "Visual systems")])}</ul></div>
-    </div>
+      <div><h4>Protocol</h4> <ul>{col([("/spec/", "Specification"), ("/spec/overview/", "Overview"), ("/spec/axioms/", "Axioms"), ("/spec/terms/", "Term library"), ("/spec/mapping-guide/", "Mapping guide"), ("/spec/design-notes/", "Design notes")])}</ul></div>
+      <div><h4>Build</h4> <ul>{col(build)}</ul></div>
+      <div><h4>Project</h4> <ul>{col([("/faq/", "FAQ"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/license/", "Licenses"), ("/research/", "Research"), ("/visual-systems/", "Visual systems")])}</ul></div>
+    <span class="fx-hl" aria-hidden="true"></span></div>
     <div class="giant" aria-hidden="true"><span class="mark"></span>Universal Paper</div>
     {legal}
   </div>
