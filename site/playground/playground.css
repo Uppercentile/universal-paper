@@ -87,6 +87,7 @@ section.pg-stage { position: relative; display: grid; padding: 0; grid-template-
 .pg-d a { margin-left: .2em; padding: 1px 6px; border-radius: 6px; background: rgba(22,20,58,.07); font: 500 12px/1.6 var(--mono); font-variation-settings: "MONO" 1; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .pg-d a:hover, .pg-d a:focus-visible { background: var(--navy); color: #fff; }
 .pg-d2 { margin-top: 8px; color: var(--ink-3); }
+.pg-narrow { display: none; }
 .pg-same a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap; }
 .pg-same a:hover { color: var(--coral-ink); }
 
@@ -147,7 +148,12 @@ section.pg-cli { display: grid; padding-top: 0; grid-template-columns: minmax(0,
   .pg-a { font-size: clamp(32px, 9vw, 46px); }
   .pg-row:hover .pg-a, .pg-row:focus-within .pg-a { transform: none; }
   .pg-fp { flex-direction: column; gap: 6px; }
-  .pg-row-foot .pg-note { margin-bottom: clamp(18px, 4vw, 28px); }
+  /* The last answer's panel keeps the same space below it as at its sides, inside the sheet: padding on the stage, since a
+     margin on the panel falls through the stage's edge (the rows are display: contents). */
+  section.pg-stage { padding-bottom: clamp(14px, 3.4vw, 56px); }
+  .pg-row-foot .pg-note { margin-bottom: 0; }
+  .pg-wide { display: none; }
+  .pg-narrow { display: inline; }
   .pg-fp-say { margin: 0; opacity: 1; }
   section.pg-cli { grid-template-columns: minmax(0, 1fr); }
 }

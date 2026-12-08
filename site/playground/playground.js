@@ -225,13 +225,23 @@
     for (var i = 0; i < checks.length; i++) if (!checks[i].passed) { bad = checks[i]; at = i + 1; break; }
     return { accepted: step.accepted, bad: bad, at: at, a: UP.verifySig(signed.a.key, signed.a.sig, r.bare), s: UP.verifySig(signed.s.key, signed.s.sig, r.bare) };
   }
+  /* On a phone the accepted verdict says the same in fewer words (Uppercentile, 2026-12-08). A failure keeps the engine's sentence. */
+  var NARROW = window.matchMedia ? window.matchMedia("(max-width: 900px)") : null;
+  var SHORT_OK = "Both parties signed the same hash, so it is executed.";
+  var lastVerdict = null;
   function verdict(big, sentence, rule, key) {
+    lastVerdict = [big, sentence, rule, key];
+    if (NARROW && NARROW.matches && key.indexOf("ok:") === 0 && rule === "A2") { sentence = SHORT_OK; key += ":short"; }
     var a = outs["chk-a"], d = outs["chk-d"];
     if (a && a.textContent !== big) a.textContent = big;
     if (!d || d.getAttribute("data-key") === key) return;
     d.setAttribute("data-key", key);
     d.textContent = sentence + (rule && AXIOM[rule] ? " " : "");
     if (rule && AXIOM[rule]) d.appendChild(axiomLink(rule));
+  }
+  if (NARROW) {
+    var reverdict = function () { if (lastVerdict) verdict.apply(null, lastVerdict); };
+    if (NARROW.addEventListener) NARROW.addEventListener("change", reverdict); else if (NARROW.addListener) NARROW.addListener(reverdict);
   }
   function sigRow(key, hex, ok, back) {
     var code = outs[key], li = code && code.parentNode;
