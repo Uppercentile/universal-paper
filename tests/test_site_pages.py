@@ -234,7 +234,7 @@ def test_faq_list_is_full_width_on_phones(dist):
     """An inline grid on the FAQ once overrode the phone layout and squeezed every answer into half the screen."""
     s = (dist / "faq/index.html").read_text(encoding="utf-8")
     assert re.search(r'<div class="wrap docs faqdocs">', s) and "grid-template-columns:232px" not in s.split("<main", 1)[1]
-    assert "@media (max-width:860px){.faqdocs{grid-template-columns:minmax(0,1fr)}" in s
+    assert re.search(r"@media \(max-width: ?860px\) ?\{ ?\.faqdocs ?\{ ?grid-template-columns: ?minmax\(0, ?1fr\);? ?\}", s)
 
 
 def test_playground_frame_links_stay_on_the_site():
@@ -1524,7 +1524,11 @@ def test_learn_section_is_made_from_its_answers_and_linked(dist):
     header = hub[hub.index('<header class="hx"'):hub.index("</header>")]
     assert 'href="/learn/"' not in header  # not in the header, by decision
     faq = (dist / "faq/index.html").read_text(encoding="utf-8")
-    assert faq.index('class="wrap faq-start"') < faq.index('id="faqCats"') and 'href="/learn/"' in faq[faq.index("<main"):faq.index("</main>")]
+    assert faq.index('class="wrap fq-hero"') < faq.index('class="wrap faq-start"') < faq.index('id="faqList"')
+    assert 'href="/learn/"' in faq[faq.index("<main"):faq.index("</main>")] and "Start with Learn" not in faq
+    for f in [*(dist / "learn").rglob("*"), dist / "learn.md", dist / "llms.txt", dist / "llms-full.txt", dist / "faq/index.html", dist / "assets/search-index.js"]:
+        if f.is_file():
+            assert "film" not in f.read_text(encoding="utf-8").lower(), f  # Joe: they are videos
     footer = faq[faq.rindex("<footer"):faq.rindex("</footer>")]
     assert '<li><a href="/faq/" aria-current="page">FAQ</a></li> <li><a href="/learn/">Learn</a></li>' in footer
     assert "https://universalpaper.org/learn/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
@@ -1544,6 +1548,21 @@ def test_learn_section_is_made_from_its_answers_and_linked(dist):
     page = (dist / "learn" / slugs[0] / "index.html").read_text(encoding="utf-8")
     art = next(json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S) if '"Article"' in m)
     assert art["image"]["url"].endswith("/assets/og-image.png") and art["isAccessibleForFree"] is True and art["keywords"]
+
+
+def test_faq_hero_search_shows_answers_as_you_type(dist):
+    """The FAQ hero is set like Research's: the search has a results panel under it, fed by FAQ_DATA in the page (every
+    answer, plus Learn's answers), and the topics are listed beside it, each linking to its section."""
+    faq = (dist / "faq/index.html").read_text(encoding="utf-8")
+    assert '<input id="faqq" type="search"' in faq and 'aria-controls="fq-quick"' in faq and '<div class="fq-quick" id="fq-quick" hidden></div>' in faq
+    data = json.loads(re.search(r"window\.FAQ_DATA=(\{.*?\});</script>", faq).group(1))
+    ids = re.findall(r'<details class="qa" id="([^"]+)"', faq)
+    assert [e["id"] for e in data["faq"]] == ids and all(e["q"] and e["a"] for e in data["faq"])
+    assert len(data["learn"]) == 7 and all(e["u"].startswith("/learn/") for e in data["learn"])
+    groups = re.findall(r'<section class="faqg" id="([^"]+)"', faq)
+    cats = faq[faq.index('<ol id="faqCats">'):]
+    assert re.findall(r'<li><a href="#([^"]+)">', cats[:cats.index("</ol>")]) == groups
+    assert "history.replaceState" in faq and "repair(" in faq and "'/'" in faq  # shared ?q=, typo repair, the slash key
 
 
 def test_change_process_page_is_made_from_its_copy_and_linked(dist):

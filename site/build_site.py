@@ -495,13 +495,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 
 def faq_main(site):
-    groups, ld_q, side, cats = [], [], [], []
+    groups, ld_q, side, cats, data = [], [], [], [], []
     learn = LRN.faq_links()  # FAQ answers a Learn answer cites, with the longer answer
     for i, (gid, gtitle, qs) in enumerate(FAQ):
         side.append(f'<a href="#{gid}">{esc(gtitle)}</a>')
-        tone = L.CARD_TONES[i % len(L.CARD_TONES)]
-        cats.append(f'<a class="ccard c-{tone}" href="#{gid}" style="min-height:150px;padding:20px;border-radius:20px"><span class="fn">{len(qs)} answers</span>'
-                    f'<h3 style="font-size:21px">{esc(gtitle)}</h3></a>')
+        cats.append(f'<li><a href="#{gid}"><span class="fq-tn" aria-hidden="true">{i + 1:02d}</span><b>{esc(gtitle)}</b><span class="fq-tc">{len(qs)}<span class="sr"> answers</span></span></a></li>')
         items = []
         for qid, q, a, ref in qs:
             meta = ([f"Source: {esc(ref)}"] if ref else []) + [f'<a href="#{qid}" aria-label="Link to this answer: {esc(q)}">Link to this answer</a>']
@@ -509,25 +507,30 @@ def faq_main(site):
             items.append(f'<details class="qa" id="{qid}"><summary><h3>{esc(q)}</h3><span class="pm" aria-hidden="true">{L.ico("plus")}</span></summary>'
                          f'<div class="a">{a}<p class="ref">{" · ".join(meta)}</p></div></details>')
             url = site.url(f"/faq/#{qid}")
+            data.append({"id": qid, "q": q, "g": gtitle, "a": strip_tags(a)})
             ld_q.append({"@type": "Question", "@id": url, "url": url, "name": q,
                          "acceptedAnswer": {"@type": "Answer", "url": url, "text": strip_tags(a)}})
         groups.append(f'<section class="faqg" id="{gid}" aria-labelledby="{gid}-h"><h2 class="h3 faqh" id="{gid}-h">{esc(gtitle)}</h2>{"".join(items)}</section>')
     n = sum(len(g[2]) for g in FAQ)
+    faq_json = json.dumps({"faq": data, "learn": LRN.search_data()}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     main = f"""<main id="main">
-  <div class="wrap phero">
+  <div class="wrap fq-hero">
     {L.crumbs([("/", "Universal Paper"), ("", "FAQ")])}
-    <h1 class="display">Questions, answered plainly.</h1>
-    <p class="lede">{n} answers about what Universal Paper is, how it works, what it means for GPOs, suppliers, members and AI agents, and how it's licensed. Each answer points to the part of the specification it comes from and has its own link.</p>
-    <form class="searchbar" role="search" onsubmit="return false">
-      {L.ico("search", "color:var(--ink-3)")}
-      <label class="sr" for="faqq">Filter questions</label><input id="faqq" placeholder="Filter {n} questions… try “blockchain” or “EDI”" autocomplete="off">
-    </form>
-    <p id="faqStatus" role="status" style="margin-top:14px;font-size:14px;color:var(--ink-3)"></p>
+    <div class="fq-grid">
+      <div class="fq-copy">
+        <h1 class="fq-h1"><span class="fq-kick">FAQ<span class="sr">: </span></span>Questions, <span class="fq-h1-b">answered plainly.</span></h1>
+        <p class="lede">{n} answers about what Universal Paper is, how it works, what it means for GPOs, suppliers, members and AI agents, and how it's licensed. Each answer points to the part of the specification it comes from.</p>
+        <div class="fq-ask">
+          <label class="tsearch">{L.ico("search")}<span class="sr">Search the FAQ</span><input id="faqq" type="search" placeholder="Search {n} answers. Try “blockchain” or “EDI”" autocomplete="off" aria-controls="fq-quick" aria-expanded="false"><kbd aria-hidden="true">/</kbd></label>
+          <div class="fq-quick" id="fq-quick" hidden></div>
+        </div>
+        <p id="faqStatus" class="fq-status" role="status"></p>
+      </div>
+      <nav class="fq-topics" aria-labelledby="fq-topics-h"><h2 class="fq-l" id="fq-topics-h">{len(FAQ)} topics</h2><ol id="faqCats">{"".join(cats)}</ol></nav>
+    </div>
   </div>
 {LRN.faq_band()}
-  <div class="wrap">
-    <div class="cgrid" style="grid-template-columns:repeat({len(FAQ)},minmax(0,1fr));gap:10px" id="faqCats">{"".join(cats)}</div>
-  </div>
+<script>window.FAQ_DATA={faq_json};</script>
   <div class="wrap docs faqdocs">
     <nav class="side" aria-label="FAQ sections"><b>Sections</b>{"".join(side)}<b>More</b><a href="/license/">Licenses</a><a href="/spec/">Specification</a></nav>
     <div style="min-width:0;max-width:860px" id="faqList">{"".join(groups)}</div>
@@ -537,23 +540,8 @@ def faq_main(site):
     return main, ld_q
 
 
-FAQ_STYLE = ("<style>@media (max-width:980px){#faqCats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}"
-             "@media (max-width:560px){#faqCats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.faqdocs{grid-template-columns:232px minmax(0,1fr);padding-top:24px}"
-             "@media (max-width:860px){.faqdocs{grid-template-columns:minmax(0,1fr)}.docs .side{display:none}}</style>")
-FAQ_JS = """<script>
-(() => {
-  const q = document.getElementById('faqq'), st = document.getElementById('faqStatus');
-  const items = [...document.querySelectorAll('#faqList .qa')], groups = [...document.querySelectorAll('#faqList .faqg')];
-  q.addEventListener('input', () => {
-    const v = q.value.trim().toLowerCase(); let n = 0;
-    items.forEach(d => { const hit = !v || d.textContent.toLowerCase().includes(v); d.classList.toggle('hide', !hit); if (hit) n++; if (v && hit) d.open = true; });
-    groups.forEach(g => g.hidden = !g.querySelector('.qa:not(.hide)'));
-    st.textContent = v ? (n ? n + ' of ' + items.length + ' answers match.' : 'No answers match. Try the search in the header.') : '';
-  });
-  const o = () => { const h = decodeURIComponent(location.hash.slice(1)), d = h && document.getElementById(h); if (d && d.tagName === 'DETAILS') d.open = true; };
-  o(); addEventListener('hashchange', o);
-})();
-</script>"""
+FAQ_STYLE = "<style>\n" + (HERE / "theme/faq/faq.css").read_text(encoding="utf-8") + "</style>"
+FAQ_JS = "<script>\n" + (HERE / "theme/faq/faq.js").read_text(encoding="utf-8") + "</script>"
 
 
 def build_faq(site):

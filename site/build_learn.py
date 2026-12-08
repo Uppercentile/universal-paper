@@ -971,7 +971,7 @@ def faq_band():
 .faq-start canvas{{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.4}}
 .faq-start .eyebrow{{color:rgba(255,255,255,.7)}}
 .faq-start h2{{margin:0;font:400 clamp(34px,4.2vw,60px)/1 var(--serif);letter-spacing:-.03em}}
-.faq-start h2 em{{font-style:normal;color:var(--lilac)}}
+.faq-start h2 em{{display:block;font-style:normal;color:var(--lilac)}}
 .faq-start-copy p:not(.eyebrow){{margin:clamp(16px,2vw,24px) 0 clamp(22px,2.6vw,32px);max-width:40ch;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.82)}}
 .faq-start-list{{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.2)}}
 .faq-start-list a{{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:clamp(16px,1.8vw,22px) 8px;border-bottom:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;transition:padding .4s var(--ease),background .3s}}
@@ -988,7 +988,7 @@ def faq_band():
     <canvas id="faqStartArt" aria-hidden="true"></canvas>
     <div class="faq-start-copy">
       <p class="eyebrow">Start here</p>
-      <h2 id="faq-start-h">New to this? <em>Start with Learn.</em></h2>
+      <h2 id="faq-start-h">New to this? <em>Read the basics first.</em></h2>
       <p>Longer answers and short videos on agentic GPOs and agreements as data.</p>
       <a class="btn light" href="/learn/">Open Learn {ARROW}</a>
     </div>
@@ -1351,3 +1351,11 @@ def faq_links():
 def llms_full():
     """Every answer as Markdown, for llms-full.txt."""
     return [("%s%s" % (SITE, a["url"]), article_md(a)) for a in ARTICLES]
+
+
+def search_data():
+    """The answers as the FAQ page's search needs them: address, question, topic and the words to find them by."""
+    return [
+        {"u": a["url"], "q": a["title"], "g": a["topic_name"], "a": " ".join([a["brief"], a["short"], text_of(a["html"])])}
+        for a in ARTICLES
+    ]
