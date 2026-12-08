@@ -11,7 +11,7 @@ The look is the v7 design: Hedvig Letters Serif, Funnel Sans and Recursive (self
 | `site/theme/pages/home.html` | `/` (figures filled from `explorer/conformance-results.json` and `AUDIT.md`, the Term rail from `spec/06-terms/*.json`) |
 | `site/theme/pages/developers.html` | `/developers/` |
 | `site/theme/pages/spec.html`, `integrations.html`, `license.html` | `/spec/`, `/integrations/` (cards generated), `/license/` |
-| `explorer/index.html` | `/playground/app.html`, framed by `/playground/` (old `/#playground` links redirect there) |
+| `playground/` | `/playground/` (body.html, playground.css, playground.js) and `/playground.md`; the engine and Terms are joined from `explorer/src/` and `spec/06-terms/` at build time (old `/#playground` and `/playground/app.html` links land there) |
 | `site/content/faq.py` | `/faq/`, plus the FAQ in `llms.txt` and FAQPage structured data |
 | `spec/**/*.md`, `DESIGN_NOTES.md` | `/spec/...` pages and the raw `.md` next to each; `/spec/terms/` adds a filterable grid of the Terms |
 | `docs/integrations/*.md` | `/integrations/...` pages, plus `/integrations/index.json` |

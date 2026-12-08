@@ -1,0 +1,167 @@
+/* Universal Paper Playground. One live agreement on a white sheet, and what follows from it beside each clause.
+   Uses the site's own tokens from site.css. No images, no charts. */
+
+/* ---------- Top: the statement on the left, one sentence on the right, both on the page's light ground ---------- */
+.pg-top { padding-top: clamp(20px, 2.6vw, 40px); padding-bottom: clamp(26px, 3vw, 44px); }
+.pg-top .crumbs { justify-content: flex-start; margin-bottom: clamp(20px, 2.4vw, 32px); }
+.pg-top-grid { display: grid; grid-template-columns: 62% 38%; align-items: end; }
+.pg-h1 { margin: 0; font-size: clamp(38px, 5vw, 76px); line-height: 1; color: var(--navy); max-width: none; }
+.pg-h1 em { display: block; font-style: normal; color: var(--ink-3); }
+.pg-top .lede { padding-left: clamp(24px, 3vw, 48px); padding-bottom: .5em; max-width: 34ch; }
+
+/* ---------- The stage: a two-column ledger. The sheet is one white card behind the left column. ---------- */
+section.pg-stage { position: relative; display: grid; padding: 0; grid-template-columns: 62% 38%; margin-bottom: clamp(64px, 8vw, 128px); }
+.pg-sheet { position: absolute; inset: 0 38% 0 0; border-radius: var(--r-xl); background: #fff; box-shadow: 0 0 0 1px var(--line), 0 60px 90px -60px rgba(22,20,58,.4); }
+.pg-row { display: contents; }
+.pg-head, .pg-clause { position: relative; grid-column: 1; min-width: 0; padding: clamp(22px, 2.4vw, 34px) clamp(22px, 3.4vw, 56px); }
+.pg-side, .pg-note { position: relative; grid-column: 2; min-width: 0; padding: clamp(22px, 2.4vw, 34px) 0 clamp(22px, 2.4vw, 34px) clamp(24px, 3vw, 48px); }
+.pg-clause, .pg-note { border-top: 1px solid var(--line); }
+
+.pg-k, .pg-q { margin: 0; font: 500 12px/1.6 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* Sheet head */
+.pg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-top: clamp(28px, 3.2vw, 48px); }
+.pg-title { margin: 0; font: 400 clamp(28px, 2.8vw, 40px)/1.05 var(--serif); letter-spacing: -.025em; color: var(--navy); }
+.pg-parties { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+.pg-view { flex: none; display: inline-flex; padding: 3px; border-radius: 999px; background: var(--canvas); box-shadow: inset 0 0 0 1px var(--line); }
+.pg-view button { appearance: none; border: 0; background: none; height: 32px; padding: 0 16px; border-radius: 999px; font: 600 13px/1 var(--sans); color: var(--ink-2); cursor: pointer; transition: background .2s, color .2s; }
+.pg-view button:hover { color: var(--ink); }
+.pg-view button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.pg-view button:focus-visible, .pg-fp:focus-visible, .pg-v:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.pg-side { padding-top: clamp(28px, 3.2vw, 48px); }
+.pg-side-p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 32ch; }
+
+/* A clause */
+.pg-ch { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font: 600 15px/1.3 var(--sans); letter-spacing: 0; color: var(--ink); }
+.pg-n { font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; color: var(--ink-3); transition: color .25s; }
+.pg-term { margin-left: auto; font: 500 12px/1 var(--mono); font-variation-settings: "MONO" 1; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
+.pg-term:hover, .pg-term:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }
+.pg-text { margin: 0; font: 400 clamp(16.5px, 1.32vw, 19px)/1.8 var(--paperf); color: var(--ink); text-wrap: pretty; }
+.pg-data { margin: 0; padding: 0; border: 0; background: none; font: 400 14px/1.75 var(--paperf); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.pg-data .k { color: var(--ink-3); }
+.pg-stage[data-view="data"] .pg-text, .pg-stage[data-view="text"] .pg-data { display: none; }
+
+/* A live value. The small marks on each side say it moves; drag it, click a side, or use the arrow keys. */
+.pg-v { position: relative; display: inline-block; padding: 0 1em; margin: 0 .06em; border-radius: 8px; background: #EEE9FF; color: var(--lilac-ink); font-family: var(--paperf); font-weight: 600; font-size: 1em; line-height: 1.5; letter-spacing: 0; text-transform: none; white-space: nowrap; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s, box-shadow .2s; }
+.pg-v::before, .pg-v::after { content: ""; position: absolute; top: 50%; width: .32em; height: .32em; margin-top: -.16em; border: solid currentColor; border-width: 0 0 1.5px 1.5px; opacity: .45; transition: opacity .2s, transform .2s; }
+.pg-v::before { left: .42em; transform: rotate(45deg); }
+.pg-v::after { right: .42em; transform: rotate(-135deg); }
+.pg-v:hover, .pg-v:focus-visible { background: var(--lilac); }
+.pg-v:hover::before, .pg-v:hover::after, .pg-v:focus-visible::before, .pg-v:focus-visible::after, .pg-v.is-live::before, .pg-v.is-live::after { opacity: 1; }
+.pg-v.is-live { background: var(--navy); color: #fff; box-shadow: 0 12px 26px -12px rgba(22,20,58,.75); }
+.pg-q .pg-v { font-size: 14px; line-height: 1.7; margin: 0 .2em; }
+.pg-drag, .pg-drag * { cursor: ew-resize !important; -webkit-user-select: none !important; user-select: none !important; }
+
+/* What follows: the answer beside its clause */
+.pg-a { margin: 12px 0 8px; font: 400 clamp(34px, 3.7vw, 58px)/1.02 var(--serif); letter-spacing: -.03em; color: var(--navy); transition: transform .35s var(--ease); }
+.pg-d { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 32ch; }
+.pg-a.tick { animation: pg-tick .7s var(--ease); }
+@keyframes pg-tick { from { color: var(--coral); } to { color: var(--navy); } }
+.pg-row:hover .pg-n, .pg-row:focus-within .pg-n { color: var(--coral-ink); }
+.pg-row:hover .pg-q, .pg-row:focus-within .pg-q { color: var(--ink); }
+.pg-row:hover .pg-a, .pg-row:focus-within .pg-a { transform: translateX(6px); }
+
+/* Fingerprint and signatures, at the foot of the sheet */
+.pg-foot { padding-bottom: clamp(28px, 3.2vw, 48px); }
+.pg-fp { appearance: none; display: flex; align-items: baseline; gap: 14px; width: 100%; margin: 10px 0 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink); }
+.pg-fp-hex { display: block; max-width: 36ch; font: 500 clamp(16px, 1.5vw, 21px)/1.5 var(--paperf); letter-spacing: .02em; word-spacing: .25em; }
+.pg-fp-hex b { display: inline-block; font-weight: inherit; white-space: nowrap; }
+.pg-fp-hex i { font-style: normal; display: inline-block; }
+.pg-fp-hex i.flip { animation: pg-flip .6s var(--ease); }
+@keyframes pg-flip { from { color: var(--coral); transform: translateY(-.28em); opacity: .2; } to { color: var(--ink); transform: none; opacity: 1; } }
+.pg-fp-say { margin-left: auto; font: 600 13px/1 var(--sans); color: var(--ink-3); opacity: 0; transition: opacity .2s; }
+.pg-fp:hover .pg-fp-say, .pg-fp:focus-visible .pg-fp-say, .pg-fp.done .pg-fp-say { opacity: 1; }
+.pg-fp-note { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+.pg-sigs { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; }
+.pg-sigs li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; font-size: 15px; color: var(--ink); }
+.pg-sigs li span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--ok); }
+.pg-sigs code { font: 400 13px/1.4 var(--paperf); color: var(--ink-3); background: none; padding: 0; }
+
+/* Signatures: out while the old pair no longer covers the text, back when the new text is signed */
+.pg-sigs li span::before { transition: background .25s, box-shadow .25s; }
+.pg-sigs li.out span::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--bad); }
+.pg-sigs li.out code { color: var(--bad); text-decoration: line-through; }
+.pg-sigs li.back span::before { animation: pg-pop .55s var(--ease); }
+@keyframes pg-pop { 0% { transform: scale(.2); } 55% { transform: scale(1.7); } 100% { transform: none; } }
+.pg-unsigned [data-out="chk-a"] { color: var(--coral-ink); }
+.pg-d a { margin-left: .2em; padding: 1px 6px; border-radius: 6px; background: rgba(22,20,58,.07); font: 500 12px/1.6 var(--mono); font-variation-settings: "MONO" 1; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.pg-d a:hover, .pg-d a:focus-visible { background: var(--navy); color: #fff; }
+.pg-d2 { margin-top: 8px; color: var(--ink-3); }
+.pg-same a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap; }
+.pg-same a:hover { color: var(--coral-ink); }
+
+/* The amount rolls digit by digit */
+.pg-odo { position: relative; display: inline-block; clip-path: inset(-.12em -.06em); }
+.pg-odo > span { display: inline-block; }
+.pg-odo::before { content: attr(data-old); content: attr(data-old) / ""; position: absolute; left: 0; top: 0; opacity: 0; }
+.pg-odo.up > span { animation: pg-in-up .45s var(--ease); }
+.pg-odo.up::before { animation: pg-out-up .45s var(--ease); }
+.pg-odo.down > span { animation: pg-in-down .45s var(--ease); }
+.pg-odo.down::before { animation: pg-out-down .45s var(--ease); }
+@keyframes pg-in-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes pg-out-up { from { transform: none; opacity: 1; } to { transform: translateY(-105%); opacity: 1; } }
+@keyframes pg-in-down { from { transform: translateY(-105%); } to { transform: none; } }
+@keyframes pg-out-down { from { transform: none; opacity: 1; } to { transform: translateY(105%); opacity: 1; } }
+
+/* The tag over a value */
+.pg-tag { position: absolute; z-index: 6; left: 0; top: 0; display: grid; gap: 6px; width: max-content; max-width: min(340px, calc(100% - 16px)); padding: 14px 16px; border-radius: var(--r-md); background: var(--navy); color: #fff; box-shadow: 0 24px 44px -20px rgba(22,20,58,.7); font: 400 13px/1.45 var(--sans); text-align: left; letter-spacing: 0; text-transform: none; animation: pg-tag-in .18s var(--ease); }
+.pg-tag[hidden] { display: none; }
+@keyframes pg-tag-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.pg-tag-k { font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.pg-tag-v { font: 500 15px/1.4 var(--paperf); color: #fff; background: none; padding: 0; overflow-wrap: anywhere; }
+.pg-tag-d { color: rgba(255,255,255,.78); }
+.pg-tag-l { display: grid; gap: 4px; margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16); }
+.pg-tag-l a { color: #fff; text-decoration: none; font: 500 12px/1.4 var(--mono); font-variation-settings: "MONO" 1; }
+.pg-tag-l a span { font: 400 13px/1.4 var(--sans); color: rgba(255,255,255,.78); }
+.pg-tag-l a:hover, .pg-tag-l a:focus-visible { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }
+/* On a phone the tag sits over the sentence being changed, so it keeps to two lines: the value, then its Term and axioms by name. */
+@media (max-width: 900px) {
+  .pg-tag { gap: 4px; padding: 10px 12px; }
+  .pg-tag-d { display: none; }
+  .pg-tag-l { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 2px; padding-top: 8px; }
+  .pg-tag-l a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+.pg-noscript { margin: -40px 0 64px; color: var(--ink-2); }
+.pg-static .pg-view { display: none; }
+
+/* ---------- Below: the same from a terminal ---------- */
+section.pg-cli { display: grid; padding-top: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 88px); align-items: center; padding-bottom: clamp(64px, 8vw, 128px); }
+.pg-cli h2 { margin: 10px 0 16px; font: 400 clamp(30px, 3.2vw, 46px)/1.05 var(--serif); letter-spacing: -.025em; color: var(--navy); }
+.pg-cli p { margin: 0 0 14px; color: var(--ink-2); line-height: 1.6; max-width: 52ch; }
+.pg-cli p.pg-k { margin: 0; }
+.pg-cli p code { overflow-wrap: anywhere; }
+.pg-cli pre { margin: 0; max-width: 100%; overflow-x: auto; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r-lg); background: var(--navy); color: #EEEDF8; font: 400 14px/1.8 var(--mono); font-variation-settings: "MONO" 1; }
+.pg-cli pre code { background: none; padding: 0; color: inherit; font: inherit; }
+
+/* ---------- Narrow screens: one column. Each answer sits under its clause, inside the sheet. ---------- */
+@media (max-width: 900px) {
+  .pg-top-grid { display: block; }
+  .pg-top .lede { padding: 0; margin-top: 18px; max-width: 40ch; }
+  section.pg-stage { display: block; }
+  .pg-sheet { inset: 0; border-radius: var(--r-lg); }
+  .pg-side { display: none; }
+  .pg-head { flex-direction: column; gap: 18px; }
+  .pg-clause { padding-bottom: 18px; }
+  .pg-note { border-top: 0; margin: 0 clamp(14px, 3.4vw, 56px) clamp(20px, 3vw, 30px); padding: 18px 20px 20px; border-radius: var(--r-md); background: var(--canvas); }
+  .pg-a { font-size: clamp(32px, 9vw, 46px); }
+  .pg-row:hover .pg-a, .pg-row:focus-within .pg-a { transform: none; }
+  .pg-fp { flex-direction: column; gap: 6px; }
+  .pg-row-foot .pg-note { margin-bottom: clamp(18px, 4vw, 28px); }
+  .pg-fp-say { margin: 0; opacity: 1; }
+  section.pg-cli { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-a, .pg-v, .pg-v::before, .pg-v::after, .pg-n, .pg-fp-say, .pg-view button { transition: none; }
+  .pg-a.tick, .pg-fp-hex i.flip, .pg-sigs li.back span::before, .pg-tag, .pg-odo.up > span, .pg-odo.down > span, .pg-odo.up::before, .pg-odo.down::before { animation: none; }
+  .pg-row:hover .pg-a, .pg-row:focus-within .pg-a { transform: none; }
+}
+
+@media print {
+  .pg-view, .pg-fp-say { display: none; }
+  .pg-sheet { box-shadow: 0 0 0 1px var(--line); }
+}
+
+/* The narrowest phones (320 px): a long Term name moves under the clause heading instead of past the sheet. */
+.pg-ch { flex-wrap: wrap; row-gap: 6px; }

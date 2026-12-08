@@ -1,0 +1,118 @@
+<main id="main" class="pg">
+  <div class="wrap pg-top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Universal Paper</a><span aria-hidden="true">/</span><span>Playground</span></nav>
+    <div class="pg-top-grid">
+      <h1 class="display pg-h1">Change a number. <em>Watch what follows.</em></h1>
+      <p class="lede">This is a real agreement, running in your browser. Drag any marked value.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="pg-stage" id="pg" data-view="text" aria-label="A live example agreement and what follows from it">
+      <div class="pg-sheet" aria-hidden="true"></div>
+
+      <div class="pg-head">
+        <div>
+          <h2 class="pg-title">Master agreement</h2>
+          <p class="pg-parties">Between Hypothetical Purchasing Group, the Aggregator, and Example Supply Co., the Supplier. Both are made up.</p>
+        </div>
+        <div class="pg-view" role="group" aria-label="Show the agreement as">
+          <button type="button" data-view="text" aria-pressed="true">Text</button>
+          <button type="button" data-view="data" aria-pressed="false">Data</button>
+        </div>
+      </div>
+      <div class="pg-side">
+        <p class="pg-k">What follows</p>
+        <p class="pg-side-p">Worked out from the page beside it, by the same engine that checks real agreements.</p>
+      </div>
+
+      <div class="pg-row" data-clause="fee">
+        <div class="pg-clause">
+          <h3 class="pg-ch"><span class="pg-n">1</span> Administrative fee <a class="pg-term" href="/spec/terms/UP-Admin-Fee/">UP:Admin-Fee</a></h3>
+          <p class="pg-text">For each period of 1 calendar month, the Supplier pays the Aggregator an administrative fee equal to 2% of the net sales reported for that period, rounded to 2 decimal places, rounding half to even, within 30 days after the period ends. The fee is fixed at that rate for the term of this Agreement unless the Agreement is amended.</p>
+          <pre class="pg-data" hidden></pre>
+        </div>
+        <div class="pg-note">
+          <p class="pg-q">Owed on <span data-live="sales">$120,000</span> of March sales</p>
+          <p class="pg-a" data-out="fee-a">$2,400.00</p>
+          <p class="pg-d" data-out="fee-d">Due May 1, 2027.</p>
+        </div>
+      </div>
+
+      <div class="pg-row" data-clause="reporting">
+        <div class="pg-clause">
+          <h3 class="pg-ch"><span class="pg-n">2</span> Sales reporting <a class="pg-term" href="/spec/terms/UP-Sales-Reporting/">UP:Sales-Reporting</a></h3>
+          <p class="pg-text">The Supplier reports to the Aggregator the sales made under this Agreement in each reporting period of 1 calendar month, by Member participation and Item, within 15 days after the period ends.</p>
+          <pre class="pg-data" hidden></pre>
+        </div>
+        <div class="pg-note">
+          <p class="pg-q">The March report is due</p>
+          <p class="pg-a" data-out="rep-a">April 16, 2027</p>
+          <p class="pg-d" data-out="rep-d">15 days after March ends.</p>
+        </div>
+      </div>
+
+      <div class="pg-row" data-clause="term">
+        <div class="pg-clause">
+          <h3 class="pg-ch"><span class="pg-n">3</span> Term of agreement <a class="pg-term" href="/spec/terms/UP-Fixed-Term/">UP:Fixed-Term</a></h3>
+          <p class="pg-text">This Agreement is in force from 1 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC.</p>
+          <pre class="pg-data" hidden></pre>
+        </div>
+        <div class="pg-note">
+          <p class="pg-q">Over the whole term</p>
+          <p class="pg-a" data-out="term-a">24 duties</p>
+          <p class="pg-d" data-out="term-d">12 reports and 12 payments, each with its own due date.</p>
+        </div>
+      </div>
+
+      <div class="pg-row" data-clause="exit">
+        <div class="pg-clause">
+          <h3 class="pg-ch"><span class="pg-n">4</span> Termination for convenience <a class="pg-term" href="/spec/terms/UP-Termination-Convenience/">UP:Termination-Convenience</a></h3>
+          <p class="pg-text">The Aggregator or the Supplier may terminate this Agreement without cause by notice. Termination takes effect 90 days after the notice is given.</p>
+          <pre class="pg-data" hidden></pre>
+        </div>
+        <div class="pg-note">
+          <p class="pg-q">If notice is given on March 1, 2027</p>
+          <p class="pg-a" data-out="exit-a">May 30, 2027</p>
+          <p class="pg-d" data-out="exit-d">It ends then, not on January 1, 2028.</p>
+        </div>
+      </div>
+
+      <div class="pg-row pg-row-foot">
+        <div class="pg-clause pg-foot">
+          <p class="pg-k">Fingerprint</p>
+          <button type="button" class="pg-fp" id="pg-fp" aria-label="Copy the fingerprint" title="Copy the fingerprint"><span class="pg-fp-hex" data-out="fp">2715ecc0 f0dcb5a3 ef27784c c22581af 4b76ea72 0e460eb7 08dcbd64 db7df4c0</span><span class="pg-fp-say" aria-hidden="true">Copy</span></button>
+          <p class="pg-fp-note">A hash of everything above. Change one value and it is a different agreement.</p>
+          <p class="pg-fp-note pg-same">Anyone who sets these values gets this fingerprint. <a href="/playground/" id="pg-link">Copy a link to this agreement</a></p>
+          <ul class="pg-sigs" aria-label="Signatures">
+            <li><span>Hypothetical Purchasing Group</span><code data-out="sig-a">4192cb36bebfe94f32fa3aa7…</code></li>
+            <li><span>Example Supply Co.</span><code data-out="sig-s">7ead7ecc8ab3ed26ac5914ca…</code></li>
+          </ul>
+        </div>
+        <div class="pg-note">
+          <p class="pg-q">Checked against the rules</p>
+          <p class="pg-a" data-out="chk-a">12 of 12</p>
+          <p class="pg-d" data-out="chk-d">Every required party has now signed the same agreement hash: the agreement is executed. <a href="/spec/axioms/#a2-unanimity">A2</a></p>
+          <p class="pg-d pg-d2">The keys are examples kept in this page.</p>
+        </div>
+      </div>
+      <p class="sr" id="pg-say" role="status"></p>
+    </section>
+    <noscript><p class="pg-noscript">The values on this page move with JavaScript on. Without it, the page shows the example as written. The command line below does the same checks.</p></noscript>
+  </div>
+
+  <div class="wrap">
+    <section class="pg-cli" aria-labelledby="pg-cli-h">
+      <div>
+        <p class="pg-k">Next</p>
+        <h2 id="pg-cli-h">The same, without a browser</h2>
+        <p>The page runs the reference engine. So does the command line, on the worked examples: <a href="/examples/conventional/bundle.json">conventional</a>, <a href="/examples/confidential/bundle.json">confidential</a>, <a href="/examples/generative/bundle.json">generative</a> and <a href="/examples/overlay/bundle.json">overlay</a>.</p>
+        <p>Agents can do it through the <a href="/developers/#mcp">MCP server</a>, hosted at <code>https://mcp.universalpaper.org/mcp</code> with no sign-in. More in the <a href="/developers/#quick-start">quick start</a>, the <a href="/spec/">specification</a> and <a href="/learn/">Learn</a>.</p>
+      </div>
+      <pre><code>pip install universal-paper
+curl -O https://universalpaper.org/examples/conventional/bundle.json
+up validate bundle.json              # every signature, hash and rule
+up render bundle.json --chain 0      # the agreement as contract text</code></pre>
+    </section>
+  </div>
+</main>

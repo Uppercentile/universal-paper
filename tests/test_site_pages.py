@@ -173,12 +173,89 @@ def test_footer_names_the_hosted_mcp_server(dist):
     assert "uvx universal-paper-mcp" in s and "uvx universal-paper-mcp" in mcp_server.__doc__
 
 
-def test_playground_page_frames_the_explorer(dist):
+def playground_example():
+    """The Playground's agreement at its starting values, built the way site/playground/playground.js builds it."""
+    from universal_paper.crypto import Key
+
+    terms = {t["id"]: t for t in build_site.term_defs(build_site.Site(type("A", (), {"domain": "universalpaper.org", "out": "/tmp", "repo": str(ROOT)})()))}
+    ka, ks = Key.from_seed("playground:aggregator:Hypothetical Purchasing Group"), Key.from_seed("playground:supplier:Example Supply Co.")
+    month = {"unit": "month", "count": 1}
+    clauses = [
+        ("fee", "UP:Admin-Fee", {"payer": "supplier", "payee": "aggregator", "rate": "0.02", "report_clause": "reporting", "period": month,
+                                 "due": {"unit": "day", "count": 30}, "rounding": {"scale": 2, "mode": "half-even"}}),
+        ("reporting", "UP:Sales-Reporting", {"reporter": "supplier", "recipient": "aggregator", "period": month, "due": {"unit": "day", "count": 15}}),
+        ("term", "UP:Fixed-Term", {"start": "2027-01-01T00:00:00Z", "end": "2028-01-01T00:00:00Z"}),
+        ("exit", "UP:Termination-Convenience", {"holders": ["aggregator", "supplier"], "notice": {"unit": "day", "count": 90}}),
+    ]
+    ag = {"type": "Agreement", "spec": "UP/0.1-draft", "label": "Master agreement (example)",
+          "parties": [{"role": "aggregator", "party": {"key": ka.public, "name": "Hypothetical Purchasing Group"}},
+                      {"role": "supplier", "party": {"key": ks.public, "name": "Example Supply Co."}}],
+          "clauses": [{"n": n, "term": t, "def": content_hash(terms[t]), "params": p} for n, t, p in clauses]}
+    genesis = {"type": "Event", "spec": "UP/0.1-draft", "kind": "propose", "at": "2026-12-25T00:00:00Z", "by": ka.public, "body": {"agreement": ag}}
+    sigs = [ka.sign_obj(genesis), ks.sign_obj(genesis)]
+    data = {"type": "Bundle", "spec": "UP/0.1-draft", "terms": list(terms.values()), "chains": [[dict(genesis, sigs=sigs)]], "disclosures": []}
+    return ag, sigs, data, ks
+
+
+def test_playground_states_what_the_reference_engine_computes(dist):
+    """Every value the Playground page states as written (it reads the same with script off) is recomputed here with the
+    Python reference engine: the contract text, the fingerprint, both signatures, the 12 checks, and the four answers."""
+    from universal_paper.engine import Bundle, Evaluator
+    from universal_paper.render import render_template
+    from universal_paper.report import snapshot
+    from universal_paper.simulate import simulate
+
+    ag, sigs, data, ks = playground_example()
     s = (dist / "playground/index.html").read_text(encoding="utf-8")
-    assert '<iframe id="pgframe"' in s and 'src="/playground/app.html"' in s
-    app = (dist / "playground/app.html").read_text(encoding="utf-8")
-    assert 'data-embed="playground"' in app and 'content="noindex,follow"' in app and 'id="pg-body"' in app
-    assert not re.search(r"<link[^>]+fonts\.googleapis\.com", app)
+    text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()  # noqa: E731
+    bundle = Bundle(data)
+    shown = [text(m) for m in re.findall(r'<p class="pg-text">(.*?)</p>', s, re.S)]
+    assert shown == [render_template(bundle, bundle.terms[c["def"]]["render"], c["params"]) for c in ag["clauses"]]
+    hexes = content_hash(ag).split(":", 1)[1]
+    assert f'data-out="fp">{" ".join(hexes[i:i + 8] for i in range(0, 64, 8))}<' in s
+    assert f'data-out="sig-a">{sigs[0]["sig"][:24]}…<' in s and f'data-out="sig-s">{sigs[1]["sig"][:24]}…<' in s
+    ev = Evaluator(bundle)
+    step = ev.run(content_hash(data["chains"][0][0]))[0]
+    assert step.accepted and len(step.checks) == 12 and all(c.passed for c in step.checks)
+    assert 'data-out="chk-a">12 of 12<' in s
+    march = {"start": "2027-03-01T00:00:00Z", "end": "2027-04-01T00:00:00Z"}
+    report = {"kind": "attest", "at": "2027-04-02T00:00:00Z", "by": ks.public, "chain": 0, "body": {"claim": {
+        "type": "UP:Sales-Reporting/report", "clause": "reporting", "data": {"period": march, "lines": [], "total_net": {"value": "120000.00", "currency": "USD"}}}}}
+    obs = simulate(data, [report], "2027-04-03T00:00:00Z")["final"]["chains"][0]["obligations"]
+    pay = next(o for o in obs if o["duty"] == "pay" and o["period"] == march)
+    assert pay["amount"] == {"value": "2400.00", "currency": "USD"} and pay["due"] == "2027-05-01T00:00:00Z"
+    assert 'data-out="fee-a">$2,400.00<' in s and 'data-out="fee-d">Due May 1, 2027.<' in s
+    whole = snapshot(ev, "2040-01-01T00:00:00Z")["chains"][0]["obligations"]
+    rep = next(o for o in whole if o["duty"] == "report" and o["period"] == march)
+    assert rep["due"] == "2027-04-16T00:00:00Z" and 'data-out="rep-a">April 16, 2027<' in s
+    assert [o["duty"] for o in whole].count("report") == 12 and [o["duty"] for o in whole].count("pay") == 12
+    assert 'data-out="term-a">24 duties<' in s
+    notice = {"kind": "attest", "at": "2027-03-01T00:00:00Z", "by": ks.public, "chain": 0, "body": {"claim": {
+        "type": "UP:Termination-Convenience/notice", "clause": "exit", "data": {}}}}
+    assert simulate(data, [notice], "2027-03-02T00:00:00Z")["final"]["chains"][0]["window"]["end"] == "2027-05-30T00:00:00Z"
+    assert 'data-out="exit-a">May 30, 2027<' in s
+    md = (dist / "playground.md").read_text(encoding="utf-8")
+    assert f"`{content_hash(ag)}`" in md and "$2,400.00, due May 1, 2027" in md and "April 16, 2027" in md and "May 30, 2027" in md
+    for shown_text in shown:
+        assert shown_text in md
+
+
+def test_playground_runs_the_shipped_engine_and_terms(dist):
+    """The page's engine and Term library are made from the repository at build time, never copied in."""
+    src = "\n".join((ROOT / f).read_text(encoding="utf-8") for f in build_site.PLAYGROUND_ENGINE)
+    assert (dist / "playground/assets/up-engine.js").read_text(encoding="utf-8") == src
+    t = (dist / "playground/assets/up-terms.js").read_text(encoding="utf-8")
+    terms = json.loads(t.split("window.UP_TERMS = ", 1)[1].rstrip().rstrip(";"))
+    assert terms == [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "spec/06-terms").glob("UP-*.json"))]
+    s = (dist / "playground/index.html").read_text(encoding="utf-8")
+    for n in ("playground.css", "up-terms.js", "up-engine.js", "playground.js"):
+        body = (dist / "playground/assets" / n).read_text(encoding="utf-8")
+        assert f"/playground/assets/{n}?v={hashlib.sha256(body.encode('utf-8')).hexdigest()[:10]}" in s
+    assert "pgframe" not in s and "app.html" not in s and s.count("<h1") == 1
+    assert '<link rel="alternate" type="text/markdown" href="/playground.md"' in s
+    assert 'id="hx"' in s and 'id="fx"' in s
+    app = (dist / "playground/app.html").read_text(encoding="utf-8")  # old frame address: sends visitors to the page
+    assert 'content="noindex,follow"' in app and 'url=/playground/' in app
 
 
 def test_spec_pages_keep_their_section_anchors(dist):
@@ -235,11 +312,6 @@ def test_faq_list_is_full_width_on_phones(dist):
     s = (dist / "faq/index.html").read_text(encoding="utf-8")
     assert re.search(r'<div class="wrap docs faqdocs">', s) and "grid-template-columns:232px" not in s.split("<main", 1)[1]
     assert re.search(r"@media \(max-width: ?860px\) ?\{ ?\.faqdocs ?\{ ?grid-template-columns: ?minmax\(0, ?1fr\);? ?\}", s)
-
-
-def test_playground_frame_links_stay_on_the_site():
-    app = (ROOT / "explorer/index.html").read_text(encoding="utf-8")
-    assert "claude.ai/artifact" not in app
 
 
 def test_agent_json_describes_only_what_exists(dist):
@@ -1151,7 +1223,7 @@ def test_sitemap_dates_are_each_pages_real_last_change(dist):
         assert len(set(lastmods.values())) > 1, "every page has the same date"
         # a page without dates in its structured data takes the last commit to its source
         site = build_site.Site(type("A", (), {"domain": "universalpaper.org", "out": str(dist), "repo": str(ROOT)})())
-        assert lastmods["/playground/"] == site.modified("explorer/index.html")
+        assert lastmods["/playground/"] == site.modified(*build_site.PLAYGROUND_SRC)
         assert lastmods["/spec/domain/"] == site.modified("spec/01-domain.md")  # stated in its TechArticle too (checked above)
 
 
