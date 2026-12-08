@@ -495,9 +495,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 
 # The hero's shortcuts. Chosen as the broadest first questions (the site keeps no analytics, so these are not measured).
-FAQ_POPULAR = ["what-is-universal-paper", "is-universal-paper-free-to-use", "does-universal-paper-use-a-blockchain",
+FAQ_POPULAR = ["what-is-universal-paper", "is-universal-paper-free-to-use", "do-we-have-to-renegotiate-existing-contracts",
                "how-does-it-work-with-edi", "can-ai-agents-act-on-behalf-of-a-party", "is-a-universal-paper-agreement-legally-binding"]
-FAQ_SEARCHES = ["blockchain", "EDI", "Mandate", "license", "MCP"]
+FAQ_SEARCHES = ["EDI", "Mandate", "prices", "license", "MCP"]
 
 
 def faq_main(site):
@@ -530,7 +530,7 @@ def faq_main(site):
         <h1 class="fq-h1"><span class="fq-kick">FAQ<span class="sr">: </span></span>Questions, <span class="fq-h1-b">answered plainly.</span></h1>
         <p class="lede">{n} answers about what Universal Paper is, how it works, what it means for GPOs, suppliers, members and AI agents, and how it's licensed. Each answer points to the part of the specification it comes from.</p>
         <div class="fq-ask">
-          <label class="tsearch">{L.ico("search")}<span class="sr">Search the FAQ</span><input id="faqq" type="search" placeholder="Search {n} answers. Try “blockchain” or “EDI”" autocomplete="off" aria-controls="fq-quick" aria-expanded="false"><kbd aria-hidden="true">/</kbd></label>
+          <label class="tsearch">{L.ico("search")}<span class="sr">Search the FAQ</span><input id="faqq" type="search" placeholder="Search {n} answers. Try “EDI” or “Mandate”" autocomplete="off" aria-controls="fq-quick" aria-expanded="false"><kbd aria-hidden="true">/</kbd></label>
           <div class="fq-quick" id="fq-quick" hidden></div>
         </div>
         <p class="fq-try"><span>Popular searches</span> {" ".join(f'<button type="button" data-q="{esc(t)}">{esc(t)}</button>' for t in FAQ_SEARCHES)}</p>
