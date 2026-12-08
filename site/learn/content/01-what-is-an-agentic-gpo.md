@@ -5,7 +5,7 @@ status: ahead
 short: An agentic GPO is a group purchasing organization where software agents carry out the routine work of its agreements: checking who qualifies, finding the price a member has earned, and reporting what is owed. People still set the terms and the limits. None is in operation today.
 brief: A group purchasing organization whose agreements are run by software agents, inside limits that people set.
 description: An agentic GPO is a group purchasing organization whose agreements are carried out by AI agents within limits people set. What it is and what it takes.
-film: agentic-gpos
+video: agentic-gpos
 related: what-do-ai-agents-need-to-buy-and-sell, how-to-limit-what-an-ai-agent-can-agree-to, what-does-agreements-as-data-mean
 source: Specification, overview | /spec/overview/#1-what-universal-paper-is
 source: Specification, Mandate | /spec/domain/#10-mandate

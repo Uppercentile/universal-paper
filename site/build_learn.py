@@ -7,7 +7,7 @@ site/build_site.py imports this module on every build (build_learn). Sources, al
     learn.css, learn.js the section's own styles and script, served at /learn/assets/
 The header, footer and <head> are the site's own. The definitions shown beside an answer come from the site glossary,
 site/content/glossary.json, so they never fall behind it. check() stops the build on an over-long brief, description or
-short answer, a missing related answer, film or link, a dash the copy rules do not allow, or a British spelling.
+short answer, a missing related answer, video or link, a dash the copy rules do not allow, or a British spelling.
 
 Learn explains and defines nothing: where it and the specification differ, the specification is right.
 Standard library only.
@@ -60,9 +60,9 @@ STATUS = {  # id: (label, what it means)
     "claim": ("A design claim", "Not yet measured in practice."),
 }
 
-# The two films on the project's YouTube channel. Each transcript is YouTube's own caption text for that film,
+# The two videos on the project's YouTube channel. Each transcript is YouTube's own caption text for that video,
 # read on December 7, 2026, with punctuation tidied.
-FILMS = {
+VIDEOS = {
     "agentic-gpos": {
         "id": "0fW1IJ8Hpws",
         "title": "Agentic GPOs Explained",
@@ -544,18 +544,18 @@ for a in ARTICLES:
 
 
 # ---------------------------------------------------------------- shared pieces
-def film(key, level="h3", cls=""):
-    f = FILMS[key]
+def video(key, level="h3", cls=""):
+    f = VIDEOS[key]
     mins = "%d seconds" % f["seconds"]
     lines = "".join("<p>%s</p> " % esc(t) for t in f["transcript"])
-    return """<div class="lc-film {cls}" data-film="{id}">
-  <a class="lc-film-poster" href="https://www.youtube.com/watch?v={id}" data-play aria-label="Watch the film on YouTube: {title}, {mins}">
+    return """<div class="lc-video {cls}" data-video="{id}">
+  <a class="lc-video-poster" href="https://www.youtube.com/watch?v={id}" data-play aria-label="Watch the video on YouTube: {title}, {mins}">
     <canvas data-lc-field="{art}" aria-hidden="true"></canvas>
-    <span class="lc-film-k">Film <span>{mins}</span></span>
-    <span class="lc-film-btn" aria-hidden="true">{play}</span>
-    <{level} class="lc-film-t">{title}</{level}>
+    <span class="lc-video-k">Video <span>{mins}</span></span>
+    <span class="lc-video-btn" aria-hidden="true">{play}</span>
+    <{level} class="lc-video-t">{title}</{level}>
   </a>
-  <details class="lc-film-tr"><summary>Read the transcript <span aria-hidden="true">+</span></summary> <div>{lines}<p class="lc-film-n">The film plays on YouTube. <a href="https://www.youtube.com/watch?v={id}">Watch on YouTube</a></p></div></details>
+  <details class="lc-video-tr"><summary>Read the transcript <span aria-hidden="true">+</span></summary> <div>{lines}<p class="lc-video-n">The video plays on YouTube. <a href="https://www.youtube.com/watch?v={id}">Watch on YouTube</a></p></div></details>
 </div>""".format(id=f["id"], title=esc(f["title"]), mins=mins, play=PLAY, level=level, art=f["art"], lines=lines, cls=cls)
 
 
@@ -655,7 +655,7 @@ def ld(o):
 
 
 def video_ld(key):
-    f = FILMS[key]
+    f = VIDEOS[key]
     return {
         "@type": "VideoObject",
         "@id": "https://www.youtube.com/watch?v=%s" % f["id"],
@@ -722,7 +722,7 @@ def article_page(a):
     nxt = ARTICLES[a["n"]]["slug"] if a["n"] < len(ARTICLES) else None
     rel = "\n".join(row(BY[s], "h3", num=False) for s in a["related"] if s != nxt)
     wtoc = '<li><a href="#words">Words on this page</a></li> ' if a["gl"] else ""
-    filmhtml = ('<div class="lc-a-film">%s</div>' % film(a["film"], "h2")) if a.get("film") else ""
+    videohtml = ('<div class="lc-a-video">%s</div>' % video(a["video"], "h2")) if a.get("video") else ""
     main = """<div class="lc-progress" aria-hidden="true"><i></i></div>
 <article class="lc-article" aria-labelledby="lc-h">
   <header class="wrap lc-a-head">
@@ -731,7 +731,7 @@ def article_page(a):
     <h1 class="lc-a-title" id="lc-h">{title}</h1>
     <div class="lc-short"><p class="lc-short-k">Short answer</p> <p class="lc-short-t">{short}</p> <p class="lc-short-s">{status}</p></div>
   </header>
-  {film}
+  {video}
   <div class="wrap lc-a-grid">
     <nav class="lc-toc" aria-label="On this page"><p class="lc-toc-k">On this page</p> <ol>{toc}{wtoc}<li><a href="#sources">Where this comes from</a></li> </ol></nav>
     <div class="lc-body">
@@ -762,7 +762,7 @@ def article_page(a):
         title=esc(a["title"]),
         short=esc(a["short"]),
         status=status_tag(a),
-        film=filmhtml,
+        video=videohtml,
         toc=toc,
         body=a["html"],
         words=words_html(a),
@@ -802,8 +802,8 @@ def article_page(a):
         "keywords": [a["topic_name"]] + [GLOSSARY[w]["word"] for w in a["gl"]],
         "mentions": [{"@type": "DefinedTerm", "name": GLOSSARY[w]["word"], "url": "%s/glossary/#%s" % (SITE, w)} for w in a["gl"]],
     }
-    if a.get("film"):
-        art["video"] = video_ld(a["film"])
+    if a.get("video"):
+        art["video"] = video_ld(a["video"])
     qa = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -836,10 +836,10 @@ def article_md(a):
         "*%s. %s*" % (a["status_label"], a["status_note"]),
         "",
     ]
-    if a.get("film"):
-        f = FILMS[a["film"]]
+    if a.get("video"):
+        f = VIDEOS[a["video"]]
         out += [
-            "Film: [%s](https://www.youtube.com/watch?v=%s) (%d seconds). Transcript: %s"
+            "Video: [%s](https://www.youtube.com/watch?v=%s) (%d seconds). Transcript: %s"
             % (f["title"], f["id"], f["seconds"], " ".join(f["transcript"])),
             "",
         ]
@@ -862,7 +862,7 @@ def article_md(a):
 
 
 # ---------------------------------------------------------------- the hub's own sections
-# The hub has one spine: the seven questions, in order. Two ways through them: read the answers, or watch the films.
+# The hub has one spine: the seven questions, in order. Two ways through them: read the answers, or watch the videos.
 PATHS = [  # id, the choice, how it reads in a mark, the answers in order with one reason each, and an optional last step
     (
         "gpo",
@@ -989,7 +989,7 @@ def faq_band():
     <div class="faq-start-copy">
       <p class="eyebrow">Start here</p>
       <h2 id="faq-start-h">New to this? <em>Start with Learn.</em></h2>
-      <p>Longer answers and short films on agentic GPOs and agreements as data.</p>
+      <p>Longer answers and short videos on agentic GPOs and agreements as data.</p>
       <a class="btn light" href="/learn/">Open Learn {ARROW}</a>
     </div>
     <ol class="faq-start-list">{lis}</ol>
@@ -1015,10 +1015,10 @@ def hub_page():
     )
     radios, rcss, thens = roles()
     rows = "\n".join(row(a, "h3", True, marks(a), pv=True) for a in ARTICLES[1:])
-    films = "\n".join(
+    videos = "\n".join(
         '<div class="lc-watch-i">%s<p class="lc-watch-l">%s <a class="lc-go" href="%s">Read the answer %s</a></p></div>'
-        % (film(k, "h3"), esc(f["line"]), next(a["url"] for a in ARTICLES if a.get("film") == k), ARROW)
-        for k, f in FILMS.items()
+        % (video(k, "h3"), esc(f["line"]), next(a["url"] for a in ARTICLES if a.get("video") == k), ARROW)
+        for k, f in VIDEOS.items()
     )
     main = """<div class="wrap lc-hero">
   {crumbs}
@@ -1030,7 +1030,7 @@ def hub_page():
         <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
         <label class="sr" for="lcq">Find a question</label><input id="lcq" type="search" placeholder="Find a question. Try &ldquo;Mandate&rdquo; or &ldquo;redlining&rdquo;" autocomplete="off">
       </form>
-      <p class="lc-facts"><a href="#questions">{n} answers</a> <a href="#films">{nf} films</a> <span>Checked against {spec}</span></p>
+      <p class="lc-facts"><a href="#questions">{n} answers</a> <a href="#videos">{nf} videos</a> <span>Checked against {spec}</span></p>
     </div>
     <div class="lc-fan" role="group" aria-label="Three questions people ask">{slips}</div>
   </div>
@@ -1051,7 +1051,7 @@ def hub_page():
       <p class="lc-spot-d">{lshort}</p>
       <p class="lc-spot-go"><a class="btn light" href="{lurl}">Read the answer {arrow}</a> <span>{lmin} min read</span></p>
     </div>
-    {lfilm}
+    {lvideo}
   </div>
 </li>
 {rows}
@@ -1061,10 +1061,10 @@ def hub_page():
 </section>
 
 
-<section class="wrap lc-watch" id="films" aria-labelledby="watch-h">
-  <div class="lc-sec-head"><div><p class="eyebrow">Watch</p> <h2 class="h2" id="watch-h">Short on time?</h2></div> <p class="lc-sec-n">Two short films, for questions 1 and 4. The words spoken in each are on this page.</p></div>
+<section class="wrap lc-watch" id="videos" aria-labelledby="watch-h">
+  <div class="lc-sec-head"><div><p class="eyebrow">Watch</p> <h2 class="h2" id="watch-h">Short on time?</h2></div> <p class="lc-sec-n">Two short videos, for questions 1 and 4. The words spoken in each are on this page.</p></div>
   <div class="lc-watch-grid">
-{films}
+{videos}
   </div>
 </section>
 
@@ -1079,16 +1079,16 @@ def hub_page():
 </section>""".format(
         crumbs=crumbs([("Universal Paper", "/"), ("Learn", None)]),
         n=len(ARTICLES),
-        nf=len(FILMS),
+        nf=len(VIDEOS),
         spec=SPEC,
         slips=slips,
         lurl=lead["url"],
         ltitle=esc(lead["title"]),
         lshort=esc(lead["short"]),
         lmin=lead["minutes"],
-        lfilm=film(lead["film"], "h3", "on-navy"),
+        lvideo=video(lead["video"], "h3", "on-navy"),
         rows=rows,
-        films=films,
+        videos=videos,
         arrow=ARROW,
         ground=GROUND,
         radios=radios,
@@ -1135,7 +1135,7 @@ def hub_page():
                 for a in ARTICLES
             ],
         },
-        "hasPart": [video_ld(k) for k in FILMS],
+        "hasPart": [video_ld(k) for k in VIDEOS],
         "image": IMAGE,
         "isAccessibleForFree": True,
         "about": [{"@type": "Thing", "name": n} for n, _d in TOPICS.values()],
@@ -1183,8 +1183,8 @@ def hub_md():
             "- **%s.** Three to start with %s: %s"
             % (name, who, " Then ".join("[%s](%s%s)" % (BY[s]["title"], SITE, BY[s]["url"]) for s, w in steps))
         ]
-    out += ["", "## Films", ""]
-    for f in FILMS.values():
+    out += ["", "## Videos", ""]
+    for f in VIDEOS.values():
         out += [
             "- [%s](https://www.youtube.com/watch?v=%s), %d seconds. Transcript: %s"
             % (f["title"], f["id"], f["seconds"], " ".join(f["transcript"]))
@@ -1223,7 +1223,7 @@ def index_json():
                 "sections": [{"id": h, "title": plain(t)} for h, t in a["heads"]],
                 "sources": [{"label": s["label"], "url": SITE + s["url"]} for s in a["sources"]],
                 "related": [SITE + BY[s]["url"] for s in a["related"]],
-                "film": a.get("film"),
+                "video": a.get("video"),
                 "inside": PREVIEWS[a["slug"]][2] if a["slug"] in PREVIEWS else None,
                 "glossary": [
                     {"word": GLOSSARY[w]["word"], "definition": GLOSSARY[w]["plain"], "url": "%s/glossary/#%s" % (SITE, w)} for w in a["gl"]
@@ -1235,7 +1235,7 @@ def index_json():
             {"id": pid, "for": name, "answers": [{"url": SITE + BY[s]["url"], "why": w} for s, w in steps]}
             for pid, name, who, steps, then in PATHS
         ],
-        "films": [
+        "videos": [
             {
                 "id": k,
                 "title": f["title"],
@@ -1244,7 +1244,7 @@ def index_json():
                 "uploaded": f["uploaded"],
                 "transcript": " ".join(f["transcript"]),
             }
-            for k, f in FILMS.items()
+            for k, f in VIDEOS.items()
         ],
     }
 
@@ -1256,8 +1256,8 @@ def text_of(h):
 
 def check():
     errs = []
-    if len(ARTICLES) != 7 or len(FILMS) != 2:  # the hub says "Seven questions" and "Two short films" in words
-        errs.append("the hub's words say 7 answers and 2 films; update them")
+    if len(ARTICLES) != 7 or len(VIDEOS) != 2:  # the hub says "Seven questions" and "Two short videos" in words
+        errs.append("the hub's words say 7 answers and 2 videos; update them")
     for a in ARTICLES:
         where = a["file"]
         if len(a["brief"]) > 140:
@@ -1269,8 +1269,8 @@ def check():
         for s in a["related"]:
             if s not in BY:
                 errs.append("%s: related answer %s does not exist" % (where, s))
-        if a.get("film") and a["film"] not in FILMS:
-            errs.append("%s: no film %s" % (where, a["film"]))
+        if a.get("video") and a["video"] not in VIDEOS:
+            errs.append("%s: no video %s" % (where, a["video"]))
         for m in re.finditer(r'href="(/learn/[^"#?]*)', a["html"]):
             if m.group(1) not in [x["url"] for x in ARTICLES] + ["/learn/"]:
                 errs.append("%s: link to %s goes nowhere" % (where, m.group(1)))
@@ -1329,7 +1329,7 @@ def search_entries():
             "s": "Agentic GPOs and agreements as data, explained",
             "u": "/learn/",
             "k": "page",
-            "h": [("questions", "Seven questions, in order"), ("films", "Two short films")],
+            "h": [("questions", "Seven questions, in order"), ("videos", "Two short videos")],
         }
     ]
     return out + [

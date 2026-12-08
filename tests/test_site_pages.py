@@ -1498,7 +1498,7 @@ def test_glossary_is_made_from_its_data_on_every_build(dist):
 def test_learn_section_is_made_from_its_answers_and_linked(dist):
     """/learn/ is made from site/learn/ by site/build_learn.py in this build: the hub and one page per answer file, each
     with its Markdown copy, plus /learn.md and /learn/index.json. It is not in the header; the FAQ page's "Start here"
-    band and the footer's Project column (after FAQ) lead to it. Definitions come from the site glossary. Films are plain
+    band and the footer's Project column (after FAQ) lead to it. Definitions come from the site glossary. Videos are plain
     links to YouTube: no page loads anything from another site, so no embed and no youtube-nocookie address."""
     import build_learn
 
@@ -1518,7 +1518,7 @@ def test_learn_section_is_made_from_its_answers_and_linked(dist):
         assert (dist / "learn" / f'{a["slug"]}.md').read_text(encoding="utf-8").startswith("# " + a["question"])
         assert f'href="/learn/{a["slug"]}/"' in hub and a["url"] in md and f'/learn/{a["slug"]}/' in paths
         assert all(g["definition"] == glossary[g["url"].rsplit("#", 1)[1]] for g in a["glossary"])
-    for f in [dist / "learn/assets/learn.js", *(dist / "learn").rglob("*.html")]:  # the films' structured data may name the embed address
+    for f in [dist / "learn/assets/learn.js", *(dist / "learn").rglob("*.html")]:  # the videos' structured data may name the embed address
         s = re.sub(r'<script type="application/ld\+json">.*?</script>', "", f.read_text(encoding="utf-8"), flags=re.S)
         assert "youtube-nocookie" not in s and "<iframe" not in s and "createElement('iframe')" not in s, f
     header = hub[hub.index('<header class="hx"'):hub.index("</header>")]
