@@ -35,7 +35,7 @@
 .fq-quick-all { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px; padding: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; background: none; font: 600 14.5px/1 var(--sans); color: var(--ink); cursor: pointer; }
 .fq-quick-all:hover, .fq-quick-all:focus-visible { background: var(--canvas); outline: none; }
 
-/* Popular searches: one tap fills the search */
+/* Shortcuts: one tap puts the word in the search */
 .fq-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
 .fq-try span { margin-right: 4px; font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .fq-try button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.6); font: 500 14px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
