@@ -679,6 +679,7 @@ HCSS, HJS = hashlib.sha256(CSS.encode()).hexdigest()[:10], hashlib.sha256(JS.enc
 STYLE = '<link rel="stylesheet" href="/learn/assets/learn.css?v=%s">' % HCSS
 SCRIPTS = '<script src="/learn/assets/learn.js?v=%s" defer></script>' % HJS
 TITLE_MAX = 60
+IMAGE = {"@type": "ImageObject", "url": SITE + "/assets/og-image.png", "width": 1200, "height": 630}
 
 
 def page(title, desc, url, main, lds, kind="website", meta="", links=(), trail=()):
@@ -796,6 +797,10 @@ def article_page(a):
         "about": [{"@type": "Thing", "name": "Universal Paper", "url": SITE + "/"}, {"@type": "Thing", "name": a["topic_name"]}],
         "citation": [SITE + s["url"] for s in a["sources"]],
         "encoding": [{"@type": "MediaObject", "contentUrl": "%s/learn/%s.md" % (SITE, a["slug"]), "encodingFormat": "text/markdown"}],
+        "image": IMAGE,
+        "isAccessibleForFree": True,
+        "keywords": [a["topic_name"]] + [GLOSSARY[w]["word"] for w in a["gl"]],
+        "mentions": [{"@type": "DefinedTerm", "name": GLOSSARY[w]["word"], "url": "%s/glossary/#%s" % (SITE, w)} for w in a["gl"]],
     }
     if a.get("film"):
         art["video"] = video_ld(a["film"])
@@ -1131,6 +1136,10 @@ def hub_page():
             ],
         },
         "hasPart": [video_ld(k) for k in FILMS],
+        "image": IMAGE,
+        "isAccessibleForFree": True,
+        "about": [{"@type": "Thing", "name": n} for n, _d in TOPICS.values()],
+        "isPartOf": {"@type": "WebSite", "name": "Universal Paper", "url": SITE + "/"},
     }
     return page(
         HUB_TITLE,
@@ -1327,3 +1336,18 @@ def search_entries():
         {"t": a["title"], "s": "Learn: " + a["topic_name"], "u": a["url"], "k": "page", "h": [(h, plain(t)) for h, t in a["heads"]]}
         for a in ARTICLES
     ]
+
+
+def faq_links():
+    """FAQ answer id -> the Learn answers that cite it, so the FAQ can point to the longer answer."""
+    out = {}
+    for a in ARTICLES:
+        for src in a["sources"]:
+            if src["url"].startswith("/faq/#"):
+                out.setdefault(src["url"][6:], []).append((a["url"], a["title"]))
+    return out
+
+
+def llms_full():
+    """Every answer as Markdown, for llms-full.txt."""
+    return [("%s%s" % (SITE, a["url"]), article_md(a)) for a in ARTICLES]
