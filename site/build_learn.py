@@ -950,7 +950,7 @@ def nextq(a):
         ) % (b["url"], b["n"], len(ARTICLES), esc(b["title"]), esc(b["brief"]), ARROW)
     return (
         '<a class="lc-nextq" href="/playground/"><canvas data-lc-field="data" aria-hidden="true"></canvas> <span class="lc-nextq-k">That was the last question <span>%02d of %02d</span></span> '
-        '<h3 class="lc-nextq-t">Now try it yourself.</h3> <span class="lc-nextq-b">Write an agreement in the browser and watch it compute.</span> '
+        '<h3 class="lc-nextq-t">Now try it yourself.</h3> <span class="lc-nextq-b">Change a live agreement in the browser and watch what follows.</span> '
         '<span class="lc-nextq-go">Open the playground %s</span></a>'
     ) % (a["n"], len(ARTICLES), ARROW)
 
@@ -1071,7 +1071,7 @@ def hub_page():
 <section class="wrap lc-more" aria-labelledby="more-h">
   <div class="lc-sec-head"><div><p class="eyebrow">Then</p> <h2 class="h2" id="more-h">Go deeper.</h2></div></div>
   <div class="cgrid">
-    <a class="ccard c-lilac has-go" href="/playground/"><span class="fn">Try it</span><h3>Playground</h3><p>Write an agreement in the browser and watch it compute.</p><span class="go" aria-hidden="true">{arrow}</span></a>
+    <a class="ccard c-lilac has-go" href="/playground/"><span class="fn">Try it</span><h3>Playground</h3><p>Change a live agreement in the browser and watch what follows.</p><span class="go" aria-hidden="true">{arrow}</span></a>
     <a class="ccard c-mint has-go" href="/faq/"><span class="fn">Short answers</span><h3>FAQ</h3><p>What the language is, how it works and how it is licensed.</p><span class="go" aria-hidden="true">{arrow}</span></a>
     <a class="ccard c-navy has-go" href="/research/"><span class="fn">The evidence</span><h3>Research</h3><p>Experiments, with what held and what did not.</p><span class="go" aria-hidden="true">{arrow}</span></a>
   </div>

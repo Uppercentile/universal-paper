@@ -5,7 +5,7 @@ Inputs (read only, never edited):
   site/theme/                        the v7 look: site.css, site.js, fonts, icons (served from /assets/), and
   site/theme/pages/*.html            hand-designed page bodies: home, developers, spec index, integrations, licenses
   site/layout.py                     shared header, footer, search, document layout and Markdown post-processing
-  REPO/explorer/index.html           -> /playground/app.html, framed by /playground/ (the in-browser Playground)
+  site/playground/                   -> /playground/ (one live agreement, run by explorer/src's JavaScript engine) and /playground.md
   REPO/spec/**/*.md, DESIGN_NOTES.md -> /spec/...    (rendered pages plus the raw .md)
   REPO/schema/*.json, spec/06-terms/*.json, examples/*/bundle.json (copied as is)
   content/faq.py                     -> /faq/ and the FAQ parts of llms.txt
@@ -22,6 +22,7 @@ llms.txt, llms-full.txt, 404.html, search index, og image, favicons).
 import argparse
 import ast
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -333,7 +334,8 @@ def playground_ld(site):
     return {"@context": "https://schema.org", "@type": "WebApplication", "name": "Universal Paper Playground", "url": site.url("/playground/"),
             "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": CREATOR, "license": LIC["apache"][1],
-            "description": "Write a Universal Paper agreement in the browser and watch its fingerprint, signatures, rendering and obligations update live."}
+            "description": "One live example agreement. Change a value in the contract text or in its data and the reference engine "
+                           "recomputes the duties, the what-ifs, the fingerprint and the signatures in the browser."}
 
 
 DEVELOPERS_SRC = ("site/theme/pages/developers.html", "server.json", "src/universal_paper/mcp_server.py")
@@ -417,81 +419,57 @@ def build_server_card(site):
     site.write(".well-known/mcp/server-card.json", json.dumps(card, indent=2, ensure_ascii=False) + "\n")
 
 
+PLAYGROUND = HERE / "playground"  # body.html, playground.css, playground.js, playground.md (Uppercentile's Playground, 2026-12-07)
+PLAYGROUND_ENGINE = ("explorer/src/up-crypto.js", "explorer/src/up-engine.js")  # the JavaScript engine, joined into one file
+PLAYGROUND_SRC = ("site/playground", *PLAYGROUND_ENGINE, "spec/06-terms")
+
+
+def playground_assets(site):
+    """The Playground's four files, served at /playground/assets/. The engine and the Term library are not copies: they
+    are made here from the repository's JavaScript engine (held to the Python reference by the conformance tests) and
+    from spec/06-terms, so the page always runs the engine and Terms that ship."""
+    engine = "\n".join((site.repo / f).read_text(encoding="utf-8") for f in PLAYGROUND_ENGINE)
+    terms = json.dumps(term_defs(site), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return {
+        "playground.css": (PLAYGROUND / "playground.css").read_text(encoding="utf-8"),
+        "playground.js": (PLAYGROUND / "playground.js").read_text(encoding="utf-8"),
+        "up-engine.js": engine,
+        "up-terms.js": f"/* Universal Paper Term library, as shipped with the reference engine. Data, not code: {len(term_defs(site))} TermDefinitions. */\nwindow.UP_TERMS = {terms};\n",
+    }
+
+
 def build_playground(site):
-    """/playground/: the in-browser Playground from explorer/index.html, framed in the site's own page.
-
-    The explorer page is built by tools/build_explorer.py and is never edited here. Its copy at /playground/app.html
-    shows only the Playground section (opened), in the site's fonts and colors; the frame grows to fit it.
-    """
-    src = (site.repo / "explorer/index.html").read_text(encoding="utf-8")
-    app = src.replace('<html lang="en">', '<html lang="en" data-theme="light" data-embed="playground">', 1)
-    app = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>\s*', "", app)
-    app = re.sub(r'<link rel="preconnect"[^>]*>\s*', "", app)
-    app = re.sub(r'<meta name="claude:[^"]*"[^>]*>\n?', "", app)
-    # The embed style self-hosts the fonts, so the explorer's Google Fonts request is dropped: the site makes no font requests to third parties.
-    app = re.sub(r'<link rel="(?:preconnect|stylesheet)" href="https://fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\n?', "", app)
-    app = app.replace("</head>", PLAYGROUND_EMBED_HEAD + "\n</head>", 1)
-    app = app.replace("</body>", PLAYGROUND_EMBED_JS + "\n</body>", 1)
-    site.write("playground/app.html", app)
-    title = "Playground | Write a Universal Paper agreement"
-    desc = ("Write a Universal Paper agreement in your browser. Change the fee, length or a party and watch the text, "
-            "fingerprint and signatures update. Runs locally.")
-    main = f"""<main id="main">
-  <div class="wrap phero" style="padding-bottom:8px">
-    {L.crumbs([("/", "Universal Paper"), ("", "Playground")])}
-    <h1 class="display">Write an agreement. Watch it fingerprint.</h1>
-    <p class="lede">Change the fee, the length or a name and watch the contract and its fingerprint update. Sign it, then change it again to see the signatures stop covering it. Compare versions, or play out a year of reports and payments. Everything runs in your browser; the values are examples.</p>
-  </div>
-  <div class="wrap" style="padding-bottom:clamp(64px,8vw,120px)">
-    <iframe id="pgframe" class="pgframe" src="/playground/app.html" title="Universal Paper Playground" loading="eager"></iframe>
-    <noscript><p>The Playground needs JavaScript. The command line below does the same without a browser.</p></noscript>
-    <section class="pg-cli" aria-labelledby="pg-cli-h">
-      <h2 id="pg-cli-h">The same, without a browser</h2>
-      <p>The Playground runs the same checks as the reference engine. The worked examples are plain JSON you can download: <a href="/examples/conventional/bundle.json">conventional</a>, <a href="/examples/confidential/bundle.json">confidential</a>, <a href="/examples/generative/bundle.json">generative</a> and <a href="/examples/overlay/bundle.json">overlay</a>. Check one from a terminal:</p>
-      <pre><code>pip install universal-paper
-curl -O https://universalpaper.org/examples/conventional/bundle.json
-up validate bundle.json              # every signature, hash and rule
-up render bundle.json --chain 0      # the agreement as contract text</code></pre>
-      <p>Agents can do the same through the <a href="/developers/#mcp">MCP server</a>: hosted at <code>https://mcp.universalpaper.org/mcp</code> with no sign-in, or locally with <code>uvx universal-paper-mcp</code>. More in the <a href="/developers/#quick-start">developer quick start</a> and the <a href="/spec/">specification</a>.</p>
-    </section>
-  </div>
-</main>"""
-    style = """<style>.pgframe{display:block;width:100%;min-height:900px;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--canvas)}
-.pg-cli{max-width:760px;margin-top:clamp(40px,5vw,64px)}.pg-cli h2{margin:0 0 12px}.pg-cli p{margin:0 0 16px}
-.pg-cli p code{overflow-wrap:anywhere}.pg-cli pre{max-width:100%;overflow-x:auto;margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg,12px);background:var(--canvas)}</style>"""
-    scripts = """<script>(function(){var f=document.getElementById("pgframe");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(600,d.documentElement.scrollHeight)+"px"}catch(e){}}
-f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){setInterval(fit,1000)}});addEventListener("resize",fit)})();</script>"""
-    site.write("playground/index.html", site.page("/playground/", title, desc, main, style=style, scripts=scripts, ld=[playground_ld(site)]))
-    site.add_page("/playground/", "0.9", "weekly", src=("explorer/index.html",))
-    site.add_search("/playground/", "Playground", "Write an agreement in your browser", "page", main, rank=3)
+    """/playground/: one live example agreement. A reader changes a marked value in its text or data, and the
+    JavaScript engine works out what follows (what is owed and when, the report date, the duties over the term, the end
+    date after a notice), the fingerprint and both signatures, all in the browser. The page body (site/playground/
+    body.html) holds the agreement and every answer as written, so it reads the same with script off; tests/
+    test_playground.py recomputes each of those with the Python reference engine. /playground.md is the same as Markdown.
+    The old framed explorer page (/playground/app.html) now only sends its visitors here."""
+    files = playground_assets(site)
+    v = {n: hashlib.sha256(t.encode("utf-8")).hexdigest()[:10] for n, t in files.items()}
+    for n, t in files.items():
+        site.write(f"playground/assets/{n}", t)
+    shutil.copyfile(PLAYGROUND / "playground.md", site.out / "playground.md")
+    site.write("playground/app.html", PLAYGROUND_MOVED)
+    title = "Playground | A live Universal Paper agreement"
+    desc = ("A real Universal Paper agreement in your browser. Change the fee, a deadline or the notice and see "
+            "what is owed, what is due, and the new fingerprint.")
+    main = (PLAYGROUND / "body.html").read_text(encoding="utf-8").strip()
+    style = f'<link rel="stylesheet" href="/playground/assets/playground.css?v={v["playground.css"]}">'
+    scripts = "\n".join(f'<script src="/playground/assets/{n}?v={v[n]}" defer></script>' for n in ("up-terms.js", "up-engine.js", "playground.js"))
+    links = [("alternate", "text/markdown", "/playground.md", "Playground (Markdown)")]
+    site.write("playground/index.html", site.page("/playground/", title, desc, main, style=style, scripts=scripts, ld=[playground_ld(site)], links=links))
+    site.add_page("/playground/", "0.9", "weekly", src=PLAYGROUND_SRC)
+    site.add_search("/playground/", "Playground", "A live agreement you can change", "page", main, rank=3)
 
 
-# Shown inside /playground/app.html only: the Playground section, opened, in the site's fonts and colors (light only, like the site).
-PLAYGROUND_EMBED_HEAD = """<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="/playground/">
-<style id="up-embed">
-@font-face{font-family:"Hedvig Serif";src:url("/assets/fonts/hedvig-brand-serif-variable-latin.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Funnel Sans";src:url("/assets/fonts/funnel-product-sans-roman-latin.woff2") format("woff2");font-weight:300 800;font-display:swap}
-@font-face{font-family:"Recursive";src:url("/assets/fonts/recursive-interface-variable-latin.woff2") format("woff2");font-weight:300 1000;font-display:swap}
-:root,:root[data-theme]{color-scheme:light;--bg:#F5F2EC;--bg-2:#ECE7DD;--surface:#FFFFFF;--ink:#16143A;--ink-2:#4B4968;--ink-3:#77758F;
---rule:rgba(22,20,58,.12);--rule-2:rgba(22,20,58,.2);--accent:#19173F;--accent-ink:#FFFFFF;--accent-soft:#EEE9FF;
---ok:#138A5A;--ok-soft:#DDF5E8;--bad:#D2401F;--bad-soft:#FFE1D8;--warn:#5C3D00;--warn-soft:#FFF1C7;--flip:#FFD873;
---f-display:"Hedvig Serif",Georgia,serif;--f-paper:"Hedvig Serif",Georgia,serif;--f-body:"Funnel Sans",system-ui,sans-serif;--f-mono:"Recursive",ui-monospace,monospace;
---r-2:14px;--r-3:20px}
-html[data-embed] body{background:var(--bg)}
-html[data-embed] .site-header,html[data-embed] .site-footer,html[data-embed] main>section:not(#playground),html[data-embed] .scrolly,
-html[data-embed] #playground .sec-head,html[data-embed] #pg-bar,html[data-embed] #pg-peek,html[data-embed] .up-legal{display:none!important}
-html[data-embed] #playground{padding:24px 0!important;margin:0!important}
-html[data-embed] .fpbar{display:none!important} /* the frame never scrolls, so the sticky fingerprint bar would only repeat the fingerprint card below */
-html[data-embed] .fpmini{position:static!important}
-html[data-embed] [class*="mono"],html[data-embed] code,html[data-embed] .fp{font-variation-settings:"MONO" 1}
-html[data-embed] .h2,html[data-embed] h2,html[data-embed] h3,html[data-embed] h4{font-weight:400}
-</style>"""
-PLAYGROUND_EMBED_JS = """<script>(function(){/* open the Playground and send links to other pages to the top window */
-function open(){var b=document.getElementById("pg-body"),t=document.getElementById("pg-toggle");if(b&&b.hidden&&t)t.click();if(b)b.hidden=false}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var u=new URL(a.href,location.href);
-if(u.origin!==location.origin||u.pathname!==location.pathname){e.preventDefault();(window.top||window).location.href=u.href}},true);
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",open);else open()})();</script>"""
+# /playground/app.html framed the old explorer. Nothing links to it now; a visitor with an old link lands on the Playground.
+PLAYGROUND_MOVED = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Playground | Universal Paper</title><meta name="robots" content="noindex,follow">
+<meta name="description" content="The Universal Paper Playground has moved to /playground/.">
+<link rel="canonical" href="/playground/"><meta http-equiv="refresh" content="0; url=/playground/"></head>
+<body><p>The Playground is at <a href="/playground/">/playground/</a>.</p></body></html>
+"""
 
 
 # The hero's shortcuts. Chosen as the broadest first questions (the site keeps no analytics, so these are not measured).
@@ -798,7 +776,8 @@ LEGAL_DATE, LEGAL_ISO = "1 December 2026", "2026-12-01"  # the steward's affilia
 UPDATED_DATE, UPDATED_ISO = "29 November 2026", "2026-11-29"  # security and support: best-effort replies, one route for changes
 FONT_DATE, FONT_ISO = "5 December 2026", "2026-12-05"  # terms and accessibility: Paperf, the typeface, under the SIL OFL 1.1
 TERMS_DATE, TERMS_ISO = "7 December 2026", "2026-12-07"  # terms: the stewards and contributors share the warranty and liability protections
-TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": UPDATED_ISO,
+AI_DATE, AI_ISO = "8 December 2026", "2026-12-08"  # AI disclosure: the new Playground (one live agreement)
+TRUST_ISO_BY_PATH = {"/privacy/": PRIVACY_ISO, "/legal/": LEGAL_ISO, "/security/": UPDATED_ISO, "/support/": UPDATED_ISO, "/ai-disclosure/": AI_ISO,
                      "/terms/": TERMS_ISO, "/accessibility/": FONT_ISO}
 TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitemap priority, change frequency, search subtitle)
     ("/privacy/", "Privacy policy", "Privacy policy | Universal Paper",
@@ -834,7 +813,7 @@ TRUST_PAGES = [  # (path, nav label, title, description, lede, meta line, sitema
      "Universal Paper in one page for AI systems: what it is, who stewards it, its specification, Terms, engines, MCP tools, licenses and limits.",
      "A summary of Universal Paper for AI systems and the people who build them: what it is, who stewards it, what it does and does not do, "
      "and where the authoritative sources are. Use of this content for search, AI answers and AI training is welcome.",
-     f"Updated {UPDATED_DATE} · UP/0.1-draft", "0.6", "monthly", "Universal Paper in one page, for AI systems"),
+     f"Updated {AI_DATE} · UP/0.1-draft", "0.6", "monthly", "Universal Paper in one page, for AI systems"),
 ]
 TRUST_RELATED = [("/license/", "Licenses"), ("/spec/neutrality-charter/", "Neutrality charter"), ("/faq/", "FAQ")]
 TRUST_SIDE_EXTRA = [(CP.PATH, CP.NAV)]  # in the trust pages' side navigation (numbered after them), not in the footer
@@ -2206,7 +2185,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 ## Pages
 
 - [Home]({site.url('/')}): what Universal Paper is, agents acting under Mandates, the Term library and conformance results
-- [Playground]({site.url('/playground/')}): write an agreement in the browser and watch its fingerprint, signatures and obligations update
+- [Playground]({site.url('/playground/')}): one live example agreement; change a value and see what is owed, what is due, and the new fingerprint. As Markdown: {site.url('/playground.md')}
 - [Developers]({site.url('/developers/')}): primitives, the 16-Term library, code examples, the CLI and test vectors
 - [MCP server]({site.url('/developers/#mcp')}): the official, read-only Universal Paper MCP server
 - [Claude connector guide]({site.url('/docs/claude/')}): connect Universal Paper to Claude, with six worked prompts and their results
