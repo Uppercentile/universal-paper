@@ -1560,8 +1560,13 @@ def test_faq_hero_search_shows_answers_as_you_type(dist):
     assert [e["id"] for e in data["faq"]] == ids and all(e["q"] and e["a"] for e in data["faq"])
     assert len(data["learn"]) == 7 and all(e["u"].startswith("/learn/") for e in data["learn"])
     groups = re.findall(r'<section class="faqg" id="([^"]+)"', faq)
-    cats = faq[faq.index('<ol id="faqCats">'):]
-    assert re.findall(r'<li><a href="#([^"]+)">', cats[:cats.index("</ol>")]) == groups
+    cats = faq[faq.index('id="faqCats">'):]
+    assert re.findall(r'<a class="ccard c-\w+" href="#([^"]+)">', cats[:cats.index("</div>")]) == groups  # every topic, as the colored cards
+    assert faq.index('class="wrap fq-hero"') < faq.index('class="wrap faq-start"') < faq.index('id="faqCats"') < faq.index('id="faqList"')
+    pop = faq[faq.index('id="fq-pop-h"'):]
+    pop = re.findall(r'<a href="#([^"]+)" data-open=', pop[:pop.index("</ol>")])
+    assert pop == build_site.FAQ_POPULAR and set(pop) <= set(ids)  # popular questions, not the topics a second time
+    assert all(f'data-q="{t}"' in faq for t in build_site.FAQ_SEARCHES)
     assert "history.replaceState" in faq and "repair(" in faq and "'/'" in faq  # shared ?q=, typo repair, the slash key
 
 

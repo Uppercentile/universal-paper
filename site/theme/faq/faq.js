@@ -155,6 +155,9 @@
       if (e.key === 'ArrowUp' && i <= 0) q.focus(); else (ls[i + (e.key === 'ArrowDown' ? 1 : -1)] || ls[ls.length - 1]).focus();
     }, true);
   }
+  // Popular searches fill the search; popular questions open their answer.
+  all('.fq-try [data-q]').forEach(function (b) { b.addEventListener('click', function () { q.value = b.dataset.q; open = true; run(); q.focus(); }); });
+  all('.fq-topics a[data-open]').forEach(function (a) { a.addEventListener('click', function () { var d = document.getElementById(a.dataset.open); if (d) d.open = true; }); });
   document.addEventListener('keydown', function (e) {
     var t = e.target.tagName;
     if (e.key === '/' && !e.metaKey && !e.ctrlKey && t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); q.focus(); }
