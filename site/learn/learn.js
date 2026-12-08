@@ -1,6 +1,6 @@
 /* Learn: small behaviors on top of pages that read and work without them.
-   - draws the site's moving lines on each film poster (window.UPField, from /assets/site.js)
-   - fetches a film's player from YouTube only after its poster is clicked
+   - draws the site's moving lines on each video poster (window.UPField, from /assets/site.js)
+   - fetches a video's player from YouTube only after its poster is clicked
    - filters the list of questions on the hub by the words typed in the search box
    - marks the section being read in "On this page", and shows how far down an answer the reader is
    - shows a word's definition beside the word, from the list already on the page
@@ -27,7 +27,7 @@
   }
   posters(); w.addEventListener('load', posters);
 
-  /* ---- Films: each poster is a plain link to the film on YouTube, so no page here loads anything from another site. ---- */
+  /* ---- Videos: each poster is a plain link to the video on YouTube, so no page here loads anything from another site. ---- */
 
   /* ---- The hub's list of questions ---- */
   var list = d.getElementById('lc-list');

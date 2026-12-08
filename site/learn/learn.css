@@ -12,7 +12,7 @@
 .lc-go:hover .ico { transform: translateX(3px); }
 
 /* Small labels, shared */
-.lc-facts, .lc-slip-k, .lc-row-n, .lc-row-meta, .lc-a-meta, .lc-short-k, .lc-toc-k, .lc-film-k, .lc-pane-k, .lc-count, .lc-mb-tick, .lc-mb-band i, .lc-wi-line i, .lc-ask-q {
+.lc-facts, .lc-slip-k, .lc-row-n, .lc-row-meta, .lc-a-meta, .lc-short-k, .lc-toc-k, .lc-video-k, .lc-pane-k, .lc-count, .lc-mb-tick, .lc-mb-band i, .lc-wi-line i, .lc-ask-q {
   font: 500 11px/1.3 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
 }
 
@@ -44,7 +44,7 @@
 .lc-slip:hover .lc-slip-go .ico { transform: translateX(4px); }
 .lc-fan:hover .lc-slip:not(:hover) { box-shadow: 0 0 0 1px var(--line), 0 20px 40px -34px rgba(22,20,58,.4); }
 
-/* ---------- Start here: the first question on navy, with its film. It heads the list of questions. ---------- */
+/* ---------- Start here: the first question on navy, with its video. It heads the list of questions. ---------- */
 .lc-spot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(26px, 4.4vw, 68px); border-radius: var(--r-xl); background: var(--navy); color: #fff; }
 .lc-spot .eyebrow { color: rgba(255,255,255,.7); }
 .lc-spot-t { font: 400 clamp(38px, 4.6vw, 68px)/1 var(--serif); letter-spacing: -.03em; }
@@ -54,34 +54,34 @@
 .lc-spot-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: clamp(24px, 2.8vw, 36px) 0 0; }
 .lc-spot-go span { font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 
-/* ---------- A film: a drawn poster first. The player is fetched from YouTube only after a click. ---------- */
-.lc-film { min-width: 0; }
-.lc-film-poster, .lc-film-frame { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--navy-3); color: #fff; text-decoration: none; isolation: isolate; }
-.lc-film.on-navy .lc-film-poster, .lc-film.on-navy .lc-film-frame { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
-.lc-film-poster canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; transition: transform 1.2s var(--ease); }
-.lc-film-poster:hover canvas { transform: scale(1.04); }
-.lc-film-poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(16,14,43,.25), rgba(16,14,43,0) 40%, rgba(16,14,43,.78)); }
-.lc-film-k { position: absolute; left: clamp(16px, 2vw, 26px); top: clamp(16px, 2vw, 24px); color: #fff; display: flex; gap: 12px; }
-.lc-film-k span { opacity: .7; }
-.lc-film-btn { position: absolute; left: 50%; top: 50%; width: clamp(60px, 6vw, 84px); aspect-ratio: 1; margin: calc(clamp(60px, 6vw, 84px) / -2) 0 0 calc(clamp(60px, 6vw, 84px) / -2); border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy);
+/* ---------- A video: a drawn poster first. The player is fetched from YouTube only after a click. ---------- */
+.lc-video { min-width: 0; }
+.lc-video-poster, .lc-video-frame { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--navy-3); color: #fff; text-decoration: none; isolation: isolate; }
+.lc-video.on-navy .lc-video-poster, .lc-video.on-navy .lc-video-frame { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+.lc-video-poster canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; transition: transform 1.2s var(--ease); }
+.lc-video-poster:hover canvas { transform: scale(1.04); }
+.lc-video-poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(16,14,43,.25), rgba(16,14,43,0) 40%, rgba(16,14,43,.78)); }
+.lc-video-k { position: absolute; left: clamp(16px, 2vw, 26px); top: clamp(16px, 2vw, 24px); color: #fff; display: flex; gap: 12px; }
+.lc-video-k span { opacity: .7; }
+.lc-video-btn { position: absolute; left: 50%; top: 50%; width: clamp(60px, 6vw, 84px); aspect-ratio: 1; margin: calc(clamp(60px, 6vw, 84px) / -2) 0 0 calc(clamp(60px, 6vw, 84px) / -2); border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy);
   box-shadow: 0 20px 44px -16px rgba(0,0,0,.6); transition: transform .4s var(--ease), background .3s, color .3s; }
-.lc-film-btn .ico { width: 26px; height: 26px; fill: currentColor; stroke-width: 0; margin-left: 3px; }
-.lc-film-poster:hover .lc-film-btn, .lc-film-poster:focus-visible .lc-film-btn { transform: scale(1.1); background: var(--coral); color: #fff; }
-.lc-film-t { position: absolute; left: clamp(16px, 2vw, 26px); right: clamp(16px, 2vw, 26px); bottom: clamp(14px, 1.8vw, 22px); font: 400 clamp(18px, 1.7vw, 24px)/1.15 var(--serif); letter-spacing: -.01em; max-width: 28ch; text-wrap: balance; }
-.lc-film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.lc-film-tr { margin-top: 12px; font-size: 15px; }
-.lc-film-tr summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-weight: 600; color: var(--ink); }
-.lc-film-tr summary::-webkit-details-marker { display: none; }
-.lc-film-tr summary span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--canvas-2); font: 500 15px/1 var(--mono); transition: transform .3s var(--ease); }
-.lc-film-tr[open] summary span { transform: rotate(45deg); }
-.lc-film-tr div { padding: 8px 0 4px; max-width: 60ch; color: var(--ink-2); line-height: 1.6; }
-.lc-film-tr p { margin: 0 0 10px; }
-.lc-film-n { font-size: 13.5px; color: var(--ink-3); }
-.lc-film-n a { color: inherit; }
-.on-navy .lc-film-tr summary { color: #fff; }
-.on-navy .lc-film-tr summary span { background: rgba(255,255,255,.14); }
-.on-navy .lc-film-tr div { color: rgba(255,255,255,.82); }
-.on-navy .lc-film-n { color: rgba(255,255,255,.6); }
+.lc-video-btn .ico { width: 26px; height: 26px; fill: currentColor; stroke-width: 0; margin-left: 3px; }
+.lc-video-poster:hover .lc-video-btn, .lc-video-poster:focus-visible .lc-video-btn { transform: scale(1.1); background: var(--coral); color: #fff; }
+.lc-video-t { position: absolute; left: clamp(16px, 2vw, 26px); right: clamp(16px, 2vw, 26px); bottom: clamp(14px, 1.8vw, 22px); font: 400 clamp(18px, 1.7vw, 24px)/1.15 var(--serif); letter-spacing: -.01em; max-width: 28ch; text-wrap: balance; }
+.lc-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lc-video-tr { margin-top: 12px; font-size: 15px; }
+.lc-video-tr summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; font-weight: 600; color: var(--ink); }
+.lc-video-tr summary::-webkit-details-marker { display: none; }
+.lc-video-tr summary span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--canvas-2); font: 500 15px/1 var(--mono); transition: transform .3s var(--ease); }
+.lc-video-tr[open] summary span { transform: rotate(45deg); }
+.lc-video-tr div { padding: 8px 0 4px; max-width: 60ch; color: var(--ink-2); line-height: 1.6; }
+.lc-video-tr p { margin: 0 0 10px; }
+.lc-video-n { font-size: 13.5px; color: var(--ink-3); }
+.lc-video-n a { color: inherit; }
+.on-navy .lc-video-tr summary { color: #fff; }
+.on-navy .lc-video-tr summary span { background: rgba(255,255,255,.14); }
+.on-navy .lc-video-tr div { color: rgba(255,255,255,.82); }
+.on-navy .lc-video-n { color: rgba(255,255,255,.6); }
 
 /* ---------- The seven questions: the first on navy, then an editorial list. A row under the pointer lifts onto white and the rest step back. ---------- */
 .lc-watch, .lc-more { padding-top: clamp(72px, 9vw, 136px); }
@@ -140,8 +140,8 @@
 .lc-status b { color: var(--ink); font-weight: 600; }
 .lc-status.s-ahead i { background: var(--sun); box-shadow: 0 0 0 1px #C99A1B; }
 .lc-status.s-claim i { background: var(--lilac); box-shadow: 0 0 0 1px #8C7CF0; }
-.lc-a-film { width: 100%; max-width: 1360px; margin: clamp(28px, 3.4vw, 48px) auto 0; padding-inline: var(--gutter); }
-.lc-a-film .lc-film { max-width: 940px; }
+.lc-a-video { width: 100%; max-width: 1360px; margin: clamp(28px, 3.4vw, 48px) auto 0; padding-inline: var(--gutter); }
+.lc-a-video .lc-video { max-width: 940px; }
 
 .lc-a-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); align-items: start; margin-top: clamp(48px, 6vw, 96px); }
 .lc-toc { position: sticky; top: 116px; }
@@ -328,12 +328,12 @@
   .lc-list:hover .lc-row:not(:hover) a { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lc-slip, .lc-row a, .lc-row-go, .lc-film-btn, .lc-film-poster canvas, .lc-mb-pin, .lc-toc ol::before, .lc-clause mark, .lc-go .ico { transition: none; }
-  .lc-row a:hover, .lc-row a:focus-visible, .lc-film-poster:hover canvas { transform: none; }
+  .lc-slip, .lc-row a, .lc-row-go, .lc-video-btn, .lc-video-poster canvas, .lc-mb-pin, .lc-toc ol::before, .lc-clause mark, .lc-go .ico { transition: none; }
+  .lc-row a:hover, .lc-row a:focus-visible, .lc-video-poster:hover canvas { transform: none; }
 }
 @media print {
-  .lc-progress, .lc-toc, .lc-film-poster, .lc-search, .lc-fan, .lc-next, .lc-more .cgrid { display: none; }
-  .lc-film-tr > div, .lc-mb-r, .lc-ask-r { display: block !important; }
+  .lc-progress, .lc-toc, .lc-video-poster, .lc-search, .lc-fan, .lc-next, .lc-more .cgrid { display: none; }
+  .lc-video-tr > div, .lc-mb-r, .lc-ask-r { display: block !important; }
   .lc-a-grid { display: block; }
   .lc-fig, .lc-short { box-shadow: 0 0 0 1px #999; break-inside: avoid; }
 }
@@ -399,7 +399,7 @@
   .lc-rv { opacity: 1 !important; transform: none !important; }
 }
 
-/* ================= Added with the new order: seven questions first, then the films. ================= */
+/* ================= Added with the new order: seven questions first, then the videos. ================= */
 @keyframes lc-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---------- Reading as: a reader says where they sit and three questions are marked. Works without the script. ---------- */

@@ -5,7 +5,7 @@ status: draft
 short: It means each clause of an agreement exists in two forms at once: a sentence a person can read and a structured record software can compute. Both come from one source and share one fingerprint, so the words and the data cannot drift apart.
 brief: Every clause in two forms, a sentence and a record, tied to one fingerprint so they cannot drift apart.
 description: Agreements as data means every clause is both a readable sentence and a structured record, tied to one fingerprint. What that allows, with an example.
-film: agreements-as-data
+video: agreements-as-data
 related: what-is-a-predictive-agreement, what-happens-to-redlining, how-is-universal-paper-different
 source: Specification, Term | /spec/domain/#6-term
 source: Specification, content hash | /spec/domain/#12-content-hash

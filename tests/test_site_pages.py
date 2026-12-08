@@ -234,7 +234,7 @@ def test_faq_list_is_full_width_on_phones(dist):
     """An inline grid on the FAQ once overrode the phone layout and squeezed every answer into half the screen."""
     s = (dist / "faq/index.html").read_text(encoding="utf-8")
     assert re.search(r'<div class="wrap docs faqdocs">', s) and "grid-template-columns:232px" not in s.split("<main", 1)[1]
-    assert "@media (max-width:860px){.faqdocs{grid-template-columns:minmax(0,1fr)}" in s
+    assert re.search(r"@media \(max-width: ?860px\) ?\{ ?\.faqdocs ?\{ ?grid-template-columns: ?minmax\(0, ?1fr\);? ?\}", s)
 
 
 def test_playground_frame_links_stay_on_the_site():
@@ -1498,7 +1498,7 @@ def test_glossary_is_made_from_its_data_on_every_build(dist):
 def test_learn_section_is_made_from_its_answers_and_linked(dist):
     """/learn/ is made from site/learn/ by site/build_learn.py in this build: the hub and one page per answer file, each
     with its Markdown copy, plus /learn.md and /learn/index.json. It is not in the header; the FAQ page's "Start here"
-    band and the footer's Project column (after FAQ) lead to it. Definitions come from the site glossary. Films are plain
+    band and the footer's Project column (after FAQ) lead to it. Definitions come from the site glossary. Videos are plain
     links to YouTube: no page loads anything from another site, so no embed and no youtube-nocookie address."""
     import build_learn
 
@@ -1518,13 +1518,17 @@ def test_learn_section_is_made_from_its_answers_and_linked(dist):
         assert (dist / "learn" / f'{a["slug"]}.md').read_text(encoding="utf-8").startswith("# " + a["question"])
         assert f'href="/learn/{a["slug"]}/"' in hub and a["url"] in md and f'/learn/{a["slug"]}/' in paths
         assert all(g["definition"] == glossary[g["url"].rsplit("#", 1)[1]] for g in a["glossary"])
-    for f in [dist / "learn/assets/learn.js", *(dist / "learn").rglob("*.html")]:  # the films' structured data may name the embed address
+    for f in [dist / "learn/assets/learn.js", *(dist / "learn").rglob("*.html")]:  # the videos' structured data may name the embed address
         s = re.sub(r'<script type="application/ld\+json">.*?</script>', "", f.read_text(encoding="utf-8"), flags=re.S)
         assert "youtube-nocookie" not in s and "<iframe" not in s and "createElement('iframe')" not in s, f
     header = hub[hub.index('<header class="hx"'):hub.index("</header>")]
     assert 'href="/learn/"' not in header  # not in the header, by decision
     faq = (dist / "faq/index.html").read_text(encoding="utf-8")
-    assert faq.index('class="wrap faq-start"') < faq.index('id="faqCats"') and 'href="/learn/"' in faq[faq.index("<main"):faq.index("</main>")]
+    assert faq.index('class="wrap fq-hero"') < faq.index('class="wrap faq-start"') < faq.index('id="faqList"')
+    assert 'href="/learn/"' in faq[faq.index("<main"):faq.index("</main>")] and "Start with Learn" not in faq
+    # The short Learn videos (under two minutes) are called videos, not films. The word itself is not banned elsewhere.
+    assert all(v["seconds"] < 120 for v in build_learn.VIDEOS.values())
+    assert f'href="#videos">{len(build_learn.VIDEOS)} videos</a>' in hub and hub.count('<span class="lc-video-k">Video <span>') >= len(build_learn.VIDEOS)
     footer = faq[faq.rindex("<footer"):faq.rindex("</footer>")]
     assert '<li><a href="/faq/" aria-current="page">FAQ</a></li> <li><a href="/learn/">Learn</a></li>' in footer
     assert "https://universalpaper.org/learn/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
@@ -1544,6 +1548,21 @@ def test_learn_section_is_made_from_its_answers_and_linked(dist):
     page = (dist / "learn" / slugs[0] / "index.html").read_text(encoding="utf-8")
     art = next(json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S) if '"Article"' in m)
     assert art["image"]["url"].endswith("/assets/og-image.png") and art["isAccessibleForFree"] is True and art["keywords"]
+
+
+def test_faq_hero_search_shows_answers_as_you_type(dist):
+    """The FAQ hero is set like Research's: the search has a results panel under it, fed by FAQ_DATA in the page (every
+    answer, plus Learn's answers), and the topics are listed beside it, each linking to its section."""
+    faq = (dist / "faq/index.html").read_text(encoding="utf-8")
+    assert '<input id="faqq" type="search"' in faq and 'aria-controls="fq-quick"' in faq and '<div class="fq-quick" id="fq-quick" hidden></div>' in faq
+    data = json.loads(re.search(r"window\.FAQ_DATA=(\{.*?\});</script>", faq).group(1))
+    ids = re.findall(r'<details class="qa" id="([^"]+)"', faq)
+    assert [e["id"] for e in data["faq"]] == ids and all(e["q"] and e["a"] for e in data["faq"])
+    assert len(data["learn"]) == 7 and all(e["u"].startswith("/learn/") for e in data["learn"])
+    groups = re.findall(r'<section class="faqg" id="([^"]+)"', faq)
+    cats = faq[faq.index('<ol id="faqCats">'):]
+    assert re.findall(r'<li><a href="#([^"]+)">', cats[:cats.index("</ol>")]) == groups
+    assert "history.replaceState" in faq and "repair(" in faq and "'/'" in faq  # shared ?q=, typo repair, the slash key
 
 
 def test_change_process_page_is_made_from_its_copy_and_linked(dist):
