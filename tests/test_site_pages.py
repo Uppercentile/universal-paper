@@ -1531,6 +1531,19 @@ def test_learn_section_is_made_from_its_answers_and_linked(dist):
     agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
     assert agent["resources"]["learn"] == "https://universalpaper.org/learn/index.json"
     assert '"/learn/"' in (dist / "assets/search-index.js").read_text(encoding="utf-8")
+    # Findability: every answer is in llms-full.txt, the FAQ answers a Learn answer cites point to it, the AI disclosure
+    # lists the section, and each Article carries an image and its glossary words.
+    full = (dist / "llms-full.txt").read_text(encoding="utf-8")
+    assert all(f'<!-- source: {a["url"]} -->' in full for a in js["answers"])
+    faq_main = faq[faq.index("<main"):faq.index("</main>")]
+    for a in build_learn.ARTICLES:
+        for src in a["sources"]:
+            if src["url"].startswith("/faq/#"):
+                assert f'Longer answer: <a href="{a["url"]}">' in faq_main, (a["slug"], src["url"])
+    assert 'href="/learn/"' in (dist / "ai-disclosure/index.html").read_text(encoding="utf-8")
+    page = (dist / "learn" / slugs[0] / "index.html").read_text(encoding="utf-8")
+    art = next(json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S) if '"Article"' in m)
+    assert art["image"]["url"].endswith("/assets/og-image.png") and art["isAccessibleForFree"] is True and art["keywords"]
 
 
 def test_change_process_page_is_made_from_its_copy_and_linked(dist):

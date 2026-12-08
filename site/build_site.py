@@ -496,6 +496,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 def faq_main(site):
     groups, ld_q, side, cats = [], [], [], []
+    learn = LRN.faq_links()  # FAQ answers a Learn answer cites, with the longer answer
     for i, (gid, gtitle, qs) in enumerate(FAQ):
         side.append(f'<a href="#{gid}">{esc(gtitle)}</a>')
         tone = L.CARD_TONES[i % len(L.CARD_TONES)]
@@ -504,6 +505,7 @@ def faq_main(site):
         items = []
         for qid, q, a, ref in qs:
             meta = ([f"Source: {esc(ref)}"] if ref else []) + [f'<a href="#{qid}" aria-label="Link to this answer: {esc(q)}">Link to this answer</a>']
+            meta += [f'Longer answer: <a href="{u}">{esc(t)}</a>' for u, t in learn.get(qid, [])]
             items.append(f'<details class="qa" id="{qid}"><summary><h3>{esc(q)}</h3><span class="pm" aria-hidden="true">{L.ico("plus")}</span></summary>'
                          f'<div class="a">{a}<p class="ref">{" · ".join(meta)}</p></div></details>')
             url = site.url(f"/faq/#{qid}")
@@ -2277,6 +2279,10 @@ Built something with Universal Paper? Uppercentile (the steward) would love to h
                 "Universal Paper does not depend on these. Machine-readable index: " + site.url("/integrations/index.json") + "\n")
     for f, slug, _t, _ in INTEGRATIONS:
         full.append(f"\n\n<!-- source: {site.url(f'/integrations/{slug}/')} -->\n\n" + (site.repo / f).read_text(encoding="utf-8"))
+    full.append("\n\n---\n\n# Appendix: Learn, plain answers (CC BY 4.0, by Uppercentile)\n\n"
+                "Learn explains and defines nothing; where it and the specification differ, the specification is right. Index: " + site.url("/learn/index.json") + "\n")
+    for url, md in LRN.llms_full():
+        full.append(f"\n\n<!-- source: {url} -->\n\n" + md)
     site.write("llms-full.txt", "".join(full))
 
 
