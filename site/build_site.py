@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "src"))  # the reference canonicalizer (standard library only), for hashes the pages show
 import build_change_process as CP  # noqa: E402
 import build_glossary as G  # noqa: E402
+import build_learn as LRN  # noqa: E402
 import layout as L  # noqa: E402
 import research  # noqa: E402
 from faq import SECTIONS as FAQ  # noqa: E402
@@ -521,6 +522,7 @@ def faq_main(site):
     </form>
     <p id="faqStatus" role="status" style="margin-top:14px;font-size:14px;color:var(--ink-3)"></p>
   </div>
+{LRN.faq_band()}
   <div class="wrap">
     <div class="cgrid" style="grid-template-columns:repeat({len(FAQ)},minmax(0,1fr));gap:10px" id="faqCats">{"".join(cats)}</div>
   </div>
@@ -739,6 +741,25 @@ def build_changelog(site):
     require_links("changelog", shell.read_text(encoding="utf-8"), ["/changelog/index.json", "/changelog.md", "/changelog/feed.xml"])
     site.add_page("/changelog/", "0.6", "weekly", src=CHANGELOG_SRC)
     site.add_search("/changelog/", "Changelog", "What changed in each release", "page", rank=8)
+
+
+LEARN_SRC = ("site/learn", "site/build_learn.py", "site/content/glossary.json")
+
+
+def build_learn(site):
+    """/learn/: plain answers to the questions people ask about agents and group purchasing, a hub and one page per
+    answer, with a Markdown copy of each, /learn.md and /learn/index.json. Made on every build from site/learn/ by
+    site/build_learn.py, which stops the build on a bad answer file. Not in the header: the FAQ page's "Start here" band
+    and the footer's Project column lead to it. The definitions beside each answer come from the site glossary."""
+    for i, p in enumerate(LRN.pages()):
+        require_links("learn", p["main"], ["/learn/index.json", "/learn/", p["path"].rstrip("/") + ".md"] if i else ["/learn/index.json", "/learn.md"])
+        site.write(p["path"].lstrip("/") + "index.html", site.page(p["path"], p["title"], p["desc"], p["main"], style=p["style"], scripts=p["scripts"],
+                                                                   kind=p["kind"], ld=p["ld"], links=p["links"], crumbs=p["crumbs"]))
+        site.add_page(p["path"], "0.8" if not i else "0.7", "monthly", src=LEARN_SRC)
+    for rel, text in LRN.files().items():
+        site.write(rel, text)
+    for e in LRN.search_entries():
+        site.search.append(dict(e, rank=6 if e["u"] == "/learn/" else 20))
 
 
 GLOSSARY_DATA = HERE / "content/glossary.json"  # the word list: the only file to edit
@@ -2047,6 +2068,7 @@ def build_agent_json(site):
             "visualSystems": u("/visual-systems/index.json"),
             "changelog": u("/changelog/index.json"),
             "glossary": u("/glossary/index.json"),
+            "learn": u("/learn/index.json"),
             "changeProcess": u("/change-process/"),
             "changeProcessMarkdown": u("/change-process.md"),
             "affiliations": {"url": u(AFFILIATIONS_PATH), "hash": site.affiliations_hash},
@@ -2192,6 +2214,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 - [Paperf]({site.url('/paperf/')}): the typeface made to express Universal Paper agreements, with codes, amounts and fingerprints drawn so that each character reads as itself. It is optional. It is not part of the language, and no agreement depends on it. As Markdown: {site.url('/paperf.md')}. As data, with a SHA-256 for every file: {site.url('/paperf/index.json')}
 - [Visual systems]({site.url('/visual-systems/')}): optional systems for the presentation of an agreement to a person: type, character forms, icons, color and time. None is part of the language, and none changes a character. As Markdown: {site.url('/visual-systems.md')}. As data: {site.url('/visual-systems/index.json')}
 - [Fonts]({site.url('/fonts/')}): the optional typefaces for Universal Paper agreements. None is part of the language, and no agreement depends on one. As Markdown: {site.url('/fonts.md')}. As data: {site.url('/fonts/index.json')}
+{chr(10).join(LRN.llms_lines())}
 - [Glossary]({site.url('/glossary/')}): the words used in Universal Paper and around it, one plain description each: what the language defines (each linked to the section that defines it), the standards it uses, and the GPO and supply-chain words it does or does not express. It explains words and defines nothing; where it and the specification differ, the specification is right. As Markdown: {site.url('/glossary.md')}. As data: {site.url('/glossary/index.json')}
 - [Changelog]({site.url('/changelog/')}): every change to the specification, Term library and reference implementations by release, with changes that affect validity marked. As Markdown: {site.url('/changelog.md')}. As data: {site.url('/changelog/index.json')}. Feed: {site.url('/changelog/feed.xml')}
 - [How a change is made]({site.url('/change-process/')}): how to suggest a change, with examples, and how it is checked and decided. The steward decides and records each decision in its pull request. Agents may propose changes. As Markdown: {site.url('/change-process.md')}
@@ -2390,6 +2413,7 @@ def main():
     build_visual_systems(site)
     build_changelog(site)
     build_glossary(site)
+    build_learn(site)
     build_affiliations(site)
     build_trust(site)
     build_change_process(site)

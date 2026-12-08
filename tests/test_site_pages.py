@@ -1495,6 +1495,44 @@ def test_glossary_is_made_from_its_data_on_every_build(dist):
     assert 'href="/glossary/"' not in page[page.rindex("<footer"):page.rindex("</footer>")]  # no footer link, by decision
 
 
+def test_learn_section_is_made_from_its_answers_and_linked(dist):
+    """/learn/ is made from site/learn/ by site/build_learn.py in this build: the hub and one page per answer file, each
+    with its Markdown copy, plus /learn.md and /learn/index.json. It is not in the header; the FAQ page's "Start here"
+    band and the footer's Project column (after FAQ) lead to it. Definitions come from the site glossary. Films are plain
+    links to YouTube: no page loads anything from another site, so no embed and no youtube-nocookie address."""
+    import build_learn
+
+    slugs = [a["slug"] for a in build_learn.ARTICLES]
+    assert len(slugs) == 7 and len(set(slugs)) == 7
+    hub = (dist / "learn/index.html").read_text(encoding="utf-8")
+    js = json.loads((dist / "learn/index.json").read_text(encoding="utf-8"))
+    assert [a["slug"] for a in js["answers"]] == slugs
+    md = (dist / "learn.md").read_text(encoding="utf-8")
+    glossary = {w["id"]: w["plain"].replace("`", "") for w in json.loads((ROOT / "site/content/glossary.json").read_text(encoding="utf-8"))["words"]}
+    paths = sitemap_paths(dist)
+    assert "/learn/" in paths and hub.count("<h1") == 1
+    for a in js["answers"]:
+        page = (dist / "learn" / a["slug"] / "index.html").read_text(encoding="utf-8")
+        assert page.count("<h1") == 1 and f'<link rel="alternate" type="text/markdown" href="/learn/{a["slug"]}.md"' in page
+        assert '"@type":"FAQPage"' in page and '"@type":"BreadcrumbList"' in page and '<meta property="og:type" content="article">' in page
+        assert (dist / "learn" / f'{a["slug"]}.md').read_text(encoding="utf-8").startswith("# " + a["question"])
+        assert f'href="/learn/{a["slug"]}/"' in hub and a["url"] in md and f'/learn/{a["slug"]}/' in paths
+        assert all(g["definition"] == glossary[g["url"].rsplit("#", 1)[1]] for g in a["glossary"])
+    for f in [dist / "learn/assets/learn.js", *(dist / "learn").rglob("*.html")]:  # the films' structured data may name the embed address
+        s = re.sub(r'<script type="application/ld\+json">.*?</script>', "", f.read_text(encoding="utf-8"), flags=re.S)
+        assert "youtube-nocookie" not in s and "<iframe" not in s and "createElement('iframe')" not in s, f
+    header = hub[hub.index('<header class="hx"'):hub.index("</header>")]
+    assert 'href="/learn/"' not in header  # not in the header, by decision
+    faq = (dist / "faq/index.html").read_text(encoding="utf-8")
+    assert faq.index('class="wrap faq-start"') < faq.index('id="faqCats"') and 'href="/learn/"' in faq[faq.index("<main"):faq.index("</main>")]
+    footer = faq[faq.rindex("<footer"):faq.rindex("</footer>")]
+    assert '<li><a href="/faq/" aria-current="page">FAQ</a></li> <li><a href="/learn/">Learn</a></li>' in footer
+    assert "https://universalpaper.org/learn/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
+    agent = json.loads((dist / ".well-known/agent.json").read_text(encoding="utf-8"))
+    assert agent["resources"]["learn"] == "https://universalpaper.org/learn/index.json"
+    assert '"/learn/"' in (dist / "assets/search-index.js").read_text(encoding="utf-8")
+
+
 def test_change_process_page_is_made_from_its_copy_and_linked(dist):
     """/change-process/ is made from site/content/change-process.html in this build, with /change-process.md as the same
     copy. It sits in every trust page's side navigation as the eighth entry but not in the footer, Support, CONTRIBUTING,
