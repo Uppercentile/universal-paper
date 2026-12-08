@@ -1526,9 +1526,9 @@ def test_learn_section_is_made_from_its_answers_and_linked(dist):
     faq = (dist / "faq/index.html").read_text(encoding="utf-8")
     assert faq.index('class="wrap fq-hero"') < faq.index('class="wrap faq-start"') < faq.index('id="faqList"')
     assert 'href="/learn/"' in faq[faq.index("<main"):faq.index("</main>")] and "Start with Learn" not in faq
-    for f in [*(dist / "learn").rglob("*"), dist / "learn.md", dist / "llms.txt", dist / "llms-full.txt", dist / "faq/index.html", dist / "assets/search-index.js"]:
-        if f.is_file():
-            assert "film" not in f.read_text(encoding="utf-8").lower(), f  # Joe: they are videos
+    # The short Learn videos (under two minutes) are called videos, not films. The word itself is not banned elsewhere.
+    assert all(v["seconds"] < 120 for v in build_learn.VIDEOS.values())
+    assert f'href="#videos">{len(build_learn.VIDEOS)} videos</a>' in hub and hub.count('<span class="lc-video-k">Video <span>') >= len(build_learn.VIDEOS)
     footer = faq[faq.rindex("<footer"):faq.rindex("</footer>")]
     assert '<li><a href="/faq/" aria-current="page">FAQ</a></li> <li><a href="/learn/">Learn</a></li>' in footer
     assert "https://universalpaper.org/learn/index.json" in (dist / "llms.txt").read_text(encoding="utf-8")
