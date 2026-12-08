@@ -10,7 +10,7 @@
   if (!D || !q || !list) return;
   var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var low = function (s) { return String(s || '').toLowerCase(); };
-  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
   var items = all('#faqList .qa'), groups = all('#faqList .faqg'), cats = all('#faqCats a');
   var E = D.faq.map(function (e) { return { k: 'faq', u: '#' + e.id, id: e.id, q: e.q, g: e.g, a: e.a }; })
     .concat((D.learn || []).map(function (e) { return { k: 'learn', u: e.u, q: e.q, g: e.g, a: e.a }; }));
