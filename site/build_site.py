@@ -494,12 +494,19 @@ if(u.origin!==location.origin||u.pathname!==location.pathname){e.preventDefault(
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",open);else open()})();</script>"""
 
 
+# The hero's shortcuts. Chosen as the broadest first questions (the site keeps no analytics, so these are not measured).
+FAQ_POPULAR = ["what-is-universal-paper", "is-universal-paper-free-to-use", "does-universal-paper-use-a-blockchain",
+               "how-does-it-work-with-edi", "can-ai-agents-act-on-behalf-of-a-party", "is-a-universal-paper-agreement-legally-binding"]
+FAQ_SEARCHES = ["blockchain", "EDI", "Mandate", "license", "MCP"]
+
+
 def faq_main(site):
-    groups, ld_q, side, cats, data = [], [], [], [], []
+    groups, ld_q, side, cats, data, popular = [], [], [], [], [], {}
     learn = LRN.faq_links()  # FAQ answers a Learn answer cites, with the longer answer
     for i, (gid, gtitle, qs) in enumerate(FAQ):
         side.append(f'<a href="#{gid}">{esc(gtitle)}</a>')
-        cats.append(f'<li><a href="#{gid}"><span class="fq-tn" aria-hidden="true">{i + 1:02d}</span><b>{esc(gtitle)}</b><span class="fq-tc">{len(qs)}<span class="sr"> answers</span></span></a></li>')
+        tone = L.CARD_TONES[i % len(L.CARD_TONES)]
+        cats.append(f'<a class="ccard c-{tone}" href="#{gid}"><span class="fn">{len(qs)} answers</span><h3>{esc(gtitle)}</h3></a>')
         items = []
         for qid, q, a, ref in qs:
             meta = ([f"Source: {esc(ref)}"] if ref else []) + [f'<a href="#{qid}" aria-label="Link to this answer: {esc(q)}">Link to this answer</a>']
@@ -508,6 +515,8 @@ def faq_main(site):
                          f'<div class="a">{a}<p class="ref">{" · ".join(meta)}</p></div></details>')
             url = site.url(f"/faq/#{qid}")
             data.append({"id": qid, "q": q, "g": gtitle, "a": strip_tags(a)})
+            if qid in FAQ_POPULAR:
+                popular[qid] = f'<li><a href="#{qid}" data-open="{qid}"><b>{esc(q)}</b><span>{esc(gtitle)}</span></a></li>'
             ld_q.append({"@type": "Question", "@id": url, "url": url, "name": q,
                          "acceptedAnswer": {"@type": "Answer", "url": url, "text": strip_tags(a)}})
         groups.append(f'<section class="faqg" id="{gid}" aria-labelledby="{gid}-h"><h2 class="h3 faqh" id="{gid}-h">{esc(gtitle)}</h2>{"".join(items)}</section>')
@@ -524,12 +533,17 @@ def faq_main(site):
           <label class="tsearch">{L.ico("search")}<span class="sr">Search the FAQ</span><input id="faqq" type="search" placeholder="Search {n} answers. Try “blockchain” or “EDI”" autocomplete="off" aria-controls="fq-quick" aria-expanded="false"><kbd aria-hidden="true">/</kbd></label>
           <div class="fq-quick" id="fq-quick" hidden></div>
         </div>
+        <p class="fq-try"><span>Popular searches</span> {" ".join(f'<button type="button" data-q="{esc(t)}">{esc(t)}</button>' for t in FAQ_SEARCHES)}</p>
         <p id="faqStatus" class="fq-status" role="status"></p>
       </div>
-      <nav class="fq-topics" aria-labelledby="fq-topics-h"><h2 class="fq-l" id="fq-topics-h">{len(FAQ)} topics</h2><ol id="faqCats">{"".join(cats)}</ol></nav>
+      <nav class="fq-topics" aria-labelledby="fq-pop-h"><h2 class="fq-l" id="fq-pop-h">Popular questions</h2><ol>{"".join(popular[i] for i in FAQ_POPULAR)}</ol></nav>
     </div>
   </div>
 {LRN.faq_band()}
+  <div class="wrap fq-cats">
+    <h2 class="sr">Browse by topic</h2>
+    <div class="cgrid" style="grid-template-columns:repeat({len(FAQ)},minmax(0,1fr));gap:10px" id="faqCats">{"".join(cats)}</div>
+  </div>
 <script>window.FAQ_DATA={faq_json};</script>
   <div class="wrap docs faqdocs">
     <nav class="side" aria-label="FAQ sections"><b>Sections</b>{"".join(side)}<b>More</b><a href="/license/">Licenses</a><a href="/spec/">Specification</a></nav>

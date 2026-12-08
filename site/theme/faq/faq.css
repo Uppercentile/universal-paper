@@ -35,16 +35,29 @@
 .fq-quick-all { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px; padding: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; background: none; font: 600 14.5px/1 var(--sans); color: var(--ink); cursor: pointer; }
 .fq-quick-all:hover, .fq-quick-all:focus-visible { background: var(--canvas); outline: none; }
 
-/* The topics, on a ruled list beside the statement */
-.fq-topics { min-width: 0; justify-self: end; width: 100%; max-width: 420px; }
+/* Popular searches: one tap fills the search */
+.fq-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
+.fq-try span { margin-right: 4px; font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.fq-try button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.6); font: 500 14px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
+.fq-try button:hover, .fq-try button:focus-visible { background: #fff; border-color: var(--ink); outline: none; }
+
+/* Popular questions, on a ruled list beside the statement */
+.fq-topics { min-width: 0; justify-self: end; width: 100%; max-width: 440px; }
 .fq-l { margin: 0 0 12px; font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 .fq-topics ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
-.fq-topics a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; min-height: 44px; padding: 13px 4px; border-bottom: 1px solid var(--line-2); color: var(--ink); text-decoration: none; transition: padding .3s var(--ease), background .3s; }
+.fq-topics a { display: block; min-height: 44px; padding: 14px 4px; border-bottom: 1px solid var(--line-2); color: var(--ink); text-decoration: none; transition: padding .3s var(--ease), background .3s; }
 .fq-topics a:hover, .fq-topics a:focus-visible { padding-left: 12px; background: rgba(255,255,255,.6); }
-.fq-topics b { font: 400 clamp(18px, 1.5vw, 21px)/1.2 var(--serif); letter-spacing: -.01em; }
-.fq-tn, .fq-tc { font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; color: var(--ink-3); }
-.fq-tc { padding: 4px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
-.fq-topics a.empty { opacity: .4; }
+.fq-topics b { display: block; font: 400 clamp(18px, 1.5vw, 21px)/1.2 var(--serif); letter-spacing: -.01em; }
+.fq-topics span { display: block; margin-top: 6px; font: 500 10.5px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* Every topic, as the colored cards, right above the answers */
+.faq-start { padding-block: 0; }
+.fq-cats { padding-bottom: 8px; }
+#faqCats .ccard { min-height: 150px; padding: 20px; border-radius: 20px; }
+#faqCats .ccard h3 { font-size: 21px; }
+#faqCats a.empty { opacity: .35; }
+@media (max-width: 980px) { #faqCats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 560px) { #faqCats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #faqCats .ccard { min-height: 120px; } }
 
 .faqdocs { grid-template-columns: 232px minmax(0, 1fr); padding-top: 24px; }
 #faqList .qa.hide, #faqList .faqg[hidden] { display: none; }
@@ -54,5 +67,6 @@
   .fq-ask .tsearch { height: 56px; }
   .fq-quick { position: static; margin-top: 10px; }
   .fq-ask kbd { display: none; }
+  .fq-topics li:nth-child(n+4) { display: none; }  /* three on a phone, so the topics stay close */
 }
-@media (prefers-reduced-motion: reduce) { .fq-topics a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fq-topics a, .fq-try button { transition: none; } }
