@@ -496,8 +496,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 # The hero's shortcuts. Chosen as the broadest first questions (the site keeps no analytics, so these are not measured).
 FAQ_POPULAR = ["what-is-universal-paper", "is-universal-paper-free-to-use", "how-does-it-work-with-edi", "can-ai-agents-act-on-behalf-of-a-party"]
-FAQ_SHORTCUTS = [("Paperf", "/paperf/"), ("MCP", "/developers/#mcp"), ("Contact", "/support/"), ("AI", "#agents"),
-                 ("Claude", "/docs/claude/"), ("Uses", "/developers/#apps")]  # links, not searches (Joe, 2026-12-08)
+FAQ_SHORTCUTS = ["Paperf", "MCP", "Contact", "AI", "Claude", "Uses"]  # each fills the search with its word (Joe, 2026-12-08)
 
 
 def faq_main(site):
@@ -533,7 +532,7 @@ def faq_main(site):
           <label class="tsearch">{L.ico("search")}<span class="sr">Search the FAQ</span><input id="faqq" type="search" placeholder="Search {n} answers. Try “EDI” or “Mandate”" autocomplete="off" aria-controls="fq-quick" aria-expanded="false"><kbd aria-hidden="true">/</kbd></label>
           <div class="fq-quick" id="fq-quick" hidden></div>
         </div>
-        <nav class="fq-try" aria-label="Shortcuts"><span>Shortcuts</span> {" ".join(f'<a href="{u}">{esc(t)}</a>' for t, u in FAQ_SHORTCUTS)}</nav>
+        <p class="fq-try"><span>Shortcuts</span> {" ".join(f'<button type="button" data-q="{esc(t)}">{esc(t)}</button>' for t in FAQ_SHORTCUTS)}</p>
         <p id="faqStatus" class="fq-status" role="status"></p>
       </div>
       <nav class="fq-topics" aria-labelledby="fq-pop-h"><h2 class="fq-l" id="fq-pop-h">Popular questions</h2><ol>{"".join(popular[i] for i in FAQ_POPULAR)}</ol></nav>

@@ -43,7 +43,7 @@
   function repair(ts) {
     var fixed = [];
     var out = ts.map(function (t) {
-      if (t.length < 4 || / /.test(t) || E.some(function (e) { return e.all.indexOf(t) >= 0; })) return t;
+      if (t.length < 4 || / /.test(t) || E.some(function (e) { return e.all.indexOf(t) >= 0; })) return t;  // short terms are never swapped
       var max = t.length >= 8 ? 2 : 1, best = null, bd = max + 1;
       words.forEach(function (w) { var d = dist(t, w, max); if (d < bd || (d === bd && best && vocab[w] > vocab[best])) { bd = d; best = w; } });
       if (best && bd <= max) { fixed.push([t, best]); return best; }
@@ -51,12 +51,18 @@
     });
     return { terms: out, fixed: fixed };
   }
+  // A term under four letters (AI, MCP, EDI) is found only as a whole word, so "ai" does not match "said".
+  function word(text, t) {
+    var i = -1;
+    while ((i = text.indexOf(t, i + 1)) >= 0) if (!/[a-z0-9]/.test(text[i - 1] || '') && !/[a-z0-9]/.test(text[i + t.length] || '')) return i;
+    return -1;
+  }
   function score(e, ts) {
     var s = 0;
     for (var i = 0; i < ts.length; i++) {
       var t = ts[i], best = 0;
       for (var k = 0; k < e.f.length; k++) {
-        var at = e.f[k][1].indexOf(t);
+        var at = t.length < 4 ? word(e.f[k][1], t) : e.f[k][1].indexOf(t);
         if (at >= 0) { var w = e.f[k][0] + (at === 0 || /[\s|("]/.test(e.f[k][1][at - 1]) ? 1 : 0); if (w > best) best = w; }
       }
       if (!best) return 0;
@@ -66,7 +72,7 @@
   }
   function marked(text, ts) {
     var l = low(text), r = [];
-    ts.forEach(function (t) { var i = -1; while ((i = l.indexOf(t, i + 1)) >= 0) r.push([i, i + t.length]); });
+    ts.forEach(function (t) { var i = -1; while ((i = l.indexOf(t, i + 1)) >= 0) if (t.length > 3 || (!/[a-z0-9]/.test(l[i - 1] || '') && !/[a-z0-9]/.test(l[i + t.length] || ''))) r.push([i, i + t.length]); });
     r.sort(function (a, b) { return a[0] - b[0]; });
     var m = [], out = '', at = 0;
     r.forEach(function (x) { if (m.length && x[0] <= m[m.length - 1][1]) m[m.length - 1][1] = Math.max(m[m.length - 1][1], x[1]); else m.push(x); });
@@ -75,7 +81,7 @@
   }
   function snippet(e, ts) {  // the part of the answer where the first term is found
     var l = low(e.a), at = -1;
-    ts.some(function (t) { at = l.indexOf(t); return at >= 0; });
+    ts.some(function (t) { at = t.length < 4 ? word(l, t) : l.indexOf(t); return at >= 0; });
     if (at < 0) return esc(e.a.slice(0, 150)) + (e.a.length > 150 ? '\u2026' : '');  // the match is in the question: show how the answer starts
     var from = Math.max(0, l.lastIndexOf(' ', Math.max(0, at - 50)) + 1);
     return (from ? '…' : '') + marked(e.a.slice(from, from + 170), ts) + (from + 170 < e.a.length ? '…' : '');
@@ -155,7 +161,8 @@
       if (e.key === 'ArrowUp' && i <= 0) q.focus(); else (ls[i + (e.key === 'ArrowDown' ? 1 : -1)] || ls[ls.length - 1]).focus();
     }, true);
   }
-  // Popular questions open their answer.
+  // Shortcuts put their word in the search; popular questions open their answer.
+  all('.fq-try [data-q]').forEach(function (b) { b.addEventListener('click', function () { q.value = b.dataset.q; open = true; run(); q.focus(); }); });
   all('.fq-topics a[data-open]').forEach(function (a) { a.addEventListener('click', function () { var d = document.getElementById(a.dataset.open); if (d) d.open = true; }); });
   document.addEventListener('keydown', function (e) {
     var t = e.target.tagName;

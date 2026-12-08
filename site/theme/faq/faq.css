@@ -35,11 +35,11 @@
 .fq-quick-all { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px; padding: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; background: none; font: 600 14.5px/1 var(--sans); color: var(--ink); cursor: pointer; }
 .fq-quick-all:hover, .fq-quick-all:focus-visible { background: var(--canvas); outline: none; }
 
-/* Shortcuts: one tap to the page people most often look for */
+/* Shortcuts: one tap puts the word in the search */
 .fq-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
 .fq-try span { margin-right: 4px; font: 500 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.fq-try a { display: inline-flex; align-items: center; text-decoration: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.6); font: 500 14px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
-.fq-try a:hover, .fq-try a:focus-visible { background: #fff; border-color: var(--ink); outline: none; }
+.fq-try button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.6); font: 500 14px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
+.fq-try button:hover, .fq-try button:focus-visible { background: #fff; border-color: var(--ink); outline: none; }
 
 /* Popular questions, on a ruled list beside the statement */
 .fq-topics { min-width: 0; justify-self: end; width: 100%; max-width: 440px; }
@@ -69,4 +69,4 @@
   .fq-ask kbd { display: none; }
   .fq-topics li:nth-child(n+4) { display: none; }  /* three on a phone, so the topics stay close */
 }
-@media (prefers-reduced-motion: reduce) { .fq-topics a, .fq-try a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fq-topics a, .fq-try button { transition: none; } }

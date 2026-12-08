@@ -1567,7 +1567,7 @@ def test_faq_hero_search_shows_answers_as_you_type(dist):
     pop = re.findall(r'<a href="#([^"]+)" data-open=', pop[:pop.index("</ol>")])
     assert pop == build_site.FAQ_POPULAR and set(pop) <= set(ids)  # popular questions, not the topics a second time
     assert 2 < len(pop) < 5  # three or four (Joe)
-    assert all(f'<a href="{u}">{t}</a>' in faq for t, u in build_site.FAQ_SHORTCUTS) and "Popular searches" not in faq
+    assert all(f'<button type="button" data-q="{t}">{t}</button>' in faq for t in build_site.FAQ_SHORTCUTS) and "Popular searches" not in faq
     assert "history.replaceState" in faq and "repair(" in faq and "'/'" in faq  # shared ?q=, typo repair, the slash key
 
 
