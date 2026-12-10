@@ -875,9 +875,9 @@ def test_research_check_stops_the_build_on_a_bad_entry():
 
 
 def test_research_wording_is_kept():
-    """The thirty-one entries keep the packaged wording; a few phrases the README singles out are pinned here."""
+    """The thirty-two entries keep the packaged wording; a few phrases the README singles out are pinned here."""
     by = {e["n"]: e for e in research_library.ENTRIES}
-    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 32)) and by[2]["outcome"] == "held_in_part"
+    assert [e["n"] for e in research_library.ENTRIES] == list(range(1, 33)) and by[2]["outcome"] == "held_in_part"
     assert by[27]["outcome"] == "held_in_part" and "parent" not in by[27] and by[27]["date"] == "2026-12-04"
     assert by[11]["outcome"] == "held_in_part" and by[11]["checks"][6] == ("Rate answer: the state the trace read, and the state the proposal was built on",
                                                                           "The trace, and `prev` of the event in the bundle", "different")
@@ -1041,6 +1041,36 @@ def test_research_experiment_031_signature_parts(dist):
     assert first == "sha256:e43a46759e3265e8df5a61ad7ac8a97f020cbefe8546e5b7f1cd07e792e2cce6" and first in page
 
 
+def test_research_experiment_032_open_group(dist):
+    """Experiment 032 stands alone, related to Question 013. Its record and Markdown are the package's reference output,
+    its five files are served byte for byte, and the engine answers and fingerprints it names are the ones the reference
+    engine gives for its bundles."""
+    e = next(x for x in research_library.ENTRIES if x["n"] == 32)
+    assert e["kind"] == "experiment" and "parent" not in e and e["related"] == [13] and e["outcome"] == "held_in_part" and e["date"] == "2026-12-09"
+    slug = "a-group-that-is-only-an-agreement"
+    page = (dist / f"research/{slug}/index.html").read_text(encoding="utf-8")
+    main = page.split('<main id="main"', 1)[1].split("</main>", 1)[0]
+    assert main.count('class="rs-filed"') == 1 and main.count('<h2 id="') == 10 and main.count('class="og-fig') == 5
+    assert f'<a href="/research/{slug}/report.json"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>The data</a>' in main
+    assert f'<a href="/research/{slug}/bundle.json"><svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg>Source bundle</a>' in main
+    ex = ROOT / "site/theme/research/example"
+    files = {n: json.loads((dist / f"research/{slug}/{n}").read_text(encoding="utf-8")) for n in ["bundle.json", "supplier-alone.bundle.json", "python-engine.json"]}
+    for name in ["bundle.json", "report.json", "python-engine.json", "supplier-alone.bundle.json", "build.js"]:
+        assert (dist / f"research/{slug}" / name).read_bytes() == (ex / f"open-group-{name}").read_bytes()
+    md = (dist / f"research/{slug}.md").read_text(encoding="utf-8")
+    assert md == (ROOT / f"site/theme/research/content/{slug}.md").read_text(encoding="utf-8") and RESEARCH_NOTICE in md
+    record = json.loads((dist / f"research/{slug}/entry.json").read_text(encoding="utf-8"))
+    assert record["reading_minutes"] == 8 and len(record["detail"]["checks"]) == 5 and record["brief"].endswith("The engine does not count members.")
+    bundle, alone, py = files["bundle.json"], files["supplier-alone.bundle.json"], files["python-engine.json"]
+    assert mcp_server.validate_bundle(bundle) == py["validate_bundle"] and mcp_server.validate_bundle(alone) == py["supplier_alone"]["validate_bundle"]
+    for at, saved in py["derive_state"].items():
+        assert mcp_server.derive_state(bundle, at) == saved
+    for fp in [mcp_server.hash_object(bundle), mcp_server.hash_object(bundle["mandates"][0]),
+               mcp_server.derive_state(bundle, "2027-04-07T00:00:00Z")["chains"][0]["state_hash"]]:
+        assert fp in page
+    assert mcp_server.hash_object(bundle) == "sha256:fba319e11c680793fc7e27fb963d1229a7278424a6e608d09c6ab9904971c505"
+
+
 def test_research_discovery_files(dist):
     llms = (dist / "llms.txt").read_text(encoding="utf-8")
     assert "## Research (not part of the language)\n\n" + RESEARCH_NOTICE in llms
@@ -1087,9 +1117,9 @@ def test_research_answered_question_links_its_answer(dist):
     rec = json.loads((dist / "research/positions-and-chain-ids/entry.json").read_text(encoding="utf-8"))
     assert rec["status"] == "answered" and rec["answered_by"] == 18 and rec["updated"] == "2026-11-29" and rec["published"] == "2026-11-27"
     idx = json.loads((dist / "research/index.json").read_text(encoding="utf-8"))  # the index and feed date follow the latest update too
-    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-06"
-    assert "<updated>2026-12-06T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
-    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part", 30: "held_in_part", 31: "held_in_part"}
+    assert idx["updated"] == max(e["updated"] for e in idx["entries"]) == "2026-12-09"
+    assert "<updated>2026-12-09T00:00:00Z</updated>" in (dist / "research/feed.atom").read_text(encoding="utf-8").split("<entry>")[0]
+    assert {e["number"]: e["outcome"] for e in idx["entries"] if e["kind"] == "experiment"} == {2: "held_in_part", 11: "held_in_part", 18: "held", 19: "held", 20: "held", 21: "held_in_part", 22: "held_in_part", 23: "held_in_part", 27: "held_in_part", 30: "held_in_part", 31: "held_in_part", 32: "held_in_part"}
     note = (dist / "research/query-surfaces/index.html").read_text(encoding="utf-8")
     assert ">4 open questions</a>" in note and "Updated November 29, 2026" in note  # 007 is answered too, since Experiment 020
     exp = (dist / "research/same-answer-by-chain-id/index.html").read_text(encoding="utf-8")

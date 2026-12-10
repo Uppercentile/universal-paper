@@ -53,6 +53,7 @@ DAY7 = "2026-12-03"
 DAY8 = "2026-12-04"
 DAY9 = "2026-12-05"
 DAY10 = "2026-12-06"
+DAY11 = "2026-12-09"
 
 ENTRIES: list[dict] = [
     dict(n=1, kind="note", slug="query-surfaces", title="Agreements as query surfaces",
@@ -962,6 +963,35 @@ ENTRIES: list[dict] = [
                  ("system-results.json", "parts-system-results.json")],
          attach_label="The four readings",
          bundle="/examples/mandate-cap/bundle.json"),
+    dict(n=32,
+         kind="experiment",
+         slug="a-group-that-is-only-an-agreement",
+         title="A purchasing group that is only an agreement",
+         short="A purchasing group that is only an agreement",
+         desc="Research experiment: one open offer, one Mandate and an agent ran a buying group of five with no organization. The engine does not count members.",
+         summary="A buying group was built from the published language alone: one open offer, a key that signs twice, and an agent that admits members within a Mandate. Five members joined with one signature each and the price stepped down twice. Three acts outside the Mandate were refused, and two engines agree on all 37 events. The engine does not count members, so the step down rests on the supplier's agent.",
+         lede="Can a purchasing group run with no organization behind it? This experiment builds one from an open offer, one Mandate and an agent, then looks for where it breaks.",
+         topics=["mandates", "membership", "pricing"],
+         status="concluded",
+         impact="none",
+         date=DAY11,   # December 9, 2026
+         built_on=["A9", "A2", "A11", "Mandate", "UP:Participation", "UP:Tiers", "UP:Tier-Selection", "validate_bundle", "derive_state"],
+         related=[13],
+         outcome="held_in_part",
+         claim="A purchasing group can run with no organization behind it, on the published Terms, events and Mandates alone. Members join with one signature, the price steps down as the group grows, and the agent that admits members cannot go past the limits it was given.",
+         method=["Wrote one offer between a supplier and a group that is only a key: one item, three prices by the number of members in force. Used five of the 16 library Terms as published.", "Had the group's key sign the offer and one Mandate, and nothing after. The Mandate lets an agent accept a member's participation under this offer, on bounded terms, until July 1, 2027.", "Built a year of signed events with a script: seven clinics ask to join, members claim lower tiers, and the group's agent tries three acts outside its Mandate.", "Asked the JavaScript engine what it made of each event as it was added, and for every member's tier and price at six moments.", "Sent the finished bundle to the hosted Python engine and compared every verdict, reason and state fingerprint.", "Asked two what-ifs that were never signed: an early acknowledgment with two members in force, and a notice from the supplier.", "Built a second bundle where the supplier holds both the aggregator and the supplier role, and checked it in both engines."],
+         result="Five members joined with one signature each, and the price each pays went from USD 9.80 to 9.40 to 9.10 as the group grew. The group's own key signed twice and never again. Its agent was refused all three times it went past its Mandate. Two engines agree on all 37 events. One part did not hold: the engine does not count members, so each step down rests on the supplier's agent acknowledging it.",
+         checks=[["Accepted or refused, and the reason given, for each of the 37 events", "JavaScript engine and hosted Python engine", "equal"], ["State fingerprint of each of the 8 chains", "JavaScript engine and hosted Python engine", "equal"], ["Status, tier, price and state fingerprint of each member at four moments: 15 rows", "JavaScript engine and hosted Python engine", "equal"], ["The second bundle, where the supplier holds both roles: valid, no event refused", "JavaScript engine and hosted Python engine", "equal"], ["The bundle's fingerprint over two builds from the same seeds", "The build script", "equal"]],
+         limits=["The engine does not count members. With two members in force, an acknowledgment of the three-member price would have been accepted. The rule lives in the supplier's agent.", "No agent ran. The two agents are a few lines of a build script. This shows the record such agents would leave and what an engine makes of it.", "The group's key still exists. Nothing in the language proves a key was put away, and a Mandate cannot be revoked. Whoever holds the key could sign another Mandate.", "Someone has to hold the record. Counting members means reading every participation. Who keeps the bundle and who may read it was not tested.", "No law was tested. Whether a party that is only a key can hold an agreement is a legal question.", "No money moves. There are no orders, reports, fees or payments.", "One item, seven clinics and one year, all made up.", "The two engines come from the same project. Their agreement is not an outside review.", "The keys come from public seeds so the build repeats. They must not be used for anything real."],
+         minutes=8,
+         run=[["Start the engine on your machine", "uvx universal-paper-mcp"], ["Rebuild the bundle (macOS, no Node needed)", "sh open-group/source/build.sh"], ["Compare the two engines from the saved answers", "python3 -I open-group/check/compare.py"]],
+         attach=[("report.json", "open-group-report.json"),
+                 ("bundle.json", "open-group-bundle.json"),
+                 ("python-engine.json", "open-group-python-engine.json"),
+                 ("supplier-alone.bundle.json", "open-group-supplier-alone.bundle.json"),
+                 ("build.js", "open-group-build.js")],
+         attach_label="The data",
+         bundle="/research/a-group-that-is-only-an-agreement/bundle.json"),
 ]
 
 # Sample entries for checking the layout at scale (build_site.py --research-sample N). Never published: that build is

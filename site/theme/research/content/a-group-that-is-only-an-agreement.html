@@ -1,0 +1,139 @@
+<p class="intro">A group purchasing organization is usually a company, with staff and a contract desk. This experiment asks how much of that the language can carry alone. It builds a buying group out of one open offer, one Mandate and an agent, runs it through a made-up year, and checks every step in two engines. Every party, price and date is hypothetical.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+
+<p class="rs-pull">A purchasing group can run with no organization behind it, on the published Terms, events and Mandates alone. Members join with one signature, the price steps down as the group grows, and the agent that admits members cannot go past the limits it was given.</p>
+
+<p>The site&rsquo;s <a href="/examples/generative/bundle.json">generative example</a> already shows a cooperative whose agents sign for it. This goes one step further. The group here has no organization to sign for. It is a key that signs two things and is then put away.</p>
+
+<p>Nothing was added to the language: no Term, no event kind, no role and no field. The example uses five of the 16 library Terms as published.</p>
+
+<h2>The group, in two objects</h2>
+
+<p>The first is the offer. A supplier publishes one item at three prices, set by how many members are in force. This is the engine&rsquo;s own wording of that clause.</p>
+
+<figure class="og-fig og-text" id="figure-1"><figcaption><span class="og-n">Figure 1</span> The offer's price clause, as the engine renders it</figcaption> <p class="og-h">2. Tiered price schedule (UP:Tiers, clause "tiers")</p> <p class="og-clause">The following tiers apply. Tier A: Hypothetical: five or more participations are in force under this agreement. Tier B: Hypothetical: three or more participations are in force under this agreement. Tier C: Hypothetical: any participating Member. The price of each Item in each tier is: GTIN 00000000000017: A: USD 9.10; B: USD 9.40; C: USD 9.80. <span class="og-key">Whether a Member meets a tier&rsquo;s conditions is established by that Member&rsquo;s attestation and the Supplier&rsquo;s acknowledgment, as set out in the tier selection clause of the Member&rsquo;s participation.</span></p></figure>
+
+<p>The second is a Mandate. The group&rsquo;s key signs the offer, signs this, and signs nothing after. It lets one agent do one thing: accept a member&rsquo;s participation under this offer, on these terms, until July 1, 2027.</p>
+
+<figure class="og-fig og-data" id="figure-2"><figcaption><span class="og-n">Figure 2</span> The Mandate, whole</figcaption> <p class="og-sub">Signed once by the group&rsquo;s key. Its fingerprint is <code>sha256:e677f20e21e3923f37f84afd8bf64e717c674b3b311bb1f9021e15bd9083c041</code>.</p> <pre data-lang="json"><code>{
+  "type": "Mandate",
+  "principal": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+  "agent": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+  "not_before": "2026-12-02T10:00:00Z",
+  "expires": "2027-07-01T00:00:00Z",
+  "scope": {
+    "kinds": ["accept"],
+    "roles": ["aggregator"],
+    "terms": {
+      "UP:Fixed-Term": {
+        "end": {"in": ["2028-01-01T00:00:00Z"]},
+        "start": {"any": true}
+      },
+      "UP:Participation": {
+        "parent": {"in": ["sha256:74ba392cae34a09bf4488227d3af9edca369d50ae2429b970ef2f8922593fa46"]}
+      },
+      "UP:Termination-Convenience": {
+        "holders": {"in": [["member"]]},
+        "notice": {"max_period": {"count": 60, "unit": "day"}}
+      },
+      "UP:Tier-Selection": {
+        "effective": {"in": ["on-ack"]},
+        "initial": {"in": ["A", "B", "C"]},
+        "tiers_clause": {"in": ["tiers"]}
+      }
+    }
+  }
+}</code></pre></figure>
+
+<p>The supplier gives its own agent a second Mandate, to admit members and to acknowledge tiers. Both are in <a href="/research/a-group-that-is-only-an-agreement/bundle.json">the bundle</a>.</p>
+
+<h2>A year of events</h2>
+
+<p>Seven clinics ask to join. Each asks with one signature of its own, and two agents answer.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>When</th> <th>Who</th> <th>What</th> <th>What the engine reads</th></tr></thead>
+<tbody><tr><td data-th="When">December 1, 2026</td> <td data-th="Who">Supplier</td> <td data-th="What">Publishes the offer</td> <td data-th="What the engine reads">Accepted</td></tr> <tr><td data-th="When">December 2</td> <td data-th="Who">The group&rsquo;s key</td> <td data-th="What">Signs the offer, then the Mandate. Its last signature</td> <td data-th="What the engine reads">Accepted</td></tr> <tr><td data-th="When">January 5, 2027</td> <td data-th="Who">Clinic One</td> <td data-th="What">Asks to join. Two agents accept</td> <td data-th="What the engine reads">In force at USD 9.80</td></tr> <tr><td data-th="When">January 19</td> <td data-th="Who">Clinic Two</td> <td data-th="What">Asks to join</td> <td data-th="What the engine reads">In force at USD 9.80</td></tr> <tr><td data-th="When">January 20</td> <td data-th="Who">Clinic Two</td> <td data-th="What">Claims the middle price with two members in force</td> <td data-th="What the engine reads">Not acknowledged. Stays at USD 9.80</td></tr> <tr><td data-th="When">February 9</td> <td data-th="Who">Clinic Three</td> <td data-th="What">Joins. All three claim the middle price</td> <td data-th="What the engine reads">All three at USD 9.40</td></tr> <tr><td data-th="When">March 2</td> <td data-th="Who">Clinic Four</td> <td data-th="What">Joins at the middle price</td> <td data-th="What the engine reads">In force at USD 9.40</td></tr> <tr><td data-th="When">March 11</td> <td data-th="Who">The group&rsquo;s agent</td> <td data-th="What">Tries to sign a price increase the supplier proposed</td> <td data-th="What the engine reads"><span class="vd bad"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Refused</span></td></tr> <tr><td data-th="When">March 16</td> <td data-th="Who">The group&rsquo;s agent</td> <td data-th="What">Tries to admit Clinic Six with 180 days&rsquo; notice to leave</td> <td data-th="What the engine reads"><span class="vd bad"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Refused</span></td></tr> <tr><td data-th="When">April 6</td> <td data-th="Who">Clinic Five</td> <td data-th="What">Joins. All five claim the lowest price</td> <td data-th="What the engine reads">All five at USD 9.10</td></tr> <tr><td data-th="When">July 12</td> <td data-th="Who">The group&rsquo;s agent</td> <td data-th="What">Tries to admit Clinic Seven after its Mandate ended</td> <td data-th="What the engine reads"><span class="vd bad"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Refused</span></td></tr></tbody></table></div>
+
+<p>The bundle holds 8 agreements and 37 signed events. The engine accepted 34 and refused 3.</p>
+
+<h2>What each member pays</h2>
+
+<p>The engine was asked for every member&rsquo;s tier and price at six moments. No number below was typed. Each is read from the record.</p>
+
+<figure class="og-fig og-led" id="figure-3"><figcaption><span class="og-n">Figure 3</span> Price per unit, in USD, as the engine reads it</figcaption> <p class="og-sub">A price in bold is a step down from the moment before.</p> <div class="og-scroll"><table><thead><tr><th scope="col">2027</th> <th scope="col">Jan 19</th> <th scope="col">Jan 21</th> <th scope="col">Feb 10</th> <th scope="col">Mar 3</th> <th scope="col">Apr 7</th> <th scope="col">Aug 1</th></tr></thead> <tbody><tr><th scope="row">Clinic One</th> <td>9.80</td> <td>9.80</td> <td class="og-step">9.40</td> <td>9.40</td> <td class="og-step">9.10</td> <td>9.10</td></tr> <tr><th scope="row">Clinic Two</th> <td>9.80</td> <td>9.80</td> <td class="og-step">9.40</td> <td>9.40</td> <td class="og-step">9.10</td> <td>9.10</td></tr> <tr><th scope="row">Clinic Three</th> <td class="og-none"><span>Not a member yet</span></td> <td class="og-none"><span>Not a member yet</span></td> <td>9.40</td> <td>9.40</td> <td class="og-step">9.10</td> <td>9.10</td></tr> <tr><th scope="row">Clinic Four</th> <td class="og-none"><span>Not a member yet</span></td> <td class="og-none"><span>Not a member yet</span></td> <td class="og-none"><span>Not a member yet</span></td> <td>9.40</td> <td class="og-step">9.10</td> <td>9.10</td></tr> <tr><th scope="row">Clinic Five</th> <td class="og-none"><span>Not a member yet</span></td> <td class="og-none"><span>Not a member yet</span></td> <td class="og-none"><span>Not a member yet</span></td> <td class="og-none"><span>Not a member yet</span></td> <td>9.10</td> <td>9.10</td></tr> <tr class="og-count"><th scope="row">Members in force</th> <td>2</td> <td>2</td> <td>3</td> <td>4</td> <td>5</td> <td>5</td></tr></tbody></table></div></figure>
+
+<p>A member&rsquo;s price changes when it claims a tier and the supplier&rsquo;s agent acknowledges the claim. On January 20 one clinic claimed the middle price with two members in force. The supplier&rsquo;s agent did not acknowledge it, and the price stayed. Three weeks later the third clinic joined, the same claim was acknowledged, and it took effect.</p>
+
+<h2>Three refusals</h2>
+
+<p>The group&rsquo;s agent went past its Mandate three times. Each attempt is in the record, signed, and refused under rule <a href="/spec/axioms/">A9</a>.</p>
+
+<figure class="og-fig og-ref" id="figure-4"><figcaption><span class="og-n">Figure 4</span> What was tried, and the engine's answer</figcaption> <ol><li><p class="og-try">March 11. It tried to sign a price increase.</p> <p class="og-said"><span class="og-l">Engine</span> <code>Agent ed25519:cd0a3875… is out of bounds: the Mandate does not allow Term UP:Tiers. Out-of-bounds agent actions are invalid by definition.</code></p></li> <li><p class="og-try">March 16. It tried to admit a clinic that wanted 180 days&rsquo; notice to leave. The Mandate allows 60.</p> <p class="og-said"><span class="og-l">Engine</span> <code>Agent ed25519:cd0a3875… is out of bounds: UP:Termination-Convenience parameter 'notice': period exceeds the maximum. Out-of-bounds agent actions are invalid by definition.</code></p></li> <li><p class="og-try">July 12. It tried to admit a clinic after the Mandate ended.</p> <p class="og-said"><span class="og-l">Engine</span> <code>Agent ed25519:cd0a3875… is out of bounds: the Mandate is not in force at 2027-07-12T09:01:00Z (valid 2026-12-02T10:00:00Z to 2027-07-01T00:00:00Z). Out-of-bounds agent actions are invalid by definition.</code></p></li></ol></figure>
+
+<p>The last one matters most. When the Mandate ends, the group closes by itself. No one has to shut it down, and the five members keep their prices.</p>
+
+<p>One more case was asked as a what-if and never signed. If the supplier gives notice on October 1, the offer ends 90 days later, and on December 31 every participation reads <code>suspended</code>.</p>
+
+<h2>Where it does not hold</h2>
+
+<p>The engine does not count members. A tier&rsquo;s conditions are words, and the last sentence of Figure 1 says who settles them: the member attests and the supplier acknowledges.</p>
+
+<figure class="og-fig og-ask" id="figure-5"><figcaption><span class="og-n">Figure 5</span> One what-if, never signed</figcaption> <dl><div><dt>Asked</dt> <dd>With two members in force, would the engine stop an acknowledgment of the three-member price?</dd></div> <div><dt>Engine</dt> <dd class="og-no">No. The acknowledgment is accepted, and the member&rsquo;s tier reads B.</dd></div></dl></figure>
+
+<p>So the rule that three members earn the middle price lives in the supplier&rsquo;s agent, not in the language. Anyone who holds the record can recount and see a wrong acknowledgment. Nothing stops one. The <a href="/spec/design-notes/">design notes</a> list computed conditions as a future extension. This experiment does not propose one.</p>
+
+<p>It cuts the other way as well. If the supplier&rsquo;s agent does not acknowledge a tier that was earned, the price stays, and the member holds the record as evidence.</p>
+
+<h2>A simpler shape</h2>
+
+<p>A Party may hold more than one role. So the supplier can be the aggregator as well. Then the offer needs one signature, there is no separate key to put away, and a participation is in force once the supplier accepts it. Both engines accept this shape. It is in <a href="/research/a-group-that-is-only-an-agreement/supplier-alone.bundle.json">a second bundle</a>.</p>
+
+<h2>The comparisons</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>What was compared</th> <th>Computed by</th> <th>Result</th></tr></thead>
+<tbody><tr><td data-th="What was compared">Accepted or refused, and the reason given, for each of the 37 events</td> <td data-th="Computed by">JavaScript engine and hosted Python engine</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">State fingerprint of each of the 8 chains</td> <td data-th="Computed by">JavaScript engine and hosted Python engine</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">Status, tier, price and state fingerprint of each member at four moments: 15 rows</td> <td data-th="Computed by">JavaScript engine and hosted Python engine</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">The second bundle, where the supplier holds both roles: valid, no event refused</td> <td data-th="Computed by">JavaScript engine and hosted Python engine</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">The bundle&rsquo;s fingerprint over two builds from the same seeds</td> <td data-th="Computed by">The build script</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr></tbody></table></div>
+
+<p class="fp"><span>Bundle</span> <code>sha256:fba319e11c680793fc7e27fb963d1229a7278424a6e608d09c6ab9904971c505</code></p>
+
+<p class="fp"><span>The offer, state at the end</span> <code>sha256:9ac7e9d627fede8a1d858cac02f0794f3bbb8b39f11de5da0f1fe2b0b8134f21</code></p>
+
+<p class="fp"><span>The Mandate</span> <code>sha256:e677f20e21e3923f37f84afd8bf64e717c674b3b311bb1f9021e15bd9083c041</code></p>
+
+<p>The two engines come from the same project. Their agreement shows the result is not an accident of one program. It is not an outside review.</p>
+
+<h2>What this does not show</h2>
+
+<ul><li>The engine does not count members. With two members in force, an acknowledgment of the three-member price would have been accepted. The rule lives in the supplier&rsquo;s agent.</li> <li>No agent ran. The two agents are a few lines of a build script. This shows the record such agents would leave and what an engine makes of it.</li> <li>The group&rsquo;s key still exists. Nothing in the language proves a key was put away, and a Mandate cannot be revoked. Whoever holds the key could sign another Mandate.</li> <li>Someone has to hold the record. Counting members means reading every participation. Who keeps the bundle and who may read it was not tested.</li> <li>No law was tested. Whether a party that is only a key can hold an agreement is a legal question.</li> <li>No money moves. There are no orders, reports, fees or payments.</li> <li>One item, seven clinics and one year, all made up.</li> <li>The two engines come from the same project. Their agreement is not an outside review.</li> <li>The keys come from public seeds so the build repeats. They must not be used for anything real.</li></ul>
+
+<h2>Run it yourself</h2>
+
+<p><strong>The MCP server is a convenience, not the source.</strong> The fingerprints come from the bytes, and a local engine returns the same ones.</p>
+
+<div class="rs-ways">
+  <div><span class="fn">Local server</span> <b>The same engine, on your machine</b> <div class="cmd plain"><code>uvx universal-paper-mcp</code> <button class="cbtn" type="button" data-copy="uvx universal-paper-mcp">Copy</button></div></div>
+</div>
+
+<p>Give <code>validate_bundle</code> <a href="/research/a-group-that-is-only-an-agreement/bundle.json">the bundle</a>. It reports 3 refused events, each with the reason shown in Figure 4. The refused events are kept in the bundle on purpose.</p>
+
+<p>Then ask <code>derive_state</code> for April 7, 2027.</p>
+
+<pre data-lang="json"><code>{
+  "bundle": {
+    "type": "Bundle", "spec": "UP/0.1-draft",
+    "terms": [], "mandates": [], "chains": []
+  },
+  "at": "2027-04-07T00:00:00Z"
+}</code></pre>
+
+<p>Put the whole bundle where the short one is. Five participations are active at tier A and USD 9.10. The offer&rsquo;s state fingerprint is:</p>
+
+<pre data-lang="text"><code>sha256:9ac7e9d627fede8a1d858cac02f0794f3bbb8b39f11de5da0f1fe2b0b8134f21</code></pre>
+
+<p>To build the bundle from nothing, <a href="/research/a-group-that-is-only-an-agreement/build.js">the build script</a> runs on the site&rsquo;s JavaScript engine. What that engine made of every event is in <a href="/research/a-group-that-is-only-an-agreement/report.json">report.json</a>, and the Python engine&rsquo;s answers (universal-paper 0.1.4, asked on December 9, 2026) are in <a href="/research/a-group-that-is-only-an-agreement/python-engine.json">python-engine.json</a>.</p>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data and the published results are CC0 1.0. Run December 9, 2026.</p></div>
