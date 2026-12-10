@@ -1,0 +1,632 @@
+{
+ "bundles": {
+  "backdated-computed": {
+   "addon_priced": 3,
+   "chains": 9,
+   "differ": [],
+   "events": 26,
+   "prices": [
+    {
+     "addon": "9.40",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Eight",
+     "python": null
+    }
+   ],
+   "python_gave_no_price": 3,
+   "rows": 3,
+   "same_fingerprint": 9,
+   "same_price": 0,
+   "same_row_fingerprint": 3,
+   "same_status": 3,
+   "same_verdict": 26
+  },
+  "backdated-guard": {
+   "addon_priced": 3,
+   "chains": 4,
+   "differ": [],
+   "events": 13,
+   "prices": [
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.80"
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.40"
+    },
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Eight",
+     "python": "9.80"
+    }
+   ],
+   "python_gave_no_price": 0,
+   "rows": 3,
+   "same_fingerprint": 4,
+   "same_price": 3,
+   "same_row_fingerprint": 3,
+   "same_status": 3,
+   "same_verdict": 13
+  },
+  "leaves-computed": {
+   "addon_priced": 5,
+   "chains": 8,
+   "differ": [],
+   "events": 24,
+   "prices": [
+    {
+     "addon": "9.40",
+     "at": "2027-06-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-06-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-06-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-06-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Four",
+     "python": null
+    },
+    {
+     "addon": null,
+     "at": "2027-06-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Six",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-06-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Five",
+     "python": null
+    }
+   ],
+   "python_gave_no_price": 5,
+   "rows": 6,
+   "same_fingerprint": 8,
+   "same_price": 1,
+   "same_row_fingerprint": 6,
+   "same_status": 6,
+   "same_verdict": 24
+  },
+  "partial-guard": {
+   "addon_priced": 1,
+   "chains": 2,
+   "differ": [
+    {
+     "addon": false,
+     "addon_reason": "Research rule, not an axiom: tier B needs 3 participations in force under the parent agreement. 1 are in force at 2027-02-09T09:21:00Z.",
+     "event": "sha256:5ab37093dd21e437ed72daf077fc222d3904e87a3546de0b5e6ba79bb71f6dbf",
+     "python": true
+    },
+    {
+     "addon": false,
+     "addon_reason": "The event does not reference the current state hash: it was built on a different history.",
+     "event": "sha256:cf2268bdda94b7fbf7b57e27e3600a1ad3a35b94f70aaf2b1b8999fa6537578a",
+     "python": true
+    },
+    {
+     "addon": false,
+     "addon_reason": "The event does not reference the current state hash: it was built on a different history.",
+     "event": "sha256:2f3e0872afceee9de3a2847c90f3e3a63e291801cdae0454c2eeab1478766fac",
+     "python": true
+    }
+   ],
+   "events": 11,
+   "prices": [
+    {
+     "addon": "9.80",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.10"
+    }
+   ],
+   "python_gave_no_price": 0,
+   "rows": 1,
+   "same_fingerprint": 1,
+   "same_price": 0,
+   "same_row_fingerprint": 0,
+   "same_status": 1,
+   "same_verdict": 8
+  },
+  "wrong-ack-guard": {
+   "addon_priced": 2,
+   "chains": 3,
+   "differ": [
+    {
+     "addon": false,
+     "addon_reason": "Research rule, not an axiom: tier B needs 3 participations in force under the parent agreement. 2 are in force at 2027-01-20T10:01:00Z.",
+     "event": "sha256:f0c1a3ac8737ddfc3c2ef08194147c7ffde11411f08fb8ab193693dd19a7ffc2",
+     "python": true
+    }
+   ],
+   "events": 10,
+   "prices": [
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.80"
+    },
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.40"
+    }
+   ],
+   "python_gave_no_price": 0,
+   "rows": 2,
+   "same_fingerprint": 2,
+   "same_price": 1,
+   "same_row_fingerprint": 1,
+   "same_status": 2,
+   "same_verdict": 9
+  },
+  "year-computed": {
+   "addon_priced": 15,
+   "chains": 8,
+   "differ": [],
+   "events": 23,
+   "prices": [
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": null
+    },
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": null
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Four",
+     "python": null
+    },
+    {
+     "addon": null,
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Six",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Five",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Four",
+     "python": null
+    },
+    {
+     "addon": null,
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Six",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Five",
+     "python": null
+    },
+    {
+     "addon": null,
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Seven",
+     "python": null
+    }
+   ],
+   "python_gave_no_price": 15,
+   "rows": 18,
+   "same_fingerprint": 8,
+   "same_price": 3,
+   "same_row_fingerprint": 18,
+   "same_status": 18,
+   "same_verdict": 23
+  },
+  "year-guard": {
+   "addon_priced": 15,
+   "chains": 8,
+   "differ": [],
+   "events": 37,
+   "prices": [
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.80"
+    },
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.80"
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.40"
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.40"
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": "9.40"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Four",
+     "python": "9.10"
+    },
+    {
+     "addon": null,
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Six",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Five",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Four",
+     "python": "9.10"
+    },
+    {
+     "addon": null,
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Six",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Five",
+     "python": "9.10"
+    },
+    {
+     "addon": null,
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Seven",
+     "python": null
+    }
+   ],
+   "python_gave_no_price": 0,
+   "rows": 18,
+   "same_fingerprint": 8,
+   "same_price": 18,
+   "same_row_fingerprint": 18,
+   "same_status": 18,
+   "same_verdict": 37
+  },
+  "year-published": {
+   "addon_priced": 15,
+   "chains": 8,
+   "differ": [],
+   "events": 37,
+   "prices": [
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.80"
+    },
+    {
+     "addon": "9.80",
+     "at": "2027-01-21T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.80"
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.40"
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.40"
+    },
+    {
+     "addon": "9.40",
+     "at": "2027-02-10T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": "9.40"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Four",
+     "python": "9.10"
+    },
+    {
+     "addon": null,
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Six",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-04-07T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Five",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic One",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Two",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Three",
+     "python": "9.10"
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Four",
+     "python": "9.10"
+    },
+    {
+     "addon": null,
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Six",
+     "python": null
+    },
+    {
+     "addon": "9.10",
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Five",
+     "python": "9.10"
+    },
+    {
+     "addon": null,
+     "at": "2027-08-01T00:00:00Z",
+     "label": "Participation of Hypothetical Clinic Seven",
+     "python": null
+    }
+   ],
+   "python_gave_no_price": 0,
+   "rows": 18,
+   "same_fingerprint": 8,
+   "same_price": 18,
+   "same_row_fingerprint": 18,
+   "same_status": 18,
+   "same_verdict": 37
+  }
+ },
+ "counted_fingerprint": {
+  "cases": 6,
+  "same": 6
+ },
+ "failed": [],
+ "recount": {
+  "cases": [
+   {
+    "at": "2027-01-21T00:00:00Z",
+    "bundle": "year-computed",
+    "in_force": 2,
+    "price": "9.80",
+    "tier": "C"
+   },
+   {
+    "at": "2027-02-10T00:00:00Z",
+    "bundle": "year-computed",
+    "in_force": 3,
+    "price": "9.40",
+    "tier": "B"
+   },
+   {
+    "at": "2027-04-07T00:00:00Z",
+    "bundle": "year-computed",
+    "in_force": 5,
+    "price": "9.10",
+    "tier": "A"
+   },
+   {
+    "at": "2027-08-01T00:00:00Z",
+    "bundle": "year-computed",
+    "in_force": 5,
+    "price": "9.10",
+    "tier": "A"
+   },
+   {
+    "at": "2027-01-21T00:00:00Z",
+    "bundle": "backdated-computed",
+    "in_force": 3,
+    "price": "9.40",
+    "tier": "B"
+   },
+   {
+    "at": "2027-06-10T00:00:00Z",
+    "bundle": "leaves-computed",
+    "in_force": 4,
+    "price": "9.40",
+    "tier": "B"
+   }
+  ],
+  "rows": 22,
+  "same": 22
+ },
+ "server": {
+  "icons": [
+   {
+    "mimeType": "image/png",
+    "sizes": [
+     "512x512"
+    ],
+    "src": "https://universalpaper.org/assets/icon-512.png"
+   }
+  ],
+  "name": "universal-paper",
+  "title": "Universal Paper",
+  "version": "0.1.4",
+  "websiteUrl": "https://universalpaper.org"
+ }
+}
