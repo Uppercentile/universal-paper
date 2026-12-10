@@ -1,0 +1,944 @@
+{
+ "admitting_agent_signatures": 8,
+ "bundle_hash": "sha256:fba319e11c680793fc7e27fb963d1229a7278424a6e608d09c6ab9904971c505",
+ "chains": [
+  {
+   "accepted": 3,
+   "chain": 0,
+   "events": 4,
+   "id": "sha256:74ba392cae34a09bf4488227d3af9edca369d50ae2429b970ef2f8922593fa46",
+   "label": "Open offer (hypothetical)",
+   "rejected": 1,
+   "state_hash": "sha256:9ac7e9d627fede8a1d858cac02f0794f3bbb8b39f11de5da0f1fe2b0b8134f21",
+   "status_at_end": "active"
+  },
+  {
+   "accepted": 7,
+   "chain": 1,
+   "events": 7,
+   "id": "sha256:42eac6a1b8c3ad1ff4fbe73d54614fa271e532fd250004c69f8aa0252f5d6540",
+   "label": "Participation of Hypothetical Clinic One",
+   "rejected": 0,
+   "state_hash": "sha256:0cfe763e5afbaf483bc2dfde1eef0772a3e3d9c2b69240ca96b460266c58fddf",
+   "status_at_end": "active"
+  },
+  {
+   "accepted": 7,
+   "chain": 2,
+   "events": 7,
+   "id": "sha256:a6991236e9d51cd0eab18b4ce831f38ed51eda73015949bf67f945372b87d27c",
+   "label": "Participation of Hypothetical Clinic Two",
+   "rejected": 0,
+   "state_hash": "sha256:69bb6fc8edf250a1343b1fc0b6a6f36a1accbcafaae33aa110cd9bea030ee04d",
+   "status_at_end": "active"
+  },
+  {
+   "accepted": 7,
+   "chain": 3,
+   "events": 7,
+   "id": "sha256:4bc88c902f93f6ae59093147ad7377f0d870cda6a4a7996ff6da80936e20698f",
+   "label": "Participation of Hypothetical Clinic Three",
+   "rejected": 0,
+   "state_hash": "sha256:75bbd571a1bdedc5fc21d2fbb8bee31d942971147c47753a4e5b71b9bb49f710",
+   "status_at_end": "active"
+  },
+  {
+   "accepted": 5,
+   "chain": 4,
+   "events": 5,
+   "id": "sha256:62b8b2a9f4265efd90774b42c51968f508a13ef0675f92c94137a19f669720ab",
+   "label": "Participation of Hypothetical Clinic Four",
+   "rejected": 0,
+   "state_hash": "sha256:97dcab0f7220db1513921166568b0235932fd366deb9836cb0902ef7195a7a3f",
+   "status_at_end": "active"
+  },
+  {
+   "accepted": 1,
+   "chain": 5,
+   "events": 2,
+   "id": "sha256:3206e6700be41b708461f10602521cfabc7b0987eda9aeeafc7eddcbf86c8f14",
+   "label": "Participation of Hypothetical Clinic Six",
+   "rejected": 1,
+   "state_hash": "sha256:a52e704d9e4dc3b7ee616cd23b0e77a84fe90b22aa445e2ccbdef7d467296f41",
+   "status_at_end": "proposed"
+  },
+  {
+   "accepted": 3,
+   "chain": 6,
+   "events": 3,
+   "id": "sha256:9fef3ce2ebbed669fbc82c765d7fee51b80de3aace06f7cfef83d7c2226fb7f9",
+   "label": "Participation of Hypothetical Clinic Five",
+   "rejected": 0,
+   "state_hash": "sha256:d27b8f5b4602c8d930baf037ad6156f16da52a5408f30ae7fc7d0af23a4c4b0e",
+   "status_at_end": "active"
+  },
+  {
+   "accepted": 1,
+   "chain": 7,
+   "events": 2,
+   "id": "sha256:d0917961e3b95163e4ada89761947cf33cc3e9fbe73fe700be12b0793ed77813",
+   "label": "Participation of Hypothetical Clinic Seven",
+   "rejected": 1,
+   "state_hash": "sha256:a4c7a7b474c954a9f521e29fa50d54b0b4c0f42e5a4f881be1a642e3ba647bf2",
+   "status_at_end": "proposed"
+  }
+ ],
+ "charter": "sha256:e677f20e21e3923f37f84afd8bf64e717c674b3b311bb1f9021e15bd9083c041",
+ "desk_mandate": "sha256:21a3b6edbeed8ba45f1865f6af17d24db48a8a753e9d5627020426c5c5fab628",
+ "founder_signatures": 2,
+ "keys": [
+  {
+   "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+   "name": "Hypothetical Open Buying Circle"
+  },
+  {
+   "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+   "name": "Example Supply Co."
+  },
+  {
+   "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+   "name": "Admitting agent of the circle"
+  },
+  {
+   "key": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+   "name": "Offer desk agent of the supplier"
+  },
+  {
+   "key": "ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a",
+   "name": "Hypothetical Clinic One"
+  },
+  {
+   "key": "ed25519:64c182ea5b3786f98658a234e532ff8c276eed9aa3f6b3748f7e8a2fefdc6c09",
+   "name": "Hypothetical Clinic Two"
+  },
+  {
+   "key": "ed25519:6a9daa4f18f35b41961059c9a6f11a4252aada0e0e8916074ab4b4bec50115de",
+   "name": "Hypothetical Clinic Three"
+  },
+  {
+   "key": "ed25519:78b98cb49c8ed4823a59e92bc053fed892c0814ee1bc3a44a5fa6bf18142c11d",
+   "name": "Hypothetical Clinic Four"
+  },
+  {
+   "key": "ed25519:3276b9adff29d241def31aea96f49781afab0b01550615692d310a0de41168cc",
+   "name": "Hypothetical Clinic Five"
+  },
+  {
+   "key": "ed25519:0aa48c8fdeb9494daf4e82e5069db84173ad0db849a65b609e1b8e6cb1eeaa60",
+   "name": "Hypothetical Clinic Six"
+  },
+  {
+   "key": "ed25519:05439b3ea2dd5cdbb7d9a808da42deeca2ecd72bd6c2895d484d868097bb27b1",
+   "name": "Hypothetical Clinic Seven"
+  }
+ ],
+ "limit": {
+  "engine_accepts": true,
+  "in_force": 2,
+  "question": "With two members in force, would the engine stop an acknowledgment of tier B?",
+  "tier_would_be": "B"
+ },
+ "log": [
+  {
+   "accepted": true,
+   "at": "2026-12-01T15:00:00Z",
+   "chain": 0,
+   "checks": 11,
+   "event": "sha256:74ba392cae34a09bf4488227d3af9edca369d50ae2429b970ef2f8922593fa46",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Publishes the open offer: one item, three price tiers by the number of members in force",
+   "who": "Example Supply Co."
+  },
+  {
+   "accepted": true,
+   "at": "2026-12-02T10:00:00Z",
+   "chain": 0,
+   "checks": 12,
+   "event": "sha256:b35c21f6fbce0e7c8b82b2df0debea6f46a619df2e1a1c9c485bfb578dcf488f",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Signs the offer. The first of the founder's two signatures",
+   "who": "Hypothetical Open Buying Circle"
+  },
+  {
+   "accepted": null,
+   "at": "2026-12-02T10:05:00Z",
+   "chain": null,
+   "kind": "none",
+   "reason": "",
+   "rule": "",
+   "what": "Signs one Mandate for an admitting agent, good until July 1, 2027. The second and last of the founder's signatures",
+   "who": "Hypothetical Open Buying Circle"
+  },
+  {
+   "accepted": null,
+   "at": "2026-12-02T10:06:00Z",
+   "chain": null,
+   "kind": "none",
+   "reason": "",
+   "rule": "",
+   "what": "Signs one Mandate for its offer desk agent, good until the offer ends",
+   "who": "Example Supply Co."
+  },
+  {
+   "accepted": true,
+   "at": "2027-01-05T09:00:00Z",
+   "chain": 1,
+   "checks": 15,
+   "event": "sha256:42eac6a1b8c3ad1ff4fbe73d54614fa271e532fd250004c69f8aa0252f5d6540",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Asks to join, at tier C",
+   "who": "Hypothetical Clinic One"
+  },
+  {
+   "accepted": true,
+   "at": "2027-01-05T09:01:00Z",
+   "chain": 1,
+   "checks": 14,
+   "event": "sha256:13e487364174c943a54bce5b0e3ddc7c9cea9a8cae9a1a8a80dc60af84dfe7e6",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic One for the circle",
+   "who": "Admitting agent of the circle"
+  },
+  {
+   "accepted": true,
+   "at": "2027-01-05T09:02:00Z",
+   "chain": 1,
+   "checks": 18,
+   "event": "sha256:39a0d47a83c71f11740f8f2b4e38f02c0edc2b983377a8894049e98fa0bd8271",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic One for the supplier, after counting 1 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-01-19T09:00:00Z",
+   "chain": 2,
+   "checks": 15,
+   "event": "sha256:a6991236e9d51cd0eab18b4ce831f38ed51eda73015949bf67f945372b87d27c",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Asks to join, at tier C",
+   "who": "Hypothetical Clinic Two"
+  },
+  {
+   "accepted": true,
+   "at": "2027-01-19T09:01:00Z",
+   "chain": 2,
+   "checks": 14,
+   "event": "sha256:f7d0064f186f97981603f0f369716809364ef38756b44f82c1f87674b34b6e19",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Two for the circle",
+   "who": "Admitting agent of the circle"
+  },
+  {
+   "accepted": true,
+   "at": "2027-01-19T09:02:00Z",
+   "chain": 2,
+   "checks": 18,
+   "event": "sha256:cfd9513418f882b0efec4f8ce0a6de1ff3923c4151e01687eca20b27595fa0f1",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Two for the supplier, after counting 2 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-01-20T10:00:00Z",
+   "chain": 2,
+   "checks": 14,
+   "event": "sha256:5326963c7d283fb97be7d6d371e4199b0a9e86f426b518c4a9081db849e8a882",
+   "kind": "attest",
+   "reason": "",
+   "rule": "",
+   "what": "Says tier B is earned",
+   "who": "Hypothetical Clinic Two"
+  },
+  {
+   "accepted": null,
+   "at": "2027-01-20T10:01:00Z",
+   "chain": null,
+   "kind": "none",
+   "reason": "",
+   "rule": "",
+   "what": "Does not acknowledge tier B for Hypothetical Clinic Two: 2 in force. The claim stays on the record with no effect",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:00:00Z",
+   "chain": 3,
+   "checks": 15,
+   "event": "sha256:4bc88c902f93f6ae59093147ad7377f0d870cda6a4a7996ff6da80936e20698f",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Asks to join, at tier C",
+   "who": "Hypothetical Clinic Three"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:01:00Z",
+   "chain": 3,
+   "checks": 14,
+   "event": "sha256:f20bd27678ae17bedf679685141cf32a592c00d4b3f2368e1478940b4a7e7b7f",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Three for the circle",
+   "who": "Admitting agent of the circle"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:02:00Z",
+   "chain": 3,
+   "checks": 18,
+   "event": "sha256:81a0b6bb20c1b24017647bf598e6e3d4fed96e80ec05c5531eb75a751326b2e1",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Three for the supplier, after counting 3 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:10:00Z",
+   "chain": 2,
+   "checks": 13,
+   "event": "sha256:4811b25f846d8b25d5a5ed62de6549d7fccbdf39afc1c78fd9883b2cf8ed45d3",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Acknowledges tier B for Hypothetical Clinic Two, after counting 3 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:20:00Z",
+   "chain": 1,
+   "checks": 14,
+   "event": "sha256:079aac6374897e1eaf040ff0c14baf03f47e020303ccb821e25ed7efab0b00ff",
+   "kind": "attest",
+   "reason": "",
+   "rule": "",
+   "what": "Says tier B is earned",
+   "who": "Hypothetical Clinic One"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:21:00Z",
+   "chain": 1,
+   "checks": 13,
+   "event": "sha256:e640cecea6e68405eb54f7de7c0bc59961a0cb4d4375f987427519295886a0fe",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Acknowledges tier B for Hypothetical Clinic One, after counting 3 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:30:00Z",
+   "chain": 3,
+   "checks": 14,
+   "event": "sha256:98801e6cf34a46aed5696b538ddce80aa7f56536e81fcb6c20ed395350aab111",
+   "kind": "attest",
+   "reason": "",
+   "rule": "",
+   "what": "Says tier B is earned",
+   "who": "Hypothetical Clinic Three"
+  },
+  {
+   "accepted": true,
+   "at": "2027-02-09T09:31:00Z",
+   "chain": 3,
+   "checks": 13,
+   "event": "sha256:27a93a2fffffe77a1b96b01458595f2fe8c8d494a8dadfac704c4ec1f678a772",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Acknowledges tier B for Hypothetical Clinic Three, after counting 3 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-03-02T09:00:00Z",
+   "chain": 4,
+   "checks": 15,
+   "event": "sha256:62b8b2a9f4265efd90774b42c51968f508a13ef0675f92c94137a19f669720ab",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Asks to join, at tier B",
+   "who": "Hypothetical Clinic Four"
+  },
+  {
+   "accepted": true,
+   "at": "2027-03-02T09:01:00Z",
+   "chain": 4,
+   "checks": 14,
+   "event": "sha256:ebafc778cbd8be5981c219077ba9b8db201578365da30c629062bf1cf0d38e50",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Four for the circle",
+   "who": "Admitting agent of the circle"
+  },
+  {
+   "accepted": true,
+   "at": "2027-03-02T09:02:00Z",
+   "chain": 4,
+   "checks": 18,
+   "event": "sha256:9dd6c1e618bcbb43990c9a31799ff8854d0156bc7f61c2917fee4ec07151f25f",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Four for the supplier, after counting 4 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-03-10T09:00:00Z",
+   "chain": 0,
+   "checks": 14,
+   "event": "sha256:7ca8a10fe5a5a7b4e6a06f385338e7c474622dbd6187d97734166bd25192e94b",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Proposes the same offer at higher prices, open for two weeks",
+   "who": "Example Supply Co."
+  },
+  {
+   "accepted": false,
+   "at": "2027-03-11T09:00:00Z",
+   "chain": 0,
+   "checks": 7,
+   "event": "sha256:28f1a42a78cfd4ff26b57073d9085ff3c813d5f415e6a43c6efdfcb5f6942949",
+   "kind": "accept",
+   "reason": "Agent ed25519:cd0a3875… is out of bounds: the Mandate does not allow Term UP:Tiers. Out-of-bounds agent actions are invalid by definition.",
+   "rule": "A9",
+   "what": "Tries to sign the higher prices for the circle",
+   "who": "Admitting agent of the circle"
+  },
+  {
+   "accepted": true,
+   "at": "2027-03-16T09:00:00Z",
+   "chain": 5,
+   "checks": 15,
+   "event": "sha256:3206e6700be41b708461f10602521cfabc7b0987eda9aeeafc7eddcbf86c8f14",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Asks to join, at tier B. It wants 180 days' notice to leave. The Mandate allows 60 at most",
+   "who": "Hypothetical Clinic Six"
+  },
+  {
+   "accepted": false,
+   "at": "2027-03-16T09:01:00Z",
+   "chain": 5,
+   "checks": 7,
+   "event": "sha256:5faf3c7979490499f93c3aac4b23cb53313003590dfbda8a49e7a15a60db338a",
+   "kind": "accept",
+   "reason": "Agent ed25519:cd0a3875… is out of bounds: UP:Termination-Convenience parameter 'notice': period exceeds the maximum. Out-of-bounds agent actions are invalid by definition.",
+   "rule": "A9",
+   "what": "Admits Hypothetical Clinic Six for the circle",
+   "who": "Admitting agent of the circle"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:00:00Z",
+   "chain": 6,
+   "checks": 15,
+   "event": "sha256:9fef3ce2ebbed669fbc82c765d7fee51b80de3aace06f7cfef83d7c2226fb7f9",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Asks to join, at tier A",
+   "who": "Hypothetical Clinic Five"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:01:00Z",
+   "chain": 6,
+   "checks": 14,
+   "event": "sha256:3f653b0ae919ff5a81187ef56cea8dfe6571d33e47a3d24ff96f7eb4c849bc3a",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Five for the circle",
+   "who": "Admitting agent of the circle"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:02:00Z",
+   "chain": 6,
+   "checks": 18,
+   "event": "sha256:c2cab0628bd2d71632f678609bcf5cd98119143b86780b71fff08c8a1ad77aa7",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Admits Hypothetical Clinic Five for the supplier, after counting 5 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:20:00Z",
+   "chain": 1,
+   "checks": 14,
+   "event": "sha256:88ea6623d8b5f4e0852a7b43c0f05847e46db4c0749cd2e520453f61e60cfc1f",
+   "kind": "attest",
+   "reason": "",
+   "rule": "",
+   "what": "Says tier A is earned",
+   "who": "Hypothetical Clinic One"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:21:00Z",
+   "chain": 1,
+   "checks": 13,
+   "event": "sha256:2100b0a7be54663cf330bc36ae6500beae18f7a5d991ebd9a90e3115cf24663e",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Acknowledges tier A for Hypothetical Clinic One, after counting 5 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:30:00Z",
+   "chain": 2,
+   "checks": 14,
+   "event": "sha256:36903b3e982fc0cc0c00ed059bc186b027cd77459d1dcec27feb70015946d5a6",
+   "kind": "attest",
+   "reason": "",
+   "rule": "",
+   "what": "Says tier A is earned",
+   "who": "Hypothetical Clinic Two"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:31:00Z",
+   "chain": 2,
+   "checks": 13,
+   "event": "sha256:8684b9a4b9712e48759c5609652477132275f6a1b3754270ec36ecc0f63a85e0",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Acknowledges tier A for Hypothetical Clinic Two, after counting 5 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:40:00Z",
+   "chain": 3,
+   "checks": 14,
+   "event": "sha256:6a3b9ac089c170ae747b537972b169d97a35489b200f293211b74578a17cbdb2",
+   "kind": "attest",
+   "reason": "",
+   "rule": "",
+   "what": "Says tier A is earned",
+   "who": "Hypothetical Clinic Three"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:41:00Z",
+   "chain": 3,
+   "checks": 13,
+   "event": "sha256:320a08449281a4d4378097ed009fd2b06c9c3b33df2a0cfba1e697efc1a8dbc3",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Acknowledges tier A for Hypothetical Clinic Three, after counting 5 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:50:00Z",
+   "chain": 4,
+   "checks": 14,
+   "event": "sha256:54dc3c62930d9c87b0549d01e46bf3b8b55894df2f2e165b4d39f38d93912ebb",
+   "kind": "attest",
+   "reason": "",
+   "rule": "",
+   "what": "Says tier A is earned",
+   "who": "Hypothetical Clinic Four"
+  },
+  {
+   "accepted": true,
+   "at": "2027-04-06T09:51:00Z",
+   "chain": 4,
+   "checks": 13,
+   "event": "sha256:2eeaa99adaef05e97710a3426ed3e7c4199b0ec68444b1d30180e140e67b5aea",
+   "kind": "accept",
+   "reason": "",
+   "rule": "",
+   "what": "Acknowledges tier A for Hypothetical Clinic Four, after counting 5 in force",
+   "who": "Offer desk agent of the supplier"
+  },
+  {
+   "accepted": true,
+   "at": "2027-07-12T09:00:00Z",
+   "chain": 7,
+   "checks": 15,
+   "event": "sha256:d0917961e3b95163e4ada89761947cf33cc3e9fbe73fe700be12b0793ed77813",
+   "kind": "propose",
+   "reason": "",
+   "rule": "",
+   "what": "Asks to join, at tier A. The admitting agent's Mandate ended on July 1",
+   "who": "Hypothetical Clinic Seven"
+  },
+  {
+   "accepted": false,
+   "at": "2027-07-12T09:01:00Z",
+   "chain": 7,
+   "checks": 7,
+   "event": "sha256:154504a9d82b19ba3e2092c3ce8b73acde8c7c0dbaff07a0f96aca28f42148cf",
+   "kind": "accept",
+   "reason": "Agent ed25519:cd0a3875… is out of bounds: the Mandate is not in force at 2027-07-12T09:01:00Z (valid 2026-12-02T10:00:00Z to 2027-07-01T00:00:00Z). Out-of-bounds agent actions are invalid by definition.",
+   "rule": "A9",
+   "what": "Admits Hypothetical Clinic Seven for the circle",
+   "who": "Admitting agent of the circle"
+  }
+ ],
+ "master": "sha256:74ba392cae34a09bf4488227d3af9edca369d50ae2429b970ef2f8922593fa46",
+ "rendered": {
+  "offer": "# Open offer (hypothetical)\n\nSpec version: UP/0.1-draft\nAgreement hash: sha256:843c5fbbd2d26befeb4d43c97427f0fdd8a7038bc5c3425eef5962fcd38d3575\n\n## Parties\n\n- Hypothetical Open Buying Circle, as the Aggregator (key ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499)\n- Example Supply Co., as the Supplier (key ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896)\n\n## Terms\n\n### 1. Term of agreement (UP:Fixed-Term, clause \"term\")\n\nThis Agreement is in force from 1 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC.\n\n### 2. Tiered price schedule (UP:Tiers, clause \"tiers\")\n\nThe following tiers apply. Tier A: Hypothetical: five or more participations are in force under this agreement. Tier B: Hypothetical: three or more participations are in force under this agreement. Tier C: Hypothetical: any participating Member. The price of each Item in each tier is: GTIN 00000000000017: A: USD 9.10; B: USD 9.40; C: USD 9.80. Whether a Member meets a tier's conditions is established by that Member's attestation and the Supplier's acknowledgment, as set out in the tier selection clause of the Member's participation.\n\n### 3. Termination for convenience (UP:Termination-Convenience, clause \"exit\")\n\nThe Supplier may terminate this Agreement without cause by notice. Termination takes effect 90 days after the notice is given.\n\n## Signatures\n\nEach party below signs the agreement identified by sha256:843c5fbbd2d26befeb4d43c97427f0fdd8a7038bc5c3425eef5962fcd38d3575. The signed text above is generated from that agreement and the Term definitions it pins by hash, so the text and the data cannot differ.\n\n- Hypothetical Open Buying Circle (the Aggregator): signature over sha256:843c5fbbd2d26befeb4d43c97427f0fdd8a7038bc5c3425eef5962fcd38d3575\n- Example Supply Co. (the Supplier): signature over sha256:843c5fbbd2d26befeb4d43c97427f0fdd8a7038bc5c3425eef5962fcd38d3575\n",
+  "participation": "# Participation of Hypothetical Clinic One\n\nSpec version: UP/0.1-draft\nAgreement hash: sha256:9f7d10ef6d46af53bca90608b51180bfb05da49616f371f2a2a6b8a6cf3e82fd\n\n## Parties\n\n- Hypothetical Open Buying Circle, as the Aggregator (key ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499)\n- Hypothetical Clinic One, as the Member (key ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a)\n- Example Supply Co., as the Supplier (key ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896)\n\n## Terms\n\n### 1. Participation in an aggregator agreement (UP:Participation, clause \"participation\")\n\nThis Agreement is a participation under the agreement identified by sha256:74ba392cae34a09bf4488227d3af9edca369d50ae2429b970ef2f8922593fa46. The Aggregator and the Supplier of that agreement are parties to this one in the same roles. This Agreement is in force only while that agreement is in force.\n\n### 2. Tier attestation and selection (UP:Tier-Selection, clause \"tier\")\n\nThe Member's tier is C until changed under this clause. The Member may attest that it meets the conditions of another tier, stating the basis. The change takes effect when the Supplier acknowledges the attestation, upon acknowledgment.\n\n### 3. Term of agreement (UP:Fixed-Term, clause \"term\")\n\nThis Agreement is in force from 5 January 2027, 00:00 UTC until 1 January 2028, 00:00 UTC.\n\n### 4. Termination for convenience (UP:Termination-Convenience, clause \"exit\")\n\nThe Member may terminate this Agreement without cause by notice. Termination takes effect 30 days after the notice is given.\n\n## Signatures\n\nEach party below signs the agreement identified by sha256:9f7d10ef6d46af53bca90608b51180bfb05da49616f371f2a2a6b8a6cf3e82fd. The signed text above is generated from that agreement and the Term definitions it pins by hash, so the text and the data cannot differ.\n\n- Hypothetical Open Buying Circle (the Aggregator): signature over sha256:9f7d10ef6d46af53bca90608b51180bfb05da49616f371f2a2a6b8a6cf3e82fd\n- Hypothetical Clinic One (the Member): signature over sha256:9f7d10ef6d46af53bca90608b51180bfb05da49616f371f2a2a6b8a6cf3e82fd\n- Example Supply Co. (the Supplier): signature over sha256:9f7d10ef6d46af53bca90608b51180bfb05da49616f371f2a2a6b8a6cf3e82fd\n"
+ },
+ "spec": "UP/0.1-draft",
+ "terms_used": [
+  {
+   "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+   "id": "UP:Fixed-Term"
+  },
+  {
+   "def": "sha256:d93331fba3ba3e376b1e9b40ee1ea9dedecdc1db8da49981aaa4ce56bbc39f70",
+   "id": "UP:Tiers"
+  },
+  {
+   "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+   "id": "UP:Termination-Convenience"
+  },
+  {
+   "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+   "id": "UP:Participation"
+  },
+  {
+   "def": "sha256:caca2ea12ee3bdab2d1c22cd36ffa18970e3e65991a60b9ca0724982f0e710e5",
+   "id": "UP:Tier-Selection"
+  }
+ ],
+ "variant": {
+  "join_accepted": true,
+  "member_price": {
+   "currency": "USD",
+   "value": "9.80"
+  },
+  "member_status": "active",
+  "offer_issues": [],
+  "offer_signatures_needed": 1,
+  "offer_status": "active",
+  "shape": "The supplier holds both the aggregator and the supplier role"
+ },
+ "views": [
+  {
+   "at": "2027-01-19T12:00:00Z",
+   "in_force": 2,
+   "master": "active",
+   "members": [
+    {
+     "member": "Hypothetical Clinic One",
+     "price": {
+      "currency": "USD",
+      "value": "9.80"
+     },
+     "state": "sha256:b4f1ab4c2c3d9c91b02aae155a50786f6c675ca78ec8fe7e4c96e3d10b054d04",
+     "status": "active",
+     "tier": "C"
+    },
+    {
+     "member": "Hypothetical Clinic Two",
+     "price": {
+      "currency": "USD",
+      "value": "9.80"
+     },
+     "state": "sha256:06ff1c794856b34831574917a430c87c61180e2807fe759ff515e2fceaa211e2",
+     "status": "active",
+     "tier": "C"
+    }
+   ],
+   "title": "Two members"
+  },
+  {
+   "at": "2027-01-21T00:00:00Z",
+   "in_force": 2,
+   "master": "active",
+   "members": [
+    {
+     "member": "Hypothetical Clinic One",
+     "price": {
+      "currency": "USD",
+      "value": "9.80"
+     },
+     "state": "sha256:b4f1ab4c2c3d9c91b02aae155a50786f6c675ca78ec8fe7e4c96e3d10b054d04",
+     "status": "active",
+     "tier": "C"
+    },
+    {
+     "member": "Hypothetical Clinic Two",
+     "price": {
+      "currency": "USD",
+      "value": "9.80"
+     },
+     "state": "sha256:b071573aedf43d05354db0381ef9e7995f3ac03e3f19cddab806690559e0adac",
+     "status": "active",
+     "tier": "C"
+    }
+   ],
+   "title": "A claim made too early changes nothing"
+  },
+  {
+   "at": "2027-02-10T00:00:00Z",
+   "in_force": 3,
+   "master": "active",
+   "members": [
+    {
+     "member": "Hypothetical Clinic One",
+     "price": {
+      "currency": "USD",
+      "value": "9.40"
+     },
+     "state": "sha256:36071376ac9f8eb64747e4e4600e2234c4dc2d611f276c3e7023e1f16d407b54",
+     "status": "active",
+     "tier": "B"
+    },
+    {
+     "member": "Hypothetical Clinic Two",
+     "price": {
+      "currency": "USD",
+      "value": "9.40"
+     },
+     "state": "sha256:3a4266446f29ee03e1205689813933d7b3da2aa836b8a28af1f7d3802520819c",
+     "status": "active",
+     "tier": "B"
+    },
+    {
+     "member": "Hypothetical Clinic Three",
+     "price": {
+      "currency": "USD",
+      "value": "9.40"
+     },
+     "state": "sha256:04ef99f43a74d61e0b6e732701ba2c18ecb36283c59e29aa0888f97b7cf169de",
+     "status": "active",
+     "tier": "B"
+    }
+   ],
+   "title": "Three members: the price steps down for all three"
+  },
+  {
+   "at": "2027-03-03T00:00:00Z",
+   "in_force": 4,
+   "master": "active",
+   "members": [
+    {
+     "member": "Hypothetical Clinic One",
+     "price": {
+      "currency": "USD",
+      "value": "9.40"
+     },
+     "state": "sha256:36071376ac9f8eb64747e4e4600e2234c4dc2d611f276c3e7023e1f16d407b54",
+     "status": "active",
+     "tier": "B"
+    },
+    {
+     "member": "Hypothetical Clinic Two",
+     "price": {
+      "currency": "USD",
+      "value": "9.40"
+     },
+     "state": "sha256:3a4266446f29ee03e1205689813933d7b3da2aa836b8a28af1f7d3802520819c",
+     "status": "active",
+     "tier": "B"
+    },
+    {
+     "member": "Hypothetical Clinic Three",
+     "price": {
+      "currency": "USD",
+      "value": "9.40"
+     },
+     "state": "sha256:04ef99f43a74d61e0b6e732701ba2c18ecb36283c59e29aa0888f97b7cf169de",
+     "status": "active",
+     "tier": "B"
+    },
+    {
+     "member": "Hypothetical Clinic Four",
+     "price": {
+      "currency": "USD",
+      "value": "9.40"
+     },
+     "state": "sha256:a3490f94b96b4cd046f3734a9993ab54e319630b8ef39269060df42bbf73d3e4",
+     "status": "active",
+     "tier": "B"
+    }
+   ],
+   "title": "Four members"
+  },
+  {
+   "at": "2027-04-07T00:00:00Z",
+   "in_force": 5,
+   "master": "active",
+   "members": [
+    {
+     "member": "Hypothetical Clinic One",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:0cfe763e5afbaf483bc2dfde1eef0772a3e3d9c2b69240ca96b460266c58fddf",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Two",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:69bb6fc8edf250a1343b1fc0b6a6f36a1accbcafaae33aa110cd9bea030ee04d",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Three",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:75bbd571a1bdedc5fc21d2fbb8bee31d942971147c47753a4e5b71b9bb49f710",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Four",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:97dcab0f7220db1513921166568b0235932fd366deb9836cb0902ef7195a7a3f",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Five",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:d27b8f5b4602c8d930baf037ad6156f16da52a5408f30ae7fc7d0af23a4c4b0e",
+     "status": "active",
+     "tier": "A"
+    }
+   ],
+   "title": "Five members: the price steps down again"
+  },
+  {
+   "at": "2027-08-01T00:00:00Z",
+   "in_force": 5,
+   "master": "active",
+   "members": [
+    {
+     "member": "Hypothetical Clinic One",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:0cfe763e5afbaf483bc2dfde1eef0772a3e3d9c2b69240ca96b460266c58fddf",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Two",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:69bb6fc8edf250a1343b1fc0b6a6f36a1accbcafaae33aa110cd9bea030ee04d",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Three",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:75bbd571a1bdedc5fc21d2fbb8bee31d942971147c47753a4e5b71b9bb49f710",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Four",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:97dcab0f7220db1513921166568b0235932fd366deb9836cb0902ef7195a7a3f",
+     "status": "active",
+     "tier": "A"
+    },
+    {
+     "member": "Hypothetical Clinic Five",
+     "price": {
+      "currency": "USD",
+      "value": "9.10"
+     },
+     "state": "sha256:d27b8f5b4602c8d930baf037ad6156f16da52a5408f30ae7fc7d0af23a4c4b0e",
+     "status": "active",
+     "tier": "A"
+    }
+   ],
+   "title": "August: closed to new members, unchanged for the five"
+  }
+ ],
+ "what_if_withdrawn": {
+  "asked_at": "2027-12-31T00:00:00Z",
+  "master": "terminated",
+  "members": [
+   {
+    "member": "Hypothetical Clinic One",
+    "status": "suspended"
+   },
+   {
+    "member": "Hypothetical Clinic Two",
+    "status": "suspended"
+   },
+   {
+    "member": "Hypothetical Clinic Three",
+    "status": "suspended"
+   },
+   {
+    "member": "Hypothetical Clinic Four",
+    "status": "suspended"
+   },
+   {
+    "member": "Hypothetical Clinic Five",
+    "status": "suspended"
+   }
+  ],
+  "notice": "2027-10-01T00:00:00Z"
+ }
+}

@@ -217,6 +217,13 @@
    "kind": "experiment",
    "title": "An agent's signature, in four parts",
    "brief": "The agent signature display in four parts, after three rounds of rework. 308 of 312 answers right in the last reading."
+  },
+  {
+   "number": 32,
+   "slug": "a-group-that-is-only-an-agreement",
+   "kind": "experiment",
+   "title": "A purchasing group that is only an agreement",
+   "brief": "One open offer, one Mandate and an agent ran a five-member buying group with no organization. The engine does not count members."
   }
  ]
 }

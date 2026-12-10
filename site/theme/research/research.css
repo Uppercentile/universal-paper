@@ -767,3 +767,66 @@ article.prose figure.rs-ag.rs-ag a.rs-ag-full { display: block; border: 0; backg
 .rs-ag-rd col:nth-child(1) { width: 21%; } .rs-ag-rd col:nth-child(2) { width: 29%; } .rs-ag-rd col:nth-child(3) { width: 15%; } .rs-ag-rd col:nth-child(4) { width: 35%; }
 .rs-ag-rd td { vertical-align: top; font-size: 13px; line-height: 1.5; } .rs-ag-rd td:first-child { font-weight: 600; }
 .rs-ag-r4 tr.grp td, .rs-ag-rd tr.grp td { padding-top: 16px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--ag-ink3); border-bottom: 1.5px solid var(--ag-ink); }
+
+/* Research Experiment 032: five figures set in type. Every class starts with og-. Uses the site's own tokens and declares no font. */
+.og-fig { margin: 40px 0; padding: 28px 30px 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.og-fig figcaption { margin: 0 0 18px; font: 400 22px/1.22 var(--serif); letter-spacing: -.012em; color: var(--ink); }
+.og-fig .og-n { display: block; margin: 0 0 8px; font: 600 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.cg .prose .og-fig p { margin: 0; max-width: none; }
+.cg .prose .og-fig .og-sub { margin: -8px 0 18px; font-size: 15px; line-height: 1.5; color: var(--ink-3); overflow-wrap: anywhere; }
+.cg .prose .og-fig .og-sub code { font-size: 12.5px; }
+
+/* Figure 1: the clause, as rendered */
+.cg .prose .og-text .og-h { margin: 0 0 10px; font: 600 12.5px/1.4 var(--sans); color: var(--ink-3); }
+.cg .prose .og-text .og-clause { font: 400 19px/1.6 var(--serif); color: var(--ink); }
+.og-text .og-key { background: linear-gradient(transparent 62%, rgba(235, 104, 52, .22) 62%); }
+
+/* Figure 2: the Mandate as data */
+.cg .prose .og-data pre { margin: 0; max-height: none; }
+.cg .prose .og-data pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Figure 3: what each member pays */
+.og-scroll { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.cg .prose .og-led table { display: table; width: 100%; min-width: 520px; margin: 0; border-collapse: collapse; background: none; border: 0; border-radius: 0; table-layout: fixed; }
+.cg .prose .og-led th:first-child { width: 30%; }
+.cg .prose .og-led th, .cg .prose .og-led td { padding: 13px 10px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: right; white-space: nowrap; }
+.cg .prose .og-led thead th { padding-top: 0; font: 600 11px/1 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.cg .prose .og-led th:first-child { text-align: left; padding-left: 0; }
+.cg .prose .og-led tbody th { font: 500 15.5px/1.2 var(--sans); font-variation-settings: normal; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.cg .prose .og-led td { font: 400 17px/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.cg .prose .og-led td.og-step { font-weight: 700; color: var(--coral); }
+.og-led td.og-none span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.og-led td.og-none::after { content: "\00b7"; color: var(--ink-3); opacity: .6; }
+.cg .prose .og-led tr.og-count th, .cg .prose .og-led tr.og-count td { border-bottom: 0; padding-bottom: 0; font-size: 13.5px; color: var(--ink-3); }
+.cg .prose .og-led tr.og-count th { font-weight: 500; }
+
+/* Figure 4: three refusals */
+.cg .prose .og-ref ol { list-style: none; margin: 0; padding: 0; }
+.cg .prose .og-ref li { margin: 0; padding: 18px 0; border-top: 1px solid var(--line); }
+.cg .prose .og-ref li:first-child { padding-top: 0; border-top: 0; }
+.cg .prose .og-ref li:last-child { padding-bottom: 0; }
+.cg .prose .og-ref .og-try { font: 400 17px/1.5 var(--sans); color: var(--ink); }
+.cg .prose .og-ref .og-said { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 12px; align-items: baseline; margin-top: 10px; }
+.og-fig .og-l, .og-ask dt { font: 600 11px/1.5 var(--mono); font-variation-settings: "MONO" 1; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.cg .prose .og-ref .og-said code { display: block; padding: .7em .9em; border-radius: 8px; background: var(--navy); color: var(--lilac); font-size: 12.5px; line-height: 1.55; white-space: normal; overflow-wrap: anywhere; }
+
+/* Figure 5: one question, one answer */
+.og-ask dl { margin: 0; }
+.og-ask dl > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+.og-ask dl > div:first-child { padding-top: 0; border-top: 0; }
+.og-ask dl > div:last-child { padding-bottom: 0; }
+.og-ask dd { margin: 0; font: 400 19px/1.45 var(--serif); color: var(--ink); }
+.og-ask dd.og-no { color: var(--navy); font-weight: 500; }
+
+@media (max-width: 640px) {
+  .og-fig { padding: 22px 18px 20px; }
+  .cg .prose .og-text .og-clause, .og-ask dd { font-size: 17px; }
+  .cg .prose .og-ref .og-said, .og-ask dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .cg .prose .og-led table { min-width: 0; }
+  .cg .prose .og-led th:first-child { width: 28%; }
+  .cg .prose .og-led th, .cg .prose .og-led td { padding: 12px 0 12px 4px; }
+  .cg .prose .og-led td { font-size: 13px; }
+  .cg .prose .og-led tbody th { font-size: 13.5px; white-space: normal; }
+  .cg .prose .og-led thead th { font-size: 9.5px; letter-spacing: 0; }
+  .cg .prose .og-led tr.og-count th, .cg .prose .og-led tr.og-count td { font-size: 12px; }
+}

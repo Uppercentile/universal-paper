@@ -1,0 +1,419 @@
+{
+ "chains": [
+  [
+   {
+    "at": "2026-12-01T15:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-01-01T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:d93331fba3ba3e376b1e9b40ee1ea9dedecdc1db8da49981aaa4ce56bbc39f70",
+        "n": "tiers",
+        "params": {
+         "prices": [
+          {
+           "by": {
+            "A": {
+             "currency": "USD",
+             "value": "9.10"
+            },
+            "B": {
+             "currency": "USD",
+             "value": "9.40"
+            },
+            "C": {
+             "currency": "USD",
+             "value": "9.80"
+            }
+           },
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           }
+          }
+         ],
+         "tiers": [
+          {
+           "conditions": "Hypothetical: five or more participations are in force under this agreement",
+           "name": "A"
+          },
+          {
+           "conditions": "Hypothetical: three or more participations are in force under this agreement",
+           "name": "B"
+          },
+          {
+           "conditions": "Hypothetical: any participating Member",
+           "name": "C"
+          }
+         ]
+        },
+        "term": "UP:Tiers"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "supplier"
+         ],
+         "notice": {
+          "count": 90,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Open offer held by the supplier alone (hypothetical)",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+      "sig": "bf79846ee97c320ca1e1fcff9b4b9aa1af99f05d9775aabfc9d4a496c2aead5bea940efcca81eacdb139cdd112f0824215962ecc73bf4349bdca93e505b8190e"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-01-05T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:f7cdb96027b55cbac7dabe9394005aa735b4fcd7d9a277059caa0a9696ab4974"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:caca2ea12ee3bdab2d1c22cd36ffa18970e3e65991a60b9ca0724982f0e710e5",
+        "n": "tier",
+        "params": {
+         "effective": "on-ack",
+         "initial": "C",
+         "tiers_clause": "tiers"
+        },
+        "term": "UP:Tier-Selection"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-01-05T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic One",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a",
+         "name": "Hypothetical Clinic One"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a",
+      "sig": "92cb6a738f55f78375f24267a3de85a972b46b18eafa36e2890414ef9c332e685d78086517af7cbacd0180d412cc1ba14eddd1164bfb186e5a8b40ac43e06e0d"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-01-05T09:02:00Z",
+    "body": {
+     "target": "sha256:413812c47492e4e361f5dc7a386e68e48b8ab7c14ea6798b5056447399ca8cfb"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:413812c47492e4e361f5dc7a386e68e48b8ab7c14ea6798b5056447399ca8cfb",
+    "kind": "accept",
+    "prev": "sha256:b050027d15ddc0743c2d32237e614bc56f21cb936a00bc26d5285d1dfce78284",
+    "sigs": [
+     {
+      "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+      "sig": "1815307efd61022b12b8455fe822231f4cb1489a8ac955ecb1475eea1eae1a5578f7a1faa4610d525528693996c550c18b0df977eb787d49221271f13e62c007"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ]
+ ],
+ "mandates": [],
+ "spec": "UP/0.1-draft",
+ "terms": [
+  {
+   "claims": {},
+   "forms": [
+    {
+     "end": {
+      "param": "end"
+     },
+     "form": "Window",
+     "start": {
+      "param": "start"
+     }
+    }
+   ],
+   "id": "UP:Fixed-Term",
+   "params": {
+    "end": {
+     "doc": "First instant the Agreement is no longer in force.",
+     "type": "Time"
+    },
+    "start": {
+     "doc": "First instant the Agreement is in force.",
+     "type": "Time"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "This Agreement is in force from {{start|time}} until {{end|time}}.",
+   "spec": "UP/0.1-draft",
+   "title": "Term of agreement",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {},
+   "forms": [
+    {
+     "form": "Valuation",
+     "source": {
+      "options": {
+       "param": "tiers"
+      },
+      "table": {
+       "param": "prices"
+      }
+     }
+    }
+   ],
+   "id": "UP:Tiers",
+   "params": {
+    "prices": {
+     "doc": "Price of each Item in each tier.",
+     "type": "[{item: Identifier, by: {<tier>: Amount}}]"
+    },
+    "tiers": {
+     "doc": "The tiers, in order, with descriptive qualification conditions.",
+     "type": "[{name: Name, conditions: string}]"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "The following tiers apply. {{#each tiers}}Tier {{name}}: {{conditions}}. {{/each}}The price of each Item in each tier is: {{#each prices}}{{item}}: {{by|amount}}. {{/each}}Whether a Member meets a tier's conditions is established by that Member's attestation and the Supplier's acknowledgment, as set out in the tier selection clause of the Member's participation.",
+   "spec": "UP/0.1-draft",
+   "title": "Tiered price schedule",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {
+    "UP:Termination-Convenience/notice": {
+     "data": {},
+     "doc": "Notice of termination."
+    }
+   },
+   "forms": [
+    {
+     "form": "Exit",
+     "holders": {
+      "param": "holders"
+     },
+     "notice": {
+      "param": "notice"
+     }
+    }
+   ],
+   "id": "UP:Termination-Convenience",
+   "params": {
+    "holders": {
+     "doc": "Roles that may terminate.",
+     "type": "[Role]"
+    },
+    "notice": {
+     "doc": "Time from notice to termination.",
+     "type": "Period"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "{{holders|role}} may terminate this Agreement without cause by notice. Termination takes effect {{notice|period}} after the notice is given.",
+   "spec": "UP/0.1-draft",
+   "title": "Termination for convenience",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {},
+   "forms": [
+    {
+     "bind": [
+      "aggregator",
+      "supplier"
+     ],
+     "form": "Link",
+     "parent": {
+      "param": "parent"
+     }
+    }
+   ],
+   "id": "UP:Participation",
+   "params": {
+    "parent": {
+     "doc": "The chain of the parent Agreement.",
+     "type": "ChainId"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "This Agreement is a participation under the agreement identified by {{parent}}. The Aggregator and the Supplier of that agreement are parties to this one in the same roles. This Agreement is in force only while that agreement is in force.",
+   "spec": "UP/0.1-draft",
+   "title": "Participation in an aggregator agreement",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {
+    "UP:Tier-Selection/selects": {
+     "data": {
+      "basis": "string",
+      "option": "Name"
+     },
+     "doc": "The Member attests that it meets the conditions of the named tier, stating the basis."
+    }
+   },
+   "forms": [
+    {
+     "ack": [
+      "supplier"
+     ],
+     "effective": {
+      "param": "effective"
+     },
+     "form": "Selection",
+     "initial": {
+      "param": "initial"
+     },
+     "options": {
+      "from": {
+       "clause": {
+        "param": "tiers_clause"
+       },
+       "link": true
+      }
+     },
+     "subject": "member"
+    }
+   ],
+   "id": "UP:Tier-Selection",
+   "params": {
+    "effective": {
+     "doc": "When an acknowledged selection takes effect.",
+     "type": "\"on-ack\" | {next: Period}"
+    },
+    "initial": {
+     "doc": "Tier in effect before any selection.",
+     "type": "Name"
+    },
+    "tiers_clause": {
+     "doc": "Name of the Tiers clause in the parent Agreement.",
+     "type": "Name"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "The Member's tier is {{initial}} until changed under this clause. The Member may attest that it meets the conditions of another tier, stating the basis. The change takes effect when the Supplier acknowledges the attestation, {{effective|effective}}.",
+   "spec": "UP/0.1-draft",
+   "title": "Tier attestation and selection",
+   "type": "TermDefinition"
+  }
+ ],
+ "type": "Bundle"
+}
