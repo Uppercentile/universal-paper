@@ -1,0 +1,134 @@
+<p class="intro"><a href="/research/a-group-that-is-only-an-agreement/">Experiment 032</a> built a buying group from one offer and one Mandate, and found one gap. The engine does not count members, so each step down in price rests on the supplier&rsquo;s agent. This experiment closes that gap in a prototype and measures what closing it costs. Every party, price and date is hypothetical.</p>
+
+{{RESULT}}
+
+<h2>The claim</h2>
+
+<p class="rs-pull">An engine can decide a tier that depends on how many members are in force, from the record alone, with no claim and no acknowledgment, and with the published engine file left as it is.</p>
+
+<p>In the published language a tier&rsquo;s conditions are words. A member attests that it meets them and the supplier acknowledges. In Experiment 032 an acknowledgment of the three-member price would have been accepted with two members in force.</p>
+
+<p>This is a prototype, not a proposal. It adds no event kind, no role and no field to an event. It does need one thing the language does not have: a number inside a tier that an engine acts on.</p>
+
+<h2>Two ways to count</h2>
+
+<p>The published Term has no place for the number. A tier with one extra field is refused under rule <a href="/spec/axioms/">A1</a>.</p>
+
+<pre data-lang="text"><code>clause 'tiers': parameter tiers[0] must have exactly the fields name, conditions</code></pre>
+
+<p>So the prototype uses three research Terms. Each is a copy of a published Term with the smallest change, and each uses only the six published clause forms. What makes them count is <a href="/research/letting-the-engine-count/count-addon.js">an add-on of 70 lines</a>, loaded after the published engine file. That file stays the same, byte for byte.</p>
+
+<p>The add-on counts in two ways.</p>
+
+<ul><li><strong>Counted.</strong> There is no claim and no acknowledgment. A member&rsquo;s tier is the one whose count is met at that moment.</li> <li><strong>Guarded.</strong> Claims and acknowledgments stay as published. The engine refuses an acknowledgment when the count is short.</li></ul>
+
+<figure class="og-fig og-text" id="figure-1"><figcaption><span class="og-n">Figure 1</span> The counted price clause, as the engine renders it</figcaption> <p class="og-sub">A research Term. It is not in the library.</p> <p class="og-h">2. Tiered price schedule, set by count (Research:Counted-Tiers, clause "tiers")</p> <p class="og-clause">The following tiers apply. Tier A: Hypothetical: the full group. It applies while 5 or more participations are in force under this agreement. Tier B: Hypothetical: a small group. It applies while 3 or more participations are in force under this agreement. Tier C: Hypothetical: any participating Member. It applies while 1 or more participations are in force under this agreement. The price of each Item in each tier is: GTIN 00000000000017: A: USD 9.10; B: USD 9.40; C: USD 9.80. <span class="og-key">A Member&rsquo;s tier at any time is the tier with the highest count that is met at that time. No attestation and no acknowledgment is needed.</span></p></figure>
+
+<h2>The same year, three ways</h2>
+
+<p>The year from Experiment 032 was built three times. The first build is the bundle of Experiment 032, to the byte.</p>
+
+<figure class="og-fig og-cmp" id="figure-2"><figcaption><span class="og-n">Figure 2</span> One year, built three ways</figcaption> <table><thead><tr><th scope="col">In the record</th> <th scope="col">As published</th> <th scope="col">Guarded</th> <th scope="col">Counted</th></tr></thead> <tbody><tr><th scope="row">Signed events</th> <td data-th="As published"><b>37</b></td> <td data-th="Guarded"><b>37</b></td> <td data-th="Counted" class="og-step"><b>23</b></td></tr> <tr><th scope="row">Tier claims by members</th> <td data-th="As published"><b>7</b></td> <td data-th="Guarded"><b>7</b></td> <td data-th="Counted" class="og-step"><b>0</b></td></tr> <tr><th scope="row">Acknowledgments by the supplier&rsquo;s agent</th> <td data-th="As published"><b>7</b></td> <td data-th="Guarded"><b>7</b></td> <td data-th="Counted" class="og-step"><b>0</b></td></tr> <tr><th scope="row">Acts of the group&rsquo;s agent that were refused</th> <td data-th="As published"><b>3</b></td> <td data-th="Guarded"><b>3</b></td> <td data-th="Counted"><b>3</b></td></tr></tbody></table></figure>
+
+<p>In all three, every member pays the same price at the same six moments as in Experiment 032, and the group&rsquo;s agent is refused the same three times. The counted year needs 14 fewer signed events, because no member claims a tier and no agent acknowledges one.</p>
+
+<h2>What counting fixes</h2>
+
+<p>Two acts were signed for real this time. In Experiment 032 the first was only asked as a what-if.</p>
+
+<figure class="og-fig og-cmp" id="figure-3"><figcaption><span class="og-n">Figure 3</span> Two acts the published language cannot stop</figcaption> <p class="og-sub">The price is the one the engine reads afterward, in USD.</p> <table><thead><tr><th scope="col">The act</th> <th scope="col">As published</th> <th scope="col">Guarded</th> <th scope="col">Counted</th></tr></thead> <tbody><tr><th scope="row">With two members in force, the supplier&rsquo;s agent acknowledges the three-member price</th> <td data-th="As published"><b>9.40</b> <span>Accepted</span></td> <td data-th="Guarded" class="og-step"><b>9.80</b> <span>Refused</span></td> <td data-th="Counted" class="og-step"><b>9.80</b> <span>Nothing to acknowledge</span></td></tr> <tr><th scope="row">With three members in force, the supplier&rsquo;s agent never answers a claim</th> <td data-th="As published"><b>9.80</b> <span>The price stays up</span></td> <td data-th="Guarded"><b>9.80</b> <span>The price stays up</span></td> <td data-th="Counted" class="og-step"><b>9.40</b> <span>No answer is needed</span></td></tr></tbody></table></figure>
+
+<p>Counting takes the supplier&rsquo;s agent out of the step down. It cannot give a price early and it cannot hold one back. The guard stops only the first. In the counted year a member that tries to claim a tier outright is refused under rule A11, because the Term defines no such claim.</p>
+
+<h2>What counting costs</h2>
+
+<p>Five tests, each run three ways.</p>
+
+<figure class="og-fig og-cmp" id="figure-4"><figcaption><span class="og-n">Figure 4</span> Five tests of cost</figcaption> <p class="og-sub">Prices are in USD, as the engine reads them.</p> <table><thead><tr><th scope="col">The test</th> <th scope="col">As published</th> <th scope="col">Guarded</th> <th scope="col">Counted</th></tr></thead> <tbody><tr><th scope="row">A price moves. Does the member&rsquo;s state fingerprint move?</th> <td data-th="As published"><b>Yes</b></td> <td data-th="Guarded"><b>Yes</b></td> <td data-th="Counted" class="og-step"><b>No</b></td></tr> <tr><th scope="row">Chains read to answer one price</th> <td data-th="As published"><b>2 of 8</b></td> <td data-th="Guarded"><b>2 of 8</b></td> <td data-th="Counted" class="og-step"><b>8 of 8</b></td></tr> <tr><th scope="row">The price a member reads from its own participation and the offer alone. The whole record says 9.10</th> <td data-th="As published"><b>9.10</b></td> <td data-th="Guarded" class="og-step"><b>9.80</b> <span>3 events refused</span></td> <td data-th="Counted" class="og-step"><b>9.80</b></td></tr> <tr><th scope="row">A participation is signed late and dated January 10. Another member&rsquo;s price on January 21</th> <td data-th="As published"><b>9.80</b> <span>Unchanged</span></td> <td data-th="Guarded"><b>9.80</b> <span>Unchanged</span></td> <td data-th="Counted" class="og-step"><b>9.40</b> <span>It was 9.80</span></td></tr> <tr><th scope="row">A member leaves. What the other four pay</th> <td data-th="As published"><b>9.10</b></td> <td data-th="Guarded"><b>9.10</b></td> <td data-th="Counted" class="og-step"><b>9.40</b></td></tr></tbody></table></figure>
+
+<p><strong>The fingerprint goes quiet.</strong> When the third clinic joined, the first clinic&rsquo;s price went from 9.80 to 9.40. Nothing was signed on that clinic&rsquo;s chain or on the offer, so both state fingerprints stayed the same. The site&rsquo;s answer to <a href="/research/trace-freshness/">Question 007</a> is to compare a state fingerprint with the current one. For a counted price that check passes after the price has changed.</p>
+
+<p><strong>One price needs the whole record.</strong> As published, a price is read from two chains: the offer and the member&rsquo;s own participation. Counted, it is read from all 8. A member that holds only its own two chains reads 9.80 when the whole record says 9.10.</p>
+
+<p><strong>The past can move.</strong> A participation signed late and dated January 10 is accepted by both engines. As published it changes nothing for anyone else. Counted, it changes the price read for another member on January 21. Guarded, the price holds, but a verdict can move: in the record with the early acknowledgment, the late participation turns that refused acknowledgment into an accepted one, and the member&rsquo;s price goes from 9.80 to 9.40.</p>
+
+<p><strong>Prices go back up by themselves.</strong> When one of five members leaves, the other four pay 9.40 from that day in the counted year, with nothing signed on their chains. As published they stay at 9.10, because an acknowledged tier holds until someone changes it. Which of the two a group wants is a business choice. Counting makes it for them.</p>
+
+<p><strong>The engine counts keys.</strong> One clinic that joined with five keys reached the lowest price alone. The supplier&rsquo;s agent still admits each participation, and that is now the only gate.</p>
+
+<p><strong>The guard is the worse of the two.</strong> It makes whether an event is valid depend on other chains. A holder with part of the record refuses 3 events that the whole record accepts.</p>
+
+<h2>An engine that does not know the rule</h2>
+
+<p>The hosted Python engine was not changed. It was sent the same bundles.</p>
+
+<ul><li>The year as published and the guarded year: the two engines agree on every verdict, every state fingerprint and every price.</li> <li>The counted year: they agree on all 23 verdicts and all 8 chain fingerprints. The Python engine then gives no price for any member, 15 of 15. It does not give a wrong one.</li> <li>An early acknowledgment under the guard: the Python engine accepts what the add-on refuses. From the same record the two read different prices, 9.40 and 9.80, and different state fingerprints.</li></ul>
+
+<p>So a counted Term needs every engine to know it, or to refuse an agreement that uses it. An engine that accepts the record and gives no price is the mild failure. Two engines that read different prices from one record is the one to avoid, and the guard produces it.</p>
+
+<h2>Saying what was counted</h2>
+
+<p>One repair needs no change to the language. An answer that rests on a count can say what it counted: the number, and one fingerprint over the chains counted.</p>
+
+<figure class="og-fig og-data" id="figure-5"><figcaption><span class="og-n">Figure 5</span> An answer that says what it counted</figcaption> <p class="og-sub">A sketch, not a format. Clinic One on February 10, 2027.</p> <pre data-lang="json"><code>{
+  "at": "2027-02-10T00:00:00Z",
+  "tier": "B",
+  "price": {
+    "value": "9.40",
+    "currency": "USD"
+  },
+  "state": "sha256:39423bbd10a1d01c8b7fbc4191c72e7e1a43ee0c6cea774caf377157cf964d35",
+  "offer_state": "sha256:b08c578d1674a8427ad295b5105047163e7b099509d90364a7b7935137ee5cd7",
+  "counted": {
+    "in_force": 3,
+    "over": "sha256:fb9fc9a47c79441bce78a408b7480d70bb5eb75c2dcaeca11390e8a63ab62293"
+  }
+}</code></pre></figure>
+
+<p>The last fingerprint is the hash of the sorted list of chain ids and state fingerprints, one pair for each participation in force. It moved when the third clinic joined, while the member&rsquo;s own fingerprint and the offer&rsquo;s did not. It was made again in Python from the unchanged engine&rsquo;s output and matched in 6 of 6 cases.</p>
+
+<p>It repairs the quiet fingerprint. It does not repair the rest: a reader still needs the whole record to check it.</p>
+
+<h2>The comparisons</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>What was compared</th> <th>Computed by</th> <th>Result</th></tr></thead>
+<tbody><tr><td data-th="What was compared">The year as published: 37 verdicts, 8 chain fingerprints, 18 prices</td> <td data-th="Computed by">Add-on engine and unchanged Python engine</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">The guarded year: 37 verdicts, 8 chain fingerprints, 18 prices</td> <td data-th="Computed by">Add-on engine and unchanged Python engine</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">The counted year: 23 verdicts and 8 chain fingerprints</td> <td data-th="Computed by">Add-on engine and unchanged Python engine</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">The counted year: 15 prices. The Python engine gives none</td> <td data-th="Computed by">Add-on engine and unchanged Python engine</td> <td data-th="Result"><span class="vd bad"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Different</span></td></tr> <tr><td data-th="What was compared">An early acknowledgment under the guard: one verdict of 10, and the price it leads to</td> <td data-th="Computed by">Add-on engine and unchanged Python engine</td> <td data-th="Result"><span class="vd bad"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Different</span></td></tr> <tr><td data-th="What was compared">Tier and price by count, on 22 member rows</td> <td data-th="Computed by">Add-on engine, and a recount in Python from the unchanged engine&rsquo;s statuses</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr> <tr><td data-th="What was compared">The fingerprint over what was counted, in 6 cases</td> <td data-th="Computed by">Add-on engine, and Python from the unchanged engine&rsquo;s fingerprints</td> <td data-th="Result"><span class="vd ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Equal</span></td></tr></tbody></table></div>
+
+<p class="fp"><span>The counted bundle</span> <code>sha256:131b1ac4fe488be25c1d5c0acd6f2d9ebce850bcf4c65050e69a22f55426602c</code></p>
+
+<p class="fp"><span>Its offer, state on February 10, 2027</span> <code>sha256:b08c578d1674a8427ad295b5105047163e7b099509d90364a7b7935137ee5cd7</code></p>
+
+<p class="fp"><span>What was counted on that day</span> <code>sha256:fb9fc9a47c79441bce78a408b7480d70bb5eb75c2dcaeca11390e8a63ab62293</code></p>
+
+<p>The two rows marked different are findings, not faults in either engine. The two engines come from the same project, so their agreement is not an outside review.</p>
+
+<h2>What this does not show</h2>
+
+<ul><li>This is a prototype, not a proposal. The three Terms and the add-on are research files. Nothing here is in the language or the library.</li> <li>The engine counts keys, not organizations. One clinic with five keys reached the lowest price alone. The supplier&rsquo;s agent still admits each participation, and that is the only gate.</li> <li>Who holds the whole record was not tested. A counted price needs every participation, so each member must be able to read every other member&rsquo;s. Sealing was not tried.</li> <li>Only one rule was tried: a count of participations in force. Volume, spend and dates were not.</li> <li>The add-on exists for the JavaScript engine only. The Python work here is a recount from the unchanged engine&rsquo;s output, not a second add-on.</li> <li>The answer in Figure 5 is a sketch. No engine tool returns it.</li> <li>Speed was not measured. The add-on reads every chain for each price.</li> <li>No agent ran, no law was tested and no money moves. One item, eight clinics and one year, all made up.</li> <li>The two engines come from the same project. Their agreement is not an outside review.</li> <li>The keys come from public seeds so the build repeats. They must not be used for anything real.</li></ul>
+
+<h2>Run it yourself</h2>
+
+<p><strong>The MCP server is a convenience, not the source.</strong> The fingerprints come from the bytes, and a local engine returns the same ones.</p>
+
+<div class="rs-ways">
+  <div><span class="fn">Local server</span> <b>The same engine, on your machine</b> <div class="cmd plain"><code>uvx universal-paper-mcp</code> <button class="cbtn" type="button" data-copy="uvx universal-paper-mcp">Copy</button></div></div>
+</div>
+
+<p>Give <code>validate_bundle</code> <a href="/research/letting-the-engine-count/bundle.json">the counted bundle</a>. It reports 3 refused events, the same three acts of the group&rsquo;s agent as in Experiment 032. Then ask <code>derive_state</code> for February 10, 2027.</p>
+
+<pre data-lang="json"><code>{
+  "bundle": {
+    "type": "Bundle", "spec": "UP/0.1-draft",
+    "terms": [], "mandates": [], "chains": []
+  },
+  "at": "2027-02-10T00:00:00Z"
+}</code></pre>
+
+<p>Put the whole bundle where the short one is. Three participations are active and each price is empty, because the published engine does not know the rule. The offer&rsquo;s state fingerprint is:</p>
+
+<pre data-lang="text"><code>sha256:b08c578d1674a8427ad295b5105047163e7b099509d90364a7b7935137ee5cd7</code></pre>
+
+<p>To see the count, load <a href="/research/letting-the-engine-count/count-addon.js">the add-on</a> and <a href="/research/letting-the-engine-count/research-terms.js">the three research Terms</a> after the site&rsquo;s JavaScript engine and run <a href="/research/letting-the-engine-count/build.js">the build script</a>. What it made of every bundle is in <a href="/research/letting-the-engine-count/report.json">report.json</a>. The Python engine&rsquo;s answers (universal-paper 0.1.4, asked on December 9, 2026) are in <a href="/research/letting-the-engine-count/python-engine.json">python-engine.json</a>, and the two are set side by side in <a href="/research/letting-the-engine-count/comparison.json">comparison.json</a>.</p>
+
+<div class="doc-foot"><p>Research experiment by <a href="https://uppercentile.com">Uppercentile</a>, licensed under <a href="/license/">CC BY 4.0</a>. Example data and the published results are CC0 1.0. Run December 9, 2026.</p></div>

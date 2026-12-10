@@ -1,0 +1,1521 @@
+{
+ "chains": [
+  [
+   {
+    "at": "2026-12-01T15:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-01-01T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:764fd6084ee9298ed4a0d42a267466bcf02b559fd9e16360defb1706d588d34b",
+        "n": "tiers",
+        "params": {
+         "prices": [
+          {
+           "by": {
+            "A": {
+             "currency": "USD",
+             "value": "9.10"
+            },
+            "B": {
+             "currency": "USD",
+             "value": "9.40"
+            },
+            "C": {
+             "currency": "USD",
+             "value": "9.80"
+            }
+           },
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           }
+          }
+         ],
+         "tiers": [
+          {
+           "conditions": "Hypothetical: the full group",
+           "min_in_force": 5,
+           "name": "A"
+          },
+          {
+           "conditions": "Hypothetical: a small group",
+           "min_in_force": 3,
+           "name": "B"
+          },
+          {
+           "conditions": "Hypothetical: any participating Member",
+           "min_in_force": 1,
+           "name": "C"
+          }
+         ]
+        },
+        "term": "Research:Counted-Tiers"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "supplier"
+         ],
+         "notice": {
+          "count": 90,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Open offer (hypothetical)",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+      "sig": "b7d163fae2aaaf9e4be9e0e950631abf9f94d7218da5d6499c0fef06bf7de3eec0b496d74872e5fa94b28fc6772f9f02c5a985bbc67aee0f62e767b87ef57005"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2026-12-02T10:00:00Z",
+    "body": {
+     "target": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19",
+    "kind": "accept",
+    "prev": "sha256:4f7264e559ad4e981338f4c47c0e49e340db1ca68f56c8389258c2c43290f60f",
+    "sigs": [
+     {
+      "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+      "sig": "9cfb185f3910409bdf999d5aed7bc3797af4b5eee6e4f9b48225dcb7e052d2f3fd99b98a6a3d14ca76241fa653e6a48339074a25802e7a71ef44d6e817407b06"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-03-10T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-01-01T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:764fd6084ee9298ed4a0d42a267466bcf02b559fd9e16360defb1706d588d34b",
+        "n": "tiers",
+        "params": {
+         "prices": [
+          {
+           "by": {
+            "A": {
+             "currency": "USD",
+             "value": "9.60"
+            },
+            "B": {
+             "currency": "USD",
+             "value": "9.90"
+            },
+            "C": {
+             "currency": "USD",
+             "value": "10.30"
+            }
+           },
+           "item": {
+            "id": "00000000000017",
+            "scheme": "GTIN"
+           }
+          }
+         ],
+         "tiers": [
+          {
+           "conditions": "Hypothetical: the full group",
+           "min_in_force": 5,
+           "name": "A"
+          },
+          {
+           "conditions": "Hypothetical: a small group",
+           "min_in_force": 3,
+           "name": "B"
+          },
+          {
+           "conditions": "Hypothetical: any participating Member",
+           "min_in_force": 1,
+           "name": "C"
+          }
+         ]
+        },
+        "term": "Research:Counted-Tiers"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "supplier"
+         ],
+         "notice": {
+          "count": 90,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Open offer, with raised prices (hypothetical)",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     },
+     "expires": "2027-03-24T00:00:00Z",
+     "supersedes": "sha256:02873e2e32612932ea59f6ae64c550c93ac7d82b0143e39dc746ac8a5d8efb27"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19",
+    "kind": "propose",
+    "prev": "sha256:b08c578d1674a8427ad295b5105047163e7b099509d90364a7b7935137ee5cd7",
+    "sigs": [
+     {
+      "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+      "sig": "a83489226a767055770c9a1394cfff31fc3be94d2aa73abf576b42c5991f6271fca55f42afb05a4d7da25aec28670561f550bbe1406af6e8f31a4c40d22e6f04"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-03-11T09:00:00Z",
+    "body": {
+     "target": "sha256:0d7dea99d9bd8d24371d039a8fb7b72f793be9e1cbff15a7c3e689bbe8dd45f4"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19",
+    "kind": "accept",
+    "prev": "sha256:4dfdc91ca310b86897de85a2a41818ec2895b92679b829990c265c5117b8568a",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "1bdf5ae9cb081b452e3f5645a12572cb2849a88aae35c9041568b67235c518c8f7eb9210f2c64d2bdfb3963cb8daab64defcf6a5ce864bbb7e4f039c83b8ef03"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-01-05T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-01-05T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic One",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a",
+         "name": "Hypothetical Clinic One"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:86fc095d29c43ec0bd501c6516f44b9d3d25253aa5c452477cf8275de8ae7d9a",
+      "sig": "6cbbcec4944312f00e27c204ba9cabb6005c84d337597ff2de74ee43b9207f13b3ab25ac52eab2ff1f0dc4f202f022aaccce483ef431a0b44690f82125469601"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-01-05T09:01:00Z",
+    "body": {
+     "target": "sha256:3da168ee5017beacd237a6a5a7ced934b1d107dbbc14d9024a3bd331557547fd"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:3da168ee5017beacd237a6a5a7ced934b1d107dbbc14d9024a3bd331557547fd",
+    "kind": "accept",
+    "prev": "sha256:aee30c8ec90f9ab83b21b2fa9ed4bff66ecb544bcfa5428e9b3762484e3a0daa",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "7c072aee6e20ce76ac8c667fdcd8432a4ec8c8e0accb97375f1e626ca6391db59856d4825764eb0bb326db3a501abcf14e7f1d98b21bc5a7d2d7ed0b4591cd04"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-01-05T09:02:00Z",
+    "body": {
+     "target": "sha256:3da168ee5017beacd237a6a5a7ced934b1d107dbbc14d9024a3bd331557547fd"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:3da168ee5017beacd237a6a5a7ced934b1d107dbbc14d9024a3bd331557547fd",
+    "kind": "accept",
+    "prev": "sha256:60cec02ece9ced369046aac94c09a21468f6fc11cd721b736471839ac902294b",
+    "sigs": [
+     {
+      "key": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+      "mandate": "sha256:70a1afb8ac008eb5eb085ddf259480d18ea1bcac9c955160a1577beb84291c00",
+      "sig": "cf38733fef8e78a05eda4f81c73a24e1673bb3ea9524a04a23575435880f72024c88e9cda17bb6e7b730bca23b07cf650f8be0e2b7d0197db6482d6b02624703"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-01-19T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-01-19T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic Two",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:64c182ea5b3786f98658a234e532ff8c276eed9aa3f6b3748f7e8a2fefdc6c09",
+         "name": "Hypothetical Clinic Two"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:64c182ea5b3786f98658a234e532ff8c276eed9aa3f6b3748f7e8a2fefdc6c09",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:64c182ea5b3786f98658a234e532ff8c276eed9aa3f6b3748f7e8a2fefdc6c09",
+      "sig": "b2c167bf856d98019bccde8b365413d0ad9a662b6b7158029c6c32bdc526d64ecf7750750389a6cd0702494563ce32b56579025c8df41c6f8d1e5c2f9f4fb503"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-01-19T09:01:00Z",
+    "body": {
+     "target": "sha256:2ebbd5b256d188521ef410ea4358f842c474ef1eeb108ed907382631341e0423"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:2ebbd5b256d188521ef410ea4358f842c474ef1eeb108ed907382631341e0423",
+    "kind": "accept",
+    "prev": "sha256:9012420aee6ed7da76066939ec8fae7076eb35bf3f88de2f5ba6c5e3a795f84c",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "add3b39cbcf084d71b2b8a4ee020bc91b5154a28420faaf4430dbc7f24f1e51509b0e4a2922dc17ab39fc48ea3cacbd2668333010ddb61256bde5ed09953af0c"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-01-19T09:02:00Z",
+    "body": {
+     "target": "sha256:2ebbd5b256d188521ef410ea4358f842c474ef1eeb108ed907382631341e0423"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:2ebbd5b256d188521ef410ea4358f842c474ef1eeb108ed907382631341e0423",
+    "kind": "accept",
+    "prev": "sha256:7b7523b1b65e4959285053265e181904e6dc2280e319a2b05c90f5508362de12",
+    "sigs": [
+     {
+      "key": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+      "mandate": "sha256:70a1afb8ac008eb5eb085ddf259480d18ea1bcac9c955160a1577beb84291c00",
+      "sig": "1652bcec4429ee0052676b5e2a05c04eb5facda95d617d787421192f3238c79f59376de784bd335f018ebc590d0899b1855307baabceebe78b6e64b14f461b07"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-02-09T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-02-09T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic Three",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:6a9daa4f18f35b41961059c9a6f11a4252aada0e0e8916074ab4b4bec50115de",
+         "name": "Hypothetical Clinic Three"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:6a9daa4f18f35b41961059c9a6f11a4252aada0e0e8916074ab4b4bec50115de",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:6a9daa4f18f35b41961059c9a6f11a4252aada0e0e8916074ab4b4bec50115de",
+      "sig": "e40d313926355ac05af324361eabd885814867b5f9094143d490c5c041011fb449adeb0216b975910220ca0dc9266e464d3f6a3b0440bbc5f133242a5e429202"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-02-09T09:01:00Z",
+    "body": {
+     "target": "sha256:30561d3dab06f41d50c64a929f08a0379e761e56567c0909cb529fb3863bed27"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:30561d3dab06f41d50c64a929f08a0379e761e56567c0909cb529fb3863bed27",
+    "kind": "accept",
+    "prev": "sha256:ab6a0087f1b17c38aa0954076ba572ece1b96c36d2543c592bd07848643cf6d1",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "f870b2471244d06c67841b3fdb25faa44d30e932fa2723b52b3da688724620ece78ca46860267d09e09d997c131f5da7c1dfcb78dcbb4e8c2b75b8c5fef2170d"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-02-09T09:02:00Z",
+    "body": {
+     "target": "sha256:30561d3dab06f41d50c64a929f08a0379e761e56567c0909cb529fb3863bed27"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:30561d3dab06f41d50c64a929f08a0379e761e56567c0909cb529fb3863bed27",
+    "kind": "accept",
+    "prev": "sha256:9b1f9a6fec9809a3bb080b7a79dfb6808d65f16d521f638df936559bd8072658",
+    "sigs": [
+     {
+      "key": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+      "mandate": "sha256:70a1afb8ac008eb5eb085ddf259480d18ea1bcac9c955160a1577beb84291c00",
+      "sig": "b93c9dacde5327b5d8fc0a2bef70f8ae4a86513b5132433fbc54717a681da0cb4ce2070484501ae5ca6336837de1e5996bf47fc147d5b36ade2dfe9055e23e0e"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-03-02T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-03-02T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic Four",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:78b98cb49c8ed4823a59e92bc053fed892c0814ee1bc3a44a5fa6bf18142c11d",
+         "name": "Hypothetical Clinic Four"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:78b98cb49c8ed4823a59e92bc053fed892c0814ee1bc3a44a5fa6bf18142c11d",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:78b98cb49c8ed4823a59e92bc053fed892c0814ee1bc3a44a5fa6bf18142c11d",
+      "sig": "8e6949bb750231c8db15b67bb46a4a846b9c75f7a8a023b588d391ce913106eeb2a17ca0b2d3851e4f7c8b8b29f7ea8e8fa462ed00dbb7517d64cee26b84b20c"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-03-02T09:01:00Z",
+    "body": {
+     "target": "sha256:13664fd78944850d3121bf80803b55b560a9ad1ee3bc681b1a66ebeac388264d"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:13664fd78944850d3121bf80803b55b560a9ad1ee3bc681b1a66ebeac388264d",
+    "kind": "accept",
+    "prev": "sha256:98ec7ecf1808f7fa0898a0cf1ff09794c3069375b8dd124b1c9fac2ac1ba9225",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "0628435360e4a7e8e20de351c84c4242fd9affb46962b44f66e379bf8330ce2141ad336641a44aa914ecaaf4e9591726c2c3680015130b9a139b28831d21f407"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-03-02T09:02:00Z",
+    "body": {
+     "target": "sha256:13664fd78944850d3121bf80803b55b560a9ad1ee3bc681b1a66ebeac388264d"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:13664fd78944850d3121bf80803b55b560a9ad1ee3bc681b1a66ebeac388264d",
+    "kind": "accept",
+    "prev": "sha256:60a107c28c519c54dbd503342abd309ebab3cd093f61ff4ac0df0561dd372db4",
+    "sigs": [
+     {
+      "key": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+      "mandate": "sha256:70a1afb8ac008eb5eb085ddf259480d18ea1bcac9c955160a1577beb84291c00",
+      "sig": "2c1aab262af50f58bb3dac2f55bcf03f80f97cf98d0bdb6e1bede34920cafc287c9af5bdd217b1be73e7729708a5a2f527dd0b32e60c10e5907318064e223f03"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-03-16T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-03-16T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 180,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic Six",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:0aa48c8fdeb9494daf4e82e5069db84173ad0db849a65b609e1b8e6cb1eeaa60",
+         "name": "Hypothetical Clinic Six"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:0aa48c8fdeb9494daf4e82e5069db84173ad0db849a65b609e1b8e6cb1eeaa60",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:0aa48c8fdeb9494daf4e82e5069db84173ad0db849a65b609e1b8e6cb1eeaa60",
+      "sig": "7007c315524729dbf550387e82cd178ee41b4fdbfd5ccda63b45547ef327100422017bd863ce64243a78cd909bed4fd389a370461f8ab5085f615aaa7687150f"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-03-16T09:01:00Z",
+    "body": {
+     "target": "sha256:96a3082340efeb757b48fc6a290f2c956e1aa72b688455c46cb67b03bb587178"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:96a3082340efeb757b48fc6a290f2c956e1aa72b688455c46cb67b03bb587178",
+    "kind": "accept",
+    "prev": "sha256:79d62917c7d81d5c7767d232efec0a52e6535dabe87fd9f66e67a27d269b0585",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "53961e1645083126491efedf0c4da32a59f47c12a70436e6d9820b01d1ca4b88a7f546610e038d2001a33a5ceb8c72fc7cec5dfa6cd60731298031008874b009"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-04-06T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-04-06T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic Five",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:3276b9adff29d241def31aea96f49781afab0b01550615692d310a0de41168cc",
+         "name": "Hypothetical Clinic Five"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:3276b9adff29d241def31aea96f49781afab0b01550615692d310a0de41168cc",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:3276b9adff29d241def31aea96f49781afab0b01550615692d310a0de41168cc",
+      "sig": "6f4a92c628cab710d9835e8d567d3f0b7d9814f29fb35dcd565e923d4892f5c1f898bcaf3e62dedefe1748ade171a55229135ec29c2ac6f92f7d1d5b94b05108"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-04-06T09:01:00Z",
+    "body": {
+     "target": "sha256:37504cc7e8760e3a28df3770b7006210c034ae52da6aa78fa13f96b479ea54f7"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:37504cc7e8760e3a28df3770b7006210c034ae52da6aa78fa13f96b479ea54f7",
+    "kind": "accept",
+    "prev": "sha256:7fbe78d5014c1b489190e0bc0133935837060488ffb20a6d90297d77a703daf9",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "8973548ad03d9dfe8eb2e907d6ae9ba05e3aec82f0aaaa9a9aad7f3fb32d34b4fc2d493d22b86cf326614f8f920a38e6cc74e3a85ffb5155fbe280798b7f3200"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-04-06T09:02:00Z",
+    "body": {
+     "target": "sha256:37504cc7e8760e3a28df3770b7006210c034ae52da6aa78fa13f96b479ea54f7"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:37504cc7e8760e3a28df3770b7006210c034ae52da6aa78fa13f96b479ea54f7",
+    "kind": "accept",
+    "prev": "sha256:11f5f6458d5d93a70b9730adcdfad6503b4e043adfbd2774df841e40a0387713",
+    "sigs": [
+     {
+      "key": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+      "mandate": "sha256:70a1afb8ac008eb5eb085ddf259480d18ea1bcac9c955160a1577beb84291c00",
+      "sig": "f16b12a09ed1dd67b58764c7f5e471a69bd1cdc4b17860f4a7644ec75afd85b6a9bea72c1dd1fe5c1548be85305af219e7f8d9051c95d1b3ac342ce458ad760f"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-07-12T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-07-12T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic Seven",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:05439b3ea2dd5cdbb7d9a808da42deeca2ecd72bd6c2895d484d868097bb27b1",
+         "name": "Hypothetical Clinic Seven"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:05439b3ea2dd5cdbb7d9a808da42deeca2ecd72bd6c2895d484d868097bb27b1",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:05439b3ea2dd5cdbb7d9a808da42deeca2ecd72bd6c2895d484d868097bb27b1",
+      "sig": "2820f451148205fc5c977ee0fb7aca9e3371c54ed631b4b023e4fd6af04f90388a30bf9e6d219fe662442fab12374a575590fb22da6f7ea7d9c2f0136e7d4807"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-07-12T09:01:00Z",
+    "body": {
+     "target": "sha256:7196112514a40016f04454472e44361bfd301443d15618738dadd8bf655d90e3"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:7196112514a40016f04454472e44361bfd301443d15618738dadd8bf655d90e3",
+    "kind": "accept",
+    "prev": "sha256:0e5152cf14a94fd80120a873ae9613b0dbff5ee72b4572655648c820af88df03",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "1a7df48f907a953a7283ed2c99f1efe7feef74fc3859887f730791afe8313155dab6e1736ecd4a90099454303f847dcfa8a90ee4dac644336dc120cfad499d06"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ],
+  [
+   {
+    "at": "2027-01-10T09:00:00Z",
+    "body": {
+     "agreement": {
+      "clauses": [
+       {
+        "def": "sha256:b4702b4663f074fff69b20fa34d5eaf46e5c26d1912365cc9288f159e5889701",
+        "n": "participation",
+        "params": {
+         "parent": "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+        },
+        "term": "UP:Participation"
+       },
+       {
+        "def": "sha256:784fa532787d4e222ebda9a2e8529a71c810d7930b7a2f43a3270291aff011f9",
+        "n": "tier",
+        "params": {
+         "tiers_clause": "tiers"
+        },
+        "term": "Research:Counted-Tier"
+       },
+       {
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "n": "term",
+        "params": {
+         "end": "2028-01-01T00:00:00Z",
+         "start": "2027-01-10T00:00:00Z"
+        },
+        "term": "UP:Fixed-Term"
+       },
+       {
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "n": "exit",
+        "params": {
+         "holders": [
+          "member"
+         ],
+         "notice": {
+          "count": 30,
+          "unit": "day"
+         }
+        },
+        "term": "UP:Termination-Convenience"
+       }
+      ],
+      "label": "Participation of Hypothetical Clinic Eight",
+      "parties": [
+       {
+        "party": {
+         "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+         "name": "Hypothetical Open Buying Circle"
+        },
+        "role": "aggregator"
+       },
+       {
+        "party": {
+         "key": "ed25519:68968d05b0c47555c6a72102b37d74eefb70a4ec1e94cbe87572a194c4cca03f",
+         "name": "Hypothetical Clinic Eight"
+        },
+        "role": "member"
+       },
+       {
+        "party": {
+         "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+         "name": "Example Supply Co."
+        },
+        "role": "supplier"
+       }
+      ],
+      "spec": "UP/0.1-draft",
+      "type": "Agreement"
+     }
+    },
+    "by": "ed25519:68968d05b0c47555c6a72102b37d74eefb70a4ec1e94cbe87572a194c4cca03f",
+    "kind": "propose",
+    "sigs": [
+     {
+      "key": "ed25519:68968d05b0c47555c6a72102b37d74eefb70a4ec1e94cbe87572a194c4cca03f",
+      "sig": "51e897c886cfaa293fbc56527a39d7c3727aabbba9f1b0724eda77ea4098e4bb757c495c8c8cbad5d82b409d5abe0533ccf6603f7960a9b37c62150e7fc86505"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-01-10T09:01:00Z",
+    "body": {
+     "target": "sha256:498474cdc5382f73d5f444d597ce0249591bd94653764e537a97b70403f54372"
+    },
+    "by": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+    "chain": "sha256:498474cdc5382f73d5f444d597ce0249591bd94653764e537a97b70403f54372",
+    "kind": "accept",
+    "prev": "sha256:eca5d30ed6370c08d6d9ac65915cfb0066d8fdfabd9560aaea1afae0c89798b3",
+    "sigs": [
+     {
+      "key": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+      "mandate": "sha256:c3e0740c2dfd1cc5564cf23197ac26a83c7bd848df75fafe89bc0a023b631e3d",
+      "sig": "0d1353c70579cad526c8dcfe3772d008c635fb17371cb986fc3a61f87668caf7e5a9ab181d4861c53623d8c49d12039ad6ddd57048d160793cf062b9e426b004"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   },
+   {
+    "at": "2027-01-10T09:02:00Z",
+    "body": {
+     "target": "sha256:498474cdc5382f73d5f444d597ce0249591bd94653764e537a97b70403f54372"
+    },
+    "by": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+    "chain": "sha256:498474cdc5382f73d5f444d597ce0249591bd94653764e537a97b70403f54372",
+    "kind": "accept",
+    "prev": "sha256:677794f25c97697be8e6a03fdf379c97001f69453a569a558f0a5e1df2a30c17",
+    "sigs": [
+     {
+      "key": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+      "mandate": "sha256:70a1afb8ac008eb5eb085ddf259480d18ea1bcac9c955160a1577beb84291c00",
+      "sig": "b266f5cf81d266d3d6c9d51a5252b411ced639e0caaf36dba209571ed13df54a71c5432530f438115bbb29a447038abe308c59d69e95352af2c073dd9449d40d"
+     }
+    ],
+    "spec": "UP/0.1-draft",
+    "type": "Event"
+   }
+  ]
+ ],
+ "mandates": [
+  {
+   "agent": "ed25519:cd0a387565e2a7909d8289baa194120562662929be7a621200a2f876b3003514",
+   "expires": "2027-07-01T00:00:00Z",
+   "not_before": "2026-12-02T10:00:00Z",
+   "principal": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+   "scope": {
+    "kinds": [
+     "accept"
+    ],
+    "roles": [
+     "aggregator"
+    ],
+    "terms": {
+     "Research:Counted-Tier": {
+      "tiers_clause": {
+       "in": [
+        "tiers"
+       ]
+      }
+     },
+     "UP:Fixed-Term": {
+      "end": {
+       "in": [
+        "2028-01-01T00:00:00Z"
+       ]
+      },
+      "start": {
+       "any": true
+      }
+     },
+     "UP:Participation": {
+      "parent": {
+       "in": [
+        "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+       ]
+      }
+     },
+     "UP:Termination-Convenience": {
+      "holders": {
+       "in": [
+        [
+         "member"
+        ]
+       ]
+      },
+      "notice": {
+       "max_period": {
+        "count": 60,
+        "unit": "day"
+       }
+      }
+     }
+    }
+   },
+   "sigs": [
+    {
+     "key": "ed25519:aa433cf8af5683cd81616aee45bb7f22dab2ed907025d1df8ec5c97b06b56499",
+     "sig": "7a58f302281791b3ea8ddaf95e6b6856734ca99202e0cabc5ead4197dd53a15ed800a2d805e1554196917e5371e2d7cee08a006437c74969c71e662564b99708"
+    }
+   ],
+   "spec": "UP/0.1-draft",
+   "type": "Mandate"
+  },
+  {
+   "agent": "ed25519:1cecde973b93d84e2d2240b5aa78ed7346a7bdaf7bc423ed657f07274c61195e",
+   "expires": "2028-01-01T00:00:00Z",
+   "not_before": "2026-12-02T10:00:00Z",
+   "principal": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+   "scope": {
+    "kinds": [
+     "accept"
+    ],
+    "roles": [
+     "supplier"
+    ],
+    "terms": {
+     "Research:Counted-Tier": {
+      "tiers_clause": {
+       "in": [
+        "tiers"
+       ]
+      }
+     },
+     "UP:Fixed-Term": {
+      "end": {
+       "in": [
+        "2028-01-01T00:00:00Z"
+       ]
+      },
+      "start": {
+       "any": true
+      }
+     },
+     "UP:Participation": {
+      "parent": {
+       "in": [
+        "sha256:8e66447dc904e38e23c87bfe890da8a2ff5278412a60175c697c8ce4f94eba19"
+       ]
+      }
+     },
+     "UP:Termination-Convenience": {
+      "holders": {
+       "in": [
+        [
+         "member"
+        ]
+       ]
+      },
+      "notice": {
+       "max_period": {
+        "count": 60,
+        "unit": "day"
+       }
+      }
+     }
+    }
+   },
+   "sigs": [
+    {
+     "key": "ed25519:66b7cec833202b6bd2545fda345839b8b685ad978f7bc32a641becfbc6b7f896",
+     "sig": "25d33aabc5c63c4bc04a833b1d432481c551a53a04cc9baf8a30c2de20b77cdf544e53c9ebed94932124b59e03d9456b27ce92f5e2ed570ba4039390456dc408"
+    }
+   ],
+   "spec": "UP/0.1-draft",
+   "type": "Mandate"
+  }
+ ],
+ "spec": "UP/0.1-draft",
+ "terms": [
+  {
+   "claims": {},
+   "forms": [
+    {
+     "end": {
+      "param": "end"
+     },
+     "form": "Window",
+     "start": {
+      "param": "start"
+     }
+    }
+   ],
+   "id": "UP:Fixed-Term",
+   "params": {
+    "end": {
+     "doc": "First instant the Agreement is no longer in force.",
+     "type": "Time"
+    },
+    "start": {
+     "doc": "First instant the Agreement is in force.",
+     "type": "Time"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "This Agreement is in force from {{start|time}} until {{end|time}}.",
+   "spec": "UP/0.1-draft",
+   "title": "Term of agreement",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {},
+   "forms": [
+    {
+     "form": "Valuation",
+     "source": {
+      "options": {
+       "param": "tiers"
+      },
+      "table": {
+       "param": "prices"
+      }
+     }
+    }
+   ],
+   "id": "Research:Counted-Tiers",
+   "params": {
+    "prices": {
+     "doc": "Price of each Item in each tier.",
+     "type": "[{item: Identifier, by: {<tier>: Amount}}]"
+    },
+    "tiers": {
+     "doc": "The tiers, with descriptive conditions and the number of participations in force each one needs.",
+     "type": "[{name: Name, conditions: string, min_in_force: int}]"
+    }
+   },
+   "provenance": {
+    "change_note": "Prototype. Not reviewed by counsel from any segment.",
+    "drafted_by": "Research prototype for Experiment 033. Not part of the Universal Paper library.",
+    "reviewed_by": []
+   },
+   "render": "The following tiers apply. {{#each tiers}}Tier {{name}}: {{conditions}}. It applies while {{min_in_force}} or more participations are in force under this agreement. {{/each}}The price of each Item in each tier is: {{#each prices}}{{item}}: {{by|amount}}. {{/each}}A Member's tier at any time is the tier with the highest count that is met at that time. No attestation and no acknowledgment is needed.",
+   "spec": "UP/0.1-draft",
+   "title": "Tiered price schedule, set by count",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {
+    "UP:Termination-Convenience/notice": {
+     "data": {},
+     "doc": "Notice of termination."
+    }
+   },
+   "forms": [
+    {
+     "form": "Exit",
+     "holders": {
+      "param": "holders"
+     },
+     "notice": {
+      "param": "notice"
+     }
+    }
+   ],
+   "id": "UP:Termination-Convenience",
+   "params": {
+    "holders": {
+     "doc": "Roles that may terminate.",
+     "type": "[Role]"
+    },
+    "notice": {
+     "doc": "Time from notice to termination.",
+     "type": "Period"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "{{holders|role}} may terminate this Agreement without cause by notice. Termination takes effect {{notice|period}} after the notice is given.",
+   "spec": "UP/0.1-draft",
+   "title": "Termination for convenience",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {},
+   "forms": [
+    {
+     "bind": [
+      "aggregator",
+      "supplier"
+     ],
+     "form": "Link",
+     "parent": {
+      "param": "parent"
+     }
+    }
+   ],
+   "id": "UP:Participation",
+   "params": {
+    "parent": {
+     "doc": "The chain of the parent Agreement.",
+     "type": "ChainId"
+    }
+   },
+   "provenance": {
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment.",
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": []
+   },
+   "render": "This Agreement is a participation under the agreement identified by {{parent}}. The Aggregator and the Supplier of that agreement are parties to this one in the same roles. This Agreement is in force only while that agreement is in force.",
+   "spec": "UP/0.1-draft",
+   "title": "Participation in an aggregator agreement",
+   "type": "TermDefinition"
+  },
+  {
+   "claims": {},
+   "forms": [
+    {
+     "ack": [],
+     "form": "Selection",
+     "options": {
+      "from": {
+       "clause": {
+        "param": "tiers_clause"
+       },
+       "link": true
+      }
+     },
+     "subject": "member"
+    }
+   ],
+   "id": "Research:Counted-Tier",
+   "params": {
+    "tiers_clause": {
+     "doc": "Name of the counted Tiers clause in the parent Agreement.",
+     "type": "Name"
+    }
+   },
+   "provenance": {
+    "change_note": "Prototype. Not reviewed by counsel from any segment.",
+    "drafted_by": "Research prototype for Experiment 033. Not part of the Universal Paper library.",
+    "reviewed_by": []
+   },
+   "render": "The Member's tier is set by the number of participations in force under the parent agreement, as its clause {{tiers_clause}} states. The Member makes no attestation, and no acknowledgment is needed.",
+   "spec": "UP/0.1-draft",
+   "title": "Tier by count",
+   "type": "TermDefinition"
+  }
+ ],
+ "type": "Bundle"
+}

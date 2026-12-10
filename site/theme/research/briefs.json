@@ -224,6 +224,13 @@
    "kind": "experiment",
    "title": "A purchasing group that is only an agreement",
    "brief": "One open offer, one Mandate and an agent ran a five-member buying group with no organization. The engine does not count members."
+  },
+  {
+   "number": 33,
+   "slug": "letting-the-engine-count",
+   "kind": "experiment",
+   "title": "Letting the engine count the members",
+   "brief": "A 70-line add-on lets the engine count members. The year needs 23 events, not 37, and a price then moves with no fingerprint moving."
   }
  ]
 }
