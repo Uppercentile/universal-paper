@@ -416,7 +416,8 @@
     if (r.events != null) {
       var rec = row(dl, "Record");
       rec.appendChild(document.createTextNode(r.verified ? r.events + (r.events === 1 ? " event" : " events") + " accepted, " + r.signatures + (r.signatures === 1 ? " signature" : " signatures") + " matched. " : "Not accepted. "));
-      if (src) { var a = el("a", null, "Open the record"); a.href = src; rec.appendChild(a); }
+      var at = null; try { at = src && new URL(src, document.baseURI); } catch (e) {}
+      if (at && (at.protocol === "https:" || at.protocol === "http:")) { var a = el("a", null, "Open the record"); a.href = at.href; rec.appendChild(a); }
       if (r.refused && r.verified) rec.appendChild(el("small", null, r.refused + (r.refused === 1 ? " event in the record was refused and does not count." : " events in the record were refused and do not count.")));
     }
     if (r.state_fingerprint) row(dl, "State").appendChild(el("code", null, r.state_fingerprint));
@@ -441,7 +442,9 @@
   if (SCRIPT && SCRIPT.getAttribute("data-src") && SCRIPT.parentNode && SCRIPT.parentNode !== document.head) {
     var b = document.createElement("up-badge");
     ["src", "chain", "at", "theme", "look", "size", "engine"].forEach(function (k) { var v = SCRIPT.getAttribute("data-" + k); if (v) b.setAttribute(k, v); });
-    var a = document.createElement("a"); a.href = SCRIPT.getAttribute("data-src"); a.textContent = "Agreement record"; b.appendChild(a);
+    /* The fallback link is made only for a web address, never javascript: or any other scheme. */
+    var u = null; try { u = new URL(SCRIPT.getAttribute("data-src"), document.baseURI); } catch (e) {}
+    if (u && (u.protocol === "https:" || u.protocol === "http:")) { var a = document.createElement("a"); a.href = u.href; a.textContent = "Agreement record"; b.appendChild(a); }
     SCRIPT.parentNode.insertBefore(b, SCRIPT.nextSibling);
   }
 })();
