@@ -57,6 +57,10 @@ The page address can carry the six values. Anyone who sets these values gets thi
 
 The address above is the agreement as written, with the fingerprint given earlier on this page.
 
+## The badge
+
+At the top of the sheet is a status badge. It reads the same record the page holds and says where the agreement stands as of March 1, 2027: active, and until when. After a change it reads "Not verified" until the example keys sign again. The same badge works on any page with one line of HTML. To check any agreement record, or get the badge for one: https://universalpaper.org/verify/
+
 ## The same, without a browser
 
     pip install universal-paper

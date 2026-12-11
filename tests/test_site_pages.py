@@ -73,7 +73,8 @@ def test_internal_links_resolve(dist):
     missing = set()
     for f in dist.rglob("*.html"):
         s = f.read_text(encoding="utf-8")
-        for ref in re.findall(r'(?:href|src)="(/[^"#?$]*)"', s):
+        # real attributes only: a data-src in an embed example (Verify, Playground) names a path on the reader's own site
+        for ref in re.findall(r'(?<![\w-])(?:href|src)="(/[^"#?$]*)"', s):
             if ref.startswith("//"):
                 continue
             target = dist / ref.lstrip("/")

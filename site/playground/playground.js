@@ -85,7 +85,7 @@
     var checks = step.checks || [], passed = 0, sigs = 0;
     checks.forEach(function (c) { if (c.passed) { passed++; if (/^sig-/.test(c.id)) sigs++; } });
     return {
-      ag: ag, issues: issues, accepted: step.accepted, hash: ch(ag), sa: sa.sig, ss: ss.sig,
+      ag: ag, issues: issues, accepted: step.accepted, hash: ch(ag), sa: sa.sig, ss: ss.sig, data: data,
       bare: bare, sigA: sa, sigS: ss, last: checks[checks.length - 1] || null,
       pay: find(reported, "pay"), rep: find(whole.obligations, "report"),
       reports: reports, pays: pays, end: noticed.window && noticed.window.end,
@@ -218,12 +218,16 @@
     return a;
   }
   var signed = null, lastR = null, healTimer = 0;
+  /* The status badge at the top of the sheet reads the same record the page holds, signatures and all. */
+  var badge = document.getElementById("pg-badge");
+  function toBadge(data) { if (badge) badge.bundle = data; }
   function stale(r) {
     var ev0 = UP.attach(r.bare, signed.a, signed.s);
-    var step = new UP.Evaluator(new UP.Bundle({ type: "Bundle", spec: UP.SPEC, terms: TERMS, chains: [[ev0]], disclosures: [] })).run(ch(ev0))[0];
+    var held = { type: "Bundle", spec: UP.SPEC, terms: TERMS, chains: [[ev0]], disclosures: [] };
+    var step = new UP.Evaluator(new UP.Bundle(held)).run(ch(ev0))[0];
     var checks = step.checks || [], bad = null, at = 0;
     for (var i = 0; i < checks.length; i++) if (!checks[i].passed) { bad = checks[i]; at = i + 1; break; }
-    return { accepted: step.accepted, bad: bad, at: at, a: UP.verifySig(signed.a.key, signed.a.sig, r.bare), s: UP.verifySig(signed.s.key, signed.s.sig, r.bare) };
+    return { accepted: step.accepted, bad: bad, at: at, data: held, a: UP.verifySig(signed.a.key, signed.a.sig, r.bare), s: UP.verifySig(signed.s.key, signed.s.sig, r.bare) };
   }
   /* On a phone the accepted verdict says the same in fewer words (Uppercentile, 2026-12-08). A failure keeps the engine's sentence. */
   var NARROW = window.matchMedia ? window.matchMedia("(max-width: 900px)") : null;
@@ -258,12 +262,14 @@
     var ok = r.accepted && !r.issues.length && r.passed === r.checks;
     verdict(r.passed + " of " + r.checks, ok && r.last ? r.last.reason : "Not accepted.", ok && r.last ? r.last.rule : null, "ok:" + r.hash);
     sigRow("sig-a", r.sa, true, was); sigRow("sig-s", r.ss, true, was);
+    toBadge(r.data);
   }
   function unsign(r) {
     var st = stale(r);
     stage.classList.add("pg-unsigned");
     verdict("Not accepted", "Check " + st.at + " of " + signed.total + " failed. " + (st.bad ? st.bad.reason : ""), st.bad && st.bad.rule, "bad:" + r.hash);
     sigRow("sig-a", signed.a.sig, st.a, false); sigRow("sig-s", signed.s.sig, st.s, false);
+    toBadge(st.data);
     clearTimeout(healTimer);
     healTimer = setTimeout(function () { if (lastR) heal(lastR); }, 1000);
   }

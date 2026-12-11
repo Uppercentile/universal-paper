@@ -1072,6 +1072,7 @@ def hub_page():
   <div class="lc-sec-head"><div><p class="eyebrow">Then</p> <h2 class="h2" id="more-h">Go deeper.</h2></div></div>
   <div class="cgrid">
     <a class="ccard c-lilac has-go" href="/playground/"><span class="fn">Try it</span><h3>Playground</h3><p>Change a live agreement in the browser and watch what follows.</p><span class="go" aria-hidden="true">{arrow}</span></a>
+    <a class="ccard c-sun has-go" href="/verify/"><span class="fn">Check one</span><h3>Verify</h3><p>Drop in an agreement's record and see where it stands.</p><span class="go" aria-hidden="true">{arrow}</span></a>
     <a class="ccard c-mint has-go" href="/faq/"><span class="fn">Short answers</span><h3>FAQ</h3><p>What the language is, how it works and how it is licensed.</p><span class="go" aria-hidden="true">{arrow}</span></a>
     <a class="ccard c-navy has-go" href="/research/"><span class="fn">The evidence</span><h3>Research</h3><p>Experiments, with what held and what did not.</p><span class="go" aria-hidden="true">{arrow}</span></a>
   </div>

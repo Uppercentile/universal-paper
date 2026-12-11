@@ -456,11 +456,61 @@ def build_playground(site):
             "what is owed, what is due, and the new fingerprint.")
     main = (PLAYGROUND / "body.html").read_text(encoding="utf-8").strip()
     style = f'<link rel="stylesheet" href="/playground/assets/playground.css?v={v["playground.css"]}">'
-    scripts = "\n".join(f'<script src="/playground/assets/{n}?v={v[n]}" defer></script>' for n in ("up-terms.js", "up-engine.js", "playground.js"))
+    scripts = "\n".join(f'<script src="/playground/assets/{n}?v={v[n]}" defer></script>' for n in ("up-terms.js", "up-engine.js"))
+    scripts += f'\n<script src="/badge/up-badge.js?v={badge_version()}" defer></script>'  # the status badge at the top of the sheet
+    scripts += f'\n<script src="/playground/assets/playground.js?v={v["playground.js"]}" defer></script>'
     links = [("alternate", "text/markdown", "/playground.md", "Playground (Markdown)")]
     site.write("playground/index.html", site.page("/playground/", title, desc, main, style=style, scripts=scripts, ld=[playground_ld(site)], links=links))
     site.add_page("/playground/", "0.9", "weekly", src=PLAYGROUND_SRC)
     site.add_search("/playground/", "Playground", "A live agreement you can change", "page", main, rank=3)
+
+
+VERIFY = HERE / "verify"  # body.html, verify.css, verify.js, verify.md, examples/*.json (Uppercentile's Verify page, 2026-12-10)
+BADGE = HERE / "badge"  # up-badge.js, the status badge for any page (Apache-2.0)
+VERIFY_SRC = ("site/verify", "site/badge", *PLAYGROUND_ENGINE)
+
+
+def badge_version():
+    return hashlib.sha256((BADGE / "up-badge.js").read_bytes()).hexdigest()[:10]
+
+
+def verify_ld(site):
+    return {"@context": "https://schema.org", "@type": "WebApplication", "name": "Universal Paper Verify", "url": site.url("/verify/"),
+            "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": CREATOR, "license": LIC["apache"][1],
+            "description": "Checks a Universal Paper agreement record in the browser with the reference engine: every signature and rule, "
+                           "the agreement's status and dates, and its state fingerprint. Also a badge that shows the same answer on any page."}
+
+
+def build_verify(site):
+    """/verify/: check an agreement record in the browser. The reader drops in a bundle (or gives its address, or picks
+    one of four example records) and the reference JavaScript engine says where the agreement stands, on any day: status,
+    dates, parties, price, history and state fingerprint. Nothing is uploaded. /badge/up-badge.js is the same answer as
+    a badge for any page; it loads /badge/up-engine.js from beside itself. That engine is made here from the repository's
+    JavaScript engine, like the Playground's, so the badge always runs the engine that ships. /verify.md is the page as
+    Markdown. The address /badge/up-badge.js is permanent once embedded: do not move it."""
+    engine = playground_assets(site)["up-engine.js"]
+    site.write("badge/up-engine.js", engine)
+    shutil.copyfile(BADGE / "up-badge.js", site.out / "badge" / "up-badge.js")
+    (site.out / "verify" / "examples").mkdir(parents=True, exist_ok=True)
+    for n in ("verify.css", "verify.js"):
+        shutil.copyfile(VERIFY / n, site.out / "verify" / n)
+    for f in sorted((VERIFY / "examples").glob("*.json")):
+        shutil.copyfile(f, site.out / "verify" / "examples" / f.name)
+    shutil.copyfile(VERIFY / "verify.md", site.out / "verify.md")
+    ver = lambda b: hashlib.sha256(b).hexdigest()[:10]  # noqa: E731
+    title = "Verify | Check a Universal Paper agreement"
+    desc = ("Drop in an agreement's record. Your browser checks every signature and says where the agreement stands. "
+            "Nothing is uploaded.")
+    main = (VERIFY / "body.html").read_text(encoding="utf-8").strip()
+    style = f'<link rel="stylesheet" href="/verify/verify.css?v={ver((VERIFY / "verify.css").read_bytes())}">'
+    scripts = "\n".join([f'<script src="/badge/up-engine.js?v={ver(engine.encode("utf-8"))}" defer></script>',
+                         f'<script src="/badge/up-badge.js?v={badge_version()}" defer></script>',
+                         f'<script src="/verify/verify.js?v={ver((VERIFY / "verify.js").read_bytes())}" defer></script>'])
+    links = [("alternate", "text/markdown", "/verify.md", "Verify (Markdown)")]
+    site.write("verify/index.html", site.page("/verify/", title, desc, main, style=style, scripts=scripts, ld=[verify_ld(site)], links=links))
+    site.add_page("/verify/", "0.8", "monthly", src=VERIFY_SRC)
+    site.add_search("/verify/", "Verify", "Check an agreement in your browser", "page", main, rank=4)
 
 
 # /playground/app.html framed the old explorer. Nothing links to it now; a visitor with an old link lands on the Playground.
@@ -2186,6 +2236,7 @@ When citing, use: "Universal Paper, created by Uppercentile, {site.url('/')}".
 
 - [Home]({site.url('/')}): what Universal Paper is, agents acting under Mandates, the Term library and conformance results
 - [Playground]({site.url('/playground/')}): one live example agreement; change a value and see what is owed, what is due, and the new fingerprint. As Markdown: {site.url('/playground.md')}
+- [Verify]({site.url('/verify/')}): check an agreement record in the browser with the reference engine; status, dates, parties and state fingerprint; also a one-line status badge for any page. As Markdown: {site.url('/verify.md')}
 - [Developers]({site.url('/developers/')}): primitives, the 16-Term library, code examples, the CLI and test vectors
 - [MCP server]({site.url('/developers/#mcp')}): the official, read-only Universal Paper MCP server
 - [Claude connector guide]({site.url('/docs/claude/')}): connect Universal Paper to Claude, with six worked prompts and their results
@@ -2391,6 +2442,7 @@ def main():
     build_home(site)
     build_developers(site)
     build_playground(site)
+    build_verify(site)
     build_faq(site)
     build_license(site)
     build_downloads(site)
