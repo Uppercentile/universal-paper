@@ -1,0 +1,299 @@
+{
+ "type": "Bundle",
+ "spec": "UP/0.1-draft",
+ "terms": [
+  {
+   "type": "TermDefinition",
+   "spec": "UP/0.1-draft",
+   "id": "UP:Fixed-Term",
+   "title": "Term of agreement",
+   "params": {
+    "start": {
+     "type": "Time",
+     "doc": "First instant the Agreement is in force."
+    },
+    "end": {
+     "type": "Time",
+     "doc": "First instant the Agreement is no longer in force."
+    }
+   },
+   "forms": [
+    {
+     "form": "Window",
+     "start": {
+      "param": "start"
+     },
+     "end": {
+      "param": "end"
+     }
+    }
+   ],
+   "claims": {},
+   "render": "This Agreement is in force from {{start|time}} until {{end|time}}.",
+   "provenance": {
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": [],
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment."
+   }
+  },
+  {
+   "type": "TermDefinition",
+   "spec": "UP/0.1-draft",
+   "id": "UP:Tiers",
+   "title": "Tiered price schedule",
+   "params": {
+    "tiers": {
+     "type": "[{name: Name, conditions: string}]",
+     "doc": "The tiers, in order, with descriptive qualification conditions."
+    },
+    "prices": {
+     "type": "[{item: Identifier, by: {<tier>: Amount}}]",
+     "doc": "Price of each Item in each tier."
+    }
+   },
+   "forms": [
+    {
+     "form": "Valuation",
+     "source": {
+      "table": {
+       "param": "prices"
+      },
+      "options": {
+       "param": "tiers"
+      }
+     }
+    }
+   ],
+   "claims": {},
+   "render": "The following tiers apply. {{#each tiers}}Tier {{name}}: {{conditions}}. {{/each}}The price of each Item in each tier is: {{#each prices}}{{item}}: {{by|amount}}. {{/each}}Whether a Member meets a tier's conditions is established by that Member's attestation and the Supplier's acknowledgment, as set out in the tier selection clause of the Member's participation.",
+   "provenance": {
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": [],
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment."
+   }
+  },
+  {
+   "type": "TermDefinition",
+   "spec": "UP/0.1-draft",
+   "id": "UP:Termination-Convenience",
+   "title": "Termination for convenience",
+   "params": {
+    "holders": {
+     "type": "[Role]",
+     "doc": "Roles that may terminate."
+    },
+    "notice": {
+     "type": "Period",
+     "doc": "Time from notice to termination."
+    }
+   },
+   "forms": [
+    {
+     "form": "Exit",
+     "holders": {
+      "param": "holders"
+     },
+     "notice": {
+      "param": "notice"
+     }
+    }
+   ],
+   "claims": {
+    "UP:Termination-Convenience/notice": {
+     "data": {},
+     "doc": "Notice of termination."
+    }
+   },
+   "render": "{{holders|role}} may terminate this Agreement without cause by notice. Termination takes effect {{notice|period}} after the notice is given.",
+   "provenance": {
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": [],
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment."
+   }
+  },
+  {
+   "type": "TermDefinition",
+   "spec": "UP/0.1-draft",
+   "id": "UP:Participation",
+   "title": "Participation in an aggregator agreement",
+   "params": {
+    "parent": {
+     "type": "ChainId",
+     "doc": "The chain of the parent Agreement."
+    }
+   },
+   "forms": [
+    {
+     "form": "Link",
+     "parent": {
+      "param": "parent"
+     },
+     "bind": [
+      "aggregator",
+      "supplier"
+     ]
+    }
+   ],
+   "claims": {},
+   "render": "This Agreement is a participation under the agreement identified by {{parent}}. The Aggregator and the Supplier of that agreement are parties to this one in the same roles. This Agreement is in force only while that agreement is in force.",
+   "provenance": {
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": [],
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment."
+   }
+  },
+  {
+   "type": "TermDefinition",
+   "spec": "UP/0.1-draft",
+   "id": "UP:Tier-Selection",
+   "title": "Tier attestation and selection",
+   "params": {
+    "tiers_clause": {
+     "type": "Name",
+     "doc": "Name of the Tiers clause in the parent Agreement."
+    },
+    "initial": {
+     "type": "Name",
+     "doc": "Tier in effect before any selection."
+    },
+    "effective": {
+     "type": "\"on-ack\" | {next: Period}",
+     "doc": "When an acknowledged selection takes effect."
+    }
+   },
+   "forms": [
+    {
+     "form": "Selection",
+     "options": {
+      "from": {
+       "link": true,
+       "clause": {
+        "param": "tiers_clause"
+       }
+      }
+     },
+     "subject": "member",
+     "ack": [
+      "supplier"
+     ],
+     "effective": {
+      "param": "effective"
+     },
+     "initial": {
+      "param": "initial"
+     }
+    }
+   ],
+   "claims": {
+    "UP:Tier-Selection/selects": {
+     "data": {
+      "option": "Name",
+      "basis": "string"
+     },
+     "doc": "The Member attests that it meets the conditions of the named tier, stating the basis."
+    }
+   },
+   "render": "The Member's tier is {{initial}} until changed under this clause. The Member may attest that it meets the conditions of another tier, stating the basis. The change takes effect when the Supplier acknowledges the attestation, {{effective|effective}}.",
+   "provenance": {
+    "drafted_by": "Universal Paper v0 working draft (publisher name pending open question 2)",
+    "reviewed_by": [],
+    "change_note": "Initial draft. Not yet reviewed by counsel from any segment."
+   }
+  }
+ ],
+ "mandates": [],
+ "chains": [
+  [
+   {
+    "type": "Event",
+    "spec": "UP/0.1-draft",
+    "kind": "propose",
+    "at": "2026-11-16T15:00:00Z",
+    "by": "ed25519:89782b45503bd18729de72506a89dfc2bee3f624bc20c891542f572bb442dd26",
+    "body": {
+     "agreement": {
+      "type": "Agreement",
+      "spec": "UP/0.1-draft",
+      "label": "Supply agreement (example)",
+      "parties": [
+       {
+        "role": "aggregator",
+        "party": {
+         "key": "ed25519:9bc493f4a68a6f21cd20ba71d9c8e0a4f0817f66d93c98783f3d7b428b65dda6",
+         "name": "Hypothetical Purchasing Group"
+        }
+       },
+       {
+        "role": "supplier",
+        "party": {
+         "key": "ed25519:89782b45503bd18729de72506a89dfc2bee3f624bc20c891542f572bb442dd26",
+         "name": "Example Supply Co."
+        }
+       }
+      ],
+      "clauses": [
+       {
+        "n": "term",
+        "term": "UP:Fixed-Term",
+        "def": "sha256:0f0c265a43d9fa361ef55b8136d4cad9d5e11ebabe79a8ea93e87f352b68f372",
+        "params": {
+         "start": "2026-07-01T00:00:00Z",
+         "end": "2029-07-01T00:00:00Z"
+        }
+       },
+       {
+        "n": "tiers",
+        "term": "UP:Tiers",
+        "def": "sha256:d93331fba3ba3e376b1e9b40ee1ea9dedecdc1db8da49981aaa4ce56bbc39f70",
+        "params": {
+         "tiers": [
+          {
+           "name": "A",
+           "conditions": "Hypothetical: any participating Member"
+          }
+         ],
+         "prices": [
+          {
+           "item": {
+            "scheme": "GTIN",
+            "id": "00000000000017"
+           },
+           "by": {
+            "A": {
+             "value": "9.40",
+             "currency": "USD"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "n": "exit",
+        "term": "UP:Termination-Convenience",
+        "def": "sha256:6636ada39098601025c16e5ea201ed2ccde106ee20a1c499c815d26e14703cff",
+        "params": {
+         "holders": [
+          "aggregator",
+          "supplier"
+         ],
+         "notice": {
+          "unit": "day",
+          "count": 90
+         }
+        }
+       }
+      ]
+     },
+     "expires": "2027-02-01T00:00:00Z"
+    },
+    "sigs": [
+     {
+      "key": "ed25519:89782b45503bd18729de72506a89dfc2bee3f624bc20c891542f572bb442dd26",
+      "sig": "3574f9437615ea55209ccd25e0547acd47efe2681a12514ccddd6b159c1d559cc5a7ca4e68e2d2f384988dea8697cea19bfabf6e98b4a60deffa9c3b6308720d"
+     }
+    ]
+   }
+  ]
+ ]
+}

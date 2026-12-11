@@ -31,7 +31,7 @@ SECTIONS = [
     ]),
     ("how", "How it works", [
         ("how-can-every-party-be-sure-they-hold-the-same-agreement", "How can every party be sure they hold the same agreement?",
-         "<p>Every Term definition, Agreement, Event and State is identified by the SHA-256 hash of its canonical JSON (RFC 8785). If two parties hold the same hash, they hold the same agreement, byte for byte. Change one character and the hash changes, so an edit can't go unnoticed.</p>",
+         "<p>Every Term definition, Agreement, Event and State is identified by the SHA-256 hash of its canonical JSON (RFC 8785). If two parties hold the same hash, they hold the same agreement, byte for byte. Change one character and the hash changes, so an edit can't go unnoticed. To check a record someone sent you, open <a href=\"/verify/\">Verify</a>. Your browser checks every signature and says where the agreement stands.</p>",
          "spec/01-domain.md §1"),
         ("how-are-changes-to-an-agreement-approved", "How are changes to an agreement approved?",
          "<p>Each change is an Event signed with Ed25519 (RFC 8032). Every Event kind has a fixed rule that says who must sign and what must already be true. Validity is computed, not granted: every evaluator applies the same rules to the same events and reaches the same verdict. No central authority approves anything.</p>",

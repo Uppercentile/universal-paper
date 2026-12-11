@@ -171,3 +171,11 @@ section.pg-cli { display: grid; padding-top: 0; grid-template-columns: minmax(0,
 
 /* The narrowest phones (320 px): a long Term name moves under the clause heading instead of past the sheet. */
 .pg-ch { flex-wrap: wrap; row-gap: 6px; }
+
+/* The status badge in the sheet's head, and the short section about it. Added December 9, 2026. */
+.pg-badge { margin: 16px 0 0; min-height: 36px; font-size: 14px; color: var(--ink-2); }
+.pg-badge up-badge { --up-badge-font: var(--sans); }
+.pg-static .pg-badge { display: none; }
+section.pg-embed { padding-bottom: clamp(48px, 6vw, 96px); }
+.pg-embed p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.pg-embed p a:hover { color: var(--coral-ink); }

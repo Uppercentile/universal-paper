@@ -15,6 +15,7 @@
         <div>
           <h2 class="pg-title">Master agreement</h2>
           <p class="pg-parties">Between Hypothetical Purchasing Group, the Aggregator, and Example Supply Co., the Supplier. Both are made up.</p>
+          <p class="pg-badge"><up-badge id="pg-badge" at="2027-03-01T00:00:00Z">In force from January 1, 2027 until January 1, 2028.</up-badge></p>
         </div>
         <div class="pg-view" role="group" aria-label="Show the agreement as">
           <button type="button" data-view="text" aria-pressed="true">Text</button>
@@ -99,6 +100,19 @@
       <p class="sr" id="pg-say" role="status"></p>
     </section>
     <noscript><p class="pg-noscript">The values on this page move with JavaScript on. Without it, the page shows the example as written. The command line below does the same checks.</p></noscript>
+  </div>
+
+  <div class="wrap">
+    <section class="pg-cli pg-embed" aria-labelledby="pg-embed-h">
+      <div>
+        <p class="pg-k">The badge</p>
+        <h2 id="pg-embed-h">Its status, on any page</h2>
+        <p>The badge at the top of the sheet is one line of HTML. In each visitor's browser it reads the agreement, checks every signature and says where it stands. Change a value above and watch it lose its signatures, then get them back.</p>
+        <p><a href="/verify/">Check any agreement</a></p>
+      </div>
+      <pre><code>&lt;script src="https://universalpaper.org/badge/up-badge.js"
+        data-src="/agreements/supply.json" async&gt;&lt;/script&gt;</code></pre>
+    </section>
   </div>
 
   <div class="wrap">

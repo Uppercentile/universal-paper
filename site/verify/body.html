@@ -1,0 +1,126 @@
+<main id="main" class="vf">
+  <div class="wrap" id="vf">
+    <div class="vf-stage">
+      <div class="vf-side">
+        <nav class="crumbs vf-crumbs" aria-label="Breadcrumb"><a href="/">Universal Paper</a><span aria-hidden="true">/</span><span>Verify</span></nav>
+        <h1 class="vf-h1">Check an <em>agreement.</em></h1>
+        <p class="lede">Drop in its record. Your browser checks every signature and says where the agreement stands.</p>
+        <p class="vf-safe"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>Nothing is uploaded. The check runs in this browser.</p>
+
+        <div class="vf-in">
+          <input type="file" id="vf-file" accept=".json,application/json" hidden>
+          <button type="button" class="vf-pick" id="vf-pick">
+            <span class="vf-stack" id="vf-stack" data-tone="wait" aria-hidden="true"><i></i><i></i><i><b></b></i></span>
+            <span class="vf-pick-words"><b>Choose a record</b><span>or drop the file anywhere on this page</span></span>
+          </button>
+          <form class="vf-url" id="vf-url">
+            <label class="vf-sr" for="vf-addr">Address of a record</label>
+            <input type="url" id="vf-addr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="or paste its address">
+            <button type="submit">Check</button>
+          </form>
+        </div>
+
+        <div class="vf-ex">
+          <p class="vf-k">No record yet? Try one</p>
+          <div class="vf-chips" role="group" aria-label="Example records">
+            <button type="button" data-example="standing" aria-pressed="true">In force</button>
+            <button type="button" data-example="noticed" aria-pressed="false">Notice given</button>
+            <button type="button" data-example="proposed" aria-pressed="false">Not yet signed</button>
+            <button type="button" data-example="altered" aria-pressed="false">Altered after signing</button>
+          </div>
+        </div>
+        <p class="vf-fine vf-what">A record is the file that holds an agreement, its events and its signatures.</p>
+      </div>
+
+      <div class="vf-out" id="vf-out" aria-live="polite">
+        <div class="vf-sheet" data-tone="wait">
+          <p class="vf-k">The answer appears here</p>
+          <p class="vf-answer">This page needs JavaScript to check a record.</p>
+          <p class="vf-note">Without it, the same check runs from a terminal: <code>up validate record.json</code>. See the <a href="/developers/#quick-start">developer quick start</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="vf-sec vf-two">
+      <div>
+        <p class="vf-k">What verified means</p>
+        <h2 id="verified">Three things are checked</h2>
+        <ul class="vf-list">
+          <li>The record is whole. Each event is built on the one before it.</li>
+          <li>Every signature matches a key in the record, over the exact text.</li>
+          <li>The status and dates follow from the agreement's own Terms, worked out by the <a href="/developers/">reference engine</a>.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="vf-k">And what it does not</p>
+        <h2 id="limits">Three things it cannot know</h2>
+        <ul class="vf-list">
+          <li><b>Who holds a key.</b> A name in a record is a claim. Ask each party for its key, then compare it on the answer above.</li>
+          <li><b>What was left out.</b> Only the record you gave is read. A later event kept somewhere else is not seen.</li>
+          <li><b>The real time.</b> Today means today by your clock.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="vf-sec vf-use" id="badge">
+      <div>
+        <p class="vf-k">On your own page</p>
+        <h2>The same answer, as a badge</h2>
+        <p>One line of HTML. Each visitor's browser runs this same check, so the badge cannot say more than the record does.</p>
+        <p>The ring shows how much of the term has run. Pick the badge to see what it rests on.</p>
+      </div>
+      <div class="vf-stage-box" id="vf-stage" data-on="light" data-look="seal">
+        <div class="vf-show">
+          <p class="vf-badge"><span class="vf-lead">Our supply agreement is </span><up-badge id="vf-badge" size="large" hidden>Agreement status badge</up-badge></p>
+        </div>
+        <div class="vf-opts">
+          <div class="vf-seg" role="group" aria-label="How the badge looks">
+            <button type="button" data-look="seal" aria-pressed="true">Seal</button>
+            <button type="button" data-look="pill" aria-pressed="false">Pill</button>
+            <button type="button" data-look="line" aria-pressed="false">In a sentence</button>
+          </div>
+          <div class="vf-seg" role="group" aria-label="The page behind it">
+            <button type="button" data-on="light" aria-pressed="true">Light page</button>
+            <button type="button" data-on="dark" aria-pressed="false">Dark page</button>
+          </div>
+        </div>
+        <div class="vf-code">
+          <pre><code id="vf-snippet">&lt;script src="https://universalpaper.org/badge/up-badge.js"
+        data-src="/agreements/your-record.json" async&gt;&lt;/script&gt;</code></pre>
+          <button type="button" class="vf-copy" data-copy-from="vf-snippet">Copy</button>
+        </div>
+        <p class="vf-fine" id="vf-snippet-note">Put the record at an address anyone can read, then set data-src to it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <details class="vf-dev">
+      <summary><span class="vf-k">For developers</span><span class="vf-dev-h">Terminal, agents, and what the badge exposes</span></summary>
+      <div class="vf-dev-in">
+        <div>
+          <h3>From a terminal</h3>
+          <pre><code>pip install universal-paper
+up validate record.json</code></pre>
+        </div>
+        <div>
+          <h3>From an agent</h3>
+          <p>The MCP server at <code>https://mcp.universalpaper.org/mcp</code> runs the same checks, with no sign-in. It is a convenience, not the source: a local engine can recompute every answer.</p>
+        </div>
+        <div>
+          <h3>From the badge</h3>
+          <p>After a check the <code>up-badge</code> tag carries <code>data-status</code>, <code>data-verified</code>, <code>data-until</code> and <code>data-state-fingerprint</code>, and fires an <code>up-badge</code> event. Set <code>data-look</code> to <code>pill</code> or <code>line</code>, <code>data-theme</code> to <code>light</code> or <code>dark</code>, and <code>data-size</code> to <code>small</code> or <code>large</code>. It sets no cookie and sends nothing. Both of its files can be served from your own site.</p>
+        </div>
+        <div>
+          <h3>Link to a check</h3>
+          <p>Add <code>?src=</code> and a record's address to this page's address, and <code>&amp;at=2027-03-01</code> to ask about a day. The record's host must let other sites read it.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="vf-veil" aria-hidden="true"><div><span class="vf-stack vf-big"><i></i><i></i><i><b></b></i></span><p>Drop it to check it</p><small>The file stays on this machine.</small></div></div>
+</main>
