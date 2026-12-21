@@ -1746,3 +1746,8 @@ def test_change_process_page_is_made_from_its_copy_and_linked(dist):
     assert agent["changeProcess"] == "https://universalpaper.org/change-process/"
     text = html.unescape(re.sub(r"<[^>]+>", " ", main))
     assert "There is no guaranteed response time." in text and not re.search(r"within \d+ (?:working |business )?days", text)
+
+
+def test_lagora_verification_file(dist):
+    """The Agora's site-ownership check reads /.well-known/lagora-verification.txt: only the code, nothing else."""
+    assert (dist / ".well-known/lagora-verification.txt").read_bytes() == b"9GrqleIMZEwtNrq1rFApFjHJ"

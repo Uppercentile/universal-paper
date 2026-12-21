@@ -60,6 +60,10 @@ LEGAL_NOTE = ('<b>Not legal advice.</b> Universal Paper is a working draft, prov
               'Using it creates no attorney-client relationship. To the fullest extent the law allows, Uppercentile, the project\'s stewards '
               'and its contributors are not liable for how it is used. Have your own counsel review any agreement before you rely on it. '
               'See the <a href="/terms/">Terms of use</a>.')
+
+# Ownership verification code for The Agora, served as-is at /.well-known/lagora-verification.txt.
+LAGORA_VERIFICATION = "9GrqleIMZEwtNrq1rFApFjHJ"
+
 SITE_DESC = ("Universal Paper is a free, open language for group purchasing agreements between GPOs, suppliers and members. "
              "Every party holds the same agreement, every change is signed, and anyone can verify it offline. "
              "Created by Uppercentile, offered free under CC BY 4.0 and Apache-2.0.")
@@ -2025,6 +2029,8 @@ def build_misc(site):
     # partners.json: opt-in contact and "Built with Universal Paper" listing, for people and AI agents.
     # Nothing here phones home; contacting Uppercentile is never required to use Universal Paper.
     site.write("partners.json", json.dumps(PARTNERS, indent=2) + "\n")
+    # Site ownership proof for The Agora (lagora): the file holds only the code, no newline.
+    site.write(".well-known/lagora-verification.txt", LAGORA_VERIFICATION)
     # security.txt points at the repo's SECURITY policy
     if a.repo_url:
         exp = (datetime.date.today() + datetime.timedelta(days=365)).isoformat()
